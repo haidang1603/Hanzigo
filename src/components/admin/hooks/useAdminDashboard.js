@@ -147,6 +147,11 @@ export function useAdminDashboard({ user, onUpdateUser, onCreateUser }) {
   const [clientErrorLogs, setClientErrorLogs] = useState([]);
   const [isLoadingErrorLogs, setIsLoadingErrorLogs] = useState(false);
 
+  // AI Tutor Feedback State (zero PII — never selects user_id)
+  const [aiTutorFeedback, setAiTutorFeedback] = useState([]);
+  const [isLoadingAiFeedback, setIsLoadingAiFeedback] = useState(false);
+  const [hasMoreAiFeedback, setHasMoreAiFeedback] = useState(false);
+
   // Toast Notification
   const [toastMsg, setToastMsg] = useState(null);
 
@@ -234,11 +239,50 @@ export function useAdminDashboard({ user, onUpdateUser, onCreateUser }) {
     }
   }, [isAdmin]);
 
+  const AI_FEEDBACK_PAGE_SIZE = 30;
+  const loadAiTutorFeedback = useCallback(
+    async ({ reset = true } = {}) => {
+      if (!isAdmin || !isSupabaseConfigured || !supabase) {
+        setAiTutorFeedback([]);
+        setHasMoreAiFeedback(false);
+        return;
+      }
+      setIsLoadingAiFeedback(true);
+      try {
+        const offset = reset ? 0 : aiTutorFeedback.length;
+        const { data, error } = await supabase
+          .from('ai_tutor_feedback')
+          .select(
+            'id, created_at, tutor_mode, hsk_level, rating, reason_code, sanitized_prompt_snippet, sanitized_reply_snippet'
+          )
+          .order('created_at', { ascending: false })
+          .range(offset, offset + AI_FEEDBACK_PAGE_SIZE - 1);
+
+        if (!error && Array.isArray(data)) {
+          setAiTutorFeedback((prev) => (reset ? data : [...prev, ...data]));
+          setHasMoreAiFeedback(data.length === AI_FEEDBACK_PAGE_SIZE);
+        } else if (reset) {
+          setAiTutorFeedback([]);
+          setHasMoreAiFeedback(false);
+        }
+      } catch {
+        if (reset) {
+          setAiTutorFeedback([]);
+          setHasMoreAiFeedback(false);
+        }
+      } finally {
+        setIsLoadingAiFeedback(false);
+      }
+    },
+    [isAdmin, aiTutorFeedback.length]
+  );
+
   useEffect(() => {
     if (isAdmin && adminTab === 'ai_metrics') {
       loadClientErrorLogs();
+      loadAiTutorFeedback({ reset: true });
     }
-  }, [isAdmin, adminTab, loadClientErrorLogs]);
+  }, [isAdmin, adminTab, loadClientErrorLogs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Save Admin Name
   const handleSaveAdminName = async (e) => {
@@ -720,10 +764,10 @@ export function useAdminDashboard({ user, onUpdateUser, onCreateUser }) {
     playClickSound();
     await Promise.all([loadDashboardSummary(), loadCloudProfiles()]);
     if (adminTab === 'ai_metrics') {
-      await loadClientErrorLogs();
+      await Promise.all([loadClientErrorLogs(), loadAiTutorFeedback({ reset: true })]);
     }
     showToast('Đã làm mới toàn bộ dữ liệu quản trị!');
-  }, [isAdmin, adminTab, loadDashboardSummary, loadCloudProfiles, loadClientErrorLogs, showToast]);
+  }, [isAdmin, adminTab, loadDashboardSummary, loadCloudProfiles, loadClientErrorLogs, loadAiTutorFeedback, showToast]);
 
   const userStats = useMemo(() => computeUserStats(usersList), [usersList]);
 
@@ -801,6 +845,10 @@ export function useAdminDashboard({ user, onUpdateUser, onCreateUser }) {
     clientErrorLogs,
     isLoadingErrorLogs,
     loadClientErrorLogs,
+    aiTutorFeedback,
+    isLoadingAiFeedback,
+    hasMoreAiFeedback,
+    loadAiTutorFeedback,
     toastMsg,
     showToast,
     loadCloudProfiles,

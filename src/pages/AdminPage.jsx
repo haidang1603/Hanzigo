@@ -730,10 +730,15 @@ export default function AdminPage({ user, onUpdateUser }) {
       {/* TABS 5 & 6: AI MONITORING, PRODUCTION ERROR LOGS & BACKUP / PURGE */}
       <AdminSystemHealthPanel
         adminTab={dash.adminTab}
+        isAdmin={dash.isAdmin}
         serviceHealth={dash.dashboardSummary?.serviceHealth}
         clientErrorLogs={dash.clientErrorLogs}
         isLoadingErrorLogs={dash.isLoadingErrorLogs}
         loadClientErrorLogs={dash.loadClientErrorLogs}
+        aiTutorFeedback={dash.aiTutorFeedback}
+        isLoadingAiFeedback={dash.isLoadingAiFeedback}
+        hasMoreAiFeedback={dash.hasMoreAiFeedback}
+        loadAiTutorFeedback={dash.loadAiTutorFeedback}
         handleExportData={handleExportData}
         handlePurgeAllMockData={dash.handlePurgeAllMockData}
       />

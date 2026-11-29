@@ -43,6 +43,14 @@ import {
   retrieveContextualKnowledgeForQuery,
   retrieveLearnerAdaptiveProfile
 } from '../../_utils/ragRetriever.js';
+import {
+  TUTOR_MODES,
+  normalizeTutorMode,
+  buildPedagogicalSystemInstructions,
+  validateAndNormalizeTutorOutput,
+} from '../../_utils/tutorPedagogyEngine.js';
+import { retrieveCurriculumGrounding } from '../../_utils/tutorCurriculumGrounding.js';
+import { buildServerLearnerProfile } from '../../_utils/tutorLearnerProfile.js';
 
 // Các giới hạn an toàn
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;  // 1 phút
@@ -767,6 +775,79 @@ Trình độ học viên: ${effectiveHskLevel}`;
   });
 }
 
+const ALLOWED_FEEDBACK_REASONS = [
+  'wrong_pinyin',
+  'wrong_meaning',
+  'too_hard',
+  'too_easy',
+  'off_topic',
+  'helpful',
+];
+
+export function validateAndSanitizeTutorFeedbackPayload(body = {}) {
+  const rating = Number(body?.rating);
+  if (rating !== 1 && rating !== -1) {
+    return { valid: false, error: 'Đánh giá không hợp lệ (chỉ nhận 1 hoặc -1).' };
+  }
+
+  const rawReason = String(body?.reason_code || body?.reasonCode || (rating === 1 ? 'helpful' : '')).trim();
+  if (!ALLOWED_FEEDBACK_REASONS.includes(rawReason)) {
+    return { valid: false, error: 'Mã lý do phản hồi không hợp lệ.' };
+  }
+
+  const tutorMode = normalizeTutorMode(body?.tutor_mode || body?.tutorMode);
+  const rawLevel = String(body?.hsk_level || body?.hskLevel || 'HSK 1').trim();
+  const hskLevel = ALLOWED_HSK_LEVELS.includes(rawLevel) ? rawLevel : 'HSK 1';
+
+  const promptRaw = String(body?.prompt_snippet || body?.promptSnippet || '').trim();
+  const replyRaw = String(body?.reply_snippet || body?.replySnippet || '').trim();
+
+  const sanitizedPromptSnippet = sanitizeUntrustedContext(redactSensitiveData(promptRaw)).slice(0, 300);
+  const sanitizedReplySnippet = sanitizeUntrustedContext(redactSensitiveData(replyRaw)).slice(0, 500);
+
+  return {
+    valid: true,
+    record: {
+      tutor_mode: tutorMode,
+      hsk_level: hskLevel,
+      rating,
+      reason_code: rawReason,
+      sanitized_prompt_snippet: sanitizedPromptSnippet,
+      sanitized_reply_snippet: sanitizedReplySnippet,
+    },
+  };
+}
+
+async function handleTutorFeedbackMode({ req, res, verifiedUserId }) {
+  const validated = validateAndSanitizeTutorFeedbackPayload(req.body || {});
+  if (!validated.valid) {
+    return res.status(400).json({ error: validated.error });
+  }
+
+  const adminClient = getSupabaseAdminClient();
+  if (adminClient) {
+    try {
+      const { error } = await adminClient
+        .from('ai_tutor_feedback')
+        .insert({
+          user_id: verifiedUserId,
+          ...validated.record,
+        });
+      if (error) {
+        return sendSafeServerError(res, 'Không thể lưu phản hồi gia sư AI.', error);
+      }
+    } catch (err) {
+      return sendSafeServerError(res, 'Không thể lưu phản hồi gia sư AI.', err);
+    }
+  }
+
+  return res.status(200).json({
+    success: true,
+    saved: Boolean(adminClient),
+    feedback: validated.record,
+  });
+}
+
 export default async function handler(req, res) {
   const startTime = Date.now();
 
@@ -817,10 +898,18 @@ export default async function handler(req, res) {
     return await handleSelectionInsightMode({ req, res, verifiedUserId, startTime });
   }
 
+  if (req.body?.action === 'tutor_feedback' || req.body?.mode === 'feedback') {
+    return await handleTutorFeedbackMode({ req, res, verifiedUserId });
+  }
+
   // 4. Kiểm tra và làm sạch dữ liệu đầu vào (Input Validation & Sanitization)
   const {
     question,
     mode = null,
+    tutor_mode = null,
+    tutorMode = null,
+    selectedContext = '',
+    selectedText = '',
     questionId = null,
     userSelectedOption = null,
     userSentence = null,
@@ -973,7 +1062,7 @@ export default async function handler(req, res) {
   const numericHskLevel = Number.parseInt(String(effectiveHskLevel).replace(/\D/g, ''), 10) || 4;
   const adminClientForTutor = getSupabaseAdminClient();
 
-  const [contextualKnowledge, adaptiveProfile, examQuestionRow] = await Promise.all([
+  const [contextualKnowledge, adaptiveProfile, examQuestionRow, serverLearnerProfile] = await Promise.all([
     retrieveContextualKnowledgeForQuery(cleanQuestion, {
       hskLevel: numericHskLevel,
       userId: auth.user.id,
@@ -996,7 +1085,27 @@ export default async function handler(req, res) {
           .then((r) => r?.data || null)
           .catch(() => null)
       : Promise.resolve(null),
+    buildServerLearnerProfile({
+      userId: auth.user.id,
+      supabaseClient: adminClientForTutor,
+      fallbackHskLevel: effectiveHskLevel,
+    }).catch(() => ({ profileXml: '' })),
   ]);
+
+  const effectiveTutorMode = normalizeTutorMode(
+    tutor_mode || tutorMode || (safeContextType === 'conversation' ? TUTOR_MODES.ROLEPLAY : TUTOR_MODES.FREE_TUTOR)
+  );
+  const curriculumGrounding = retrieveCurriculumGrounding({
+    userMessage: cleanQuestion,
+    selectedContext: selectedContext || selectedText || '',
+    hskLevel: effectiveHskLevel,
+  });
+  const pedagogyPack = buildPedagogicalSystemInstructions({
+    hskLevel: effectiveHskLevel,
+    tutorMode: effectiveTutorMode,
+    groundingContext: curriculumGrounding.groundingXml,
+    learnerProfileContext: serverLearnerProfile?.profileXml || '',
+  });
 
   const interactiveCitations = [];
   const seenCitationKeys = new Set();
@@ -1027,6 +1136,7 @@ export default async function handler(req, res) {
 
   // 6. XÂY DỰNG LỊCH SỬ HỘI THOẠI & PROMPT GIA SƯ
   const extraModePrompt = [
+    pedagogyPack?.instructionText || '',
     activeMode === 'explain_hsk_mistake'
       ? `CHẾ ĐỘ: Giải thích lỗi sai đề thi HSK. Câu hỏi: ${JSON.stringify(examQuestionRow || { questionId })}. Học viên chọn: ${userSelectedOption || 'N/A'}. Hãy phân tích bẫy (Distractor Analysis) và công thức ngữ pháp cốt lõi.`
       : activeMode === 'sentence_doctor'
@@ -1179,13 +1289,22 @@ export default async function handler(req, res) {
     }
 
     // 8. ĐÓNG GÓI PHẢN HỒI AN TOÀN (BACKWARD-COMPATIBLE + ADDITIVE AGENT FIELDS)
-    const answerMarkdown =
+    const rawAnswerMarkdown =
       tutorData?.explanation ||
       tutorData?.grammar_rule ||
       tutorData?.answer ||
       (contextualKnowledge?.contextBlocks?.length
         ? contextualKnowledge.contextBlocks.map((b) => `**${b.title}**\n${b.body}`).join('\n\n')
         : cleanQuestion);
+
+    const outputGuard = validateAndNormalizeTutorOutput(rawAnswerMarkdown);
+    const answerMarkdown = outputGuard.text || rawAnswerMarkdown;
+    if (tutorData && typeof tutorData.answer === 'string') {
+      tutorData.answer = validateAndNormalizeTutorOutput(tutorData.answer).text;
+    }
+    if (tutorData && typeof tutorData.pinyin === 'string') {
+      tutorData.pinyin = validateAndNormalizeTutorOutput(tutorData.pinyin).text;
+    }
 
     const structuredBreakdown = {
       mode: activeMode || 'general_qa',

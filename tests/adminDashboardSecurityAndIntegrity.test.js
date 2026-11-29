@@ -8,9 +8,13 @@ import {
   canModifyTargetUser,
   checkIsAdmin,
   createEmptyDashboardSummary,
+  filterAiTutorFeedback,
+  formatFeedbackAsFewShotTemplate,
   formatVietnamDateTime,
   groupClientErrorLogs,
   redactPiiText,
+  sanitizeAiFeedbackForExport,
+  summarizeAiTutorFeedback,
 } from '../src/components/admin/adminHelpers.js';
 import dashboardHandler, {
   buildSafeServiceHealth,
@@ -283,4 +287,102 @@ test('6. File Size Guard (AdminPage.jsx <= 35 KB), Live Summary Integration & Re
     assert.match(src, /min-h-11/, `${rel} must include >= 44px touch targets`);
     assert.match(src, /overflow-x-auto/, `${rel} must guard wide tables/charts with overflow-x-auto`);
   }
+});
+
+test('7. AI Feedback Summary & Top Reason: computes satisfaction %, counts, and top negative reason', () => {
+  const sample = [
+    { id: '1', rating: 1, reason_code: 'helpful', tutor_mode: 'free_tutor', hsk_level: 'HSK 1' },
+    { id: '2', rating: 1, reason_code: 'helpful', tutor_mode: 'roleplay', hsk_level: 'HSK 2' },
+    { id: '3', rating: -1, reason_code: 'wrong_pinyin', tutor_mode: 'free_tutor', hsk_level: 'HSK 1' },
+    { id: '4', rating: -1, reason_code: 'wrong_pinyin', tutor_mode: 'roleplay', hsk_level: 'HSK 3' },
+    { id: '5', rating: -1, reason_code: 'too_hard', tutor_mode: 'writing_coach', hsk_level: 'HSK 4' },
+  ];
+  const summary = summarizeAiTutorFeedback(sample);
+  assert.equal(summary.total, 5);
+  assert.equal(summary.helpfulCount, 2);
+  assert.equal(summary.needsFixCount, 3);
+  assert.equal(summary.satisfactionRate, 40);
+  assert.equal(summary.topReasonCode, 'wrong_pinyin');
+  assert.equal(summary.topReasonLabel, 'Sai Pinyin');
+  assert.equal(summary.topReasonCount, 2);
+});
+
+test('8. AI Feedback Filter Accuracy: filters by rating, reason_code, and tutor_mode together', () => {
+  const items = [
+    { id: '1', rating: -1, reason_code: 'wrong_pinyin', tutor_mode: 'roleplay' },
+    { id: '2', rating: -1, reason_code: 'wrong_meaning', tutor_mode: 'roleplay' },
+    { id: '3', rating: -1, reason_code: 'wrong_pinyin', tutor_mode: 'free_tutor' },
+    { id: '4', rating: 1, reason_code: 'helpful', tutor_mode: 'roleplay' },
+  ];
+  const filtered = filterAiTutorFeedback(items, {
+    ratingFilter: 'needs_fix',
+    reasonFilter: 'wrong_pinyin',
+    modeFilter: 'roleplay',
+  });
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].id, '1');
+});
+
+test('9. AI Feedback Few-Shot Template & Export Zero PII: strips user_id, email, and JWT tokens', () => {
+  const rawItem = {
+    id: 'fb-99',
+    user_id: 'secret-user-uuid-999',
+    email: 'learner@secret.vn',
+    created_at: '2026-11-29T10:00:00Z',
+    tutor_mode: 'roleplay',
+    hsk_level: 'HSK 2',
+    rating: -1,
+    reason_code: 'wrong_pinyin',
+    sanitized_prompt_snippet: 'Email của tôi learner@secret.vn, hỏi từ 好',
+    sanitized_reply_snippet: 'Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig ni3 hao3',
+  };
+
+  const tpl = formatFeedbackAsFewShotTemplate(rawItem);
+  const tplStr = JSON.stringify(tpl);
+  assert.equal('user_id' in tpl, false);
+  assert.equal('email' in tpl, false);
+  assert.doesNotMatch(tplStr, /secret-user-uuid-999/);
+  assert.doesNotMatch(tplStr, /learner@secret\.vn/);
+  assert.doesNotMatch(tplStr, /eyJhbGciOiJIUzI1NiJ9/);
+
+  const exported = sanitizeAiFeedbackForExport([rawItem]);
+  const exportStr = JSON.stringify(exported);
+  assert.equal('user_id' in exported[0], false);
+  assert.equal('email' in exported[0], false);
+  assert.doesNotMatch(exportStr, /secret-user-uuid-999/);
+  assert.doesNotMatch(exportStr, /learner@secret\.vn/);
+  assert.doesNotMatch(exportStr, /eyJhbGciOiJIUzI1NiJ9/);
+});
+
+test('10. AI Feedback Zero XSS & Empty State: no dangerouslySetInnerHTML and empty list yields 0 metrics', () => {
+  const sectionSrc = fs.readFileSync(path.resolve('src/components/admin/AdminAiFeedbackSection.jsx'), 'utf8');
+  assert.equal(sectionSrc.includes('dangerouslySetInnerHTML'), false);
+  assert.match(sectionSrc, /Chưa có phản hồi phù hợp/);
+
+  const emptySummary = summarizeAiTutorFeedback([]);
+  assert.equal(emptySummary.total, 0);
+  assert.equal(emptySummary.helpfulCount, 0);
+  assert.equal(emptySummary.needsFixCount, 0);
+  assert.equal(emptySummary.satisfactionRate, 0);
+  assert.equal(emptySummary.topReasonCode, null);
+
+  const xssItem = formatFeedbackAsFewShotTemplate({
+    id: 'xss-1',
+    sanitized_prompt_snippet: '<script>alert(1)</script> 你好',
+    sanitized_reply_snippet: '<img onerror=alert(1)>',
+  });
+  assert.ok(typeof xssItem.studentPrompt === 'string');
+});
+
+test('11. AI Feedback RBAC & Page Size Guard: non-admin gated, no user_id selected, AdminPage.jsx <= 35 KB', () => {
+  const sectionSrc = fs.readFileSync(path.resolve('src/components/admin/AdminAiFeedbackSection.jsx'), 'utf8');
+  assert.match(sectionSrc, /if\s*\(\s*!isAdmin\s*\)\s*return\s+null/);
+
+  const hookSrc = fs.readFileSync(path.resolve('src/components/admin/hooks/useAdminDashboard.js'), 'utf8');
+  const selectMatch = hookSrc.match(/\.from\('ai_tutor_feedback'\)\s*\.select\(\s*'([^']+)'/);
+  assert.ok(selectMatch, 'useAdminDashboard must query ai_tutor_feedback');
+  assert.equal(selectMatch[1].includes('user_id'), false, 'ai_tutor_feedback select must NEVER include user_id');
+
+  const adminSize = fs.statSync(path.resolve('src/pages/AdminPage.jsx')).size;
+  assert.ok(adminSize <= 35 * 1024, `AdminPage.jsx (${adminSize} B) exceeds 35 KB target`);
 });

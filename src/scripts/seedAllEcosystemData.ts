@@ -28,7 +28,7 @@ type SupabaseCountClient = {
 export async function verifyAndSeedEcosystemDatabase(
   client: SupabaseCountClient | null = supabase as SupabaseCountClient | null,
 ): Promise<SeedExecutionSummary> {
-  if (!client || (client === supabase && !isSupabaseConfigured())) {
+  if (!client || (client === supabase && !isSupabaseConfigured)) {
     return {
       dictionaryCount: 0,
       grammarCount: 0,

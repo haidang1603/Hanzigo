@@ -11,6 +11,7 @@ import {
   Search,
 } from 'lucide-react';
 import AiMonitoringDashboard from './AiMonitoringDashboard';
+import AdminAiFeedbackSection from './AdminAiFeedbackSection';
 import {
   formatVietnamDateTime,
   groupClientErrorLogs,
@@ -46,10 +47,15 @@ const DEFAULT_SAFE_SERVICES = [
 
 export default function AdminSystemHealthPanel({
   adminTab,
+  isAdmin = false,
   serviceHealth = [],
   clientErrorLogs = [],
   isLoadingErrorLogs = false,
   loadClientErrorLogs,
+  aiTutorFeedback = [],
+  isLoadingAiFeedback = false,
+  hasMoreAiFeedback = false,
+  loadAiTutorFeedback,
   handleExportData,
   handlePurgeAllMockData,
 }) {
@@ -294,6 +300,15 @@ export default function AdminSystemHealthPanel({
               </div>
             )}
           </div>
+
+          <AdminAiFeedbackSection
+            isAdmin={isAdmin}
+            items={aiTutorFeedback}
+            isLoading={isLoadingAiFeedback}
+            hasMore={hasMoreAiFeedback}
+            onRefresh={() => loadAiTutorFeedback?.({ reset: true })}
+            onLoadMore={() => loadAiTutorFeedback?.({ reset: false })}
+          />
         </div>
       )}
 

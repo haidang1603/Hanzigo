@@ -298,3 +298,116 @@ export function exportAdminBackupJson({ materials, usersList, customVocab, custo
   link.download = `HanziGo_Backup_${new Date().toISOString().split('T')[0]}.json`;
   link.click();
 }
+
+export const AI_FEEDBACK_REASON_LABELS = Object.freeze({
+  wrong_pinyin: 'Sai Pinyin',
+  wrong_meaning: 'Sai nghĩa',
+  too_hard: 'Quá khó',
+  too_easy: 'Quá dễ',
+  off_topic: 'Lệch chủ đề',
+  helpful: 'Hữu ích',
+});
+
+export const AI_FEEDBACK_MODE_LABELS = Object.freeze({
+  free_tutor: 'Hỏi đáp',
+  roleplay: 'Hội thoại',
+  writing_coach: 'Chấm viết',
+  hskk_examiner: 'HSKK',
+});
+
+export function summarizeAiTutorFeedback(items = []) {
+  const list = Array.isArray(items) ? items : [];
+  const total = list.length;
+  let helpfulCount = 0;
+  let needsFixCount = 0;
+  const reasonCounts = {
+    wrong_pinyin: 0,
+    wrong_meaning: 0,
+    too_hard: 0,
+    too_easy: 0,
+    off_topic: 0,
+    helpful: 0,
+  };
+
+  for (const item of list) {
+    const rating = Number(item?.rating);
+    if (rating === 1) helpfulCount += 1;
+    else if (rating === -1) needsFixCount += 1;
+
+    const code = String(item?.reason_code || '').trim();
+    if (Object.prototype.hasOwnProperty.call(reasonCounts, code)) {
+      reasonCounts[code] += 1;
+    }
+  }
+
+  const satisfactionRate = total > 0 ? Math.round((helpfulCount / total) * 100) : 0;
+
+  let topReasonCode = null;
+  let topReasonCount = 0;
+  for (const code of ['wrong_pinyin', 'wrong_meaning', 'too_hard', 'too_easy', 'off_topic']) {
+    if (reasonCounts[code] > topReasonCount) {
+      topReasonCount = reasonCounts[code];
+      topReasonCode = code;
+    }
+  }
+
+  return {
+    total,
+    helpfulCount,
+    needsFixCount,
+    satisfactionRate,
+    reasonCounts,
+    topReasonCode,
+    topReasonLabel: topReasonCode ? AI_FEEDBACK_REASON_LABELS[topReasonCode] : 'Chưa có lỗi',
+    topReasonCount,
+  };
+}
+
+export function filterAiTutorFeedback(
+  items = [],
+  { ratingFilter = 'all', reasonFilter = 'all', modeFilter = 'all' } = {}
+) {
+  if (!Array.isArray(items)) return [];
+  return items.filter((item) => {
+    const rating = Number(item?.rating);
+    const matchRating =
+      ratingFilter === 'all' ||
+      (ratingFilter === 'needs_fix' && rating === -1) ||
+      (ratingFilter === 'helpful' && rating === 1);
+
+    const matchReason =
+      reasonFilter === 'all' || String(item?.reason_code || '') === reasonFilter;
+
+    const matchMode =
+      modeFilter === 'all' || String(item?.tutor_mode || 'free_tutor') === modeFilter;
+
+    return matchRating && matchReason && matchMode;
+  });
+}
+
+export function sanitizeAiFeedbackForExport(items = []) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => ({
+    created_at: item?.created_at || null,
+    tutor_mode: String(item?.tutor_mode || 'free_tutor'),
+    hsk_level: String(item?.hsk_level || 'HSK 1'),
+    rating: Number(item?.rating) === 1 ? 1 : -1,
+    reason_code: String(item?.reason_code || 'helpful'),
+    sanitized_prompt_snippet: redactPiiText(item?.sanitized_prompt_snippet || '').slice(0, 300),
+    sanitized_reply_snippet: redactPiiText(item?.sanitized_reply_snippet || '').slice(0, 500),
+  }));
+}
+
+export function formatFeedbackAsFewShotTemplate(item = {}) {
+  const rawId = String(item?.id || 'sample').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12) || 'sample';
+  return {
+    id: `trap_custom_${rawId}`,
+    hskLevel: String(item?.hsk_level || 'HSK 1'),
+    tutorMode: String(item?.tutor_mode || 'free_tutor'),
+    reason: String(item?.reason_code || 'wrong_meaning'),
+    studentPrompt: redactPiiText(item?.sanitized_prompt_snippet || '').slice(0, 300),
+    previousAiReply: redactPiiText(item?.sanitized_reply_snippet || '').slice(0, 500),
+    idealReply: '/* TODO: Điền câu trả lời sư phạm chuẩn cần dạy lại AI */',
+  };
+}
+

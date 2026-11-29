@@ -645,7 +645,7 @@ async function getAuthHeaders() {
     Accept: 'application/json',
   };
 
-  if (supabase && isSupabaseConfigured()) {
+  if (supabase && isSupabaseConfigured) {
     try {
       const {
         data: { session },

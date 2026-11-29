@@ -345,7 +345,7 @@ export async function flushOfflineQueueToSupabase(supabaseClient = supabase, use
   }
 
   const client = supabaseClient;
-  if (!client || (client === supabase && !isSupabaseConfigured())) {
+  if (!client || (client === supabase && !isSupabaseConfigured)) {
     return {
       syncedCount: 0,
       failedCount: queue.length,
@@ -519,7 +519,7 @@ export async function exportUserLearningSnapshot(supabaseClient = supabase, acti
     hsk_attempts: [],
   };
 
-  if (supabaseClient && (supabaseClient !== supabase || isSupabaseConfigured())) {
+  if (supabaseClient && (supabaseClient !== supabase || isSupabaseConfigured)) {
     try {
       const authRes = await supabaseClient.auth.getUser();
       const user = authRes?.data?.user || null;

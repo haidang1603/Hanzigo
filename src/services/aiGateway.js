@@ -247,6 +247,7 @@ export async function askAiTutor({
   question,
   conversationId = null,
   contextType = 'general',
+  tutorMode = 'free_tutor',
   learnerLevel = null,
   conversationHistory = [],
   learnerContext = null,
@@ -256,7 +257,7 @@ export async function askAiTutor({
   // Bộ đệm phản hồi tức thì (Instant Cache) cho câu hỏi đơn lẻ hoặc câu hỏi mẫu
   const effectiveLevel = learnerLevel || 'HSK 1';
   const cleanQ = (question || '').trim().toLowerCase();
-  const cacheKey = `hanzigo_tutor_q_${contextType}_${effectiveLevel}_${cleanQ.slice(0, 40).replace(/[^a-z0-9_\u4e00-\u9fa5]/gi, '_')}`;
+  const cacheKey = `hanzigo_tutor_q_${tutorMode}_${contextType}_${effectiveLevel}_${cleanQ.slice(0, 40).replace(/[^a-z0-9_\u4e00-\u9fa5]/gi, '_')}`;
 
   if (!bypassCache && (!conversationHistory || conversationHistory.length === 0)) {
     try {
@@ -299,6 +300,7 @@ export async function askAiTutor({
         question,
         conversation_id: conversationId,
         context_type: contextType,
+        tutor_mode: tutorMode,
         learner_level: learnerLevel || safeLearnerContext?.targetHskLevel || null,
         conversation_history: conversationHistory,
         learner_context: safeLearnerContext,
@@ -355,4 +357,45 @@ export async function askAiTutor({
     };
   }
 }
+
+/**
+ * Gửi phản hồi chất lượng Lão Sư AI (👍 / 👎 + mã lý do) về /api/ai/tutor
+ */
+export async function submitAiTutorFeedback({
+  tutorMode = 'free_tutor',
+  hskLevel = 'HSK 1',
+  rating = 1,
+  reasonCode = 'helpful',
+  promptSnippet = '',
+  replySnippet = '',
+  user = null,
+} = {}) {
+  try {
+    const authHeaders = await getClientAuthHeaders(user);
+    if (!authHeaders.Authorization && !authHeaders['x-user-id']) {
+      return { success: false, skipped: true };
+    }
+    const response = await fetch('/api/ai/tutor', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...authHeaders,
+      },
+      body: JSON.stringify({
+        action: 'tutor_feedback',
+        tutor_mode: tutorMode,
+        hsk_level: hskLevel,
+        rating,
+        reason_code: reasonCode,
+        prompt_snippet: String(promptSnippet || '').slice(0, 300),
+        reply_snippet: String(replySnippet || '').slice(0, 500),
+      }),
+    });
+    if (!response.ok) return { success: false, status: response.status };
+    return await response.json();
+  } catch {
+    return { success: false };
+  }
+}
+
 

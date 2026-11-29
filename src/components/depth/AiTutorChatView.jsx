@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { useUnifiedTools } from '../../core/ecosystem/UnifiedToolsContext.tsx';
 
-import { askAiTutor } from '../../services/aiGateway';
+import { askAiTutor, submitAiTutorFeedback } from '../../services/aiGateway';
 import {
   getLearnerPreferences,
   saveLearnerPreferences,
@@ -59,6 +59,21 @@ const TOOL_LABELS = {
 const STORAGE_PREFIX = 'hanzigo_ai_tutor_history';
 const MAX_QUESTION_LEN = 500;
 
+const TUTOR_MODE_OPTIONS = [
+  { id: 'free_tutor', label: 'Hỏi đáp' },
+  { id: 'roleplay', label: 'Hội thoại' },
+  { id: 'writing_coach', label: 'Chấm viết' },
+  { id: 'hskk_examiner', label: 'Luyện HSKK' },
+];
+
+const FEEDBACK_REASON_OPTIONS = [
+  { code: 'wrong_pinyin', label: 'Sai Pinyin' },
+  { code: 'wrong_meaning', label: 'Sai nghĩa' },
+  { code: 'too_hard', label: 'Quá khó' },
+  { code: 'too_easy', label: 'Quá dễ' },
+  { code: 'off_topic', label: 'Lệch chủ đề' },
+];
+
 function loadRealTutorHistory(key) {
   try {
     const saved = localStorage.getItem(key);
@@ -83,6 +98,8 @@ export default function AiTutorChatView({ user, openAuthModal }) {
   const [learnerContext, setLearnerContext] = useState(() => buildComprehensiveLearnerContext(user));
   const [selectedHskLevel, setSelectedHskLevel] = useState(learnerPrefs.targetHskLevel || user?.hskLevel || 'HSK 1');
   const [selectedContextType, setSelectedContextType] = useState('general');
+  const [selectedTutorMode, setSelectedTutorMode] = useState('free_tutor');
+  const [pendingDislikeMsgId, setPendingDislikeMsgId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorState, setErrorState] = useState(null);
   const [expandedCitations, setExpandedCitations] = useState({});
@@ -243,6 +260,7 @@ export default function AiTutorChatView({ user, openAuthModal }) {
       const res = await askAiTutor({
         question: textToSend,
         contextType: selectedContextType,
+        tutorMode: selectedTutorMode,
         learnerLevel: selectedHskLevel,
         conversationHistory: recentHistory,
         learnerContext: isPersonalizationEnabled(user) ? currentContext : null,
@@ -302,16 +320,38 @@ export default function AiTutorChatView({ user, openAuthModal }) {
     }
   };
 
-  // Phản hồi hữu ích / chưa rõ
-  const handleFeedback = (messageId, type) => {
+  // Phản hồi hữu ích / chưa rõ (vòng huấn luyện ai_tutor_feedback)
+  const handleFeedback = async (messageId, type, reasonCode = null) => {
     playClickSound();
-    setMessages(prev => prev.map(m => {
-      if (m.id === messageId) {
-        return { ...m, feedback: type };
-      }
-      return m;
-    }));
-    showToast(type === 'helpful' ? '👍 Cảm ơn bạn! Phản hồi giúp Lão Sư cải thiện tốt hơn.' : '👎 Đã ghi nhận! Lão Sư sẽ giải thích chi tiết hơn.');
+    if (type === 'unhelpful' && !reasonCode) {
+      setPendingDislikeMsgId((prev) => (prev === messageId ? null : messageId));
+      return;
+    }
+
+    const msgIndex = messages.findIndex((m) => m.id === messageId);
+    const assistantMsg = msgIndex >= 0 ? messages[msgIndex] : null;
+    const prevUserMsg = msgIndex > 0 ? [...messages.slice(0, msgIndex)].reverse().find((m) => m.role === 'user') : null;
+    const resolvedReason = type === 'helpful' ? 'helpful' : reasonCode;
+
+    setPendingDislikeMsgId(null);
+    setMessages((prev) =>
+      prev.map((m) => (m.id === messageId ? { ...m, feedback: type, feedbackReason: resolvedReason } : m))
+    );
+    showToast(
+      type === 'helpful'
+        ? '👍 Cảm ơn bạn! Phản hồi giúp Lão Sư cải thiện tốt hơn.'
+        : '👎 Đã ghi nhận góp ý! Lão Sư sẽ điều chỉnh chuẩn xác hơn.'
+    );
+
+    await submitAiTutorFeedback({
+      tutorMode: selectedTutorMode,
+      hskLevel: assistantMsg?.learner_level || selectedHskLevel,
+      rating: type === 'helpful' ? 1 : -1,
+      reasonCode: resolvedReason,
+      promptSnippet: prevUserMsg?.text || '',
+      replySnippet: assistantMsg?.data?.answer || assistantMsg?.data?.explanation || '',
+      user,
+    });
   };
 
   // Đóng mở trích dẫn nguồn
@@ -956,7 +996,7 @@ export default function AiTutorChatView({ user, openAuthModal }) {
                     <button
                       type="button"
                       onClick={() => handleFeedback(msg.id, 'helpful')}
-                      className={`px-2 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer ${
+                      className={`min-h-11 px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer ${
                         msg.feedback === 'helpful'
                           ? 'bg-emerald-50 border-emerald-300 text-emerald-700 dark:bg-emerald-950/40'
                           : 'border-slate-200 dark:border-slate-800 hover:border-emerald-300'
@@ -966,8 +1006,9 @@ export default function AiTutorChatView({ user, openAuthModal }) {
                       <ThumbsUp size={12} /> Có
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleFeedback(msg.id, 'unhelpful')}
-                      className={`px-2 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                      className={`min-h-11 px-2.5 py-1 rounded-lg border text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer ${
                         msg.feedback === 'unhelpful'
                           ? 'bg-rose-50 border-rose-300 text-rose-700 dark:bg-rose-950/40'
                           : 'border-slate-200 dark:border-slate-800 hover:border-rose-300'
@@ -977,6 +1018,20 @@ export default function AiTutorChatView({ user, openAuthModal }) {
                       <ThumbsDown size={12} /> Chưa rõ
                     </button>
                   </div>
+                  {pendingDislikeMsgId === msg.id && (
+                    <div className="flex flex-wrap gap-1.5 pt-1.5 w-full">
+                      {FEEDBACK_REASON_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          onClick={() => handleFeedback(msg.id, 'unhelpful', opt.code)}
+                          className="min-h-11 px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
               </div>
@@ -1085,8 +1140,27 @@ export default function AiTutorChatView({ user, openAuthModal }) {
         <div ref={chatBottomRef} />
       </div>
 
-      {/* 5. DOCKED SMART COMPOSER (Khung nhập liệu nổi + Micro + Gửi + Safe Area) */}
-      <div className="px-3 sm:px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white dark:bg-[#1E293B] border-t border-[#F1E5D8] dark:border-[#2B3A4F] space-y-1.5">
+      {/* 5. DOCKED SMART COMPOSER (4 Chế độ sư phạm + Khung nhập liệu nổi + Micro + Gửi + Safe Area) */}
+      <div className="px-3 sm:px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white dark:bg-[#1E293B] border-t border-[#F1E5D8] dark:border-[#2B3A4F] space-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {TUTOR_MODE_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => {
+                playClickSound();
+                setSelectedTutorMode(opt.id);
+              }}
+              className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                selectedTutorMode === opt.id
+                  ? 'bg-[#E85D3F] border-[#E85D3F] text-white'
+                  : 'bg-[#FAF8F5] dark:bg-[#16202E] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092] dark:text-slate-300 hover:border-[#E85D3F]'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
         <div className="flex items-end gap-2 bg-[#FAF8F5] dark:bg-[#16202E] p-2 rounded-2xl border border-[#F1E5D8] dark:border-[#2B3A4F] focus-within:border-[#E85D3F] shadow-sm transition-colors">
           <textarea
             ref={textareaRef}
