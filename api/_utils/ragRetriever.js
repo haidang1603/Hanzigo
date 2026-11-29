@@ -60,9 +60,11 @@ const CONVERSATIONAL_STOPWORDS = [
 
 // Các từ tiếng Việt phổ biến không phải Pinyin dù có nguyên âm tương tự
 const COMMON_VIETNAMESE_WORDS = new Set([
-  'phát', 'âm', 'từ', 'có', 'là', 'gì', 'trong', 'của', 'người', 'nói',
-  'học', 'tiếng', 'bạn', 'tôi', 'nghĩa', 'thế', 'nào', 'với', 'khi',
-  'đọc', 'viết', 'câu', 'chữ', 'được', 'cho', 'biết', 'dùng', 'ạ', 'ơi'
+  'phát', 'âm', 'từ', 'có', 'là', 'và', 'mà', 'gì', 'trong', 'của', 'người', 'nói',
+  'học', 'tiếng', 'bạn', 'tôi', 'mình', 'em', 'anh', 'chị', 'nghĩa', 'thế', 'nào', 'với', 'khi', 'nó', 'bà',
+  'đọc', 'viết', 'câu', 'chữ', 'được', 'cho', 'biết', 'dùng', 'ạ', 'ơi',
+  'chiết', 'tự', 'bộ', 'thủ', 'nhanh', 'nhớ', 'giải', 'thích', 'cách',
+  'hôm', 'nay', 'nên', 'ôn', 'theo', 'tiến', 'độ', 'lộ', 'trình', 'tập'
 ]);
 
 // Ký tự chỉ có trong tiếng Việt, không bao giờ có trong Pinyin
@@ -114,7 +116,7 @@ export function normalizeQueryForRetrieval(rawQuery) {
   const rawPinyin = query.match(pinyinRegex) || [];
   const pinyinTokens = rawPinyin
     .map(p => p.toLowerCase())
-    .filter(p => !VIETNAMESE_EXCLUSIVE_CHARS.test(p) && !COMMON_VIETNAMESE_WORDS.has(p));
+    .filter(p => !/^v/i.test(p) && !/nh$/i.test(p) && !VIETNAMESE_EXCLUSIVE_CHARS.test(p) && !COMMON_VIETNAMESE_WORDS.has(p));
 
   // 5. Làm sạch từ đệm tiếng Việt
   let strippedQuery = query;

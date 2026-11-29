@@ -33,7 +33,7 @@ const TIER_DEFAULTS = Object.freeze({
 });
 
 export function getConfiguredModelMap() {
-  const baseModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  const baseModel = (process.env.GEMINI_MODEL || 'gemini-4-hydrogen').trim();
   return {
     [MODEL_TIERS.LITE]: (process.env.GEMINI_MODEL_LITE || baseModel).trim(),
     [MODEL_TIERS.STANDARD]: (process.env.GEMINI_MODEL_STANDARD || baseModel).trim(),

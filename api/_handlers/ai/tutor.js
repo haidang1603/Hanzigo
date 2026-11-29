@@ -29,7 +29,9 @@
 import { checkRateLimitAndQuota, recordAgentQuotaWeight } from '../../_utils/distributedRateLimiter.js';
 import { verifyRequestAuth, getSupabaseAdminClient, sendSafeServerError } from '../../_utils/supabaseServer.js';
 import { applyCorsAllowlist, enforceAiKillSwitch } from '../../_utils/corsAndIp.js';
-import { getGeminiApiKeys, markGeminiKeyRateLimited } from '../../_utils/aiProviderAdapter.js';
+import { GEMINI_DEFAULT_MODEL, getGeminiApiKeys, markGeminiKeyRateLimited } from '../../_utils/aiProviderAdapter.js';
+import { lookupUnifiedChineseWord } from '../../../src/services/unifiedLookupService.js';
+import { getHanziDecomposition } from '../../../src/data/hanziDecomposition.js';
 import { runAgentOrchestrator } from '../../_agent/orchestrator.js';
 import { validateAgentInput, redactSensitiveData, sanitizeUntrustedContext } from '../../_agent/guardrails.js';
 import { selectModelTier } from '../../_agent/modelRouter.js';
@@ -228,7 +230,12 @@ function buildDeterministicTutorResponse({
     }
   }
 
-  if (topChunk) {
+  const isDecompQuery = /chiết tự|bộ thủ|cấu tạo|nhớ chữ|số nét/i.test(String(question || ''));
+  const hanziList = Array.isArray(queryMeta?.hanziTokens) ? queryMeta.hanziTokens : [];
+  const exactHanziMatch =
+    topChunk && hanziList.length > 0 && hanziList.join('') === topChunk.simplified;
+
+  if (topChunk && (!isDecompQuery || exactHanziMatch)) {
     const facts = [
       `Từ vựng/Ngữ pháp: ${topChunk.simplified} (${topChunk.pinyin})`,
       `Ý nghĩa được kiểm duyệt: ${topChunk.vietnamese_meaning}`
@@ -256,6 +263,84 @@ function buildDeterministicTutorResponse({
       supplementary_explanation: topChunk.pedagogical_notes || `Để ghi nhớ tốt ${topChunk.simplified}, bạn nên chú ý thanh điệu và luyện viết thuận tay theo từng nét cơ bản.`,
       examples,
       hsk_level: topChunk.hsk_level || learnerLevel || 'HSK 1',
+      confirmed_mistake_note: confirmedMistakeNote,
+      next_learning_step: nextLearningStep,
+      needs_clarification: false,
+      clarification_question: null
+    };
+  }
+
+  // Fallback tra cứu trực tiếp từ điển hợp nhất & chiết tự IDS nội bộ (cho chữ Hán cụ thể)
+  if (hanziList.length > 0) {
+    const joinedHanzi = hanziList.join('');
+    const primaryHanzi = hanziList[0];
+    let unified = joinedHanzi.length > 1 ? lookupUnifiedChineseWord(joinedHanzi) : null;
+    if (!unified || !unified.found) {
+      unified = lookupUnifiedChineseWord(primaryHanzi);
+    }
+    const targetChar = unified?.hanzi || primaryHanzi;
+    const decomp = unified?.decomposition || getHanziDecomposition(Array.from(targetChar)[0]);
+
+    if (unified?.found || decomp) {
+      const compsText = Array.isArray(decomp?.components) && decomp.components.length > 0
+        ? decomp.components
+            .map((c) => `${c.char} (${c.pinyin || c.hanviet || ''} — ${c.meaning || c.name || ''})`)
+            .join(' + ')
+        : '';
+      const idsLine = decomp?.ids ? `Cấu trúc ${decomp.structureName || ''}: ${decomp.ids}.` : '';
+      const mnemonicLine = unified?.mnemonic || decomp?.mnemonic || '';
+      const relatedList = Array.isArray(unified?.relatedCompounds)
+        ? unified.relatedCompounds.slice(0, 3).map((c) => `${c.hanzi} (${c.pinyin}: ${c.meaning})`)
+        : [];
+
+      const answerParts = [
+        `Chữ **${targetChar}**${unified?.pinyin ? ` (${unified.pinyin})` : ''}${unified?.sinoVietnamese ? ` · Hán-Việt: **${unified.sinoVietnamese}**` : ''}${unified?.meaningVi ? `: ${unified.meaningVi}.` : '.'}`,
+      ];
+      if (compsText) answerParts.push(`Chiết tự bộ thủ: ${compsText}.`);
+      if (mnemonicLine) answerParts.push(`Mẹo nhớ nhanh: ${mnemonicLine}`);
+
+      const facts = [];
+      if (unified?.meaningVi) facts.push(`${targetChar} (${unified.pinyin || ''}): ${unified.meaningVi}`);
+      if (idsLine) facts.push(idsLine);
+      if (compsText) facts.push(`Thành phần: ${compsText}`);
+
+      return {
+        answer: answerParts.join(' '),
+        hanzi: targetChar,
+        pinyin: unified?.pinyin || null,
+        vietnamese_translation: unified?.meaningVi || null,
+        grounded_facts: facts,
+        supplementary_explanation: relatedList.length > 0
+          ? `Từ ghép mở rộng thường gặp: ${relatedList.join(' • ')}.`
+          : (mnemonicLine || 'Luyện viết thuận tay theo từng bộ thủ để ghi nhớ mặt chữ lâu hơn.'),
+        examples: unified?.example ? [unified.example] : [],
+        hsk_level: unified?.level || learnerLevel || 'HSK 1',
+        confirmed_mistake_note: confirmedMistakeNote,
+        next_learning_step: nextLearningStep,
+        needs_clarification: false,
+        clarification_question: null
+      };
+    }
+  }
+
+  const isProgressQuery = /tiến độ|hôm nay.*(học|ôn)|nên (học|ôn)|ôn gì|lộ trình|kế hoạch học|điểm yếu/i.test(String(question || ''));
+  if (isProgressQuery && nextLearningStep) {
+    const dueCount = Number(learnerProfile?.srsDueCount || 0);
+    const completedLessons = Number(learnerProfile?.completedLessonsCount || 0);
+    const targetLevel = learnerProfile?.targetHskLevel || learnerLevel || 'HSK 1';
+    return {
+      answer: `Dựa trên tiến độ hiện tại (${targetLevel}, đã hoàn thành ${completedLessons} bài học${dueCount > 0 ? `, có ${dueCount} từ vựng đến hạn ôn tập SRS` : ''}), Lão Sư đề xuất bạn ưu tiên: **${nextLearningStep.target_topic}**. ${nextLearningStep.reason}`,
+      hanzi: null,
+      pinyin: null,
+      vietnamese_translation: null,
+      grounded_facts: [
+        `Mục tiêu hiện tại: ${targetLevel}`,
+        `Số bài học đã hoàn thành: ${completedLessons}`,
+        ...(dueCount > 0 ? [`Thẻ SRS đến hạn ôn tập: ${dueCount}`] : []),
+      ],
+      supplementary_explanation: confirmedMistakeNote || 'Hãy ôn tập ngắn 10–15 phút mỗi ngày để giữ nhịp ghi nhớ dài hạn.',
+      examples: [],
+      hsk_level: targetLevel,
       confirmed_mistake_note: confirmedMistakeNote,
       next_learning_step: nextLearningStep,
       needs_clarification: false,
@@ -1044,7 +1129,7 @@ export default async function handler(req, res) {
     let tutorData = null;
     const providerInfo = {
       provider: agentResult.metadata?.fallbackUsed ? 'deterministic_pedagogical_engine' : 'gemini_agent',
-      model: agentResult.metadata?.model || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      model: agentResult.metadata?.model || process.env.GEMINI_MODEL || GEMINI_DEFAULT_MODEL,
       usage: agentResult.metadata?.usage || { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
       costUsd: agentResult.metadata?.costUsd || 0,
       latencyMs: agentResult.metadata?.latencyMs || 0,
@@ -1073,8 +1158,13 @@ export default async function handler(req, res) {
         queryMeta: ragResult?.queryMetadata || normalizeQueryForRetrieval(cleanQuestion),
         learnerProfile: sanitizedLearner,
       });
-      if (agentResult.answer && (!tutorData.answer || agentResult.citations?.length > 0)) {
-        tutorData.answer = tutorData.answer || agentResult.answer;
+      if (
+        agentResult.answer &&
+        !agentResult.answer.includes('kho dữ liệu cục bộ chưa tìm thấy mục khớp trực tiếp') &&
+        (!tutorData.answer || tutorData.needs_clarification || agentResult.citations?.length > 0)
+      ) {
+        tutorData.answer = agentResult.answer;
+        tutorData.needs_clarification = false;
       }
       providerInfo.provider = 'deterministic_pedagogical_engine';
     }

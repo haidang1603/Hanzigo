@@ -4,7 +4,7 @@
  * =========================================================================
  * Gemini-First AI Architecture with Deterministic Offline Fallback:
  * 1. Primary: Google Gemini (Server-side ONLY via process.env.GEMINI_API_KEY)
- *    - Model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
+ *    - Model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen'
  * 2. Graceful Offline Fallback:
  *    - When GEMINI_API_KEY is unconfigured, rate-limited, or quota-exhausted,
  *      returns standardized fallback signals so downstream caller seamlessly
@@ -12,7 +12,7 @@
  * =========================================================================
  */
 
-export const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+export const GEMINI_DEFAULT_MODEL = 'gemini-4-hydrogen';
 export const DEFAULT_TIMEOUT_MS = 25000;
 export const FALLBACK_TIMEOUT_MS = 12000;
 export const MAX_FALLBACK_KEYS_PER_PROVIDER = 2;
@@ -1023,6 +1023,16 @@ async function executeGeminiAgentHttpCall({
     const completionTokens = Number(usageMeta.candidatesTokenCount) || Math.ceil(text.length / 4);
     const totalTokens = Number(usageMeta.totalTokenCount) || promptTokens + completionTokens;
     const costBreakdown = calculateGeminiTokenCost({ model: cleanModel, promptTokens, completionTokens });
+    const rawGroundingChunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks;
+    const groundingSources = Array.isArray(rawGroundingChunks)
+      ? rawGroundingChunks
+          .map((chunk) => ({
+            title: String(chunk?.web?.title || '').trim(),
+            url: String(chunk?.web?.uri || '').trim(),
+          }))
+          .filter((src) => src.url)
+          .slice(0, 5)
+      : [];
 
     return {
       success: true,
@@ -1030,6 +1040,7 @@ async function executeGeminiAgentHttpCall({
       toolCalls,
       text,
       parsedJson,
+      groundingSources,
       usage: { promptTokens, completionTokens, totalTokens },
       costUsd: costBreakdown.costUsd,
       costBreakdown,
@@ -1103,7 +1114,7 @@ export async function callAgentModelTurn({
     };
   }
 
-  const runWithModel = async (targetModel, attemptLimit) => {
+  const runWithModel = async (targetModel, attemptLimit, activeTools = tools) => {
     let lastFailure = null;
     const keysToTry = geminiKeys.slice(0, Math.max(1, attemptLimit + 1));
 
@@ -1114,7 +1125,7 @@ export async function callAgentModelTurn({
         model: targetModel,
         systemInstruction,
         contents,
-        tools,
+        tools: activeTools,
         temperature,
         maxOutputTokens,
         timeoutMs: effectiveTimeout,
@@ -1134,7 +1145,15 @@ export async function callAgentModelTurn({
     return lastFailure;
   };
 
-  const primaryRes = await runWithModel(primaryModel, boundedRetries);
+  let primaryRes = await runWithModel(primaryModel, boundedRetries, tools);
+  if (
+    primaryRes?.status === 400 &&
+    Array.isArray(tools) &&
+    tools.some((t) => t?.google_search)
+  ) {
+    const toolsWithoutSearch = tools.filter((t) => !t?.google_search);
+    primaryRes = await runWithModel(primaryModel, boundedRetries, toolsWithoutSearch);
+  }
   if (primaryRes?.success) {
     return { ...primaryRes, tier, fallbackUsed: false };
   }

@@ -105,7 +105,7 @@ test('3. Primary Provider (Google Gemini) Success Flow', async () => {
     assert.equal(res.provider, 'gemini');
     assert.equal(res.model, GEMINI_DEFAULT_MODEL);
     assert.equal(res.usage.totalTokens, 200);
-    assert.equal(res.costUsd, 0.000044);
+    assert.equal(res.costUsd, 0.000066);
     assert.equal(res.data.summary, 'Kế hoạch học tập tối ưu HSK 2');
   } finally {
     global.fetch = origFetch;

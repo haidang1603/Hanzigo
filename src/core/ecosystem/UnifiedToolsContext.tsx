@@ -73,12 +73,35 @@ export interface UnifiedToolsContextValue
 }
 
 const GLOBAL_CTX_KEY = '__HANZIGO_UNIFIED_TOOLS_CONTEXT__';
+const globalStore = globalThis as unknown as Record<string, unknown>;
 const UnifiedToolsContext: React.Context<UnifiedToolsContextValue | null> =
-  ((globalThis as Record<string, unknown>)[GLOBAL_CTX_KEY] as
-    | React.Context<UnifiedToolsContextValue | null>
-    | undefined) ||
-  (((globalThis as Record<string, unknown>)[GLOBAL_CTX_KEY] =
-    createContext<UnifiedToolsContextValue | null>(null)) as React.Context<UnifiedToolsContextValue | null>);
+  (globalStore[GLOBAL_CTX_KEY] as React.Context<UnifiedToolsContextValue | null> | undefined) ||
+  ((globalStore[GLOBAL_CTX_KEY] = createContext<UnifiedToolsContextValue | null>(
+    null
+  )) as React.Context<UnifiedToolsContextValue | null>);
+
+const mapDictEntryToRow = (entry: DictionaryEntry): DictionaryEntryRow => ({
+  id: entry.id,
+  simplified: entry.simplified,
+  traditional: entry.traditional || entry.simplified,
+  pinyin_numeric: entry.pinyin_numeric || entry.pinyin_display,
+  pinyin_display: entry.pinyin_display,
+  pinyin_clean: entry.pinyin_clean,
+  han_viet: entry.han_viet || '',
+  hsk_2_level: entry.hsk_2_level ?? null,
+  hsk_3_level: entry.hsk_3_level ?? null,
+  frequency_rank: entry.frequency_rank ?? 5000,
+  pos_meanings: entry.pos_meanings || [],
+  decomposition: entry.decomposition || null,
+  measure_words: entry.measure_words || [],
+  synonyms_antonyms: entry.synonyms_antonyms
+    ? {
+        synonyms: entry.synonyms_antonyms.synonyms,
+        antonyms: entry.synonyms_antonyms.antonyms,
+      }
+    : undefined,
+  examples: entry.examples || [],
+});
 
 interface UnifiedToolsProviderProps {
   user?: { id?: string | null } | null;
@@ -106,7 +129,7 @@ export const UnifiedToolsProvider: React.FC<UnifiedToolsProviderProps> = ({
   const setActiveExamSession = useCallback((active: boolean) => {
     const next = Boolean(active);
     setIsActiveExamSession(next);
-    (globalThis as Record<string, unknown>).__HANZIGO_ACTIVE_EXAM_SESSION__ = next;
+    globalStore.__HANZIGO_ACTIVE_EXAM_SESSION__ = next;
   }, []);
 
   const pushToast = useCallback((message: string, type: ToastBanner['type'] = 'success') => {
@@ -138,23 +161,6 @@ export const UnifiedToolsProvider: React.FC<UnifiedToolsProviderProps> = ({
       ...(voice ? { voice } : {}),
     });
   }, []);
-
-  const mapDictEntryToRow = (entry: DictionaryEntry): DictionaryEntryRow => ({
-    id: entry.id,
-    simplified: entry.simplified,
-    traditional: entry.traditional || entry.simplified,
-    pinyin_numeric: entry.pinyin_numeric || entry.pinyin_display,
-    pinyin_display: entry.pinyin_display,
-    pinyin_clean: entry.pinyin_clean,
-    han_viet: entry.han_viet || '',
-    hsk_2_level: entry.hsk_2_level ?? null,
-    hsk_3_level: entry.hsk_3_level ?? null,
-    frequency_rank: entry.frequency_rank ?? 5000,
-    pos_meanings: entry.pos_meanings || [],
-    examples: entry.examples || [],
-    radical_breakdown: entry.radical_breakdown || null,
-    etymology_note: entry.etymology_note || '',
-  });
 
   const fetchUnifiedDataForText = useCallback(async (rawText: string, contextSentence?: string) => {
     const cleanText = rawText.trim();
@@ -244,8 +250,9 @@ export const UnifiedToolsProvider: React.FC<UnifiedToolsProviderProps> = ({
                   frequency_rank: 9999,
                   pos_meanings: Array.isArray(r.pos_meanings) ? r.pos_meanings : [],
                   examples: Array.isArray(r.examples) ? r.examples : [],
-                  radical_breakdown: null,
-                  etymology_note: String(r.etymology_note || ''),
+                  decomposition:
+                    r.decomposition && typeof r.decomposition === 'object' ? r.decomposition : null,
+                  measure_words: Array.isArray(r.measure_words) ? r.measure_words : [],
                 };
                 if (typeof localStorage !== 'undefined') {
                   cacheObj[cleanText] = aiEntry;
@@ -397,13 +404,13 @@ export const UnifiedToolsProvider: React.FC<UnifiedToolsProviderProps> = ({
         : undefined;
 
       if (tab === 'dictionary') {
-        store.openQuickDictionary(clean, mappedCtx);
+        store.openQuickDictionary(clean, mappedCtx ?? null);
       } else if (tab === 'grammar') {
-        store.openQuickGrammarParser(clean, mappedCtx);
+        store.openQuickGrammarParser(clean);
       } else if (tab === 'writing') {
-        store.openQuickWritingModal(clean, mappedCtx);
+        store.openQuickWritingModal(clean, context?.source_id);
       } else if (tab === 'pronunciation') {
-        store.openQuickPronunciationModal(clean, mappedCtx);
+        store.openQuickPronunciationModal(clean, context?.sentence_pinyin || '');
       }
 
       await fetchUnifiedDataForText(clean, context?.sentence_zh);

@@ -292,4 +292,120 @@ test('HANZIGO PHASE 03: SECURE XKIRO AI TUTOR BACKEND', async (t) => {
 
     scanFilesForSecrets(clientSrcDir);
   });
+
+  await t.test('13. External Lookup & IDS Decomposition: Resolves 好 (not "và" pinyin) in offline fallback', async () => {
+    const { normalizeQueryForRetrieval } = await import('../api/_utils/ragRetriever.js');
+    const qMeta = normalizeQueryForRetrieval('Chiết tự chữ 好 và giải thích cách nhớ bộ thủ nhanh');
+    assert.deepEqual(qMeta.hanziTokens, ['好']);
+    assert.equal(qMeta.pinyinTokens.includes('và'), false, 'Must not treat Vietnamese "và" as Pinyin');
+
+    const origKey = process.env.GEMINI_API_KEY;
+    const origKeys = process.env.GEMINI_API_KEYS;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GEMINI_API_KEYS;
+
+    try {
+      const { req, res } = createMockHttp({
+        headers: { 'x-user-id': 'student-ids-tester' },
+        body: { question: 'Chiết tự chữ 好 và giải thích cách nhớ bộ thủ nhanh' },
+      });
+      await tutorHandler(req, res);
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body.success, true);
+      assert.equal(res.body.data.hanzi, '好');
+      assert.notEqual(res.body.data.pinyin, 'và');
+      assert.ok(String(res.body.data.pinyin || '').includes('hǎo'));
+      assert.equal(res.body.data.needs_clarification, false);
+      assert.equal(
+        String(res.body.data.answer || '').includes('chưa có trong giáo trình chính thức'),
+        false,
+        'Must not return generic refusal when IDS/dictionary resolves 好'
+      );
+    } finally {
+      if (origKey) process.env.GEMINI_API_KEY = origKey;
+      if (origKeys) process.env.GEMINI_API_KEYS = origKeys;
+    }
+  });
+
+  await t.test('13b. Progress Query: Answers "Hôm nay tôi nên ôn gì theo tiến độ của mình?" without "mình" false Pinyin', async () => {
+    const { normalizeQueryForRetrieval } = await import('../api/_utils/ragRetriever.js');
+    const qMeta = normalizeQueryForRetrieval('Hôm nay tôi nên ôn gì theo tiến độ của mình?');
+    assert.equal(qMeta.pinyinTokens.includes('mình'), false, 'Must not treat Vietnamese "mình" as Pinyin');
+
+    const origKey = process.env.GEMINI_API_KEY;
+    const origKeys = process.env.GEMINI_API_KEYS;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GEMINI_API_KEYS;
+
+    try {
+      const { req, res } = createMockHttp({
+        headers: { 'x-user-id': 'student-progress-tester' },
+        body: { question: 'Hôm nay tôi nên ôn gì theo tiến độ của mình?' },
+      });
+      await tutorHandler(req, res);
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body.success, true);
+      assert.notEqual(res.body.data.pinyin, 'mình');
+      assert.equal(res.body.data.needs_clarification, false);
+      assert.equal(
+        String(res.body.data.answer || '').includes('chưa có trong giáo trình chính thức'),
+        false
+      );
+    } finally {
+      if (origKey) process.env.GEMINI_API_KEY = origKey;
+      if (origKeys) process.env.GEMINI_API_KEYS = origKeys;
+    }
+  });
+
+  await t.test('14. Google Search Grounding: Extracts web groundingSources and retries cleanly on 400', async () => {
+    const { callAgentModelTurn } = await import('../api/_utils/aiProviderAdapter.js');
+    const origFetch = global.fetch;
+    const origKey = process.env.GEMINI_API_KEY;
+    process.env.GEMINI_API_KEY = 'test-key-google-search';
+    let callCount = 0;
+
+    global.fetch = async (_url, opts) => {
+      callCount += 1;
+      const payload = JSON.parse(opts.body);
+      if (callCount === 1) {
+        assert.ok(Array.isArray(payload.tools) && payload.tools.some((item) => item.google_search));
+        return {
+          ok: false,
+          status: 400,
+          json: async () => ({ error: { message: 'google_search unsupported' } }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [
+            {
+              content: { parts: [{ text: 'YYDS nghĩa là mãi đỉnh.' }] },
+              groundingMetadata: {
+                groundingChunks: [{ web: { title: 'Chinese Slang', uri: 'https://example.com/yyds' } }],
+              },
+            },
+          ],
+          usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 12, totalTokenCount: 22 },
+        }),
+      };
+    };
+
+    try {
+      const res = await callAgentModelTurn({
+        contents: [{ role: 'user', parts: [{ text: 'YYDS nghĩa là gì?' }] }],
+        tools: [{ google_search: {} }],
+        routingDecision: { tier: 'standard', model: 'gemini-4-hydrogen' },
+      });
+      assert.equal(res.success, true);
+      assert.equal(callCount, 2);
+      assert.equal(res.groundingSources.length, 1);
+      assert.equal(res.groundingSources[0].url, 'https://example.com/yyds');
+    } finally {
+      global.fetch = origFetch;
+      if (origKey) process.env.GEMINI_API_KEY = origKey;
+      else delete process.env.GEMINI_API_KEY;
+    }
+  });
 });

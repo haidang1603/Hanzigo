@@ -153,7 +153,7 @@ async function runDeterministicFallback({
       if (top.hanzi && top.meaning) {
         snippets.push(`**${top.hanzi}** (${top.pinyin || ''}): ${top.meaning}`);
       } else if (top.character) {
-        snippets.push(`Chữ **${top.character}** (bộ thủ: ${top.radical || 'đang cập nhật'}, ${top.strokes || '?'} nét).`);
+        snippets.push(`Chữ **${top.character}** (bộ thủ: ${top.radical || '—'}, ${top.strokes || '?'} nét).`);
       } else if (top.title && top.meaning) {
         snippets.push(`**${top.title}**: ${top.meaning}`);
       } else if (top.simplified && top.meaning) {
@@ -339,10 +339,14 @@ export async function runAgentOrchestrator({
     toolsUsed: [],
     allowedSourceSet: new Set(),
     citations: [],
+    externalSources: [],
     uiActions: [],
     pendingConfirmations: [],
   };
   const executedCallKeys = new Set();
+  const allowExternalSearch =
+    !executionContext?.isActiveExamSession &&
+    executionContext?.enableExternalSearch !== false;
 
   let stepsCount = 0;
   let toolCallsCount = 0;
@@ -366,10 +370,15 @@ export async function runAgentOrchestrator({
     }
 
     const canCallTools = toolCallsCount < MAX_TOOL_CALLS && toolDeclarations.length > 0;
+    const turnTools = canCallTools
+      ? [{ functionDeclarations: toolDeclarations }]
+      : allowExternalSearch
+        ? [{ google_search: {} }]
+        : [];
     const turnRes = await modelTurnFn({
       systemInstruction,
       contents,
-      tools: canCallTools ? [{ functionDeclarations: toolDeclarations }] : [],
+      tools: turnTools,
       routingDecision,
       timeoutMs: Math.min(routingDecision.timeoutMs, remainingMs),
     });
@@ -377,6 +386,13 @@ export async function runAgentOrchestrator({
     stepsCount += 1;
     if (turnRes?.model) lastModel = turnRes.model;
     if (turnRes?.fallbackUsed) fallbackUsed = true;
+    if (Array.isArray(turnRes?.groundingSources) && turnRes.groundingSources.length > 0) {
+      for (const src of turnRes.groundingSources) {
+        if (src?.url && !state.externalSources.some((s) => s.url === src.url)) {
+          state.externalSources.push(src);
+        }
+      }
+    }
     if (turnRes?.usage) {
       totalUsage.promptTokens += Number(turnRes.usage.promptTokens || 0);
       totalUsage.completionTokens += Number(turnRes.usage.completionTokens || 0);
@@ -450,11 +466,18 @@ export async function runAgentOrchestrator({
             { role: 'model', parts: modelFunctionCallParts },
             { role: 'user', parts: functionResponseParts },
           ],
-          tools: [],
+          tools: allowExternalSearch ? [{ google_search: {} }] : [],
           routingDecision,
           timeoutMs: Math.max(1000, TOTAL_TIMEOUT_MS - (Date.now() - startedAt)),
         });
         stepsCount += 1;
+        if (Array.isArray(synthRes?.groundingSources) && synthRes.groundingSources.length > 0) {
+          for (const src of synthRes.groundingSources) {
+            if (src?.url && !state.externalSources.some((s) => s.url === src.url)) {
+              state.externalSources.push(src);
+            }
+          }
+        }
         if (synthRes?.success) {
           finalAnswer = synthRes.parsedJson?.answer || synthRes.text || '';
           finalStructured = synthRes.parsedJson || null;
@@ -537,6 +560,7 @@ export async function runAgentOrchestrator({
         costUsd: totalCostUsd,
         fallbackUsed,
         fallbackReason,
+        externalSources: state.externalSources,
         blockCode: outputCheck.code,
       },
     };
@@ -629,6 +653,7 @@ export async function runAgentOrchestrator({
       compressed_turns: compressedHistory.compressedCount,
       cache_hit: false,
       budget_capped: budgetCapped,
+      externalSources: state.externalSources,
       ...(fallbackReason ? { fallbackReason } : {}),
     },
   };
