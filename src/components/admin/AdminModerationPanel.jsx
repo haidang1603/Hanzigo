@@ -22,6 +22,7 @@ import {
   MATERIAL_LEVELS,
 } from '../../utils/materialsStorage';
 import { speakChinese } from '../../utils/audio';
+import { HANZIGO_LIBRARY_CATALOG } from '../../data/materials/index.js';
 import { ADMIN_MATERIAL_QUICK_CATEGORIES } from './adminConstants';
 
 export default function AdminModerationPanel({ user, contentHealth = null, materialsCount = 0 }) {
@@ -29,7 +30,9 @@ export default function AdminModerationPanel({ user, contentHealth = null, mater
   const hsk20Questions = Number(health.hsk20QuestionsCount || 0);
   const hsk30Questions = Number(health.hsk30QuestionsCount || 0);
   const imagePercent = Number(health.hsk15ImageCoveragePercent || 0);
-  const totalMaterials = Number(health.materialsCount || materialsCount || 0);
+  const dbMaterialsCount = Number(health.materialsCount || materialsCount || 0);
+  const builtInCount = HANZIGO_LIBRARY_CATALOG.length;
+  const totalMaterials = dbMaterialsCount + builtInCount;
 
   return (
     <div className="space-y-6">
@@ -68,6 +71,9 @@ export default function AdminModerationPanel({ user, contentHealth = null, mater
             <strong className="text-lg font-black text-[#243447] dark:text-white">
               {totalMaterials.toLocaleString()}
             </strong>
+            <span className="block text-[11px] font-medium text-[#748092] dark:text-[#94A3B8]">
+              {dbMaterialsCount.toLocaleString()} DB + {builtInCount} chuyên đề hệ thống
+            </span>
           </div>
         </div>
       </div>
@@ -152,6 +158,9 @@ export function AdminContentManagementPanels({
       {adminTab === 'materials' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-[#1E293B] p-5 rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-sm space-y-4">
+            <p className="text-xs text-[#748092] dark:text-[#94A3B8]">
+              Đang quản lý <strong className="text-[#243447] dark:text-white">{filteredMaterials.length}</strong> tài liệu trên cơ sở dữ liệu (Thư viện người học gộp thêm <strong className="text-[#243447] dark:text-white">{HANZIGO_LIBRARY_CATALOG.length}</strong> chuyên đề tương tác tích hợp sẵn).
+            </p>
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
               <div className="relative flex-1">
                 <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#748092]" />

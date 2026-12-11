@@ -13,6 +13,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { playClickSound } from '../../utils/audio';
+import { HANZIGO_LIBRARY_CATALOG } from '../../data/materials/index.js';
 import {
   createEmptyDashboardSummary,
   formatVietnamDateTime,
@@ -108,7 +109,7 @@ export default function AdminOverviewPanel({
             {communityPostsCount.toLocaleString()}
           </p>
           <p className="text-[11px] text-[#748092] dark:text-[#94A3B8]">
-            {materials.length} tài liệu hệ thống
+            {materials.length} tài liệu DB (+ {HANZIGO_LIBRARY_CATALOG.length} chuyên đề = {materials.length + HANZIGO_LIBRARY_CATALOG.length})
           </p>
         </div>
 
