@@ -42,6 +42,7 @@ import {
 import { saveUserVocabSrsCard } from '../../services/vocabularyService';
 import { SELECTION_TO_TUTOR_STORAGE_KEY } from '../../services/selectionAiService';
 import { speakChinese, playClickSound, playSuccessSound, playErrorSound } from '../../utils/audio';
+import { markOnboardingStepDone } from '../../services/onboardingGuideService';
 
 const TOOL_LABELS = {
   lookup_dictionary_entry: 'Từ điển',
@@ -232,6 +233,7 @@ export default function AiTutorChatView({ user, openAuthModal }) {
     }
 
     playClickSound();
+    markOnboardingStepDone(user, 'step_ai_tutor');
     setErrorState(null);
     setInputQuestion('');
 

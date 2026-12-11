@@ -51,6 +51,7 @@ export default function VocabularyFilterBar({
   return (
     <>
       {/* 2. BẢNG TIẾN ĐỘ LÀM CHỦ TỪ VỰNG THEO CẤP ĐỘ HSK (HSK 1 -> HSK 7-9) */}
+      {viewMode !== 'workspace' && (
       <div className="bg-white dark:bg-[#1E293B] p-5 rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -148,6 +149,7 @@ export default function VocabularyFilterBar({
           })}
         </div>
       </div>
+      )}
 
       {/* 4. SEARCH, FILTER TOOLBAR & VIEW MODE SWITCHER */}
       <div className="space-y-4 bg-white dark:bg-[#1E293B] p-4 sm:p-5 rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-sm">
@@ -197,6 +199,8 @@ export default function VocabularyFilterBar({
           </button>
         </div>
 
+        {viewMode !== 'workspace' && viewMode !== 'chengyu' && viewMode !== 'dictionary' && (
+        <>
         {/* Mobile Filter Toggle Button (One-handed UX) */}
         <div className="flex lg:hidden items-center justify-between gap-2">
           <button
@@ -474,6 +478,8 @@ export default function VocabularyFilterBar({
             ))}
           </div>
         </div>
+        </>
+        )}
       </div>
     </>
   );

@@ -25,6 +25,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import AudioButton from '../components/AudioButton';
+import SectionSubNavTabs from '../components/common/SectionSubNavTabs.jsx';
 import { PINYIN_DATA, VOCABULARY_LIST } from '../data/chineseData';
 import { triggerCloudSync, getPronunciationItemsFromDb, addPronunciationItemToDb, getVocabularyFromDb } from '../supabase/services';
 import { awardXp, getUserStorageKey, getLocalDateString } from '../utils/gamification';
@@ -930,6 +931,8 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
           Học 4 thanh điệu, thanh mẫu, vận mẫu chuẩn xác và tự do thêm bất kỳ chữ hoặc câu nào bạn muốn luyện nói với AI chấm điểm tức thì.
         </p>
       </div>
+
+      <SectionSubNavTabs group="pronunciation" activeId={activeTab} onSelectTab={setActiveTab} />
 
       {/* TAB: PRONUNCIATION LAB */}
       {activeTab === 'lab' && (

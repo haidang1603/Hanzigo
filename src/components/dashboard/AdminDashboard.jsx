@@ -41,6 +41,7 @@ import {
   CurriculumDistributionChart,
   CommunityModerationChart,
 } from './charts';
+import QuickStartCard from '../onboarding/QuickStartCard.jsx';
 
 export default function AdminDashboard({ user, setActiveTab, onNavigate = null }) {
   const isAdmin = checkIsAdmin(user);
@@ -272,6 +273,8 @@ export default function AdminDashboard({ user, setActiveTab, onNavigate = null }
           </button>
         </div>
       </div>
+
+      <QuickStartCard user={user} role="admin" setActiveTab={setActiveTab} />
 
       {summaryError && (
         <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3">

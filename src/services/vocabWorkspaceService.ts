@@ -1,13 +1,14 @@
 import { supabase, isSupabaseConfigured } from '../supabase/config.js';
 import { recordLearningEvent } from './learningDataService.ts';
 import { getUserStorageKey } from '../utils/gamification.js';
+import { markOnboardingStepDone } from './onboardingGuideService.js';
 
 export type SrsState = 'new' | 'learning' | 'review' | 'relearning';
 export type ReviewRating = 1 | 2 | 3 | 4; // 1: Again, 2: Hard, 3: Good, 4: Easy
 export type ReviewModalMode = 'flashcard' | 'audio_choice' | 'context_cloze';
 
 export interface VocabSourceContext {
-  source_type: 'reading' | 'listening' | 'dictionary' | 'grammar';
+  source_type: 'reading' | 'listening' | 'dictionary' | 'grammar' | 'selection' | 'tutor' | 'lesson' | 'exam';
   source_id?: string;
   sentence_zh: string;
   sentence_pinyin: string;
@@ -66,8 +67,39 @@ export interface MultiModalReviewCard {
   clozePrompt?: string;
 }
 
+export interface UpsertWorkspaceVocabInput {
+  simplified: string;
+  pinyin?: string;
+  han_viet?: string;
+  meaning_vi?: string;
+  hsk_level?: number;
+  deck_id?: string | null;
+  personal_mnemonic?: string;
+  tags?: string[];
+  source_context?: VocabSourceContext[];
+  meaning_mastery?: number;
+}
+
 const DECKS_STORAGE_KEY = 'hanzigo_vocab_workspace_decks_v1';
 const ITEMS_STORAGE_KEY = 'hanzigo_vocab_workspace_items_v1';
+const CAPTURED_SRS_STORAGE_KEY = 'hanzigo_vocab_srs_state';
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function resolveUserId(user?: { id?: string | null; uid?: string | null } | null): string | null {
+  const uid = String(user?.id || user?.uid || '').trim();
+  return uid || null;
+}
+
+function parseHskLevelNumber(rawLevel: unknown, fallback = 1): number {
+  if (typeof rawLevel === 'number' && Number.isFinite(rawLevel)) {
+    return Math.max(1, Math.min(9, Math.round(rawLevel)));
+  }
+  const match = String(rawLevel || '').match(/(\d)/);
+  if (match) {
+    return Math.max(1, Math.min(9, Number(match[1])));
+  }
+  return fallback;
+}
 
 const DEFAULT_DECKS: VocabDeck[] = [
   {
@@ -223,12 +255,80 @@ function createStarterItems(now = new Date()): UserVocabItem[] {
   ];
 }
 
-function getDecksStorageKey(user?: { id?: string | null } | null): string {
+function getDecksStorageKey(user?: { id?: string | null; uid?: string | null } | null): string {
   return getUserStorageKey(DECKS_STORAGE_KEY, user || null);
 }
 
-function getItemsStorageKey(user?: { id?: string | null } | null): string {
+function getItemsStorageKey(user?: { id?: string | null; uid?: string | null } | null): string {
   return getUserStorageKey(ITEMS_STORAGE_KEY, user || null);
+}
+
+function emitWorkspaceUpdatedEvent(detail: Record<string, unknown> = {}): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.dispatchEvent(new CustomEvent('hanzigo_workspace_updated', { detail }));
+  } catch {
+    // ignore event dispatch failures in SSR/tests
+  }
+}
+
+function readCapturedSrsItemsForUser(
+  user?: { id?: string | null; uid?: string | null } | null,
+  fallbackDeckId = 'deck-default-core'
+): UserVocabItem[] {
+  const uid = resolveUserId(user);
+  if (!uid) return [];
+  const srsKey = getUserStorageKey(CAPTURED_SRS_STORAGE_KEY, user || null);
+  const rawMap = safeReadStorage<Record<string, Record<string, unknown>> | null>(srsKey, null);
+  if (!rawMap || typeof rawMap !== 'object' || Array.isArray(rawMap)) return [];
+
+  const result: UserVocabItem[] = [];
+  for (const [keyHanzi, card] of Object.entries(rawMap)) {
+    if (!card || typeof card !== 'object') continue;
+    const simplified = String(card.hanzi || card.simplified || keyHanzi || '').trim();
+    if (!simplified) continue;
+
+    const reps = Number(card.repetitions ?? card.repetition ?? 0);
+    const interval = Number(card.interval_days ?? card.intervalDays ?? 1);
+    const lapses = Number(card.lapse_count ?? card.lapseCount ?? 0);
+    const easeFactor = Number(card.ease_factor ?? card.easeFactor ?? 2.5);
+    const nextReviewAt = String(card.next_review_at || card.nextReviewAt || new Date().toISOString());
+    const lastReviewedAt = card.last_reviewed_at || card.lastReviewedAt
+      ? String(card.last_reviewed_at || card.lastReviewedAt)
+      : null;
+
+    let srsState: SrsState = 'learning';
+    if (reps === 0 && lapses === 0) srsState = 'new';
+    else if (reps >= 1 && interval >= 3) srsState = 'review';
+    else if (lapses > 0 && reps === 0) srsState = 'relearning';
+
+    const sourceTag = String(card.source_context || card.sourceContext || 'so-srs').trim();
+    result.push({
+      id: `srs-${simplified}`,
+      deck_id: fallbackDeckId,
+      simplified,
+      pinyin: String(card.pinyin || ''),
+      han_viet: String(card.hanviet || card.han_viet || ''),
+      meaning_vi: String(card.meaning || card.meaning_vi || 'Từ vựng đã lưu vào Sổ SRS'),
+      hsk_level: parseHskLevelNumber(card.level ?? card.hsk_level, 1),
+      personal_mnemonic: String(card.personal_mnemonic || ''),
+      tags: sourceTag && sourceTag !== 'so-srs' ? ['so-srs', sourceTag] : ['so-srs'],
+      source_context: [],
+      srs_state: srsState,
+      stability: Math.max(0.5, Number((interval * 0.8).toFixed(2))),
+      difficulty: 5.0,
+      ease_factor: easeFactor,
+      interval_days: interval,
+      repetitions: reps,
+      lapses,
+      next_review_at: nextReviewAt,
+      last_reviewed_at: lastReviewedAt,
+      meaning_mastery: Math.min(100, Math.max(20, reps * 20)),
+      writing_mastery: 0,
+      pronunciation_mastery: 0,
+    });
+  }
+  return result;
 }
 
 function safeReadStorage<T>(key: string, fallback: T): T {
@@ -349,24 +449,94 @@ export function applyCrossModuleLookupPenalty(
   };
 }
 
-export async function listVocabDecks(user?: { id?: string | null } | null): Promise<VocabDeck[]> {
+export async function ensureDefaultVocabDeck(
+  user?: { id?: string | null; uid?: string | null } | null
+): Promise<VocabDeck> {
+  const uid = resolveUserId(user);
   const storageKey = getDecksStorageKey(user);
   const local = safeReadStorage<VocabDeck[]>(storageKey, DEFAULT_DECKS);
-  if (!isSupabaseConfigured || !supabase || !user?.id) {
-    return local;
+  const localDefault = local.find((d) => d.is_default) || local[0] || DEFAULT_DECKS[0];
+
+  if (!isSupabaseConfigured || !supabase || !uid) {
+    if (safeReadStorage<VocabDeck[] | null>(storageKey, null) === null) {
+      safeWriteStorage(storageKey, local.length > 0 ? local : DEFAULT_DECKS);
+    }
+    return localDefault;
+  }
+
+  try {
+    const { data: existingRows, error: fetchError } = await supabase
+      .from('vocab_decks')
+      .select('*')
+      .eq('user_id', uid)
+      .order('created_at', { ascending: true });
+
+    if (!fetchError && Array.isArray(existingRows) && existingRows.length > 0) {
+      const mapped = existingRows.map((row) => ({
+        id: String(row.id),
+        name: String(row.name),
+        description: String(row.description || ''),
+        color_hex: String(row.color_hex || '#10b981'),
+        is_default: Boolean(row.is_default),
+        created_at: String(row.created_at || new Date().toISOString()),
+      }));
+      safeWriteStorage(storageKey, mapped);
+      return mapped.find((d) => d.is_default) || mapped[0];
+    }
+
+    const { data: createdRow, error: insertError } = await supabase
+      .from('vocab_decks')
+      .insert({
+        user_id: uid,
+        name: DEFAULT_DECKS[0].name,
+        description: DEFAULT_DECKS[0].description,
+        color_hex: DEFAULT_DECKS[0].color_hex,
+        is_default: true,
+      })
+      .select('*')
+      .single();
+
+    if (!insertError && createdRow?.id) {
+      const createdDeck: VocabDeck = {
+        id: String(createdRow.id),
+        name: String(createdRow.name),
+        description: String(createdRow.description || ''),
+        color_hex: String(createdRow.color_hex || '#10b981'),
+        is_default: true,
+        created_at: String(createdRow.created_at || new Date().toISOString()),
+      };
+      const merged = [createdDeck, ...local.filter((d) => d.id !== createdDeck.id)];
+      safeWriteStorage(storageKey, merged);
+      return createdDeck;
+    }
+  } catch {
+    // non-fatal, return local default
+  }
+
+  return localDefault;
+}
+
+export async function listVocabDecks(
+  user?: { id?: string | null; uid?: string | null } | null
+): Promise<VocabDeck[]> {
+  const uid = resolveUserId(user);
+  const storageKey = getDecksStorageKey(user);
+  const local = safeReadStorage<VocabDeck[]>(storageKey, DEFAULT_DECKS);
+  if (!isSupabaseConfigured || !supabase || !uid) {
+    return local.length > 0 ? local : DEFAULT_DECKS;
   }
 
   try {
     const { data, error } = await supabase
       .from('vocab_decks')
       .select('*')
-      .eq('user_id', user.id)
+      .eq('user_id', uid)
       .order('created_at', { ascending: true });
 
-    if (error || !Array.isArray(data)) return local;
+    if (error || !Array.isArray(data)) return local.length > 0 ? local : DEFAULT_DECKS;
     if (data.length === 0) {
-      safeWriteStorage(storageKey, []);
-      return [];
+      const defaultDeck = await ensureDefaultVocabDeck(user);
+      return [defaultDeck];
     }
     const mapped = data.map((row) => ({
       id: String(row.id),
@@ -379,14 +549,15 @@ export async function listVocabDecks(user?: { id?: string | null } | null): Prom
     safeWriteStorage(storageKey, mapped);
     return mapped;
   } catch {
-    return local;
+    return local.length > 0 ? local : DEFAULT_DECKS;
   }
 }
 
 export async function createVocabDeck(
   params: { name: string; description?: string; color_hex?: string },
-  user?: { id?: string | null } | null
+  user?: { id?: string | null; uid?: string | null } | null
 ): Promise<VocabDeck> {
+  const uid = resolveUserId(user);
   const storageKey = getDecksStorageKey(user);
   const existing = safeReadStorage<VocabDeck[]>(storageKey, DEFAULT_DECKS);
   const deck: VocabDeck = {
@@ -398,12 +569,12 @@ export async function createVocabDeck(
     created_at: new Date().toISOString(),
   };
 
-  if (isSupabaseConfigured && supabase && user?.id) {
+  if (isSupabaseConfigured && supabase && uid) {
     try {
       const { data } = await supabase
         .from('vocab_decks')
         .insert({
-          user_id: user.id,
+          user_id: uid,
           name: deck.name,
           description: deck.description,
           color_hex: deck.color_hex,
@@ -421,36 +592,62 @@ export async function createVocabDeck(
   }
 
   safeWriteStorage(getDecksStorageKey(user), [...existing, deck]);
+  emitWorkspaceUpdatedEvent({ action: 'create_deck', deckId: deck.id });
   return deck;
 }
 
+function mergeVocabItemLists(
+  primary: UserVocabItem[],
+  secondary: UserVocabItem[],
+  capturedSrs: UserVocabItem[]
+): UserVocabItem[] {
+  const bySimplified = new Map<string, UserVocabItem>();
+  for (const list of [primary, secondary, capturedSrs]) {
+    for (const item of list) {
+      const key = String(item?.simplified || '').trim();
+      if (!key) continue;
+      if (!bySimplified.has(key)) {
+        bySimplified.set(key, item);
+      }
+    }
+  }
+  return Array.from(bySimplified.values());
+}
+
 export async function listVocabItems(
-  user?: { id?: string | null } | null
+  user?: { id?: string | null; uid?: string | null } | null
 ): Promise<UserVocabItem[]> {
+  const uid = resolveUserId(user);
   const storageKey = getItemsStorageKey(user);
   const cached = safeReadStorage<UserVocabItem[] | null>(storageKey, null);
-  const local = cached && cached.length > 0 ? cached : createStarterItems();
-  if (!cached && !user?.id) {
-    safeWriteStorage(storageKey, local);
+  const capturedSrs = readCapturedSrsItemsForUser(user);
+
+  if (!uid) {
+    const baseLocal = cached && cached.length > 0 ? cached : createStarterItems();
+    if (!cached) {
+      safeWriteStorage(storageKey, baseLocal);
+    }
+    return baseLocal;
   }
 
-  if (!isSupabaseConfigured || !supabase || !user?.id) {
-    return local;
+  const localWorkspace = Array.isArray(cached) ? cached : [];
+
+  if (!isSupabaseConfigured || !supabase) {
+    return mergeVocabItemLists(localWorkspace, [], capturedSrs);
   }
 
   try {
     const { data, error } = await supabase
       .from('user_vocab_items')
       .select('*')
-      .eq('user_id', user.id)
+      .eq('user_id', uid)
       .order('next_review_at', { ascending: true });
 
-    if (error || !Array.isArray(data)) return cached || [];
-    if (data.length === 0) {
-      safeWriteStorage(storageKey, []);
-      return [];
+    if (error || !Array.isArray(data)) {
+      return mergeVocabItemLists(localWorkspace, [], capturedSrs);
     }
-    const mapped = data.map((row) => ({
+
+    const mapped: UserVocabItem[] = data.map((row) => ({
       id: String(row.id),
       deck_id: String(row.deck_id),
       dictionary_entry_id: row.dictionary_entry_id ? String(row.dictionary_entry_id) : null,
@@ -477,26 +674,206 @@ export async function listVocabItems(
       writing_mastery: Number(row.writing_mastery || 0),
       pronunciation_mastery: Number(row.pronunciation_mastery || 0),
     }));
-    safeWriteStorage(storageKey, mapped);
-    return mapped;
+
+    const mergedRemoteAndLocal = mergeVocabItemLists(mapped, localWorkspace, []);
+    safeWriteStorage(storageKey, mergedRemoteAndLocal);
+    return mergeVocabItemLists(mapped, localWorkspace, capturedSrs);
   } catch {
-    return cached || [];
+    return mergeVocabItemLists(localWorkspace, [], capturedSrs);
   }
+}
+
+export async function upsertWorkspaceVocabItem(
+  params: UpsertWorkspaceVocabInput,
+  user?: { id?: string | null; uid?: string | null } | null
+): Promise<UserVocabItem | null> {
+  const simplified = String(params?.simplified || '').trim();
+  if (!simplified) return null;
+
+  const uid = resolveUserId(user);
+  const storageKey = getItemsStorageKey(user);
+  const defaultDeck = await ensureDefaultVocabDeck(user);
+  const resolvedDeckId = String(params.deck_id || defaultDeck.id || 'deck-default-core');
+  const existingLocalList = safeReadStorage<UserVocabItem[] | null>(storageKey, null) || (uid ? [] : createStarterItems());
+  const existing = existingLocalList.find((it) => it.simplified === simplified);
+
+  const incomingContexts = Array.isArray(params.source_context) ? params.source_context : [];
+  const existingContexts = Array.isArray(existing?.source_context) ? existing.source_context : [];
+  const mergedContexts = [...incomingContexts, ...existingContexts]
+    .filter((ctx, idx, arr) => ctx?.sentence_zh && arr.findIndex((x) => x.sentence_zh === ctx.sentence_zh) === idx)
+    .slice(0, 5);
+
+  const incomingTags = Array.isArray(params.tags) ? params.tags : [];
+  const existingTags = Array.isArray(existing?.tags) ? existing.tags : [];
+  const mergedTags = Array.from(new Set([...existingTags, ...incomingTags].filter(Boolean)));
+
+  const nowIso = new Date().toISOString();
+  let savedItem: UserVocabItem = existing
+    ? {
+        ...existing,
+        deck_id: params.deck_id ? resolvedDeckId : existing.deck_id || resolvedDeckId,
+        pinyin: String(params.pinyin || existing.pinyin || ''),
+        han_viet: String(params.han_viet || existing.han_viet || ''),
+        meaning_vi: String(params.meaning_vi || existing.meaning_vi || ''),
+        hsk_level: params.hsk_level ? parseHskLevelNumber(params.hsk_level, existing.hsk_level || 1) : existing.hsk_level || 1,
+        personal_mnemonic: params.personal_mnemonic !== undefined ? params.personal_mnemonic : existing.personal_mnemonic,
+        tags: mergedTags,
+        source_context: mergedContexts,
+      }
+    : {
+        id: `vitem-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        deck_id: resolvedDeckId,
+        simplified,
+        pinyin: String(params.pinyin || ''),
+        han_viet: String(params.han_viet || ''),
+        meaning_vi: String(params.meaning_vi || ''),
+        hsk_level: parseHskLevelNumber(params.hsk_level, 1),
+        personal_mnemonic: String(params.personal_mnemonic || ''),
+        tags: mergedTags,
+        source_context: mergedContexts,
+        srs_state: 'new',
+        stability: 0,
+        difficulty: 5.0,
+        ease_factor: 2.5,
+        interval_days: 0,
+        repetitions: 0,
+        lapses: 0,
+        next_review_at: nowIso,
+        last_reviewed_at: null,
+        meaning_mastery: Number(params.meaning_mastery ?? 25),
+        writing_mastery: 0,
+        pronunciation_mastery: 0,
+      };
+
+  if (isSupabaseConfigured && supabase && uid && UUID_REGEX.test(resolvedDeckId)) {
+    try {
+      const { data: upserted, error } = await supabase
+        .from('user_vocab_items')
+        .upsert(
+          {
+            user_id: uid,
+            deck_id: resolvedDeckId,
+            simplified: savedItem.simplified,
+            pinyin: savedItem.pinyin,
+            han_viet: savedItem.han_viet,
+            meaning_vi: savedItem.meaning_vi,
+            hsk_level: savedItem.hsk_level,
+            personal_mnemonic: savedItem.personal_mnemonic,
+            tags: savedItem.tags,
+            source_context: savedItem.source_context,
+            meaning_mastery: savedItem.meaning_mastery,
+            updated_at: nowIso,
+          },
+          { onConflict: 'user_id,simplified' }
+        )
+        .select('*')
+        .single();
+
+      if (!error && upserted?.id) {
+        savedItem = {
+          ...savedItem,
+          id: String(upserted.id),
+          deck_id: String(upserted.deck_id || resolvedDeckId),
+          srs_state: (upserted.srs_state as SrsState) || savedItem.srs_state,
+          next_review_at: String(upserted.next_review_at || savedItem.next_review_at),
+        };
+      }
+    } catch {
+      // preserve local item cleanly
+    }
+  }
+
+  const nextList = existing
+    ? existingLocalList.map((it) => (it.simplified === simplified ? savedItem : it))
+    : [savedItem, ...existingLocalList];
+  safeWriteStorage(storageKey, nextList);
+  emitWorkspaceUpdatedEvent({ action: 'upsert_item', simplified: savedItem.simplified });
+  markOnboardingStepDone(user, 'step_lookup_srs');
+  return savedItem;
+}
+
+export async function deleteWorkspaceVocabItem(
+  itemId: string,
+  user?: { id?: string | null; uid?: string | null } | null
+): Promise<UserVocabItem[]> {
+  const uid = resolveUserId(user);
+  const storageKey = getItemsStorageKey(user);
+  const items = safeReadStorage<UserVocabItem[]>(storageKey, uid ? [] : createStarterItems());
+  const target = items.find((it) => it.id === itemId);
+  const nextItems = items.filter((it) => it.id !== itemId);
+  safeWriteStorage(storageKey, nextItems);
+
+  // Also remove bridged SRS entry if deleted card originated from hanzigo_vocab_srs_state
+  if (uid && (itemId.startsWith('srs-') || target?.simplified)) {
+    const hanziKey = itemId.startsWith('srs-') ? itemId.slice(4) : target?.simplified;
+    if (hanziKey) {
+      const srsKey = getUserStorageKey(CAPTURED_SRS_STORAGE_KEY, user || null);
+      const rawMap = safeReadStorage<Record<string, unknown> | null>(srsKey, null);
+      if (rawMap && typeof rawMap === 'object' && Object.prototype.hasOwnProperty.call(rawMap, hanziKey)) {
+        const nextMap = { ...rawMap };
+        delete nextMap[hanziKey];
+        safeWriteStorage(srsKey, nextMap);
+      }
+    }
+  }
+
+  if (isSupabaseConfigured && supabase && uid && UUID_REGEX.test(itemId)) {
+    try {
+      await supabase
+        .from('user_vocab_items')
+        .delete()
+        .eq('id', itemId)
+        .eq('user_id', uid);
+    } catch {
+      // ignore remote deletion failures
+    }
+  }
+
+  emitWorkspaceUpdatedEvent({ action: 'delete_item', itemId });
+  return listVocabItems(user);
 }
 
 export async function saveVocabItemReview(
   updatedItem: UserVocabItem,
   rating: ReviewRating,
-  user?: { id?: string | null } | null
+  user?: { id?: string | null; uid?: string | null } | null
 ): Promise<void> {
+  const uid = resolveUserId(user);
   const storageKey = getItemsStorageKey(user);
-  const items = safeReadStorage<UserVocabItem[]>(storageKey, user?.id ? [] : createStarterItems());
-  const nextItems = items.map((it) => (it.id === updatedItem.id ? updatedItem : it));
+  const items = safeReadStorage<UserVocabItem[]>(storageKey, uid ? [] : createStarterItems());
+  const existsInWorkspace = items.some((it) => it.id === updatedItem.id || it.simplified === updatedItem.simplified);
+  const nextItems = existsInWorkspace
+    ? items.map((it) => (it.id === updatedItem.id || it.simplified === updatedItem.simplified ? updatedItem : it))
+    : [updatedItem, ...items];
   safeWriteStorage(storageKey, nextItems);
 
+  // Sync review update back to hanzigo_vocab_srs_state if item originated there
+  if (uid && updatedItem.id.startsWith('srs-')) {
+    const srsKey = getUserStorageKey(CAPTURED_SRS_STORAGE_KEY, user || null);
+    const srsMap = safeReadStorage<Record<string, Record<string, unknown>> | null>(srsKey, null);
+    if (srsMap && srsMap[updatedItem.simplified]) {
+      srsMap[updatedItem.simplified] = {
+        ...srsMap[updatedItem.simplified],
+        repetitions: updatedItem.repetitions,
+        repetition: updatedItem.repetitions,
+        intervalDays: updatedItem.interval_days,
+        interval_days: updatedItem.interval_days,
+        easeFactor: updatedItem.ease_factor,
+        ease_factor: updatedItem.ease_factor,
+        lapseCount: updatedItem.lapses,
+        lapse_count: updatedItem.lapses,
+        lastReviewedAt: updatedItem.last_reviewed_at,
+        last_reviewed_at: updatedItem.last_reviewed_at,
+        nextReviewAt: updatedItem.next_review_at,
+        next_review_at: updatedItem.next_review_at,
+      };
+      safeWriteStorage(srsKey, srsMap);
+    }
+  }
+
   void recordLearningEvent({
-    userId: user?.id ?? null,
-    sourceModule: 'vocab',
+    userId: uid,
+    sourceModule: 'srs_review',
     hskLevel: updatedItem.hsk_level,
     skillDomain: 'vocabulary',
     itemId: updatedItem.simplified,
@@ -511,7 +888,7 @@ export async function saveVocabItemReview(
     },
   });
 
-  if (isSupabaseConfigured && supabase && user?.id) {
+  if (isSupabaseConfigured && supabase && uid && UUID_REGEX.test(updatedItem.id)) {
     try {
       await supabase
         .from('user_vocab_items')
@@ -530,7 +907,7 @@ export async function saveVocabItemReview(
           updated_at: new Date().toISOString(),
         })
         .eq('id', updatedItem.id)
-        .eq('user_id', user.id);
+        .eq('user_id', uid);
     } catch {
       // non-fatal for local starter items
     }
@@ -540,22 +917,51 @@ export async function saveVocabItemReview(
 export async function updatePersonalMnemonic(
   itemId: string,
   mnemonic: string,
-  user?: { id?: string | null } | null
+  user?: { id?: string | null; uid?: string | null } | null
 ): Promise<UserVocabItem[]> {
+  const uid = resolveUserId(user);
   const storageKey = getItemsStorageKey(user);
-  const items = safeReadStorage<UserVocabItem[]>(storageKey, user?.id ? [] : createStarterItems());
-  const nextItems = items.map((it) =>
+  const currentItems = await listVocabItems(user);
+  const target = currentItems.find((it) => it.id === itemId);
+  const updatedTarget = target ? { ...target, personal_mnemonic: mnemonic } : null;
+  const nextItems = currentItems.map((it) =>
     it.id === itemId ? { ...it, personal_mnemonic: mnemonic } : it
   );
-  safeWriteStorage(storageKey, nextItems);
 
-  if (isSupabaseConfigured && supabase && user?.id) {
+  if (!uid) {
+    safeWriteStorage(storageKey, nextItems);
+  } else if (updatedTarget) {
+    const localList = safeReadStorage<UserVocabItem[]>(storageKey, []);
+    const existsInLocal = localList.some(
+      (it) => it.id === itemId || it.simplified === updatedTarget.simplified
+    );
+    const nextLocal = existsInLocal
+      ? localList.map((it) =>
+          it.id === itemId || it.simplified === updatedTarget.simplified ? updatedTarget : it
+        )
+      : [updatedTarget, ...localList];
+    safeWriteStorage(storageKey, nextLocal);
+
+    if (itemId.startsWith('srs-')) {
+      const srsKey = getUserStorageKey(CAPTURED_SRS_STORAGE_KEY, user || null);
+      const srsMap = safeReadStorage<Record<string, Record<string, unknown>> | null>(srsKey, null);
+      if (srsMap && srsMap[updatedTarget.simplified]) {
+        srsMap[updatedTarget.simplified] = {
+          ...srsMap[updatedTarget.simplified],
+          personal_mnemonic: mnemonic,
+        };
+        safeWriteStorage(srsKey, srsMap);
+      }
+    }
+  }
+
+  if (isSupabaseConfigured && supabase && uid && UUID_REGEX.test(itemId)) {
     try {
       await supabase
         .from('user_vocab_items')
         .update({ personal_mnemonic: mnemonic, updated_at: new Date().toISOString() })
         .eq('id', itemId)
-        .eq('user_id', user.id);
+        .eq('user_id', uid);
     } catch {
       // ignore
     }
@@ -577,13 +983,16 @@ export function isVocabItemMastered(item: UserVocabItem): boolean {
 
 export async function markVocabItemAsMastered(
   itemId: string,
-  user?: { id?: string | null } | null
+  user?: { id?: string | null; uid?: string | null } | null
 ): Promise<UserVocabItem[]> {
   const now = new Date();
   const futureDate = new Date(now.getTime() + 365 * 24 * 3600 * 1000).toISOString();
+  const uid = resolveUserId(user);
   const storageKey = getItemsStorageKey(user);
-  const items = safeReadStorage<UserVocabItem[]>(storageKey, user?.id ? [] : createStarterItems());
-  const nextItems = items.map((it) =>
+  const currentItems = await listVocabItems(user);
+  const target = currentItems.find((it) => it.id === itemId);
+
+  const nextItems = currentItems.map((it) =>
     it.id === itemId
       ? {
           ...it,
@@ -597,9 +1006,44 @@ export async function markVocabItemAsMastered(
         }
       : it
   );
-  safeWriteStorage(storageKey, nextItems);
+  const updatedTarget = nextItems.find((it) => it.id === itemId);
 
-  if (isSupabaseConfigured && supabase && user?.id) {
+  if (!uid) {
+    safeWriteStorage(storageKey, nextItems);
+  } else if (updatedTarget) {
+    const localList = safeReadStorage<UserVocabItem[]>(storageKey, []);
+    const existsInLocal = localList.some(
+      (it) => it.id === itemId || it.simplified === updatedTarget.simplified
+    );
+    const nextLocal = existsInLocal
+      ? localList.map((it) =>
+          it.id === itemId || it.simplified === updatedTarget.simplified ? updatedTarget : it
+        )
+      : [updatedTarget, ...localList];
+    safeWriteStorage(storageKey, nextLocal);
+
+    if (target?.id.startsWith('srs-')) {
+      const srsKey = getUserStorageKey(CAPTURED_SRS_STORAGE_KEY, user || null);
+      const srsMap = safeReadStorage<Record<string, Record<string, unknown>> | null>(srsKey, null);
+      if (srsMap && srsMap[updatedTarget.simplified]) {
+        srsMap[updatedTarget.simplified] = {
+          ...srsMap[updatedTarget.simplified],
+          repetitions: Math.max(4, Number(srsMap[updatedTarget.simplified].repetitions ?? 0)),
+          repetition: Math.max(4, Number(srsMap[updatedTarget.simplified].repetition ?? 0)),
+          intervalDays: 30,
+          interval_days: 30,
+          stage: 2,
+          lastReviewedAt: now.toISOString(),
+          last_reviewed_at: now.toISOString(),
+          nextReviewAt: futureDate,
+          next_review_at: futureDate,
+        };
+        safeWriteStorage(srsKey, srsMap);
+      }
+    }
+  }
+
+  if (isSupabaseConfigured && supabase && uid && UUID_REGEX.test(itemId)) {
     try {
       await supabase
         .from('user_vocab_items')
@@ -612,7 +1056,7 @@ export async function markVocabItemAsMastered(
           updated_at: now.toISOString(),
         })
         .eq('id', itemId)
-        .eq('user_id', user.id);
+        .eq('user_id', uid);
     } catch {
       // ignore remote error
     }
@@ -684,9 +1128,10 @@ export function computeWorkspaceStats(
 export function buildReviewSessionItems(
   items: UserVocabItem[],
   allPool: UserVocabItem[],
-  preferredMode: 'mixed' | ReviewModalMode = 'mixed'
+  preferredMode: 'mixed' | ReviewModalMode = 'mixed',
+  includeMastered = false
 ): MultiModalReviewCard[] {
-  const activeItems = items.filter((item) => !isVocabItemMastered(item));
+  const activeItems = includeMastered ? items : items.filter((item) => !isVocabItemMastered(item));
   return activeItems.map((item, idx) => {
     const hasSentence = Boolean(
       item.source_context?.[0]?.sentence_zh &&

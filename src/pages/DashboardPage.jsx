@@ -42,6 +42,7 @@ import { DailySmartStudyFlow } from '../features/unified-ecosystem/DailySmartStu
 import { evaluateUserAchievements } from '../services/gamificationService';
 import StreakModal from '../components/learning/StreakModal';
 import DashboardDeepAnalyticsTabs from '../components/dashboard/DashboardDeepAnalyticsTabs';
+import QuickStartCard from '../components/onboarding/QuickStartCard.jsx';
 
 const AiLearningCoachWidget = lazy(() =>
   import('../components/learning/AiLearningCoachWidget')
@@ -591,6 +592,8 @@ export default function DashboardPage({ user, setActiveTab, onSelectLesson }) {
           </button>
         </div>
       )}
+
+      <QuickStartCard user={user} setActiveTab={setActiveTab} onSelectLesson={onSelectLesson} />
 
       {/* =====================================================================
           TẦNG 1: HERO HÀNH ĐỘNG NGAY (ABOVE THE FOLD — 7:5 DESKTOP, 1 COL MOBILE)

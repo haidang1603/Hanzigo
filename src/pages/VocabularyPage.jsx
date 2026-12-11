@@ -21,6 +21,7 @@ import {
 } from '../services/hsk30FlashcardDeckService.js';
 import { useVocabularySrs } from '../components/vocabulary/hooks/useVocabularySrs';
 import VocabularyFilterBar from '../components/vocabulary/VocabularyFilterBar';
+import SectionSubNavTabs from '../components/common/SectionSubNavTabs.jsx';
 import VocabularyWordList, {
   VocabularyDictionaryView,
   VocabularyEmptyState,
@@ -461,6 +462,7 @@ export default function VocabularyPage({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <SectionSubNavTabs group="vocab_grammar" activeId="vocabulary" setActiveTab={setActiveTab} />
       {/* 1. HEADER & ADAPTIVE PROGRESS CARD */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>

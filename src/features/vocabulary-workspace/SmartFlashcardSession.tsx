@@ -198,21 +198,11 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
         </span>
       </div>
 
-      {/* 3D Flip Card */}
-      <div className="relative" style={{ perspective: '1200px' }}>
-        <div
-          className="relative w-full transition-transform duration-500"
-          style={{
-            transformStyle: 'preserve-3d',
-            transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-            minHeight: '320px',
-          }}
-        >
-          {/* Front Face */}
-          <div
-            className="absolute inset-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between"
-            style={{ backfaceVisibility: 'hidden' }}
-          >
+      {/* Flip Card (normal document flow prevents back-face clipping on desktop & mobile) */}
+      <div>
+        {!flipped ? (
+          /* Front Face */
+          <div className="min-h-80 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700">
                 HSK {item.hsk_level}
@@ -220,7 +210,7 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
               <button
                 type="button"
                 onClick={() => speakChinese(item.simplified, 0.85)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="min-h-11 inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4 text-emerald-600" />
                 Nghe (R)
@@ -230,21 +220,21 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
             <div className="text-center space-y-4 my-auto py-4">
               {mode === 'flashcard' && (
                 <>
-                  <div className="text-5xl font-bold text-slate-900">{item.simplified}</div>
+                  <div className="text-5xl font-bold text-slate-900 dark:text-white">{item.simplified}</div>
                   <p className="text-xs text-slate-400">Nhấn Space hoặc nút bên dưới để lật thẻ</p>
                 </>
               )}
 
               {mode === 'audio_choice' && (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-slate-700">
+                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                     Nghe phát âm và chọn chữ Hán đúng:
                   </p>
                   <div className="grid grid-cols-2 gap-2 max-w-md mx-auto">
                     {(audioOptions || []).map((opt) => {
                       const picked = selectedAudioChoice === opt.simplified;
                       const isCorrect = opt.simplified === item.simplified;
-                      let cls = 'bg-slate-50 border-slate-200 hover:border-emerald-300';
+                      let cls = 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-300';
                       if (selectedAudioChoice) {
                         if (isCorrect) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900';
                         else if (picked) cls = 'bg-rose-50 border-rose-300 text-rose-800';
@@ -257,7 +247,7 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                             setSelectedAudioChoice(opt.simplified);
                             setFlipped(true);
                           }}
-                          className={`rounded-xl border p-3 text-lg font-bold transition ${cls}`}
+                          className={`min-h-11 rounded-xl border p-3 text-lg font-bold transition cursor-pointer ${cls}`}
                         >
                           {opt.simplified}
                         </button>
@@ -272,9 +262,9 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                   <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
                     Điền từ vào câu ngữ cảnh bạn đã lưu
                   </p>
-                  <p className="text-xl font-bold text-slate-900">{clozePrompt}</p>
+                  <p className="text-xl font-bold text-slate-900 dark:text-white">{clozePrompt}</p>
                   {primaryContext?.sentence_vi && (
-                    <p className="text-xs text-slate-500">{primaryContext.sentence_vi}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{primaryContext.sentence_vi}</p>
                   )}
                   <input
                     type="text"
@@ -290,7 +280,7 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                       }
                     }}
                     placeholder="Gõ từ còn thiếu rồi nhấn Enter..."
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-center"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-center"
                   />
                 </div>
               )}
@@ -300,26 +290,20 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
               <button
                 type="button"
                 onClick={() => setFlipped(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-5 py-2.5 text-xs font-semibold text-white"
+                className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-5 py-2.5 text-xs font-semibold text-white cursor-pointer"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 Lật thẻ xem đáp án (Space)
               </button>
             </div>
           </div>
-
-          {/* Back Face */}
-          <div
-            className="absolute inset-0 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm flex flex-col justify-between"
-            style={{
-              backfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
-            }}
-          >
+        ) : (
+          /* Back Face */
+          <div className="min-h-80 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-3xl font-bold text-slate-900">{item.simplified}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-3xl font-bold text-slate-900 dark:text-white">{item.simplified}</span>
                   <span className="text-sm font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">
                     {item.pinyin}
                   </span>
@@ -332,30 +316,30 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                 <button
                   type="button"
                   onClick={() => setFlipped(false)}
-                  className="text-xs text-slate-500 hover:text-slate-800"
+                  className="min-h-11 px-3 text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 cursor-pointer"
                 >
                   Lật lại
                 </button>
               </div>
 
-              <p className="text-base font-semibold text-slate-800">{item.meaning_vi}</p>
+              <p className="text-base font-semibold text-slate-800 dark:text-slate-100">{item.meaning_vi}</p>
 
               {primaryContext && (
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 space-y-1">
                   <div className="text-[11px] font-bold uppercase text-slate-400">
                     Ngữ cảnh gốc ({primaryContext.source_type})
                   </div>
-                  <div className="text-sm font-medium text-slate-900">
+                  <div className="text-sm font-medium text-slate-900 dark:text-white">
                     {primaryContext.sentence_zh}
                   </div>
-                  <div className="text-xs text-slate-600">{primaryContext.sentence_pinyin}</div>
-                  <div className="text-xs text-slate-500">{primaryContext.sentence_vi}</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-300">{primaryContext.sentence_pinyin}</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">{primaryContext.sentence_vi}</div>
                 </div>
               )}
 
               {/* Editable Personal Mnemonic */}
-              <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5 space-y-1.5">
-                <div className="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+              <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 p-2.5 space-y-1.5">
+                <div className="text-[11px] font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   Ghi chú / Mẹo nhớ cá nhân
                 </div>
@@ -365,13 +349,13 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                     value={mnemonicDraft}
                     onChange={(e) => setMnemonicDraft(e.target.value)}
                     placeholder="Thêm mẹo nhớ riêng cho từ này..."
-                    className="flex-1 rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs"
+                    className="flex-1 rounded-lg border border-amber-200 dark:border-amber-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs"
                   />
                   <button
                     type="button"
                     disabled={savingMnemonic}
                     onClick={handleSaveMnemonic}
-                    className="rounded-lg bg-amber-600 text-white px-2.5 py-1 text-xs font-semibold"
+                    className="min-h-11 rounded-lg bg-amber-600 text-white px-3 py-1 text-xs font-semibold cursor-pointer"
                   >
                     {savingMnemonic ? '...' : 'Lưu'}
                   </button>
@@ -381,13 +365,13 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
 
             {/* Rating Buttons */}
             <div className="space-y-2 pt-3">
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {RATING_BUTTONS.map((btn) => (
                   <button
                     key={btn.rating}
                     type="button"
                     onClick={() => handleRate(btn.rating)}
-                    className={`rounded-xl border py-2 px-2 text-center transition ${btn.cls}`}
+                    className={`min-h-11 rounded-xl border py-2 px-2 text-center transition cursor-pointer ${btn.cls}`}
                   >
                     <div className="text-xs font-bold">
                       [{btn.keyHint}] {btn.label}
@@ -401,7 +385,7 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                 <button
                   type="button"
                   onClick={handleMarkMasteredDirect}
-                  className="inline-flex items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition"
+                  className="min-h-11 inline-flex items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Đã thuộc từ này (Không hiện lại nữa)
@@ -409,7 +393,7 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

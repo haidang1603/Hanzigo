@@ -36,6 +36,7 @@ import {
   ClassActivityChart,
   StudentsRequiringAttentionTable
 } from './charts';
+import QuickStartCard from '../onboarding/QuickStartCard.jsx';
 
 export default function TeacherDashboard({ user, setActiveTab, onNavigate = null }) {
   const teacherId = user?.id || user?.uid;
@@ -206,6 +207,13 @@ export default function TeacherDashboard({ user, setActiveTab, onNavigate = null
           </button>
         </div>
       </div>
+
+      <QuickStartCard
+        user={user}
+        role="teacher"
+        setActiveTab={setActiveTab}
+        onNavigate={onNavigate}
+      />
 
       {/* 2. Key Metrics Bar (4 Cards) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">

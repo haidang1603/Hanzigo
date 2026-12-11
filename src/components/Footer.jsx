@@ -342,14 +342,14 @@ export default function Footer({ setActiveTab, user = null }) {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#94A3B8]">
               <li><button onClick={() => handleNav('materials')} className="text-[#F4B942] hover:text-amber-300 hover:translate-x-1 transition-all text-left font-medium cursor-pointer">Thư viện Tài liệu &amp; Giáo trình</button></li>
-              <li><button onClick={() => handleNav('intelligence')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Trung tâm AI Học tập</button></li>
+              <li><button onClick={() => handleNav('intelligence')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Phân tích học tập AI</button></li>
               <li><button onClick={() => handleNav('vocabulary')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Flashcard 3D thông minh SRS</button></li>
               <li><button onClick={() => handleNav('reader')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Đọc hiểu &amp; Đào câu (i+1)</button></li>
-              <li><button onClick={() => handleNav('listening-studio')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Listening Studio &amp; Dictation</button></li>
+              <li><button onClick={() => handleNav('listening-studio')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Nghe &amp; Chép chính tả</button></li>
               <li><button onClick={() => handleNav('video-studio')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Video Studio Song ngữ</button></li>
               <li><button onClick={() => handleNav('grammar')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Ngữ pháp HSK &amp; Bắt lỗi</button></li>
               <li><button onClick={() => handleNav('pronunciation')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Luyện phát âm &amp; Nhận diện giọng</button></li>
-              <li><button onClick={() => handleNav('writing')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Từ điển &amp; Canvas viết mễ tự</button></li>
+              <li><button onClick={() => handleNav('writing')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Từ điển &amp; Tập viết Hán tự</button></li>
               <li><button onClick={() => handleNav('conversation')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Hội thoại AI Tiểu Hàm</button></li>
               <li><button onClick={() => handleNav('community')} className="hover:text-white hover:translate-x-1 transition-all text-left cursor-pointer">Cộng đồng &amp; Tìm bạn luyện nói</button></li>
             </ul>

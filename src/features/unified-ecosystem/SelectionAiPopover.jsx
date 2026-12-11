@@ -23,6 +23,7 @@ import {
   redactSelectionPii,
   isValidVietnameseMeaning,
 } from '../../services/selectionAiService.js';
+import { markOnboardingStepDone } from '../../services/onboardingGuideService.js';
 
 const TABS = [
   { id: 'dictionary', label: 'Tra từ', Icon: BookOpen },
@@ -93,20 +94,20 @@ export default function SelectionAiPopover({
       if (speechRecognitionRef.current) {
         speechRecognitionRef.current.stop();
       }
-    } catch {}
+    } catch { }
     speechRecognitionRef.current = null;
 
     try {
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
         mediaRecorderRef.current.stop();
       }
-    } catch {}
+    } catch { }
 
     try {
       if (mediaStreamRef.current) {
         mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       }
-    } catch {}
+    } catch { }
     mediaStreamRef.current = null;
   }, []);
 
@@ -189,6 +190,15 @@ export default function SelectionAiPopover({
     }
   }, [isOpen, activeTab, selectedText, aiInsightMap.grammar, requestAiInsight]);
 
+  useEffect(() => {
+    if (!isOpen || !selectedText) return;
+    if (activeTab === 'grammar') {
+      markOnboardingStepDone(user, 'step_ai_tutor');
+    } else {
+      markOnboardingStepDone(user, 'step_lookup_srs');
+    }
+  }, [isOpen, activeTab, selectedText, user]);
+
   const desktopStyle = useMemo(() => {
     if (isMobile || typeof window === 'undefined') return undefined;
     const width = Math.min(448, window.innerWidth - 24);
@@ -248,10 +258,10 @@ export default function SelectionAiPopover({
               .trim();
             if (text) transcriptRef.current = text;
           };
-          rec.onerror = () => {};
+          rec.onerror = () => { };
           rec.start();
           speechRecognitionRef.current = rec;
-        } catch {}
+        } catch { }
       }
 
       if (typeof MediaRecorder !== 'undefined') {
@@ -370,15 +380,17 @@ export default function SelectionAiPopover({
         await onQuickSaveVocab(selectedText, {
           source_type: 'selection',
           sentence_zh: contextSentence || selectedText,
-        }).catch(() => {});
+        }).catch(() => { });
       }
       setSavedSrs(true);
+      markOnboardingStepDone(user, 'step_lookup_srs');
     } finally {
       setIsSavingSrs(false);
     }
   };
 
   const handleAskTutorDeep = () => {
+    markOnboardingStepDone(user, 'step_ai_tutor');
     handoffSelectionToAiTutor({ selectedText, contextSentence });
     onClose?.();
   };
@@ -463,11 +475,10 @@ export default function SelectionAiPopover({
                   key={id}
                   type="button"
                   onClick={() => onTabChange?.(id)}
-                  className={`min-h-11 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#E85D3F] text-white'
-                      : 'bg-[#FFF9F2] dark:bg-[#131B24] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
-                  }`}
+                  className={`min-h-11 px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${active
+                    ? 'bg-[#E85D3F] text-white'
+                    : 'bg-[#FFF9F2] dark:bg-[#131B24] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                    }`}
                 >
                   <Icon size={14} />
                   <span>{label}</span>
@@ -785,11 +796,10 @@ export default function SelectionAiPopover({
                       {pronResult.charBreakdown.map((item, idx) => (
                         <span
                           key={idx}
-                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold ${
-                            item.status === 'correct'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                              : 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200'
-                          }`}
+                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold ${item.status === 'correct'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                            : 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200'
+                            }`}
                         >
                           {item.char} {item.pinyin ? `(${item.pinyin})` : ''} · {item.label || item.status}
                         </span>
@@ -819,11 +829,10 @@ export default function SelectionAiPopover({
             type="button"
             disabled={isSavingSrs || savedSrs}
             onClick={handleSaveToSrs}
-            className={`min-h-11 px-3 py-2 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-75 ${
-              savedSrs
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                : 'bg-[#FFF9F2] dark:bg-[#131B24] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700'
-            }`}
+            className={`min-h-11 px-3 py-2 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-75 ${savedSrs
+              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+              : 'bg-[#FFF9F2] dark:bg-[#131B24] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700'
+              }`}
           >
             {savedSrs ? <BookmarkCheck size={15} /> : <BookmarkPlus size={15} className="text-[#E85D3F]" />}
             <span>{savedSrs ? 'Đã lưu SRS' : isSavingSrs ? 'Đang lưu...' : 'Lưu vào sổ SRS'}</span>

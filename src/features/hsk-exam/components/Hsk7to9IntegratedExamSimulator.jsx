@@ -386,29 +386,26 @@ export default function Hsk7to9IntegratedExamSimulator({
         return;
       }
       const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) {
-        showToast('Đã lưu danh sách từ vựng HSK 7–9 cần ôn vào bộ nhớ thiết bị!');
-        return;
-      }
+        data: { user } = {},
+      } = supabase?.auth ? await supabase.auth.getUser() : { data: { user: null } };
 
       const words =
         evaluationReport.missedVocabList.length > 0
           ? evaluationReport.missedVocabList
           : ['赋能', '相辅相成', '未雨绸缪', '审时度势', '行稳致远'];
 
+      const { upsertWorkspaceVocabItem } = await import('../../../services/vocabWorkspaceService.ts');
       for (const w of words) {
-        await supabase.from('user_vocab_items').upsert(
+        await upsertWorkspaceVocabItem(
           {
-            user_id: user.id,
             simplified: w,
             pinyin: 'HSK 7-9 Academic',
             meaning_vi: `Thuật ngữ / Thành ngữ trích từ đề thi HSK 7-9 (${paperCode || paper.paperCode})`,
             hsk_level: Number(initialLevel) || 8,
+            tags: ['hsk7-9', 'exam'],
             meaning_mastery: 30,
           },
-          { onConflict: 'user_id,simplified' }
+          user || null
         );
       }
       showToast(`Đã đẩy ${words.length} thuật ngữ HSK 7–9 vào Vocabulary Workspace!`);

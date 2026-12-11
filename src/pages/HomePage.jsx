@@ -27,6 +27,7 @@ import { getLessonsByChapter } from '../services/learningPathService';
 import useAiPersonalization from '../hooks/useAiPersonalization.js';
 import PersonalizedRecommendationCard from '../components/personalization/PersonalizedRecommendationCard.jsx';
 import AiContextBadge from '../components/personalization/AiContextBadge.jsx';
+import QuickStartCard from '../components/onboarding/QuickStartCard.jsx';
 
 // Mini Quick Reflex Practice Dataset
 const QUICK_PRACTICE = [
@@ -528,6 +529,8 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+      <QuickStartCard user={user} setActiveTab={setActiveTab} onSelectLesson={onSelectLesson} />
 
       {/* =====================================================================
           TẦNG 2: TRẢI NGHIỆM 1 PHÚT & 6 CÔNG CỤ CỐT LÕI (7:5 DESKTOP)

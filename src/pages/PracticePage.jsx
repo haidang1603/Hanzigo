@@ -54,6 +54,8 @@ import {
 import { ChineseListeningStudio } from '../features/listening-studio/ChineseListeningStudio.tsx';
 import { DualSubInteractiveVideoStudio } from '../features/video-studio/DualSubInteractiveVideoStudio.tsx';
 import { Hsk30TranslationStudio } from '../features/hsk30-translation/Hsk30TranslationStudio.tsx';
+import ContextualMicroTip from '../components/onboarding/ContextualMicroTip';
+import SectionSubNavTabs from '../components/common/SectionSubNavTabs.jsx';
 
 /**
  * =========================================================================
@@ -421,6 +423,13 @@ export default function PracticePage({
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8 animate-in fade-in duration-200">
+      <ContextualMicroTip tipId="skills_practice_flow" user={user} />
+      {practiceSkill === 'grammar' && (
+        <SectionSubNavTabs group="vocab_grammar" activeId="grammar" setActiveTab={setActiveTab} />
+      )}
+      {(practiceSkill === 'listening-studio' || practiceSkill === 'listening' || practiceSkill === 'video-studio') && (
+        <SectionSubNavTabs group="listening" activeId={practiceSkill} setActiveTab={setActiveTab} />
+      )}
       {/* ======================================================== */}
       {/* 2. OVERVIEW HUB & STUDIO VIEWS */}
       {/* ======================================================== */}

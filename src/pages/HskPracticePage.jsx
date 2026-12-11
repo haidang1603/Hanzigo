@@ -19,6 +19,8 @@ import {
 import Hsk7to9ExamCenterSectionView from '../components/hsk/Hsk7to9ExamCenterSectionView.jsx';
 import HskRandomExamModal from '../components/hsk/HskRandomExamModal.jsx';
 import { parseHskExamUrlParamsImpl } from '../components/hsk/hskPracticeHelpers.js';
+import ContextualMicroTip from '../components/onboarding/ContextualMicroTip.jsx';
+import { markOnboardingStepDone } from '../services/onboardingGuideService.js';
 
 export {
   formatExamTime,
@@ -107,6 +109,15 @@ export default function HskPracticePage({
   }, []);
 
   const navigateTo = (view, id = null) => {
+    if (
+      view === 'exams' ||
+      view === 'exam' ||
+      view === 'take' ||
+      view === 'hsk7_9_simulator' ||
+      view === 'hskk_simulator'
+    ) {
+      markOnboardingStepDone(user, 'step_learn');
+    }
     if (onNavigate) {
       onNavigate(view, id);
     } else if (view === 'home' || view === 'levels') {
@@ -189,12 +200,21 @@ export default function HskPracticePage({
   return (
     <div className="min-h-dvh bg-[#FFF9F2] dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors pb-16">
       {currentView !== 'exam_taking' && (
-        <HskSubNavHeader
-          currentView={currentView}
-          user={user}
-          onNavigate={navigateTo}
-          onOpenAdmin={() => setAdminModalOpen(true)}
-        />
+        <>
+          <HskSubNavHeader
+            currentView={currentView}
+            user={user}
+            onNavigate={navigateTo}
+            onOpenAdmin={() => setAdminModalOpen(true)}
+          />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-3">
+            <ContextualMicroTip
+              tipId="hsk_exam_modes"
+              user={user}
+              disabled={currentView === 'exam_taking'}
+            />
+          </div>
+        </>
       )}
 
       {currentView === 'home' && (

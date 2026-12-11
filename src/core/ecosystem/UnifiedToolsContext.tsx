@@ -6,7 +6,7 @@ import {
   segmentSentenceIntoTokens,
   type DictionaryEntry,
 } from '../../services/dictionaryService.ts';
-import { listVocabItems } from '../../services/vocabWorkspaceService.ts';
+import { listVocabItems, upsertWorkspaceVocabItem } from '../../services/vocabWorkspaceService.ts';
 import {
   useUnifiedEcosystemStore,
   type UnifiedSourceContext,
@@ -484,163 +484,78 @@ export const UnifiedToolsProvider: React.FC<UnifiedToolsProviderProps> = ({
             sentence_vi: (context as UnifiedSourceContext | undefined)?.sentenceVi,
           };
 
-      const persistLocalFallback = async (userIdLabel: string) => {
-        await store.quickSaveToVocabulary(
-          {
-            simplified,
-            pinyin,
-            han_viet: hanViet,
-            meaning_vi: primaryMeaning,
-            hsk_level: hskLevel,
-          },
-          {
-            sourceType:
-              normalizedContext.source_type === 'reading' ||
-                normalizedContext.source_type === 'listening' ||
-                normalizedContext.source_type === 'grammar'
-                ? normalizedContext.source_type
-                : 'dictionary',
-            sourceId: normalizedContext.source_id,
-            sentenceZh: normalizedContext.sentence_zh,
-            sentencePinyin: normalizedContext.sentence_pinyin,
-            sentenceVi: normalizedContext.sentence_vi,
-          }
-        );
+      const normalizedSourceType = (
+        normalizedContext.source_type === 'reading' ||
+          normalizedContext.source_type === 'listening' ||
+          normalizedContext.source_type === 'grammar' ||
+          normalizedContext.source_type === 'selection'
+          ? normalizedContext.source_type
+          : 'dictionary'
+      ) as 'reading' | 'listening' | 'grammar' | 'selection' | 'dictionary';
 
-        try {
-          const STORAGE_ITEMS_KEY = 'hanzigo_vocab_workspace_items_v1';
-          const currentItems = await listVocabItems(null);
-          const existingLocal = currentItems.find((it) => it.simplified === simplified);
-          const existingContexts = Array.isArray(existingLocal?.source_context)
-            ? existingLocal.source_context
-            : [];
-          const mappedCtx = {
-            source_type: (
-              normalizedContext.source_type === 'reading' ||
-                normalizedContext.source_type === 'listening' ||
-                normalizedContext.source_type === 'grammar'
-                ? normalizedContext.source_type
-                : 'dictionary'
-            ) as 'reading' | 'listening' | 'dictionary' | 'grammar',
-            source_id: normalizedContext.source_id,
-            sentence_zh: normalizedContext.sentence_zh,
-            sentence_pinyin: normalizedContext.sentence_pinyin || '',
-            sentence_vi: normalizedContext.sentence_vi || '',
-          };
-          const mergedLocalContexts = [
-            mappedCtx,
-            ...existingContexts.filter((c) => c.sentence_zh !== mappedCtx.sentence_zh),
-          ].slice(0, 5);
-
-          const savedLocalRow = existingLocal
-            ? {
-              ...existingLocal,
-              pinyin: existingLocal.pinyin || pinyin,
-              han_viet: existingLocal.han_viet || hanViet,
-              meaning_vi: existingLocal.meaning_vi || primaryMeaning,
-              source_context: mergedLocalContexts,
-            }
-            : {
-              id: `vitem-local-${Date.now()}`,
-              deck_id: 'deck-default-core',
-              simplified,
-              pinyin,
-              han_viet: hanViet,
-              meaning_vi: primaryMeaning,
-              hsk_level: hskLevel,
-              personal_mnemonic: entry?.decomposition?.mnemonic_vi || '',
-              tags: ['tra-nhanh'],
-              source_context: mergedLocalContexts,
-              srs_state: 'new',
-              stability: 0,
-              difficulty: 5.0,
-              ease_factor: 2.5,
-              interval_days: 0,
-              repetitions: 0,
-              lapses: 0,
-              next_review_at: new Date().toISOString(),
-              last_reviewed_at: null,
-              meaning_mastery: 25,
-              writing_mastery: 0,
-              pronunciation_mastery: 0,
-            };
-
-          const updatedList = existingLocal
-            ? currentItems.map((it) => (it.simplified === simplified ? savedLocalRow : it))
-            : [savedLocalRow, ...currentItems];
-          if (typeof localStorage !== 'undefined') {
-            localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(updatedList));
-          }
-
-          setSavedVocabItem({
-            id: savedLocalRow.id,
-            user_id: userIdLabel,
-            deck_id: savedLocalRow.deck_id,
-            simplified: savedLocalRow.simplified,
-            pinyin: savedLocalRow.pinyin,
-            han_viet: savedLocalRow.han_viet,
-            meaning_vi: savedLocalRow.meaning_vi,
-            hsk_level: savedLocalRow.hsk_level,
-            source_context: [normalizedContext],
-            meaning_mastery: savedLocalRow.meaning_mastery,
-            writing_mastery: savedLocalRow.writing_mastery,
-            pronunciation_mastery: savedLocalRow.pronunciation_mastery,
-          });
-        } catch {
-          // ignore localStorage failure
+      await store.quickSaveToVocabulary(
+        {
+          simplified,
+          pinyin,
+          han_viet: hanViet,
+          meaning_vi: primaryMeaning,
+          hsk_level: hskLevel,
+        },
+        {
+          sourceType:
+            normalizedSourceType === 'selection' ? 'dictionary' : normalizedSourceType,
+          sourceId: normalizedContext.source_id,
+          sentenceZh: normalizedContext.sentence_zh,
+          sentencePinyin: normalizedContext.sentence_pinyin,
+          sentenceVi: normalizedContext.sentence_vi,
         }
+      );
 
-        pushToast(
-          `Đã lưu “${simplified}” (${pinyin}) kèm ngữ cảnh vào Sổ tay cục bộ!`
-        );
-      };
+      const savedRow = await upsertWorkspaceVocabItem(
+        {
+          simplified,
+          pinyin,
+          han_viet: hanViet,
+          meaning_vi: primaryMeaning,
+          hsk_level: hskLevel,
+          personal_mnemonic: entry?.decomposition?.mnemonic_vi || '',
+          tags: [normalizedSourceType === 'selection' ? 'tra-nhanh' : 'tu-dien'],
+          source_context: [
+            {
+              source_type: normalizedSourceType,
+              source_id: normalizedContext.source_id,
+              sentence_zh: normalizedContext.sentence_zh,
+              sentence_pinyin: normalizedContext.sentence_pinyin || '',
+              sentence_vi: normalizedContext.sentence_vi || '',
+            },
+          ],
+          meaning_mastery: 25,
+        },
+        authUser || null
+      );
 
-      if (!supabase || !isSupabaseConfigured || !authUser) {
-        await persistLocalFallback(authUser?.id || 'guest');
-        return;
+      if (savedRow) {
+        setSavedVocabItem({
+          id: savedRow.id,
+          user_id: authUser?.id || 'guest',
+          deck_id: savedRow.deck_id,
+          simplified: savedRow.simplified,
+          pinyin: savedRow.pinyin,
+          han_viet: savedRow.han_viet,
+          meaning_vi: savedRow.meaning_vi,
+          hsk_level: savedRow.hsk_level,
+          source_context: [normalizedContext],
+          meaning_mastery: savedRow.meaning_mastery,
+          writing_mastery: savedRow.writing_mastery,
+          pronunciation_mastery: savedRow.pronunciation_mastery,
+        } as UserVocabItemRow);
       }
 
-      const { data: existing } = await supabase
-        .from('user_vocab_items')
-        .select('*')
-        .eq('user_id', authUser.id)
-        .eq('simplified', simplified)
-        .maybeSingle();
-
-      const existingContexts: SourceContextPayload[] = Array.isArray(existing?.source_context)
-        ? existing.source_context
-        : [];
-
-      const mergedContexts = [
-        normalizedContext,
-        ...existingContexts.filter((c) => c.sentence_zh !== normalizedContext.sentence_zh),
-      ].slice(0, 5);
-
-      const { data: upserted, error } = await supabase
-        .from('user_vocab_items')
-        .upsert(
-          {
-            user_id: authUser.id,
-            simplified,
-            pinyin,
-            han_viet: hanViet,
-            meaning_vi: primaryMeaning,
-            hsk_level: hskLevel,
-            source_context: mergedContexts,
-            meaning_mastery: existing ? existing.meaning_mastery : 25,
-          },
-          { onConflict: 'user_id,simplified' }
-        )
-        .select()
-        .single();
-
-      if (error) {
-        await persistLocalFallback(authUser.id);
-        return;
-      }
-
-      setSavedVocabItem(upserted as UserVocabItemRow);
-      pushToast(`Đã lưu “${simplified}” (${pinyin}) kèm câu ngữ cảnh vào Vocabulary Workspace!`);
+      pushToast(
+        authUser
+          ? `Đã lưu “${simplified}” (${pinyin}) kèm câu ngữ cảnh vào Vocabulary Workspace!`
+          : `Đã lưu “${simplified}” (${pinyin}) kèm ngữ cảnh vào Sổ tay cục bộ!`
+      );
     },
     [activeDictionaryEntry, localSourceContext, pushToast, store]
   );

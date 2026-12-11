@@ -5,7 +5,9 @@ import {
   Flame,
   AlertTriangle,
   Play,
+  Plus,
   Tag,
+  Trash2,
   Search,
   Sparkles,
 } from 'lucide-react';
@@ -13,6 +15,7 @@ import {
   computeWorkspaceStats,
   isVocabItemMastered,
   type ReviewModalMode,
+  type UpsertWorkspaceVocabInput,
   type UserVocabItem,
   type VocabDeck,
 } from '../../services/vocabWorkspaceService.ts';
@@ -20,15 +23,25 @@ import {
 interface VocabWorkspaceDashboardProps {
   decks: VocabDeck[];
   items: UserVocabItem[];
+  isLoading?: boolean;
   onCreateDeck: (name: string, description: string, colorHex: string) => Promise<void>;
-  onStartReview: (targetItems: UserVocabItem[], mode: 'mixed' | ReviewModalMode) => void;
+  onAddItem?: (payload: UpsertWorkspaceVocabInput) => Promise<void>;
+  onDeleteItem?: (itemId: string) => void;
+  onStartReview: (
+    targetItems: UserVocabItem[],
+    mode: 'mixed' | ReviewModalMode,
+    includeMastered?: boolean
+  ) => void;
   onMarkMastered?: (itemId: string) => void;
 }
 
 export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = ({
   decks,
   items,
+  isLoading = false,
   onCreateDeck,
+  onAddItem,
+  onDeleteItem,
   onStartReview,
   onMarkMastered,
 }) => {
@@ -44,6 +57,14 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
   const [deckName, setDeckName] = useState('');
   const [deckDesc, setDeckDesc] = useState('');
   const [deckColor, setDeckColor] = useState('#10b981');
+
+  const [showNewWord, setShowNewWord] = useState(false);
+  const [newHanzi, setNewHanzi] = useState('');
+  const [newPinyin, setNewPinyin] = useState('');
+  const [newMeaning, setNewMeaning] = useState('');
+  const [newHskLevel, setNewHskLevel] = useState(1);
+  const [newDeckId, setNewDeckId] = useState('');
+  const [isSavingWord, setIsSavingWord] = useState(false);
 
   const stats = useMemo(() => computeWorkspaceStats(items), [items]);
   const maxForecast = Math.max(1, ...stats.forecast7Days.map((d) => d.count));
@@ -77,6 +98,28 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
     setDeckName('');
     setDeckDesc('');
     setShowNewDeck(false);
+  };
+
+  const handleAddWordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!onAddItem || !newHanzi.trim() || !newMeaning.trim()) return;
+    setIsSavingWord(true);
+    try {
+      await onAddItem({
+        simplified: newHanzi.trim(),
+        pinyin: newPinyin.trim(),
+        meaning_vi: newMeaning.trim(),
+        hsk_level: newHskLevel,
+        deck_id: newDeckId || (selectedDeckId !== 'all' ? selectedDeckId : undefined),
+        tags: ['tu-them'],
+      });
+      setNewHanzi('');
+      setNewPinyin('');
+      setNewMeaning('');
+      setShowNewWord(false);
+    } finally {
+      setIsSavingWord(false);
+    }
   };
 
   return (
@@ -154,8 +197,8 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
           <button
             type="button"
             disabled={filteredItems.length === 0}
-            onClick={() => onStartReview(filteredItems, reviewMode)}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 px-4 py-3 text-sm font-semibold text-white transition"
+            onClick={() => onStartReview(filteredItems, reviewMode, !hideMastered)}
+            className="min-h-11 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 px-4 py-3 text-sm font-semibold text-white transition cursor-pointer"
           >
             <Play className="w-4 h-4" />
             Ôn tập ngay ({filteredItems.length} từ)
@@ -164,18 +207,79 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
       </div>
 
       {/* Decks + Filters */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-slate-900">Bộ từ (Decks) &amp; Bộ lọc thông minh</h3>
-          <button
-            type="button"
-            onClick={() => setShowNewDeck((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <FolderPlus className="w-3.5 h-3.5 text-emerald-600" />
-            Tạo Deck mới
-          </button>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Bộ từ (Decks) &amp; Bộ lọc thông minh</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            {onAddItem && (
+              <button
+                type="button"
+                onClick={() => setShowNewWord((v) => !v)}
+                className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Thêm từ vào Sổ SRS
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowNewDeck((v) => !v)}
+              className="min-h-11 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+            >
+              <FolderPlus className="w-3.5 h-3.5 text-emerald-600" />
+              Tạo Deck mới
+            </button>
+          </div>
         </div>
+
+        {showNewWord && (
+          <form
+            onSubmit={handleAddWordSubmit}
+            className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20 p-3 grid grid-cols-1 sm:grid-cols-6 gap-2"
+          >
+            <input
+              type="text"
+              required
+              placeholder="Chữ Hán (vd: 学习)..."
+              value={newHanzi}
+              onChange={(e) => setNewHanzi(e.target.value)}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
+            />
+            <input
+              type="text"
+              placeholder="Pinyin (vd: xuéxí)"
+              value={newPinyin}
+              onChange={(e) => setNewPinyin(e.target.value)}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
+            />
+            <input
+              type="text"
+              required
+              placeholder="Nghĩa tiếng Việt..."
+              value={newMeaning}
+              onChange={(e) => setNewMeaning(e.target.value)}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white sm:col-span-2"
+            />
+            <select
+              value={newHskLevel}
+              onChange={(e) => setNewHskLevel(Number(e.target.value))}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2 text-xs text-slate-700 dark:text-slate-200"
+            >
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
+                <option key={lvl} value={lvl}>
+                  HSK {lvl}
+                </option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              disabled={isSavingWord}
+              className="min-h-11 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-3 py-2 text-xs font-semibold cursor-pointer"
+            >
+              {isSavingWord ? 'Đang lưu...' : 'Lưu vào Sổ'}
+            </button>
+          </form>
+        )}
 
         {showNewDeck && (
           <form
@@ -272,7 +376,7 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
             className="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700"
           >
             <option value="all">Mọi cấp HSK</option>
-            {[1, 2, 3, 4, 5, 6].map((lvl) => (
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
               <option key={lvl} value={lvl}>
                 HSK {lvl}
               </option>
@@ -319,12 +423,56 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
         </div>
 
         {/* Vocabulary List */}
-        <div className="divide-y divide-slate-100">
+        {isLoading && items.length === 0 ? (
+          <div className="py-10 text-center text-xs font-semibold text-slate-500">
+            Đang tải dữ liệu Sổ SRS...
+          </div>
+        ) : filteredItems.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 p-6 text-center space-y-3">
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              {items.length === 0
+                ? 'Sổ SRS của bạn chưa có từ nào'
+                : 'Không có từ nào khớp bộ lọc hiện tại'}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {items.length === 0
+                ? 'Bạn có thể bôi đen chữ Hán trong bài học / Thư viện / Lão Sư AI rồi bấm "Lưu vào sổ SRS", hoặc bấm "Thêm từ vào Sổ SRS" ngay phía trên.'
+                : 'Thử tắt chế độ "Đang ẩn từ đã thuộc" hoặc xóa từ khóa tìm kiếm để xem đầy đủ danh sách.'}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {items.length > 0 && hideMastered && (
+                <button
+                  type="button"
+                  onClick={() => setHideMastered(false)}
+                  className="min-h-11 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800 cursor-pointer"
+                >
+                  Hiện cả từ đã thuộc ({stats.masteredCount})
+                </button>
+              )}
+              {(selectedDeckId !== 'all' || selectedHsk !== 'all' || selectedTag !== 'all' || onlyLeeches || searchQuery) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDeckId('all');
+                    setSelectedHsk('all');
+                    setSelectedTag('all');
+                    setOnlyLeeches(false);
+                    setSearchQuery('');
+                  }}
+                  className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 cursor-pointer"
+                >
+                  Đặt lại bộ lọc
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+        <div className="divide-y divide-slate-100 dark:divide-slate-700">
           {filteredItems.map((item) => (
             <div key={item.id} className="py-3 flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-lg font-bold text-slate-900">{item.simplified}</span>
+                  <span className="text-lg font-bold text-slate-900 dark:text-white">{item.simplified}</span>
                   <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
                     {item.pinyin}
                   </span>
@@ -342,7 +490,7 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-700">{item.meaning_vi}</p>
+                <p className="text-xs text-slate-700 dark:text-slate-300">{item.meaning_vi}</p>
                 {item.personal_mnemonic && (
                   <p className="text-[11px] text-amber-800 flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-amber-500" />
@@ -365,25 +513,38 @@ export const VocabWorkspaceDashboard: React.FC<VocabWorkspaceDashboardProps> = (
               </div>
 
               <div className="text-right space-y-1">
-                <div className="text-xs font-semibold text-slate-700">
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Chu kỳ: {item.interval_days} ngày
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
                   Mastery: {item.meaning_mastery}%
                 </div>
-                {!isVocabItemMastered(item) && onMarkMastered && (
-                  <button
-                    type="button"
-                    onClick={() => onMarkMastered(item.id)}
-                    className="mt-1 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800"
-                  >
-                    Đã thuộc ✓
-                  </button>
-                )}
+                <div className="flex items-center justify-end gap-1.5 pt-1">
+                  {!isVocabItemMastered(item) && onMarkMastered && (
+                    <button
+                      type="button"
+                      onClick={() => onMarkMastered(item.id)}
+                      className="min-h-11 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 cursor-pointer"
+                    >
+                      Đã thuộc ✓
+                    </button>
+                  )}
+                  {onDeleteItem && (
+                    <button
+                      type="button"
+                      aria-label={`Xóa ${item.simplified}`}
+                      onClick={() => onDeleteItem(item.id)}
+                      className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

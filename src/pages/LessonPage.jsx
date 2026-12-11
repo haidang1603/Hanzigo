@@ -32,6 +32,9 @@ import {
   saveCompletedSkillDrill,
 } from '../data/curriculum/lessonSkillDrillsPack.js';
 import LessonVocabTab from '../components/learning/LessonVocabTab.jsx';
+import ContextualMicroTip from '../components/onboarding/ContextualMicroTip.jsx';
+import { markOnboardingStepDone } from '../services/onboardingGuideService.js';
+import { upsertWorkspaceVocabItem } from '../services/vocabWorkspaceService.ts';
 
 const LessonSkillDrillPanel = React.lazy(() =>
   import('../components/lesson/LessonSkillDrillPanel.jsx')
@@ -117,6 +120,10 @@ export default function LessonPage({
   onAddXp = null,
 }) {
   const currentUserId = user?.id || user?.uid || 'guest';
+
+  useEffect(() => {
+    markOnboardingStepDone(user, 'step_learn');
+  }, [user, currentUserId]);
   const [currentLessonId, setCurrentLessonId] = useState(() =>
     parseLessonIdFromUrl(initialLessonId)
   );
@@ -384,50 +391,40 @@ export default function LessonPage({
   const handleSaveWordToWorkspace = async (vocabItem) => {
     playClickSound();
     try {
-      if (!supabase?.auth) {
-        setSavedWordsSet((prev) => new Set([...prev, vocabItem.simplified]));
-        showToast(`Đã lưu tạm “${vocabItem.simplified}” trên thiết bị`);
-        return;
-      }
-
       const {
-        data: { user },
-      } = await supabase.auth.getUser();
+        data: { user } = {},
+      } = supabase?.auth ? await supabase.auth.getUser() : { data: { user: null } };
 
-      if (!user) {
-        setSavedWordsSet((prev) => new Set([...prev, vocabItem.simplified]));
-        showToast(`Đã lưu tạm “${vocabItem.simplified}” trên thiết bị`);
-        return;
-      }
-
-      const contextPayload = [
+      const saved = await upsertWorkspaceVocabItem(
         {
-          source_type: 'reading',
-          source_id: `lesson_${lessonMeta.id}`,
-          sentence_zh: vocabItem.exampleZh,
-          sentence_pinyin: vocabItem.examplePinyin,
-          sentence_vi: vocabItem.exampleVi,
-        },
-      ];
-
-      const { error } = await supabase.from('user_vocab_items').upsert(
-        {
-          user_id: user.id,
           simplified: vocabItem.simplified,
           pinyin: vocabItem.pinyin,
           han_viet: vocabItem.hanViet,
           meaning_vi: vocabItem.meaningVi,
           hsk_level: lessonMeta.level,
           personal_mnemonic: vocabItem.mnemonicVi,
-          source_context: contextPayload,
+          tags: ['bai-hoc'],
+          source_context: [
+            {
+              source_type: 'lesson',
+              source_id: `lesson_${lessonMeta.id}`,
+              sentence_zh: vocabItem.exampleZh || vocabItem.simplified,
+              sentence_pinyin: vocabItem.examplePinyin || '',
+              sentence_vi: vocabItem.exampleVi || '',
+            },
+          ],
           meaning_mastery: 35,
         },
-        { onConflict: 'user_id,simplified' }
+        user || null
       );
 
-      if (!error) {
+      if (saved) {
         setSavedWordsSet((prev) => new Set([...prev, vocabItem.simplified]));
-        showToast(`Đã lưu “${vocabItem.simplified}” vào Vocabulary Workspace!`);
+        showToast(
+          user
+            ? `Đã lưu “${vocabItem.simplified}” vào Vocabulary Workspace!`
+            : `Đã lưu tạm “${vocabItem.simplified}” vào Sổ SRS trên thiết bị!`
+        );
       }
     } catch {
       showToast('Đã lưu vào hàng đợi đồng bộ ngoại tuyến.');
@@ -765,6 +762,8 @@ export default function LessonPage({
             汉字
           </div>
         </header>
+
+        <ContextualMicroTip tipId="lesson_selection_ai" user={user} />
 
         {/* SUB-NAV LESSON TABS */}
         <nav

@@ -38,6 +38,7 @@ import { sendTutorMessage } from '../services/aiTutorService';
 import { saveUserVocabSrsCard } from '../services/vocabularyService';
 import AiTutorChatView from '../components/depth/AiTutorChatView';
 import RoleplayStudioModal from '../components/learning/RoleplayStudioModal';
+import ContextualMicroTip from '../components/onboarding/ContextualMicroTip';
 import { SPECIAL_ROLEPLAY_SCENARIOS } from '../utils/roleplayScenarioBuilder';
 
 const STORAGE_KEY = 'hanzigo_ai_chat_history';
@@ -443,6 +444,8 @@ export default function ConversationPage({ user, openAuthModal, initialMode = 'r
           <span>{toastMessage}</span>
         </div>
       )}
+
+      <ContextualMicroTip tipId="ai_tutor_modes" user={user} />
 
       {/* Segmented Mode Switcher: Lão Sư AI vs Luyện Hội Thoại (Roleplay) */}
       <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-[#F1E5D8] dark:border-[#2B3A4F] overflow-x-auto flex-nowrap w-full sm:w-fit">

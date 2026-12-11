@@ -9,6 +9,8 @@ import {
   UserCheck,
   RefreshCw,
   Info,
+  Award,
+  Mic,
 } from 'lucide-react';
 import { mergeLocalAttemptsToUser } from '../../services/hskService';
 
@@ -46,6 +48,8 @@ export default function HskSubNavHeader({ currentView, user, onNavigate, onOpenA
 
   const navItems = [
     { id: 'exams', label: 'Đề thi HSK', icon: BookOpen, view: 'exams', active: currentView === 'home' || currentView === 'exams' || currentView === 'exam_detail' },
+    { id: 'hsk7_9_simulator', label: 'HSK 7–9', icon: Award, view: 'hsk7_9_simulator', active: currentView === 'hsk7_9_simulator' },
+    { id: 'hskk_simulator', label: 'Thi nói HSKK', icon: Mic, view: 'hskk_simulator', active: currentView === 'hskk_simulator' },
     { id: 'structure', label: 'Cấu trúc đề thi', icon: ShieldCheck, view: 'structure', active: currentView === 'structure' },
     { id: 'resources', label: 'Kho tài liệu & Đề mẫu', icon: Layers, view: 'resources', active: currentView === 'resources' },
     { id: 'history', label: 'Lịch sử thi', icon: Clock, view: 'history', active: currentView === 'history' },
@@ -65,7 +69,7 @@ export default function HskSubNavHeader({ currentView, user, onNavigate, onOpenA
                 <button
                   key={item.id}
                   onClick={() => onNavigate(item.view)}
-                  className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`min-h-11 flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                     item.active
                       ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-amber-50 dark:hover:bg-slate-800/60'

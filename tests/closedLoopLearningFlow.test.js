@@ -84,7 +84,7 @@ test('Loop 2: Selection bar mobile clamping + touch support and guest duplicate-
     path.resolve('src/core/ecosystem/UnifiedToolsContext.tsx'),
     'utf8'
   );
-  assert.ok(ctxSrc.includes('persistLocalFallback'));
+  assert.ok(ctxSrc.includes('upsertWorkspaceVocabItem') && ctxSrc.includes('quickSaveToVocabulary'));
 
   const sampleEntry = {
     id: 'dict-jianchi',

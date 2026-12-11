@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Suspense, lazy } from 'react';
 import { 
   Menu, 
   Search, 
@@ -15,13 +15,17 @@ import {
   GraduationCap, 
   Play,
   Award,
-  Sparkles
+  Sparkles,
+  HelpCircle
 } from 'lucide-react';
 import { playClickSound } from '../../utils/audio';
 import { getSmartNavSuggestions, recordNavigationVisit } from '../../utils/smartNavEngine';
+import { useUnifiedTools } from '../../core/ecosystem/UnifiedToolsContext.tsx';
 import Breadcrumbs from './Breadcrumbs';
 import UserAvatar from '../common/UserAvatar.jsx';
 import StreakModal from '../learning/StreakModal';
+
+const QuickGuideModal = lazy(() => import('../onboarding/QuickGuideModal.jsx'));
 
 /**
  * AppHeader Component
@@ -48,7 +52,15 @@ export default function AppHeader({
 }) {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [streakModalOpen, setStreakModalOpen] = useState(false);
+  const [guideModalOpen, setGuideModalOpen] = useState(false);
   const userDropdownRef = useRef(null);
+  const { isActiveExamSession } = useUnifiedTools() || {};
+
+  useEffect(() => {
+    if (isActiveExamSession && guideModalOpen) {
+      setGuideModalOpen(false);
+    }
+  }, [isActiveExamSession, guideModalOpen]);
 
   const isAdmin = Boolean(user && user.role === 'admin' && user.status !== 'blocked');
   const isTeacher = Boolean(user && (user.role === 'teacher' || isAdmin) && user.status !== 'blocked');
@@ -224,6 +236,21 @@ export default function AppHeader({
             >
               {darkMode ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} />}
             </button>
+
+            {!isActiveExamSession && (
+              <button
+                type="button"
+                onClick={() => {
+                  playClickSound();
+                  setGuideModalOpen(true);
+                }}
+                aria-label="Hướng dẫn sử dụng HanziGo"
+                title="Hướng dẫn nhanh & Mở lại mẹo"
+                className="min-h-11 min-w-11 px-2 py-1.5 rounded-lg text-[#748092] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
+              >
+                <HelpCircle size={16} />
+              </button>
+            )}
           </div>
 
           {/* User Profile Dropdown Menu */}
@@ -369,6 +396,18 @@ export default function AppHeader({
           streak={streak} 
           user={user} 
         />
+      )}
+
+      {/* Lazy-Loaded Quick Guide Modal (strictly hidden during CBT exam) */}
+      {guideModalOpen && !isActiveExamSession && (
+        <Suspense fallback={null}>
+          <QuickGuideModal
+            isOpen={guideModalOpen}
+            onClose={() => setGuideModalOpen(false)}
+            user={user}
+            setActiveTab={setActiveTab}
+          />
+        </Suspense>
       )}
     </header>
   );

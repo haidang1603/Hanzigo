@@ -10,25 +10,26 @@ import {
   Menu,
   ChevronRight,
   ChevronDown,
+  SlidersHorizontal,
   LogOut,
-  Folder,
-  FolderOpen,
 } from 'lucide-react';
 import { playClickSound } from '../../utils/audio';
+import { useUnifiedTools } from '../../core/ecosystem/UnifiedToolsContext.tsx';
 import {
   CORE_TREE_ITEMS,
   SKILLS_TREE_ITEMS,
+  ADVANCED_TOOLS_GROUP,
+  ADVANCED_TOOL_IDS,
   EXPLORE_TREE_ITEMS,
   TEACHER_TREE_ITEMS,
   ADMIN_TREE_ITEMS,
-  ALL_PRACTICE_SKILL_IDS,
+  resolveActiveNavKey,
   isTreeNodeActive,
 } from './navTreeConfig';
 
 /**
  * MobileNavigation Component
- * Provides:
- * 1. Off-canvas Drawer for detailed folder-tree menu navigation on mobile
+ * 1. Off-canvas Drawer with flat 1-level navigation + collapsed-by-default Advanced Tools
  * 2. Fixed Bottom Navigation Bar for rapid one-thumb primary switching
  */
 export default function MobileNavigation({
@@ -42,42 +43,20 @@ export default function MobileNavigation({
   onOpenAuth = null,
   onLogout = null,
 }) {
+  const { isActiveExamSession } = useUnifiedTools() || {};
   const isAdmin = Boolean(user && user.role === 'admin' && user.status !== 'blocked');
   const isTeacher = Boolean(user && (user.role === 'teacher' || isAdmin) && user.status !== 'blocked');
 
   const [currentHash, setCurrentHash] = useState(() =>
     typeof window !== 'undefined' ? window.location.hash : ''
   );
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   useEffect(() => {
     const syncHash = () => setCurrentHash(window.location.hash);
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
   }, []);
-
-  const isCurrentTabInPractice = ALL_PRACTICE_SKILL_IDS.includes(activeTab);
-  const [expandedFolders, setExpandedFolders] = useState(() => ({
-    skills: isCurrentTabInPractice,
-    'skills:input': isCurrentTabInPractice,
-    'skills:core': isCurrentTabInPractice,
-    'skills:output': isCurrentTabInPractice,
-    hsk: activeTab === 'hsk',
-    reader: activeTab === 'reader',
-    community: activeTab === 'community' || activeTab === 'leaderboard',
-    teacher: activeTab === 'teacher',
-  }));
-
-  useEffect(() => {
-    if (isCurrentTabInPractice) {
-      setExpandedFolders((prev) => ({ ...prev, skills: true, 'skills:input': true }));
-    }
-    if (activeTab === 'hsk' || activeTab === 'reader' || activeTab === 'teacher') {
-      setExpandedFolders((prev) => ({ ...prev, [activeTab]: true }));
-    }
-    if (activeTab === 'community' || activeTab === 'leaderboard') {
-      setExpandedFolders((prev) => ({ ...prev, community: true }));
-    }
-  }, [activeTab, isCurrentTabInPractice]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -91,6 +70,7 @@ export default function MobileNavigation({
   }, [isOpen, onClose]);
 
   const handleItemClick = (id, hash = null) => {
+    if (isActiveExamSession) return;
     playClickSound();
     if (hash && typeof window !== 'undefined') {
       window.location.hash = hash;
@@ -98,98 +78,43 @@ export default function MobileNavigation({
     }
     setActiveTab(id);
     onClose();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const toggleFolder = (key, e = null) => {
-    if (e) e.stopPropagation();
-    playClickSound();
-    setExpandedFolders((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  const resolvedNavKey = resolveActiveNavKey(activeTab, currentHash);
+  const isAdvancedActive = ADVANCED_TOOL_IDS.includes(resolvedNavKey);
+  const showAdvancedItems = isAdvancedActive || advancedOpen;
 
-  const renderMobileTree = (nodes, depth = 0) =>
+  const renderMobileFlatItems = (nodes, compactChild = false) =>
     nodes.map((node) => {
       const Icon = node.icon;
-      const hasChildren = Array.isArray(node.children) && node.children.length > 0;
-      const isExpanded = Boolean(expandedFolders[node.key]);
       const isActive = isTreeNodeActive(node, activeTab, currentHash);
 
-      const handlePress = () => {
-        if (node.isGroupOnly) {
-          toggleFolder(node.key);
-          return;
-        }
-        if (hasChildren) {
-          setExpandedFolders((prev) => ({ ...prev, [node.key]: true }));
-        }
-        handleItemClick(node.id, node.hash || null);
-      };
-
       return (
-        <div key={node.key} className="space-y-0.5 min-w-0">
-          <div className="relative flex items-center min-w-0">
-            {depth > 0 && (
-              <span
-                aria-hidden="true"
-                className="w-2.5 h-px bg-[#DFCBB5] dark:bg-[#334155] shrink-0 mr-1"
-              />
-            )}
-            <button
-              type="button"
-              onClick={handlePress}
-              className={`w-full min-w-0 flex items-center gap-2.5 ${depth === 0 ? 'px-3 py-2.5 rounded-xl text-xs' : 'px-2.5 py-2 rounded-xl text-[11px]'
-                } font-bold transition-all cursor-pointer ${hasChildren ? 'pr-8' : ''
-                } ${isActive && !hasChildren
-                  ? 'bg-[#E85D3F] text-white font-black shadow-xs'
-                  : isActive && hasChildren
-                    ? 'text-[#E85D3F] bg-[#FDEEEB]/60 dark:bg-[#2D1E1B]/40 font-extrabold'
-                    : 'text-[#243447] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#1E293B]'
-                }`}
-            >
-              {node.isGroupOnly ? (
-                isExpanded ? (
-                  <FolderOpen size={15} className="shrink-0 text-amber-500" />
-                ) : (
-                  <Folder size={15} className="shrink-0 text-amber-500/80" />
-                )
-              ) : (
-                <Icon
-                  size={depth === 0 ? 16 : 14}
-                  className={isActive && !hasChildren ? 'text-white' : 'text-[#748092] dark:text-[#94A3B8]'}
-                />
-              )}
-              <span className="truncate text-left">{node.label}</span>
-              {node.badge && !(isActive && !hasChildren) && (
-                <span className="ml-auto text-[9px] font-black px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-950/60 text-[#E85D3F]">
-                  {node.badge}
-                </span>
-              )}
-            </button>
-
-            {hasChildren && (
-              <button
-                type="button"
-                onClick={(e) => toggleFolder(node.key, e)}
-                aria-label={isExpanded ? `Thu gọn ${node.label}` : `Mở rộng ${node.label}`}
-                className="absolute right-1.5 p-1.5 rounded-lg text-[#748092] hover:text-[#E85D3F] cursor-pointer"
-              >
-                <ChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${isExpanded ? 'rotate-180' : '-rotate-90'}`}
-                />
-              </button>
-            )}
-          </div>
-
-          {hasChildren && isExpanded && (
-            <div
-              className={`space-y-0.5 border-l-2 border-[#E9D8C6] dark:border-[#2B3A4F] ${depth === 0 ? 'ml-3.5 pl-2' : 'ml-3 pl-1.5'
-                } animate-in fade-in duration-150`}
-            >
-              {renderMobileTree(node.children, depth + 1)}
-            </div>
+        <button
+          key={node.key}
+          type="button"
+          disabled={Boolean(isActiveExamSession)}
+          onClick={() => handleItemClick(node.id, node.hash || null)}
+          className={`w-full min-w-0 min-h-11 flex items-center gap-2.5 ${compactChild ? 'px-2.5 py-2 rounded-xl text-xs' : 'px-3 py-2.5 rounded-xl text-xs'
+            } font-bold transition-all cursor-pointer ${isActive
+              ? 'bg-[#E85D3F] text-white font-black shadow-xs'
+              : 'text-[#243447] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#1E293B]'
+            }`}
+        >
+          <Icon
+            size={compactChild ? 15 : 16}
+            className={`shrink-0 ${isActive ? 'text-white' : 'text-[#748092] dark:text-[#94A3B8]'}`}
+          />
+          <span className="truncate text-left">{node.label}</span>
+          {node.badge && !isActive && (
+            <span className="ml-auto text-[9px] font-black px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-950/60 text-[#E85D3F] shrink-0">
+              {node.badge}
+            </span>
           )}
-        </div>
+        </button>
       );
     });
 
@@ -223,7 +148,7 @@ export default function MobileNavigation({
             {/* Drawer Header */}
             <div className="p-4 border-b border-[#F1E5D8] dark:border-[#2B3A4F] flex items-center justify-between">
               <div
-                onClick={() => handleItemClick('home')}
+                onClick={() => handleItemClick('home', '#home')}
                 className="flex items-center gap-2.5 cursor-pointer"
               >
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E85D3F] to-[#CB4529] flex items-center justify-center text-white font-bold shadow-xs">
@@ -243,7 +168,7 @@ export default function MobileNavigation({
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng menu"
-                className="p-2 text-gray-500 hover:text-gray-800 dark:hover:text-white rounded-xl cursor-pointer"
+                className="min-w-11 min-h-11 inline-flex items-center justify-center p-2 text-gray-500 hover:text-gray-800 dark:hover:text-white rounded-xl cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -253,12 +178,18 @@ export default function MobileNavigation({
             <div className="p-3 border-b border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
               <button
                 type="button"
+                disabled={Boolean(isActiveExamSession)}
                 onClick={() => {
+                  if (isActiveExamSession) return;
                   playClickSound();
-                  if (onContinueLearning) onContinueLearning();
-                  else handleItemClick('roadmap');
+                  if (onContinueLearning) {
+                    onContinueLearning();
+                    onClose();
+                  } else {
+                    handleItemClick('roadmap', '#roadmap');
+                  }
                 }}
-                className="w-full p-2.5 rounded-2xl bg-linear-to-r from-[#E85D3F] to-[#CB4529] text-white text-xs font-bold shadow-md shadow-[#E85D3F]/25 flex items-center justify-between"
+                className="min-h-11 w-full p-2.5 rounded-2xl bg-linear-to-r from-[#E85D3F] to-[#CB4529] text-white text-xs font-bold shadow-md shadow-[#E85D3F]/25 flex items-center justify-between cursor-pointer"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
@@ -275,70 +206,79 @@ export default function MobileNavigation({
               </button>
             </div>
 
-            {/* Grouped Folder-Tree Links */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-4">
-              {/* Group 1: Core */}
+            {/* Flat Mobile Menu Links */}
+            <div className="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-3.5">
+              {/* Nhóm 1: Học chính */}
               <div className="space-y-1">
                 <p className="px-3 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
-                  Học tập cốt lõi
+                  Học chính
                 </p>
-                {renderMobileTree(CORE_TREE_ITEMS, 0)}
+                {renderMobileFlatItems(CORE_TREE_ITEMS)}
               </div>
 
-              {/* Group 2: Practice Skills Folder Tree */}
+              {/* Nhóm 2: Luyện kỹ năng & AI + Công cụ nâng cao thu gọn mặc định */}
               <div className="space-y-1">
-                <button
-                  type="button"
-                  onClick={() => toggleFolder('skills')}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${isCurrentTabInPractice
+                <p className="px-3 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
+                  Luyện kỹ năng &amp; AI
+                </p>
+                {renderMobileFlatItems(SKILLS_TREE_ITEMS)}
+
+                <div className="pt-0.5 space-y-1">
+                  <button
+                    type="button"
+                    aria-expanded={showAdvancedItems}
+                    onClick={() => {
+                      playClickSound();
+                      setAdvancedOpen((prev) => !prev);
+                    }}
+                    className={`w-full min-h-11 flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${isAdvancedActive
                       ? 'text-[#E85D3F] bg-[#FDEEEB]/60 dark:bg-[#2D1E1B]/40'
-                      : 'text-[#243447] dark:text-[#CBD5E1] hover:bg-white dark:hover:bg-[#1E293B]'
-                    }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Target size={16} className={isCurrentTabInPractice ? 'text-[#E85D3F]' : ''} />
-                    <span>Kỹ năng & Luyện tập</span>
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-orange-100 dark:bg-orange-950/50 text-[#E85D3F] font-bold">
-                      {ALL_PRACTICE_SKILL_IDS.length}
+                      : 'text-[#748092] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B]'
+                      }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <SlidersHorizontal size={15} className="shrink-0" />
+                      <span className="truncate">{ADVANCED_TOOLS_GROUP.label}</span>
                     </span>
-                  </div>
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-200 ${expandedFolders.skills ? 'rotate-180' : '-rotate-90'}`}
-                  />
-                </button>
+                    <ChevronDown
+                      size={14}
+                      className={`shrink-0 transition-transform duration-200 ${showAdvancedItems ? 'rotate-180' : '-rotate-90'
+                        }`}
+                    />
+                  </button>
 
-                {expandedFolders.skills && (
-                  <div className="mt-1 pl-2 space-y-1 border-l-2 border-[#E9D8C6] dark:border-[#2B3A4F] ml-3 animate-in fade-in duration-150">
-                    {renderMobileTree(SKILLS_TREE_ITEMS, 1)}
-                  </div>
-                )}
+                  {showAdvancedItems && (
+                    <div className="pl-2 ml-3 border-l-2 border-[#E9D8C6] dark:border-[#2B3A4F] space-y-1 animate-in fade-in duration-150">
+                      {renderMobileFlatItems(ADVANCED_TOOLS_GROUP.items, true)}
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Group 3: Community & Explore */}
+              {/* Nhóm 3: Tài liệu & Cộng đồng */}
               <div className="space-y-1">
                 <p className="px-3 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
-                  Cộng đồng & Mở rộng
+                  Tài liệu &amp; Cộng đồng
                 </p>
-                {renderMobileTree(EXPLORE_TREE_ITEMS, 0)}
+                {renderMobileFlatItems(EXPLORE_TREE_ITEMS)}
               </div>
 
-              {/* Role-based Portals */}
+              {/* Nhóm 4: Cổng vai trò */}
               {isTeacher && (
                 <div className="space-y-1 pt-1 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
-                  <p className="px-3 text-[10px] font-black uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                  <p className="px-3 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                     Cổng Giáo viên
                   </p>
-                  {renderMobileTree(TEACHER_TREE_ITEMS, 0)}
+                  {renderMobileFlatItems(TEACHER_TREE_ITEMS)}
                 </div>
               )}
 
               {isAdmin && (
                 <div className="space-y-1 pt-1 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
-                  <p className="px-3 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    Quản trị viên
+                  <p className="px-3 text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                    Quản trị hệ thống
                   </p>
-                  {renderMobileTree(ADMIN_TREE_ITEMS, 0)}
+                  {renderMobileFlatItems(ADMIN_TREE_ITEMS)}
                 </div>
               )}
             </div>
@@ -348,7 +288,7 @@ export default function MobileNavigation({
               {user ? (
                 <div className="flex items-center justify-between gap-2">
                   <div
-                    onClick={() => handleItemClick('profile')}
+                    onClick={() => handleItemClick('profile', '#profile')}
                     className="flex items-center gap-2 cursor-pointer min-w-0 min-h-11"
                   >
                     <UserAvatar user={user} size="md" />
@@ -402,19 +342,24 @@ export default function MobileNavigation({
             <button
               key={item.id}
               type="button"
+              disabled={!item.isDrawerTrigger && Boolean(isActiveExamSession)}
               onClick={() => {
                 playClickSound();
                 if (item.isDrawerTrigger) {
                   if (isOpen) onClose();
                   else onClose(true);
                 } else {
+                  if (isActiveExamSession) return;
                   setActiveTab(item.id);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  if (typeof window !== 'undefined') {
+                    window.location.hash = `#${item.id}`;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
                 }
               }}
               className={`flex-1 max-w-[76px] flex flex-col items-center justify-center py-1 px-1 sm:px-2 rounded-2xl min-w-[52px] min-h-[44px] transition-all cursor-pointer ${isSelected
-                  ? 'text-[#E85D3F]'
-                  : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
+                ? 'text-[#E85D3F]'
+                : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
                 }`}
             >
               <div className={`p-1 rounded-xl transition-transform ${isSelected ? 'scale-110' : ''}`}>

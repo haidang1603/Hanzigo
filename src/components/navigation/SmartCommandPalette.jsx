@@ -1,24 +1,24 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { 
-  Search, 
-  X, 
-  Compass, 
-  Sparkles, 
-  Headphones, 
-  Layers, 
-  Mic, 
-  PenTool, 
-  MessageSquare, 
-  BookOpen, 
-  Award, 
-  FolderDown, 
-  Users, 
-  GraduationCap, 
-  ShieldCheck, 
-  Trophy, 
-  ArrowRight, 
-  Volume2, 
-  Check 
+import {
+  Search,
+  X,
+  Compass,
+  Sparkles,
+  Headphones,
+  Layers,
+  Mic,
+  PenTool,
+  MessageSquare,
+  BookOpen,
+  Award,
+  FolderDown,
+  Users,
+  GraduationCap,
+  ShieldCheck,
+  Trophy,
+  ArrowRight,
+  Volume2,
+  Check
 } from 'lucide-react';
 import { searchDictionaryHybrid } from '../../services/dictionaryService.js';
 import { CURRICULUM_ALL_LESSONS } from '../../data/curriculumLessons.js';
@@ -118,7 +118,7 @@ export default function SmartCommandPalette({
     { id: 'skill-listening', category: 'Kỹ năng & Luyện tập', title: 'Luyện nghe phản xạ HSK', subtitle: 'Nghe giọng chuẩn Bắc Kinh và trả lời câu hỏi', tab: 'listening', icon: Headphones },
     { id: 'skill-vocab', category: 'Kỹ năng & Luyện tập', title: 'Flashcards Từ vựng HSK', subtitle: 'Hệ thống lặp lại ngắt quãng SRS ghi nhớ sâu', tab: 'vocabulary', icon: Layers },
     { id: 'skill-pronounce', category: 'Kỹ năng & Luyện tập', title: 'Luyện phát âm AI & Pinyin', subtitle: 'Bảng thanh mẫu, vận mẫu và nhận diện giọng nói', tab: 'pronunciation', icon: Mic },
-    { id: 'skill-writing', category: 'Kỹ năng & Luyện tập', title: 'Từ điển & Viết chữ Hán', subtitle: 'Quy tắc thuận bút và luyện viết chữ tượng hình', tab: 'writing', icon: PenTool },
+    { id: 'skill-writing', category: 'Kỹ năng & Luyện tập', title: 'Từ điển & Tập viết Hán tự', subtitle: 'Quy tắc thuận bút và luyện viết chữ tượng hình', tab: 'writing', icon: PenTool },
     { id: 'skill-conversation', category: 'Kỹ năng & Luyện tập', title: 'Hội thoại phản xạ Lão Sư AI', subtitle: 'Giao tiếp tình huống thực tế cùng gia sư ảo', tab: 'conversation', icon: MessageSquare },
     { id: 'skill-reader', category: 'Kỹ năng & Luyện tập', title: 'Luyện đọc hiểu & Báo chí', subtitle: 'Phân tích từ vựng NLP theo ngữ cảnh bài văn', tab: 'reader', icon: BookOpen },
 
@@ -277,18 +277,18 @@ export default function SmartCommandPalette({
   if (!isOpen) return null;
 
   return (
-    <div 
-      role="dialog" 
-      aria-modal="true" 
+    <div
+      role="dialog"
+      aria-modal="true"
       aria-label="Truy cập nhanh & Tìm kiếm thông minh"
       className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
-      <div 
+      <div
         className="w-full max-w-2xl bg-white dark:bg-[#1E293B] rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-2xl overflow-hidden flex flex-col max-h-[80dvh] animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
-        
+
         {/* Search Input Bar */}
         <div className="relative p-4 border-b border-[#F1E5D8] dark:border-[#2B3A4F] flex items-center gap-3 bg-white dark:bg-[#1E293B]">
           <Search size={20} className="text-[#E85D3F] shrink-0 ml-1" />
@@ -353,25 +353,22 @@ export default function SmartCommandPalette({
                   key={item.id}
                   onClick={() => executeItem(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between p-3 rounded-2xl transition-all cursor-pointer ${
-                    isSelected 
-                      ? 'bg-[#FFF5F2] dark:bg-[#2C1D1A] border border-[#E85D3F]/30 shadow-xs' 
-                      : 'hover:bg-gray-50 dark:hover:bg-[#253243] border border-transparent'
-                  }`}
+                  className={`flex items-center justify-between p-3 rounded-2xl transition-all cursor-pointer ${isSelected
+                    ? 'bg-[#FFF5F2] dark:bg-[#2C1D1A] border border-[#E85D3F]/30 shadow-xs'
+                    : 'hover:bg-gray-50 dark:hover:bg-[#253243] border border-transparent'
+                    }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                      isSelected 
-                        ? 'bg-[#E85D3F] text-white shadow-xs' 
-                        : 'bg-orange-500/10 text-[#E85D3F] dark:bg-orange-950/40 dark:text-orange-400'
-                    }`}>
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isSelected
+                      ? 'bg-[#E85D3F] text-white shadow-xs'
+                      : 'bg-orange-500/10 text-[#E85D3F] dark:bg-orange-950/40 dark:text-orange-400'
+                      }`}>
                       <Icon size={18} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs sm:text-sm font-bold truncate ${
-                          isSelected ? 'text-[#E85D3F]' : 'text-[#243447] dark:text-white'
-                        }`}>
+                        <span className={`text-xs sm:text-sm font-bold truncate ${isSelected ? 'text-[#E85D3F]' : 'text-[#243447] dark:text-white'
+                          }`}>
                           {item.title}
                         </span>
                         <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500 shrink-0">

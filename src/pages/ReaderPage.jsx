@@ -438,7 +438,7 @@ export default function ReaderPage({ user, setActiveTab, onSelectWritingChar, in
               }`}
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
-              <span>Dán đoạn văn tùy chỉnh (NLP Analyzer)</span>
+              <span>Tách từ &amp; Pinyin tự động</span>
             </button>
 
             <button
@@ -479,7 +479,7 @@ export default function ReaderPage({ user, setActiveTab, onSelectWritingChar, in
               }`}
             >
               <Globe className={`w-3.5 h-3.5 shrink-0 ${activeMode === 'importer' ? 'text-white' : 'text-cyan-500'}`} />
-              <span>Web Clipper & Báo chí</span>
+              <span>Đọc báo &amp; dán link web</span>
             </button>
 
             <button
@@ -493,7 +493,7 @@ export default function ReaderPage({ user, setActiveTab, onSelectWritingChar, in
               }`}
             >
               <Pickaxe className={`w-3.5 h-3.5 shrink-0 ${activeMode === 'immersion' ? 'text-white' : 'text-amber-500'}`} />
-              <span>Immersion Hub (i+1)</span>
+              <span>Đọc đúng trình độ (i+1)</span>
             </button>
           </div>
         </div>

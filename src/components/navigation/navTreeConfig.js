@@ -3,162 +3,220 @@ import {
   Compass,
   Award,
   GraduationCap,
-  Sparkles,
   Headphones,
   Layers,
   Mic,
-  PenTool,
   MessageSquare,
   FolderDown,
   Users,
-  Trophy,
   ShieldCheck,
-  Brain,
-  Video,
   Languages,
-  FileText,
-  AlertTriangle,
   BarChart3,
   LayoutGrid,
-  ClipboardCheck,
-  Wand2,
-  BookMarked,
-  Volume2,
   Home,
-  Camera,
-  Globe,
-  Pickaxe,
-  Flame,
-  MessageCircle,
 } from 'lucide-react';
 
 /**
- * Parse current window.location.hash into { tab, sub }
+ * Parse current window.location.hash into { tab, sub, query }
  */
 export function parseHashRoute(hashStr = '') {
   try {
-    const raw = (hashStr || (typeof window !== 'undefined' ? window.location.hash : '')).replace(/^#/, '');
+    const rawSource = hashStr || (typeof window !== 'undefined' ? window.location.hash : '');
+    const raw = String(rawSource || '').replace(/^#\/?/, '');
     if (!raw || raw.includes('access_token=') || raw.includes('error=')) {
-      return { tab: '', sub: '' };
+      return { tab: '', sub: '', query: '' };
     }
-    const [tab = '', sub = ''] = raw.split('/');
-    return { tab, sub };
+    const [pathPart = '', query = ''] = raw.split('?');
+    const [tab = '', sub = ''] = pathPart.split('/').filter(Boolean);
+    return { tab: tab.toLowerCase(), sub: sub.toLowerCase(), query };
   } catch {
-    return { tab: '', sub: '' };
+    return { tab: '', sub: '', query: '' };
   }
 }
 
-export function isTreeNodeActive(node, activeTab, currentHash) {
-  if (!node) return false;
-  const { sub } = parseHashRoute(currentHash);
+const ACTIVE_NAV_PARENT_MAP = {
+  home: 'home',
+  dashboard: 'home',
+  roadmap: 'roadmap',
+  lesson: 'roadmap',
+  vocabulary: 'vocabulary',
+  grammar: 'vocabulary',
+  writing: 'vocabulary',
+  dictionary: 'vocabulary',
+  hsk: 'hsk',
+  'hsk-practice': 'hsk',
+  'exam-center': 'hsk',
+  conversation: 'conversation',
+  'listening-studio': 'listening-studio',
+  listening: 'listening-studio',
+  video: 'listening-studio',
+  'video-studio': 'listening-studio',
+  reader: 'reader',
+  pronunciation: 'pronunciation',
+  'hsk30-translation': 'hsk30-translation',
+  intelligence: 'intelligence',
+  practice: 'practice',
+  materials: 'materials',
+  classroom: 'classroom',
+  community: 'community',
+  leaderboard: 'community',
+  teacher: 'teacher',
+  admin: 'admin',
+};
 
+/**
+ * Resolve the flat sidebar navigation key matching the current activeTab or hash.
+ */
+export function resolveActiveNavKey(activeTab = '', currentHash = '') {
+  const firstArg = String(activeTab || '').trim();
+  const hashCandidate = firstArg.startsWith('#') ? firstArg : currentHash;
+  const parsed = parseHashRoute(hashCandidate);
+  const candidateTab = firstArg.startsWith('#')
+    ? parsed.tab
+    : (firstArg || parsed.tab || 'home').toLowerCase();
+
+  return ACTIVE_NAV_PARENT_MAP[candidateTab] || candidateTab || 'home';
+}
+
+export function isTreeNodeActive(node, activeTab, currentHash = '') {
+  if (!node) return false;
   if (node.match) {
+    const { sub } = parseHashRoute(currentHash);
     return node.match(activeTab, sub);
   }
-  if (node.children && node.children.length > 0) {
-    return node.children.some((child) => isTreeNodeActive(child, activeTab, currentHash));
+  const resolvedKey = resolveActiveNavKey(activeTab, currentHash);
+  if (resolvedKey === node.key || resolvedKey === node.id) {
+    return true;
   }
-  return activeTab === node.id;
+  if (Array.isArray(node.activeAliases) && node.activeAliases.includes(String(activeTab || '').toLowerCase())) {
+    return true;
+  }
+  return false;
 }
 
 export function filterTreeNodes(nodes, normalizedFilter) {
   if (!normalizedFilter) return nodes;
   return nodes
     .map((node) => {
-      const selfMatches = node.label.toLowerCase().includes(normalizedFilter);
-      if (node.children && node.children.length > 0) {
-        const filteredChildren = filterTreeNodes(node.children, normalizedFilter);
-        if (filteredChildren.length > 0) {
-          return { ...node, children: filteredChildren };
-        }
-        if (selfMatches) {
-          return node;
-        }
-        return null;
-      }
-      return selfMatches ? node : null;
+      const labelMatches = node.label.toLowerCase().includes(normalizedFilter);
+      const keywordMatches =
+        Array.isArray(node.keywords) &&
+        node.keywords.some((kw) => kw.toLowerCase().includes(normalizedFilter));
+      return labelMatches || keywordMatches ? node : null;
     })
     .filter(Boolean);
 }
 
+// Nhóm 1 — HỌC CHÍNH (4 mục phẳng)
 export const CORE_TREE_ITEMS = [
-  { key: 'home', id: 'home', label: 'Trang chủ', icon: Home },
-  { key: 'intelligence', id: 'intelligence', label: 'Trung tâm AI Học tập', icon: BarChart3 },
-  { key: 'roadmap', id: 'roadmap', label: 'Lộ trình HSK', icon: Compass },
+  { key: 'home', id: 'home', hash: '#home', label: 'Trang chủ', icon: Home },
+  {
+    key: 'roadmap',
+    id: 'roadmap',
+    hash: '#roadmap',
+    label: 'Lộ trình HSK',
+    icon: Compass,
+    activeAliases: ['roadmap', 'lesson'],
+    keywords: ['bài học', 'hsk 1', 'hsk 7-9'],
+  },
+  {
+    key: 'vocabulary',
+    id: 'vocabulary',
+    hash: '#vocabulary',
+    label: 'Từ vựng & Ngữ pháp',
+    icon: Layers,
+    activeAliases: ['vocabulary', 'grammar', 'writing', 'dictionary'],
+    keywords: ['flashcard', 'srs', 'ngữ pháp', 'từ điển', 'viết chữ', 'hán tự'],
+  },
   {
     key: 'hsk',
     id: 'hsk',
     hash: '#hsk',
-    label: 'Thi thử HSK',
+    label: 'Thi thử HSK & HSKK',
     icon: Award,
-    children: [
-      {
-        key: 'hsk:home',
-        id: 'hsk',
-        hash: '#hsk',
-        label: 'Tổng quan & Cấp độ',
-        icon: LayoutGrid,
-        match: (tab, sub) => tab === 'hsk' && (!sub || sub === 'home' || sub === 'levels'),
-      },
-      {
-        key: 'hsk:exams',
-        id: 'hsk',
-        hash: '#hsk/exams',
-        label: 'Kho đề thi HSK 1–9',
-        icon: FileText,
-        match: (tab, sub) => tab === 'hsk' && sub === 'exams',
-      },
-      {
-        key: 'hsk:hsk79',
-        id: 'hsk',
-        hash: '#hsk/hsk7_9_simulator',
-        label: 'Mô phỏng HSK 7–9',
-        icon: Award,
-        badge: 'HSK 7–9',
-        match: (tab, sub) => tab === 'hsk' && sub === 'hsk7_9_simulator',
-      },
-      {
-        key: 'hsk:hskk',
-        id: 'hsk',
-        hash: '#hsk/hskk_simulator',
-        label: 'Thi nói HSKK',
-        icon: Mic,
-        badge: 'HSKK',
-        match: (tab, sub) => tab === 'hsk' && sub === 'hskk_simulator',
-      },
-      {
-        key: 'hsk:mistakes',
-        id: 'hsk',
-        hash: '#hsk/mistakes',
-        label: 'Sổ tay lỗi sai',
-        icon: AlertTriangle,
-        match: (tab, sub) => tab === 'hsk' && sub === 'mistakes',
-      },
-      {
-        key: 'hsk:analytics',
-        id: 'hsk',
-        hash: '#hsk/analytics',
-        label: 'Lịch sử & Phân tích',
-        icon: BarChart3,
-        match: (tab, sub) => tab === 'hsk' && (sub === 'analytics' || sub === 'history'),
-      },
-      {
-        key: 'hsk:structure',
-        id: 'hsk',
-        hash: '#hsk/structure',
-        label: 'Cấu trúc đề HSK',
-        icon: BookMarked,
-        match: (tab, sub) => tab === 'hsk' && sub === 'structure',
-      },
-      {
-        key: 'hsk:resources',
-        id: 'hsk',
-        hash: '#hsk/resources',
-        label: 'Tài liệu ôn thi HSK',
-        icon: FolderDown,
-        match: (tab, sub) => tab === 'hsk' && sub === 'resources',
-      },
-    ],
+    activeAliases: ['hsk', 'hsk-practice', 'exam-center'],
+    keywords: ['đề thi', 'hskk', 'sổ lỗi sai', 'phân tích', 'cấu trúc'],
+  },
+];
+
+// Nhóm 2 — LUYỆN KỸ NĂNG & AI (4 mục phẳng)
+export const SKILLS_TREE_ITEMS = [
+  {
+    key: 'conversation',
+    id: 'conversation',
+    hash: '#conversation',
+    label: 'Lão Sư AI',
+    icon: MessageSquare,
+    badge: 'AI',
+    keywords: ['hội thoại', 'roleplay', 'gia sư'],
+  },
+  {
+    key: 'listening-studio',
+    id: 'listening-studio',
+    hash: '#listening-studio',
+    label: 'Luyện nghe',
+    icon: Headphones,
+    activeAliases: ['listening-studio', 'listening', 'video', 'video-studio'],
+    keywords: ['chép chính tả', 'video song ngữ', 'nghe hsk'],
+  },
+  {
+    key: 'reader',
+    id: 'reader',
+    hash: '#reader',
+    label: 'Đọc hiểu',
+    icon: BookOpen,
+    keywords: ['bài đọc', 'tách từ', 'pinyin', 'ocr', 'đọc báo', 'i+1'],
+  },
+  {
+    key: 'pronunciation',
+    id: 'pronunciation',
+    hash: '#pronunciation',
+    label: 'Phát âm',
+    icon: Mic,
+    keywords: ['thanh điệu', 'biến điệu', 'thanh mẫu', 'vận mẫu'],
+  },
+];
+
+// Nhóm thu gọn mặc định — Công cụ nâng cao (3 mục)
+export const ADVANCED_TOOLS_GROUP = {
+  key: 'advanced_tools',
+  label: 'Công cụ nâng cao',
+  defaultExpanded: false,
+  items: [
+    {
+      key: 'hsk30-translation',
+      id: 'hsk30-translation',
+      hash: '#hsk30-translation',
+      label: 'Xưởng Dịch HSK 7–9',
+      icon: Languages,
+      badge: '7–9',
+    },
+    {
+      key: 'intelligence',
+      id: 'intelligence',
+      hash: '#intelligence',
+      label: 'Phân tích học tập AI',
+      icon: BarChart3,
+      badge: 'AI',
+    },
+    {
+      key: 'practice',
+      id: 'practice',
+      hash: '#practice',
+      label: 'Luyện tập tổng hợp',
+      icon: LayoutGrid,
+    },
+  ],
+};
+
+// Nhóm 3 — TÀI LIỆU & CỘNG ĐỒNG (3 mục phẳng)
+export const EXPLORE_TREE_ITEMS = [
+  {
+    key: 'materials',
+    id: 'materials',
+    hash: '#materials',
+    label: 'Thư viện tài liệu',
+    icon: FolderDown,
   },
   {
     key: 'classroom',
@@ -166,244 +224,19 @@ export const CORE_TREE_ITEMS = [
     hash: '#classroom',
     label: 'Lớp học',
     icon: GraduationCap,
-    children: [
-      {
-        key: 'classroom:list',
-        id: 'classroom',
-        hash: '#classroom',
-        label: 'Danh sách lớp học',
-        icon: GraduationCap,
-        match: (tab, sub) => tab === 'classroom' && !sub,
-      },
-      {
-        key: 'classroom:join',
-        id: 'classroom',
-        hash: '#classroom/join',
-        label: 'Tham gia lớp học',
-        icon: Users,
-        match: (tab, sub) => tab === 'classroom' && sub === 'join',
-      },
-    ],
   },
-];
-
-export const SKILLS_TREE_ITEMS = [
-  {
-    key: 'skills:input',
-    id: 'practice',
-    label: 'Nghe & Đọc (Input)',
-    icon: Volume2,
-    isGroupOnly: true,
-    children: [
-      { key: 'listening', id: 'listening', label: 'Luyện nghe HSK', icon: Headphones },
-      { key: 'listening-studio', id: 'listening-studio', label: 'Listening & Dictation', icon: Headphones },
-      { key: 'video-studio', id: 'video-studio', label: 'Video Studio Song ngữ', icon: Video },
-      {
-        key: 'reader',
-        id: 'reader',
-        hash: '#reader',
-        label: 'Đọc hiểu & NLP',
-        icon: BookOpen,
-        children: [
-          {
-            key: 'reader:graded',
-            id: 'reader',
-            hash: '#reader/graded',
-            label: 'Kho Bài đọc HSK 1–6',
-            icon: Layers,
-            match: (tab, sub) => tab === 'reader' && (!sub || sub === 'graded'),
-          },
-          {
-            key: 'reader:custom',
-            id: 'reader',
-            hash: '#reader/custom',
-            label: 'Phân tích văn bản NLP',
-            icon: FileText,
-            match: (tab, sub) => tab === 'reader' && sub === 'custom',
-          },
-          {
-            key: 'reader:studio',
-            id: 'reader',
-            hash: '#reader/studio',
-            label: 'Reading Studio (Quiz)',
-            icon: Sparkles,
-            match: (tab, sub) => tab === 'reader' && sub === 'studio',
-          },
-          {
-            key: 'reader:ocr',
-            id: 'reader',
-            hash: '#reader/ocr',
-            label: 'Quét ảnh & Sách (OCR)',
-            icon: Camera,
-            match: (tab, sub) => tab === 'reader' && sub === 'ocr',
-          },
-          {
-            key: 'reader:importer',
-            id: 'reader',
-            hash: '#reader/importer',
-            label: 'Web Clipper & Báo chí',
-            icon: Globe,
-            match: (tab, sub) => tab === 'reader' && sub === 'importer',
-          },
-          {
-            key: 'reader:immersion',
-            id: 'reader',
-            hash: '#reader/immersion',
-            label: 'Immersion Hub (i+1)',
-            icon: Pickaxe,
-            badge: 'i+1',
-            match: (tab, sub) => tab === 'reader' && sub === 'immersion',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    key: 'skills:core',
-    id: 'practice',
-    label: 'Từ vựng & Ngữ pháp',
-    icon: Layers,
-    isGroupOnly: true,
-    children: [
-      { key: 'vocabulary', id: 'vocabulary', label: 'Flashcards Từ vựng', icon: Layers },
-      { key: 'grammar', id: 'grammar', label: 'Ngữ pháp HSK', icon: Sparkles },
-    ],
-  },
-  {
-    key: 'skills:output',
-    id: 'practice',
-    label: 'Nói, Viết & Dịch',
-    icon: PenTool,
-    isGroupOnly: true,
-    children: [
-      { key: 'writing', id: 'writing', label: 'Từ điển & Viết chữ', icon: PenTool },
-      {
-        key: 'pronunciation',
-        id: 'pronunciation',
-        hash: '#pronunciation',
-        label: 'Luyện phát âm AI',
-        icon: Mic,
-        children: [
-          {
-            key: 'pronunciation:record',
-            id: 'pronunciation',
-            hash: '#pronunciation/record',
-            label: 'AI Chấm Phát Âm',
-            icon: Mic,
-            match: (tab, sub) => tab === 'pronunciation' && (!sub || sub === 'record'),
-          },
-          {
-            key: 'pronunciation:lab',
-            id: 'pronunciation',
-            hash: '#pronunciation/lab',
-            label: 'Lab Cao độ & Sandhi',
-            icon: Wand2,
-            badge: 'Lab',
-            match: (tab, sub) => tab === 'pronunciation' && sub === 'lab',
-          },
-          {
-            key: 'pronunciation:tones',
-            id: 'pronunciation',
-            hash: '#pronunciation/tones',
-            label: '4 Thanh Điệu',
-            icon: Volume2,
-            match: (tab, sub) => tab === 'pronunciation' && sub === 'tones',
-          },
-          {
-            key: 'pronunciation:initials',
-            id: 'pronunciation',
-            hash: '#pronunciation/initials',
-            label: 'Thanh Mẫu (21 âm)',
-            icon: BookOpen,
-            match: (tab, sub) => tab === 'pronunciation' && sub === 'initials',
-          },
-          {
-            key: 'pronunciation:finals',
-            id: 'pronunciation',
-            hash: '#pronunciation/finals',
-            label: 'Vận Mẫu (15 âm)',
-            icon: BookMarked,
-            match: (tab, sub) => tab === 'pronunciation' && sub === 'finals',
-          },
-        ],
-      },
-      {
-        key: 'conversation',
-        id: 'conversation',
-        hash: '#conversation',
-        label: 'Hội thoại Lão Sư',
-        icon: MessageSquare,
-        children: [
-          {
-            key: 'conversation:roleplay',
-            id: 'conversation',
-            hash: '#conversation/roleplay',
-            label: 'Hội Thoại Nhập Vai',
-            icon: MessageSquare,
-            match: (tab, sub) => tab === 'conversation' && (!sub || sub === 'roleplay' || sub === 'conversation'),
-          },
-          {
-            key: 'conversation:tutor',
-            id: 'conversation',
-            hash: '#conversation/tutor',
-            label: 'Gia Sư AI Lão Sư',
-            icon: Brain,
-            badge: 'AI',
-            match: (tab, sub) => tab === 'conversation' && sub === 'tutor',
-          },
-        ],
-      },
-      { key: 'hsk30-translation', id: 'hsk30-translation', label: 'Xưởng Dịch & HSK 7–9', icon: Languages },
-    ],
-  },
-  { key: 'practice', id: 'practice', label: 'Trung tâm tổng hợp', icon: LayoutGrid },
-];
-
-export const EXPLORE_TREE_ITEMS = [
-  { key: 'materials', id: 'materials', label: 'Thư viện tài liệu', icon: FolderDown },
   {
     key: 'community',
     id: 'community',
     hash: '#community',
     label: 'Cộng đồng & Bảng vàng',
     icon: Users,
-    children: [
-      {
-        key: 'community:feed',
-        id: 'community',
-        hash: '#community',
-        label: 'Diễn đàn thảo luận',
-        icon: MessageCircle,
-        match: (tab, sub) => tab === 'community' && (!sub || sub === 'feed'),
-      },
-      {
-        key: 'community:leaderboard',
-        id: 'leaderboard',
-        hash: '#community/leaderboard',
-        label: 'Bảng Vàng XP',
-        icon: Trophy,
-        match: (tab, sub) => tab === 'leaderboard' || (tab === 'community' && sub === 'leaderboard'),
-      },
-      {
-        key: 'community:partners',
-        id: 'community',
-        hash: '#community/partners',
-        label: 'Ghép đôi 1-1',
-        icon: Users,
-        match: (tab, sub) => tab === 'community' && sub === 'partners',
-      },
-      {
-        key: 'community:challenge',
-        id: 'community',
-        hash: '#community/challenge',
-        label: 'Thử thách 21 ngày',
-        icon: Flame,
-        match: (tab, sub) => tab === 'community' && sub === 'challenge',
-      },
-    ],
+    activeAliases: ['community', 'leaderboard'],
+    keywords: ['diễn đàn', 'bảng vàng', 'xp', 'ghép đôi', '21 ngày'],
   },
 ];
 
+// Nhóm 4 — CỔNG VAI TRÒ (1 mục phẳng mỗi vai trò)
 export const TEACHER_TREE_ITEMS = [
   {
     key: 'teacher',
@@ -411,63 +244,55 @@ export const TEACHER_TREE_ITEMS = [
     hash: '#teacher',
     label: 'Quản lý giảng dạy',
     icon: GraduationCap,
-    children: [
-      {
-        key: 'teacher:dashboard',
-        id: 'teacher',
-        hash: '#teacher',
-        label: 'Tổng quan giảng dạy',
-        icon: LayoutGrid,
-        match: (tab, sub) => tab === 'teacher' && !sub,
-      },
-      {
-        key: 'teacher:classes',
-        id: 'teacher',
-        hash: '#teacher/classes',
-        label: 'Quản lý lớp học',
-        icon: GraduationCap,
-        match: (tab, sub) => tab === 'teacher' && sub === 'classes',
-      },
-      {
-        key: 'teacher:students',
-        id: 'teacher',
-        hash: '#teacher/students',
-        label: 'Danh sách học viên',
-        icon: Users,
-        match: (tab, sub) => tab === 'teacher' && sub === 'students',
-      },
-      {
-        key: 'teacher:grading',
-        id: 'teacher',
-        hash: '#teacher/grading',
-        label: 'Chấm bài & Nhận xét',
-        icon: ClipboardCheck,
-        match: (tab, sub) => tab === 'teacher' && sub === 'grading',
-      },
-      {
-        key: 'teacher:analytics',
-        id: 'teacher',
-        hash: '#teacher/analytics',
-        label: 'Thống kê lớp học',
-        icon: BarChart3,
-        match: (tab, sub) => tab === 'teacher' && sub === 'analytics',
-      },
-      {
-        key: 'teacher:ai-studio',
-        id: 'teacher',
-        hash: '#teacher/ai-studio',
-        label: 'AI Studio soạn bài',
-        icon: Wand2,
-        badge: 'AI',
-        match: (tab, sub) => tab === 'teacher' && (sub === 'ai-studio' || sub === 'ai_studio'),
-      },
-    ],
+    keywords: ['lớp học', 'học viên', 'chấm bài', 'ai studio'],
   },
 ];
 
 export const ADMIN_TREE_ITEMS = [
-  { key: 'admin', id: 'admin', label: 'Bảng điều khiển Admin', icon: ShieldCheck },
+  {
+    key: 'admin',
+    id: 'admin',
+    hash: '#admin',
+    label: 'Quản trị hệ thống',
+    icon: ShieldCheck,
+    keywords: ['phân quyền', 'kiểm duyệt', 'log lỗi'],
+  },
 ];
+
+export const PRIMARY_NAV_SECTIONS = [
+  { id: 'core', title: 'Học chính', items: CORE_TREE_ITEMS },
+  { id: 'skills', title: 'Luyện kỹ năng & AI', items: SKILLS_TREE_ITEMS, hasAdvancedGroup: true },
+  { id: 'explore', title: 'Tài liệu & Cộng đồng', items: EXPLORE_TREE_ITEMS },
+];
+
+export const SECTION_SUB_NAV_GROUPS = {
+  vocab_grammar: {
+    ariaLabel: 'Chuyển nhanh Từ vựng, Ngữ pháp & Tập viết',
+    items: [
+      { id: 'vocabulary', hash: '#vocabulary', label: 'Flashcard SRS' },
+      { id: 'grammar', hash: '#grammar', label: 'Ngữ pháp HSK' },
+      { id: 'writing', hash: '#writing', label: 'Từ điển & Tập viết Hán tự' },
+    ],
+  },
+  listening: {
+    ariaLabel: 'Chuyển nhanh Luyện nghe & Video song ngữ',
+    items: [
+      { id: 'listening-studio', hash: '#listening-studio', label: 'Nghe & Chép chính tả' },
+      { id: 'listening', hash: '#listening', label: 'Luyện nghe HSK' },
+      { id: 'video-studio', hash: '#video-studio', label: 'Video song ngữ' },
+    ],
+  },
+  pronunciation: {
+    ariaLabel: 'Chuyển nhanh các phân hệ Phát âm',
+    items: [
+      { id: 'record', hash: '#pronunciation/record', label: 'AI Chấm Phát Âm' },
+      { id: 'lab', hash: '#pronunciation/lab', label: 'Sửa thanh điệu & Biến điệu' },
+      { id: 'tones', hash: '#pronunciation/tones', label: '4 Thanh Điệu' },
+      { id: 'initials', hash: '#pronunciation/initials', label: 'Thanh Mẫu (21 âm)' },
+      { id: 'finals', hash: '#pronunciation/finals', label: 'Vận Mẫu (15 âm)' },
+    ],
+  },
+};
 
 export const ALL_PRACTICE_SKILL_IDS = [
   'listening',
@@ -483,3 +308,30 @@ export const ALL_PRACTICE_SKILL_IDS = [
   'practice',
 ];
 
+export const ADVANCED_TOOL_IDS = ADVANCED_TOOLS_GROUP.items.map((item) => item.id);
+
+export function getSidebarNavigationForUser(user = null) {
+  const isAdmin = Boolean(user && user.role === 'admin' && user.status !== 'blocked');
+  const isTeacher = Boolean(
+    user && (user.role === 'teacher' || isAdmin) && user.status !== 'blocked'
+  );
+
+  const sections = [
+    ...PRIMARY_NAV_SECTIONS,
+    ...(isTeacher ? [{ id: 'teacher', title: 'Cổng Giáo viên', items: TEACHER_TREE_ITEMS }] : []),
+    ...(isAdmin ? [{ id: 'admin', title: 'Quản trị hệ thống', items: ADMIN_TREE_ITEMS }] : []),
+  ];
+
+  const primaryFlatCount = PRIMARY_NAV_SECTIONS.reduce((sum, sec) => sum + sec.items.length, 0);
+  const roleFlatCount = (isTeacher ? TEACHER_TREE_ITEMS.length : 0) + (isAdmin ? ADMIN_TREE_ITEMS.length : 0);
+
+  return {
+    sections,
+    advancedGroup: ADVANCED_TOOLS_GROUP,
+    primaryFlatCount,
+    roleFlatCount,
+    totalDefaultVisibleCount: primaryFlatCount + roleFlatCount,
+    isTeacher,
+    isAdmin,
+  };
+}

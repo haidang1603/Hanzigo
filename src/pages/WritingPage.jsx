@@ -19,6 +19,7 @@ import AiCharacterTutorModal from '../components/dictionary/AiCharacterTutorModa
 import WorksheetGeneratorModal from '../components/dictionary/WorksheetGeneratorModal';
 import HskWritingEvaluator from '../features/writing/HskWritingEvaluator.tsx';
 import AudioButton from '../components/AudioButton';
+import SectionSubNavTabs from '../components/common/SectionSubNavTabs.jsx';
 import { 
   searchCharacters, 
   getCharacterDetail, 
@@ -39,7 +40,7 @@ export default function WritingPage({
   user, 
   targetVocab, 
   _onClearTargetVocab, 
-  _setActiveTab, 
+  setActiveTab, 
   _onSelectPronounce 
 }) {
   // Parse initial character from URL hash if available (e.g. #writing?char=学 or #writing/学)
@@ -295,6 +296,7 @@ export default function WritingPage({
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+      <SectionSubNavTabs group="vocab_grammar" activeId="writing" setActiveTab={setActiveTab} />
       
       {/* 1. Compact Page Header & Search Bar */}
       <div className="bg-gradient-to-br from-[#FFF9F2] via-white to-[#FCEEE2] dark:from-[#131B24] dark:via-[#1E293B] dark:to-[#0F172A] rounded-2xl p-4 sm:p-6 border border-[#F1E5D8] dark:border-[#334155] shadow-sm relative overflow-hidden">

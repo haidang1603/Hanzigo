@@ -11,6 +11,7 @@ import MaterialsReaderDrawer from '../components/materials/MaterialsReaderDrawer
 import MaterialsDetailModals from '../components/materials/ResourceDetailModal';
 import { MaterialsActionModals } from '../components/materials/GrammarGuidePanel';
 import { enrichAndMergeMaterials } from '../components/materials/materialsHelpers';
+import ContextualMicroTip from '../components/onboarding/ContextualMicroTip';
 
 const LazyWorksheetGeneratorModal = lazy(() =>
   import('../components/dictionary/WorksheetGeneratorModal')
@@ -133,6 +134,8 @@ export default function MaterialsPage({
         isAdmin={isAdmin}
         onOpenAddModal={() => lib.setShowAddModal(true)}
       />
+
+      <ContextualMicroTip tipId="materials_quick_view" user={user} />
 
       {/* Tier 2: 2-Row Compact Filter Bar & View Switcher */}
       <MaterialsFilterBar

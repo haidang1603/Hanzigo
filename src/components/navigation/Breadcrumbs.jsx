@@ -10,11 +10,15 @@ const TAB_TITLES = {
   practice: 'Luyện tập',
   grammar: 'Ngữ pháp HSK',
   listening: 'Luyện nghe HSK',
-  vocabulary: 'Từ vựng HSK',
-  pronunciation: 'Luyện phát âm',
-  writing: 'Từ điển & Viết chữ',
-  reader: 'Đọc hiểu & Báo chí',
-  conversation: 'Hội thoại AI',
+  'listening-studio': 'Nghe & Chép chính tả',
+  'video-studio': 'Video song ngữ',
+  'hsk30-translation': 'Xưởng Dịch HSK 7–9',
+  intelligence: 'Phân tích học tập AI',
+  vocabulary: 'Từ vựng & Ngữ pháp',
+  pronunciation: 'Phát âm',
+  writing: 'Từ điển & Tập viết Hán tự',
+  reader: 'Đọc hiểu',
+  conversation: 'Lão Sư AI',
   hsk: 'Thi thử HSK',
   classroom: 'Lớp học',
   materials: 'Thư viện tài liệu',
@@ -47,9 +51,9 @@ const CLASSROOM_SUB_TITLES = {
  * Breadcrumbs Component
  * Automatically computes hierarchical navigation based on active route and sub-routes.
  */
-export default function Breadcrumbs({ 
-  activeTab = 'home', 
-  routeInfo = null, 
+export default function Breadcrumbs({
+  activeTab = 'home',
+  routeInfo = null,
   onNavigate = null,
   className = ''
 }) {
@@ -127,8 +131,8 @@ export default function Breadcrumbs({
   };
 
   return (
-    <nav 
-      aria-label="Breadcrumb" 
+    <nav
+      aria-label="Breadcrumb"
       className={`flex items-center text-xs font-semibold text-[#748092] dark:text-[#94A3B8] overflow-x-auto scrollbar-none whitespace-nowrap py-1 ${className}`}
     >
       <ol className="flex items-center gap-1 sm:gap-1.5 list-none m-0 p-0">
@@ -140,8 +144,8 @@ export default function Breadcrumbs({
                 <ChevronRight size={13} className="text-gray-400 dark:text-gray-600 shrink-0" aria-hidden="true" />
               )}
               {isLast ? (
-                <span 
-                  aria-current="page" 
+                <span
+                  aria-current="page"
                   className="font-bold text-[#243447] dark:text-white truncate max-w-[200px] sm:max-w-[320px]"
                 >
                   {item.label}
