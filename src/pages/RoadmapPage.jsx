@@ -33,7 +33,9 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import {
   ALL_9_STAGE_CONFIGS,
   ALL_180_LESSONS,
+  computeStageHskComparison,
 } from '@/features/curriculum/lessonContentSynthesizer';
+import { VOCABULARY_LIST } from '../data/chineseData';
 import {
   playClickSound,
   playSuccessSound,
@@ -614,6 +616,10 @@ export default function RoadmapPage({
                   .
                 </p>
 
+                <p className="text-xs text-slate-300 leading-relaxed mt-2">
+                  Định hướng: Chọn chuẩn <strong className="text-white">HSK 2.0</strong> nếu cần thi sớm theo giáo trình phổ thông (150–5.000 từ); chọn <strong className="text-amber-300">HSK 3.0</strong> cho lộ trình dài hạn từ 500 từ đến HSK 7–9 trước khi vào phòng thi CBT.
+                </p>
+
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
@@ -929,6 +935,7 @@ export default function RoadmapPage({
                 {visibleStageConfigs.map((stage) => {
                   const st = stageMasteryStats[stage.level];
                   const isSelected = activeLevel === stage.level;
+                  const hskCmp = computeStageHskComparison(stage.level, VOCABULARY_LIST);
 
                   return (
                     <button
@@ -969,6 +976,11 @@ export default function RoadmapPage({
                         <div className="text-[11px] text-[#748092] dark:text-slate-400 mt-0.5">
                           {stage.vocabTarget.toLocaleString()} từ tích lũy
                         </div>
+                        {hskCmp?.summaryLabel && (
+                          <div className="text-[11px] text-[#748092] dark:text-slate-400 mt-1 leading-snug">
+                            {hskCmp.summaryLabel}
+                          </div>
+                        )}
                       </div>
 
                       <div className="space-y-1 w-full">

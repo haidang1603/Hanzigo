@@ -1348,7 +1348,7 @@ export default async function handler(req, res) {
           : (agentResult.citations || []).map((c, idx) => ({
               index: idx + 1,
               source_title: c.title || c.source_id,
-              source_url: 'https://hanzigo-xi.vercel.app',
+              source_url: 'https://www.hanzigo.io.vn',
               section: c.type || 'curriculum',
               license_identifier: 'CC-BY-SA-4.0',
               attribution: 'HanziGo Curated Knowledge',

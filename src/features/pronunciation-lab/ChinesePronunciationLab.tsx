@@ -90,20 +90,6 @@ export const ChinesePronunciationLab: React.FC<ChinesePronunciationLabProps> = (
     }
   };
 
-  const handleSimulateAttempt = async () => {
-    // Generate a realistic contour near reference with slight variation for instant preview without mic
-    const simulated = currentDrill.reference_pitch_contour.map((v, idx) =>
-      Math.max(10, Math.min(95, v + (idx % 3 === 0 ? -6 : 4)))
-    );
-    analyzer.setSimulatedContour(simulated);
-    const res = evaluatePronunciationAttempt({
-      drill: currentDrill,
-      userContour: simulated,
-    });
-    setAttemptResult(res);
-    await savePronunciationAttempt({ user, drill: currentDrill, result: res });
-  };
-
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
       {/* Header & Category Filter */}
@@ -160,6 +146,7 @@ export const ChinesePronunciationLab: React.FC<ChinesePronunciationLabProps> = (
                 key={dr.id}
                 type="button"
                 onClick={() => {
+                  if (analyzer.isRecording) analyzer.stopRecording();
                   setSelectedDrillId(dr.id);
                   setAttemptResult(null);
                   analyzer.resetContour();
@@ -226,7 +213,7 @@ export const ChinesePronunciationLab: React.FC<ChinesePronunciationLabProps> = (
             <button
               type="button"
               onClick={() => speakChinese(currentDrill.hanzi, 0.78)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
               <Volume2 className="w-4 h-4 text-emerald-600" />
               Nghe mẫu chuẩn
@@ -235,7 +222,7 @@ export const ChinesePronunciationLab: React.FC<ChinesePronunciationLabProps> = (
             <button
               type="button"
               onClick={handleToggleRecord}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white transition ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white transition cursor-pointer ${
                 analyzer.isRecording
                   ? 'bg-rose-600 hover:bg-rose-700'
                   : 'bg-emerald-600 hover:bg-emerald-700'
@@ -252,15 +239,6 @@ export const ChinesePronunciationLab: React.FC<ChinesePronunciationLabProps> = (
                   Thu âm giọng đọc
                 </>
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleSimulateAttempt}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-              Thử chấm mẫu
             </button>
           </div>
         </div>

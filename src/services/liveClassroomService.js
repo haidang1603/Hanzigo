@@ -1581,12 +1581,12 @@ export function getIceServers(customConfig = null) {
     }
   }
 
-  // 2. Check for explicit TURN server credentials
+  // 2. Check for explicit TURN server credentials (ephemeral credentials fetched via /api/webrtc/ice-servers)
   const turnUrl = env.VITE_TURN_SERVER_URL || env.TURN_SERVER_URL;
   if (turnUrl) {
     const turnEntry = { urls: turnUrl };
     const username = env.VITE_TURN_USERNAME || env.TURN_USERNAME;
-    const credential = env.VITE_TURN_CREDENTIAL || env.TURN_CREDENTIAL;
+    const credential = env.TURN_CREDENTIAL;
     if (username) turnEntry.username = username;
     if (credential) turnEntry.credential = credential;
     servers.push(turnEntry);

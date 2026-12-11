@@ -2,6 +2,10 @@ import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { playClickSound, playSuccessSound, playErrorSound } from '../../../utils/audio';
 import { VOCABULARY_LIST } from '../../../data/chineseData';
 import {
+  getLoadedExpansionVocab,
+  loadAllVocabUpTo,
+} from '../../../data/vocab/vocabPackLoader.js';
+import {
   getStoredCustomVocab,
   saveCustomVocab,
   deleteCustomVocab,
@@ -97,8 +101,37 @@ export function useVocabularySrs({ user, initialView = 'flashcard', onRecordSrsT
 
   // Master vocabulary state initialized lazily from storage + static data
   const [allVocabList, setAllVocabList] = useState(() =>
-    buildInitialVocabList(getStoredCustomVocab, getLocalHsk79Flashcards)
+    buildInitialVocabList(getStoredCustomVocab, getLocalHsk79Flashcards, getLoadedExpansionVocab)
   );
+
+  // Lazy-load gói từ vựng mở rộng HSK 3+ khi người học lọc HSK 3, xem toàn bộ hoặc tìm kiếm
+  useEffect(() => {
+    const needsExpansion =
+      selectedHsk === 'HSK 3' ||
+      selectedHsk === 'HSK 4' ||
+      selectedHsk === 'all' ||
+      searchTerm.trim().length > 0;
+    if (!needsExpansion) return;
+    let isMounted = true;
+    loadAllVocabUpTo(4).then((loadedItems) => {
+      if (!isMounted || !Array.isArray(loadedItems) || loadedItems.length === 0) return;
+      const normalized = loadedItems.map(normalizeVocab).filter(Boolean);
+      setAllVocabList((prev) => {
+        const map = new Map(prev.map((v) => [v.hanzi, v]));
+        let changed = false;
+        for (const item of normalized) {
+          if (!map.has(item.hanzi)) {
+            map.set(item.hanzi, item);
+            changed = true;
+          }
+        }
+        return changed ? Array.from(map.values()) : prev;
+      });
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedHsk, searchTerm]);
 
   // Đọc tham số ?level=... trên URL/Hash nếu được điều hướng từ RoadmapPage
   useEffect(() => {
@@ -205,6 +238,12 @@ export function useVocabularySrs({ user, initialView = 'flashcard', onRecordSrsT
         VOCABULARY_LIST.map(normalizeVocab)
           .filter(Boolean)
           .forEach((item) => map.set(item.hanzi, item));
+        getLoadedExpansionVocab()
+          .map(normalizeVocab)
+          .filter(Boolean)
+          .forEach((item) => {
+            if (!map.has(item.hanzi)) map.set(item.hanzi, item);
+          });
         getLocalHsk79Flashcards()
           .map(normalizeVocab)
           .filter(Boolean)
@@ -302,6 +341,12 @@ export function useVocabularySrs({ user, initialView = 'flashcard', onRecordSrsT
           VOCABULARY_LIST.map(normalizeVocab)
             .filter(Boolean)
             .forEach((item) => map.set(item.hanzi, item));
+          getLoadedExpansionVocab()
+            .map(normalizeVocab)
+            .filter(Boolean)
+            .forEach((item) => {
+              if (!map.has(item.hanzi)) map.set(item.hanzi, item);
+            });
           prev.forEach((item) => {
             if (item && item.hanzi) map.set(item.hanzi, item);
           });

@@ -628,7 +628,28 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('curriculum/hsk6Lessons')) {
     return 'data-curriculum-hsk6';
   }
-  if (normalizedId.includes('chineseData')) {
+  if (normalizedId.includes('vocab/hsk3ExpansionPack')) {
+    return 'vocab-pack-hsk3';
+  }
+  if (normalizedId.includes('vocab/hsk4ExpansionPartA')) {
+    return 'vocab-pack-hsk4-a';
+  }
+  if (normalizedId.includes('vocab/hsk4ExpansionPartB')) {
+    return 'vocab-pack-hsk4-b';
+  }
+  if (normalizedId.includes('curriculum/drills/hsk34Drills')) {
+    return 'skill-drills-hsk34';
+  }
+  if (normalizedId.includes('curriculum/drills/hsk56Drills')) {
+    return 'skill-drills-hsk56';
+  }
+  if (normalizedId.includes('curriculum/drills/hsk79SpeakingDrills')) {
+    return 'skill-drills-hsk79';
+  }
+  if (normalizedId.includes('components/lesson/LessonSkillDrillPanel')) {
+    return 'lesson-skill-drill-panel';
+  }
+  if (normalizedId.includes('chineseData') || normalizedId.includes('hsk79VocabularyEntries')) {
     return 'data-chinese';
   }
   if (normalizedId.includes('learningPathData')) {

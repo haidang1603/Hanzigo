@@ -111,9 +111,6 @@ export default async function handler(req, res) {
     });
 
     const apiKeys = getGeminiApiKeys();
-    if (apiKeys.length === 0 && process.env.VITE_GEMINI_API_KEY) {
-      apiKeys.push(process.env.VITE_GEMINI_API_KEY);
-    }
     if (apiKeys.length === 0) {
       return sendSafeServerError(res, 'Chưa cấu hình GEMINI_API_KEY trên server', null, 500);
     }

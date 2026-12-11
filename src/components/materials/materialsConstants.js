@@ -287,8 +287,8 @@ export const QUICK_MATERIAL_SUGGESTIONS = [
     verificationStatus: 'verified_official',
     relatedLessonId: 'Module 2.4 (Bài 220)',
     verificationNotes: 'Đề thi mô phỏng 100% định dạng thi chuẩn hóa của Khổng Tử Học Viện.',
-    downloadUrl: 'https://www.chinesetest.cn/godownload.do',
-    sourceUrl: 'https://www.chinesetest.cn/godownload.do',
+    downloadUrl: 'https://www.chinesetest.cn/userfiles/file/HSK2.pdf',
+    sourceUrl: 'https://www.chinesetest.cn/userfiles/file/HSK2.pdf',
     description: 'Trọn bộ 5 đề thi thử mô phỏng 100% cấu trúc đề thi thật của Hanban / CTI. Có file nghe giọng Bắc Kinh chuẩn và bảng giải thích đáp án chi tiết từng câu.',
     tags: 'Đề thi, HSK 2, Có đáp án, File nghe MP3'
   }

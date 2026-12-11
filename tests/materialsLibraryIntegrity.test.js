@@ -25,6 +25,7 @@ import {
   getPaginationStep,
   readManualViewMode,
   readScopedMaterialIds,
+  resolveMaterialSourceTier,
   resolveMaterialsViewMode,
   writeManualViewMode,
   writeScopedMaterialIds,
@@ -356,4 +357,101 @@ test('8. Responsive Zero Overflow & Mobile Touch Target Guard (320px–1440px)',
   assert.match(drawerSrc, /max-h-\[90dvh\]/, 'Reader drawer must use max-h-[90dvh]');
   assert.match(drawerSrc, /pb-\[max\(0\.75rem,env\(safe-area-inset-bottom\)\)\]/, 'Reader drawer footer must respect safe-area-inset-bottom');
   assert.match(drawerSrc, /min-h-11/, 'Reader drawer controls must meet >= 44px touch height');
+});
+
+test('9. Zero Dead/Forbidden URLs & Valid Local HTML Paths Guard', () => {
+  const filesToScan = [
+    'src/components/materials/materialsConstants.js',
+    'src/components/materials/GrammarGuidePanel.jsx',
+    'src/data/defaultMaterialsData.js',
+    'src/data/hskResourcesData.js',
+    ...collectFilesRecursive(path.resolve('src/data/materials')).map((f) => path.relative(process.cwd(), f)),
+  ];
+
+  const forbiddenPatterns = [
+    /godownload\.do/i,
+    /archive\.org\/details\/gf-0025-2021/i,
+    /cultureyard\.net/i,
+    /moe\.gov\.cn/i,
+    /drive\.google\.com/i,
+    /Appendix:Mandarin_chengyu/i,
+    /snmandarin\.com/i,
+    /youtube\.com\/results\?search_query=cctv\+happy\+chinese/i,
+    /hanzigo\.io\.vn\/materials\//i,
+  ];
+
+  for (const rel of filesToScan) {
+    const src = fs.readFileSync(path.resolve(rel), 'utf8');
+    for (const pat of forbiddenPatterns) {
+      assert.equal(pat.test(src), false, `Forbidden URL pattern ${pat} found in ${rel}`);
+    }
+  }
+
+  // Every local /xxx.html path referenced in materials datasets must exist in public/
+  const merged = enrichAndMergeMaterials(DEFAULT_MATERIALS);
+  for (const item of merged) {
+    for (const rawUrl of [item.sourceUrl, item.downloadUrl, item.source_url, item.download_url]) {
+      if (typeof rawUrl === 'string' && rawUrl.startsWith('/') && rawUrl.endsWith('.html')) {
+        const clean = rawUrl.split(/[?#]/)[0].replace(/^\/+/, '');
+        assert.equal(
+          fs.existsSync(path.resolve('public', clean)),
+          true,
+          `Missing static file public/${clean} referenced by ${item.id}`
+        );
+      }
+    }
+  }
+});
+
+test('10. Academic Blueprint Sync across hskResourcesData & defaultMaterialsData', () => {
+  const resourcesSrc = fs.readFileSync(path.resolve('src/data/hskResourcesData.js'), 'utf8');
+  assert.equal(/210\s*phút/i.test(resourcesSrc), false, 'hskResourcesData.js must not claim 210 phút');
+  assert.equal(/Sơ\s*1–3:\s*1,000\s*từ/i.test(resourcesSrc), false, 'hskResourcesData.js must not claim Sơ 1-3: 1,000 từ');
+  assert.equal(/23\s*thanh\s*mẫu/i.test(resourcesSrc), false, 'hskResourcesData.js must not claim 23 thanh mẫu');
+  assert.match(resourcesSrc, /200\s*phút/);
+  assert.match(resourcesSrc, /2,245\s*từ/);
+  assert.match(resourcesSrc, /5,456\s*từ/);
+  assert.match(resourcesSrc, /11,092\s*từ/);
+  assert.match(resourcesSrc, /21\s*thanh\s*mẫu/);
+
+  const defaultSrc = fs.readFileSync(path.resolve('src/data/defaultMaterialsData.js'), 'utf8');
+  assert.equal(/150\s*chữ\s*Hán/i.test(defaultSrc), false, 'defaultMaterialsData.js HSK 1 must say 150 từ vựng');
+  assert.match(defaultSrc, /150\s*từ\s*vựng/);
+});
+
+test('11. Source Tier Labeling Guard: External URLs never mislabeled as hanzigo_original', () => {
+  const merged = enrichAndMergeMaterials(DEFAULT_MATERIALS);
+  for (const item of merged) {
+    const tier = resolveMaterialSourceTier(item);
+    assert.ok(['hanzigo_original', 'official_open', 'third_party_ref'].includes(tier));
+
+    const urls = [item.sourceUrl || item.source_url || '', item.downloadUrl || item.download_url || ''];
+    const hasExternalHttp = urls.some((u) => {
+      if (!/^https?:\/\//i.test(u)) return false;
+      try {
+        return new URL(u).hostname.toLowerCase().replace(/^www\./, '') !== 'hanzigo.io.vn';
+      } catch {
+        return false;
+      }
+    });
+    if (hasExternalHttp) {
+      assert.notEqual(
+        tier,
+        'hanzigo_original',
+        `External resource "${item.id}" must not be labeled hanzigo_original`
+      );
+    }
+  }
+
+  for (const ext of VERIFIED_EXTERNAL_CATALOG) {
+    assert.equal(resolveMaterialSourceTier(ext), 'official_open', `Verified external ${ext.id} must be official_open`);
+  }
+  assert.equal(
+    resolveMaterialSourceTier(merged.find((m) => m.id === 'hz-gram-hsk1-2-core')),
+    'hanzigo_original'
+  );
+  assert.equal(
+    resolveMaterialSourceTier(merged.find((m) => m.id === 'hz-exam-blueprint-hsk20-vs-30')),
+    'hanzigo_original'
+  );
 });

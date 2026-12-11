@@ -55,6 +55,17 @@ export interface TranslationCritique {
   superior_native_version: string;
   token_diffs: TokenDiffItem[];
   detailed_feedback_vi: string;
+  grading_source?: 'ai' | 'local_fallback';
+  fallback_notice?: string;
+}
+
+function sanitizePlainFeedback(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<\/?[^>]+(>|$)/g, '')
+    .replace(/javascript:/gi, '')
+    .trim();
 }
 
 export interface UserTranslationSubmission {
@@ -797,6 +808,7 @@ export function evaluateTranslationSubmission(
     superior_native_version: drill.reference_translations[1] || primaryRef,
     token_diffs: tokenDiffs,
     detailed_feedback_vi: feedbackParts.join(' '),
+    grading_source: 'local_fallback',
   };
 }
 
@@ -808,7 +820,13 @@ export async function evaluateTranslationWithAi(
   userOutput: string
 ): Promise<TranslationCritique> {
   const baseline = evaluateTranslationSubmission(drill, userOutput);
-  if (!userOutput.trim() || typeof fetch === 'undefined') return baseline;
+  if (!userOutput.trim() || typeof fetch === 'undefined') {
+    return {
+      ...baseline,
+      grading_source: 'local_fallback',
+      fallback_notice: 'Đang dùng chế độ đối chiếu bản dịch & từ khóa tự động tại máy.',
+    };
+  }
 
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
@@ -828,10 +846,29 @@ export async function evaluateTranslationWithAi(
       }),
     });
 
-    if (!res.ok) return baseline;
+    if (!res.ok) {
+      return {
+        ...baseline,
+        grading_source: 'local_fallback',
+        fallback_notice:
+          res.status === 401 || res.status === 403
+            ? 'Đang chấm đối chiếu tự động tại máy — đăng nhập để nhận phân tích sâu từ Lão Sư AI.'
+            : `Máy chủ AI tạm bận (${res.status}), hệ thống đã đối chiếu và chấm tự động tại máy.`,
+      };
+    }
     const data = await res.json();
     const ai = data?.result;
-    if (!ai || typeof ai.overall_score !== 'number') return baseline;
+    if (!ai || typeof ai.overall_score !== 'number') {
+      return {
+        ...baseline,
+        grading_source: 'local_fallback',
+        fallback_notice: 'Phản hồi AI chưa đầy đủ, đã dùng kết quả đối chiếu chuẩn tại máy.',
+      };
+    }
+
+    const safeCorrected = sanitizePlainFeedback(ai.corrected_version) || baseline.corrected_version;
+    const safeSuperior = sanitizePlainFeedback(ai.superior_native_version) || baseline.superior_native_version;
+    const safeFeedback = sanitizePlainFeedback(ai.detailed_feedback_vi) || baseline.detailed_feedback_vi;
 
     return {
       ...baseline,
@@ -848,12 +885,17 @@ export async function evaluateTranslationWithAi(
         typeof ai.naturalness_score === 'number'
           ? Math.max(0, Math.min(100, Math.round(ai.naturalness_score)))
           : baseline.naturalness_score,
-      corrected_version: ai.corrected_version || baseline.corrected_version,
-      superior_native_version: ai.superior_native_version || baseline.superior_native_version,
-      detailed_feedback_vi: `${ai.detailed_feedback_vi || baseline.detailed_feedback_vi} [Chấm bởi AI]`,
+      corrected_version: safeCorrected,
+      superior_native_version: safeSuperior,
+      detailed_feedback_vi: `${safeFeedback} [Chấm bởi AI]`,
+      grading_source: 'ai',
     };
   } catch {
-    return baseline;
+    return {
+      ...baseline,
+      grading_source: 'local_fallback',
+      fallback_notice: 'Không thể kết nối AI lúc này, đã hoàn tất đối chiếu từ khóa và bản mẫu tại máy.',
+    };
   } finally {
     if (timeoutId !== null) clearTimeout(timeoutId);
   }

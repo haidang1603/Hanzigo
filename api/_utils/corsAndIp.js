@@ -7,7 +7,6 @@
 export const PROD_ALLOWED_ORIGINS = [
   'https://www.hanzigo.io.vn',
   'https://hanzigo.io.vn',
-  'https://hanzigo-xi.vercel.app',
 ];
 
 export const LOCAL_DEV_ORIGINS = [

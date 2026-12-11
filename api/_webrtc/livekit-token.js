@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   const isProd = process.env.NODE_ENV === 'production' || 
                  process.env.VERCEL_ENV === 'production' || 
                  process.env.VERCEL_ENV === 'preview';
-  const apiKey = process.env.LIVEKIT_API_KEY || process.env.VITE_LIVEKIT_API_KEY;
+  const apiKey = process.env.LIVEKIT_API_KEY;
   const apiSecret = process.env.LIVEKIT_API_SECRET;
 
   if (isProd && (!apiKey || !apiSecret)) {

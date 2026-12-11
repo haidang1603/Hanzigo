@@ -6,7 +6,7 @@ import {
   ChevronRight,
   ExternalLink,
 } from 'lucide-react';
-import { formatCompactLevelBadge } from './materialsHelpers';
+import { formatCompactLevelBadge, resolveMaterialSourceTier } from './materialsHelpers';
 
 export default function MaterialsCompactListRow({
   item,
@@ -17,6 +17,7 @@ export default function MaterialsCompactListRow({
 }) {
   const shortBadge = formatCompactLevelBadge(item.level);
   const previewText = item.summary || item.description || '';
+  const sourceTier = resolveMaterialSourceTier(item);
 
   return (
     <div
@@ -79,15 +80,26 @@ export default function MaterialsCompactListRow({
           {isBookmarked ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
         </button>
 
-        {item.isOfficialExternal ? (
+        {sourceTier !== 'hanzigo_original' ? (
           <a
             href={item.sourceUrl || item.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            aria-label={`Mở nguồn ngoài ${item.title}`}
-            className="min-h-11 min-w-11 flex items-center justify-center text-[#748092] hover:text-[#E85D3F]"
+            aria-label={
+              sourceTier === 'official_open'
+                ? `Nguồn chính thống ${item.title}`
+                : `Tham khảo ngoài ${item.title}`
+            }
+            className={`min-h-11 min-w-11 px-2 inline-flex items-center justify-center gap-1 text-xs font-bold hover:underline shrink-0 ${
+              sourceTier === 'official_open'
+                ? 'text-[#E85D3F]'
+                : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#E85D3F]'
+            }`}
           >
+            <span className="hidden sm:inline">
+              {sourceTier === 'official_open' ? 'Nguồn chính thống' : 'Tham khảo ngoài'}
+            </span>
             <ExternalLink size={15} />
           </a>
         ) : (

@@ -29,9 +29,6 @@ const MAX_AUDIO_BASE64_LEN = 4_000_000;
 
 async function callGeminiJson({ systemInstruction, parts, model = null }) {
   const apiKeys = getGeminiApiKeys();
-  if (apiKeys.length === 0 && process.env.VITE_GEMINI_API_KEY) {
-    apiKeys.push(process.env.VITE_GEMINI_API_KEY);
-  }
   if (apiKeys.length === 0) {
     throw new Error('NO_GEMINI_KEY');
   }

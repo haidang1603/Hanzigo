@@ -15,6 +15,7 @@
  */
 
 import { VOCABULARY_LIST } from '../data/chineseData.js';
+import { lookupLoadedExpansionWord } from '../data/vocab/vocabPackLoader.js';
 import { EXTENDED_COMMON_CHARS } from '../data/commonCharactersDict.js';
 import { KANGXI_RADICALS, findRadical } from '../data/radicalsData.js';
 import { getHanziDecomposition } from '../data/hanziDecomposition.js';
@@ -353,29 +354,44 @@ export function lookupUnifiedChineseWord(rawWord = '') {
   }
 
   const { vocabMap } = buildIndexes();
-  const directVocab = vocabMap.get(clean);
+  const directVocab = vocabMap.get(clean) || lookupLoadedExpansionWord(clean);
   const relatedCompounds = getRelatedHskCompounds(clean, 4);
 
-  if (directVocab && isValidVietnameseMeaning(directVocab.meaning)) {
+  const directMeaning = directVocab?.meaning || directVocab?.meaningVi || '';
+  if (directVocab && isValidVietnameseMeaning(directMeaning)) {
     const decomp = getHanziDecomposition?.(Array.from(clean)[0]) || null;
     const extFirst = EXTENDED_COMMON_CHARS?.[Array.from(clean)[0]];
     const parts = segmentLongestFromIndexes(clean);
+    const directHanViet = directVocab.hanviet || directVocab.sinoVietnamese || '';
+    const directLevel =
+      directVocab.levelLabel ||
+      (typeof directVocab.level === 'number' ? `HSK ${directVocab.level}` : directVocab.level) ||
+      'HSK';
+    const directExample =
+      directVocab.example ||
+      (directVocab.exampleHanzi
+        ? {
+            hanzi: directVocab.exampleHanzi,
+            pinyin: directVocab.examplePinyin || '',
+            meaning: directVocab.exampleVi || '',
+          }
+        : null);
     return {
       hanzi: clean,
       traditional: directVocab.traditional || clean,
       pinyin: directVocab.pinyin || '',
-      hanviet: directVocab.hanviet || '',
-      sinoVietnamese: directVocab.hanviet || '',
-      meaning: directVocab.meaning.trim(),
-      meaningVi: directVocab.meaning.trim(),
+      hanviet: directHanViet,
+      sinoVietnamese: directHanViet,
+      meaning: directMeaning.trim(),
+      meaningVi: directMeaning.trim(),
       meaningEn: directVocab.en || '',
       pos: directVocab.pos || '',
-      level: directVocab.level || 'HSK',
-      radical: extFirst?.radical || '',
-      strokes: extFirst?.strokesCount || 0,
+      level: directLevel,
+      radical: directVocab.radical || extFirst?.radical || '',
+      strokes: Number(directVocab.strokes) || extFirst?.strokesCount || 0,
       decomposition: decomp,
       mnemonic: directVocab.mnemonic || decomp?.mnemonic || '',
-      example: directVocab.example || null,
+      example: directExample,
       relatedCompounds,
       tokens: parts.map((p) => ({
         text: p.hanzi,

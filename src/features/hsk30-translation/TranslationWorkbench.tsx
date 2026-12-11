@@ -17,6 +17,7 @@ import {
   type TranslationDirection,
   type UserTranslationSubmission,
 } from '../../services/translationStudioService.ts';
+import { countChineseCharacters } from '../../services/writingEvaluationService.ts';
 
 interface TranslationWorkbenchProps {
   drills: TranslationDrill[];
@@ -210,25 +211,33 @@ export const TranslationWorkbench: React.FC<TranslationWorkbenchProps> = ({
                 Từ khóa &amp; Cấu trúc ngữ pháp gợi ý (bấm để tra nhanh):
               </span>
               <div className="flex flex-wrap gap-2">
-                {activeDrill.required_keywords.map((kw, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => {
-                      const cleanTerm = kw.word_or_pattern.split('/')[0].replace(/\.\.\./g, '').trim();
-                      if (onOpenDictionary && cleanTerm) {
-                        onOpenDictionary(cleanTerm);
-                      }
-                    }}
-                    className="rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 px-3 py-1.5 text-left transition cursor-pointer"
-                  >
-                    <div className="text-xs font-black text-emerald-900">
-                      {kw.word_or_pattern}{' '}
-                      <span className="font-normal text-emerald-700">({kw.pinyin})</span>
-                    </div>
-                    <div className="text-[11px] text-slate-600">{kw.hint_vi}</div>
-                  </button>
-                ))}
+                {activeDrill.required_keywords.map((kw, i) => {
+                  const coreTerm = kw.word_or_pattern.split('/')[0].replace(/\.\.\./g, '').trim();
+                  const isUsed = Boolean(coreTerm && userOutput.includes(coreTerm));
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        if (onOpenDictionary && coreTerm) {
+                          onOpenDictionary(coreTerm);
+                        }
+                      }}
+                      className={`min-h-11 rounded-xl border px-3 py-1.5 text-left transition cursor-pointer ${
+                        isUsed
+                          ? 'border-emerald-400 bg-emerald-100 text-emerald-950'
+                          : 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100'
+                      }`}
+                    >
+                      <div className="text-xs font-black text-emerald-900">
+                        {isUsed ? '✓ ' : ''}
+                        {kw.word_or_pattern}{' '}
+                        <span className="font-normal text-emerald-700">({kw.pinyin})</span>
+                      </div>
+                      <div className="text-[11px] text-slate-600">{kw.hint_vi}</div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -277,13 +286,18 @@ export const TranslationWorkbench: React.FC<TranslationWorkbenchProps> = ({
               }
               className="w-full flex-1 rounded-2xl border border-slate-200 bg-slate-50/50 p-4 text-sm sm:text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
             />
+            {activeDrill.direction === 'vi_to_zh' && (
+              <div className="text-xs font-semibold text-slate-500 text-right">
+                Số chữ Hán (CJK): {countChineseCharacters(userOutput)} chữ
+              </div>
+            )}
           </div>
 
           <button
             type="button"
             disabled={!userOutput.trim() || isGrading}
             onClick={handleGrade}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 text-sm shadow-md shadow-indigo-600/20 disabled:opacity-50 transition cursor-pointer"
+            className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 text-sm shadow-md shadow-indigo-600/20 disabled:opacity-50 transition cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>{isGrading ? 'Đang phân tích bản dịch...' : 'Chấm bài dịch'}</span>
@@ -408,9 +422,16 @@ export const TranslationWorkbench: React.FC<TranslationWorkbenchProps> = ({
             </div>
 
             {/* Detailed Pedagogical Feedback */}
-            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong className="text-slate-900">Nhận xét chi tiết: </strong>
-              {submission.ai_critique.detailed_feedback_vi}
+            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1">
+              <div>
+                <strong className="text-slate-900">Nhận xét chi tiết: </strong>
+                {submission.ai_critique.detailed_feedback_vi}
+              </div>
+              {submission.ai_critique.fallback_notice && (
+                <div className="text-xs text-amber-800 font-medium">
+                  {submission.ai_critique.fallback_notice}
+                </div>
+              )}
             </div>
           </div>
         </div>

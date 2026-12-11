@@ -29,8 +29,137 @@ import {
   MODULE_PASSAGE_TEMPLATES,
   getGrammarAstDetail,
 } from './hsk79PassagesAndGrammar.js';
+import {
+  HSK_2_0_BLUEPRINTS,
+  HSK_3_0_BLUEPRINTS,
+} from '../../data/hskExamBlueprints.js';
+import {
+  getLoadedExpansionVocab,
+  getVocabCatalogStats,
+} from '../../data/vocab/vocabPackLoader.js';
 
 export { ALL_9_STAGE_CONFIGS, ALL_180_LESSONS, HSK_7_TO_9_LESSONS, HSK_79_60_LESSONS, HSK_120_LESSONS };
+
+const CURATED_CURRICULUM_CACHE = new Map();
+
+/**
+ * Nạp lười dữ liệu sư phạm gốc từ src/data/curriculum/hsk1..6Lessons.js theo cấp độ
+ */
+export async function loadCuratedCurriculumLesson(lessonId) {
+  const lessonMeta = resolveLessonMeta(lessonId);
+  const numericId = lessonMeta.numericId || lessonMeta.id;
+  if (!numericId || numericId > 120) return null;
+
+  const hskLevel = Math.max(1, Math.min(6, Math.ceil(numericId / 20)));
+  if (!CURATED_CURRICULUM_CACHE.has(hskLevel)) {
+    let loaded = [];
+    try {
+      if (hskLevel === 1) loaded = (await import('../../data/curriculum/hsk1Lessons.js')).HSK_1_LESSONS || [];
+      else if (hskLevel === 2) loaded = (await import('../../data/curriculum/hsk2Lessons.js')).HSK_2_LESSONS || [];
+      else if (hskLevel === 3) loaded = (await import('../../data/curriculum/hsk3Lessons.js')).HSK_3_LESSONS || [];
+      else if (hskLevel === 4) loaded = (await import('../../data/curriculum/hsk4Lessons.js')).HSK_4_LESSONS || [];
+      else if (hskLevel === 5) loaded = (await import('../../data/curriculum/hsk5Lessons.js')).HSK_5_LESSONS || [];
+      else if (hskLevel === 6) loaded = (await import('../../data/curriculum/hsk6Lessons.js')).HSK_6_LESSONS || [];
+    } catch {
+      loaded = [];
+    }
+    CURATED_CURRICULUM_CACHE.set(hskLevel, loaded);
+  }
+
+  const list = CURATED_CURRICULUM_CACHE.get(hskLevel) || [];
+  const localIdx = (numericId - 1) % 20;
+  return (
+    list.find(
+      (item) =>
+        item?.id === lessonMeta.canonicalId ||
+        item?.id === lessonMeta.stringId ||
+        Number(item?.lessonNumber) === localIdx + 1 ||
+        Number(item?.lessonNumber) === numericId
+    ) ||
+    list[localIdx] ||
+    null
+  );
+}
+
+const HSK20_CUMULATIVE_VOCAB_TARGET = {
+  1: 150,
+  2: 300,
+  3: 600,
+  4: 1200,
+  5: 2500,
+  6: 5000,
+};
+
+const HSK30_CUMULATIVE_VOCAB_TARGET = {
+  1: 500,
+  2: 1272,
+  3: 2245,
+  4: 3245,
+  5: 4316,
+  6: 5456,
+  7: 11092,
+  8: 11092,
+  9: 11092,
+};
+
+function parseNumericVocabLevel(rawLevel) {
+  const s = String(rawLevel || '').toUpperCase();
+  if (/7\s*[-–]\s*9/.test(s)) return 7;
+  const m = s.match(/([1-9])/);
+  return m ? Number(m[1]) : 1;
+}
+
+/**
+ * Đối chiếu minh bạch tiến độ từ vựng & cấu trúc thi giữa HSK 2.0 và HSK 3.0 theo từng cấp
+ */
+export function computeStageHskComparison(level, vocabularyList = []) {
+  const numLevel = Math.max(1, Math.min(9, Number(level) || 1));
+  const safeList = Array.isArray(vocabularyList) ? vocabularyList : [];
+
+  if (numLevel >= 7) {
+    const bp79 = HSK_3_0_BLUEPRINTS['HSK 7-9'];
+    return {
+      level: numLevel,
+      hsk20Target: null,
+      hsk20Pct: null,
+      hsk30Target: HSK30_CUMULATIVE_VOCAB_TARGET[numLevel],
+      hsk30Pct: Math.min(
+        100,
+        Math.round((safeList.length / HSK30_CUMULATIVE_VOCAB_TARGET[numLevel]) * 100)
+      ),
+      hsk20Duration: null,
+      hsk30Duration: bp79?.durationMinutes || 200,
+      summaryLabel: `Chuẩn HSK 3.0 Cao cấp · 5 kỹ năng (${bp79?.durationMinutes || 200} phút)`,
+    };
+  }
+
+  const levelKey = `HSK ${numLevel}`;
+  const bp20 = HSK_2_0_BLUEPRINTS[levelKey];
+  const bp30 = HSK_3_0_BLUEPRINTS[levelKey];
+  const catalogStats = getVocabCatalogStats(safeList);
+  const cumCount = catalogStats.cumulativeByLevel?.[numLevel] ?? safeList.filter((w) => parseNumericVocabLevel(w?.level) <= numLevel).length;
+
+  const hsk20Target = HSK20_CUMULATIVE_VOCAB_TARGET[numLevel];
+  const hsk30Target = HSK30_CUMULATIVE_VOCAB_TARGET[numLevel];
+  const hsk20Pct = Math.round((cumCount / hsk20Target) * 100);
+  const hsk30Pct = Math.round((cumCount / hsk30Target) * 100);
+  const hsk20Status =
+    hsk20Pct >= 100
+      ? `Đủ chuẩn HSK ${numLevel} (2.0: ${hsk20Target.toLocaleString()} từ)`
+      : `Phủ ${hsk20Pct}% HSK ${numLevel} (2.0: ${hsk20Target.toLocaleString()} từ)`;
+
+  return {
+    level: numLevel,
+    cumVocabCount: cumCount,
+    hsk20Target,
+    hsk20Pct,
+    hsk30Target,
+    hsk30Pct,
+    hsk20Duration: bp20?.durationMinutes || null,
+    hsk30Duration: bp30?.durationMinutes || null,
+    summaryLabel: `${hsk20Status} · Phủ ${hsk30Pct}% HSK ${numLevel} (3.0: ${hsk30Target.toLocaleString()} từ)`,
+  };
+}
 
 const VOCAB_GLOSSARY = HSK79_VOCAB_GLOSSARY;
 
@@ -134,69 +263,401 @@ function buildAdvancedEssayBlueprint(lessonMeta, vocabularyList) {
   };
 }
 
-function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail) {
+function shortMeaningText(v) {
+  return String(v?.meaningVi || v?.meaning || '').split(/[;,]/)[0]?.trim() || '';
+}
+
+function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, curatedLesson = null) {
+  // Ưu tiên hội thoại gốc đã biên soạn tay theo đúng cấp độ nếu có
+  const curatedDlg = curatedLesson?.step5_listening?.dialogue;
+  if (Array.isArray(curatedDlg) && curatedDlg.length >= 2) {
+    return curatedDlg.map((turn, idx) => ({
+      speaker: turn.speaker || (idx % 2 === 0 ? '林老师' : '小明'),
+      role: turn.role || (idx % 2 === 0 ? 'Giáo viên' : 'Học viên'),
+      zh: turn.hanzi || turn.zh || '',
+      pinyin: turn.pinyin || '',
+      vi: turn.meaning || turn.vi || '',
+    }));
+  }
+
   const v1 = vocabularyList[0] || {
     simplified: lessonMeta.zh,
     pinyin: lessonMeta.pinyin,
     meaningVi: lessonMeta.vi,
-    exampleZh: lessonMeta.zh,
-    examplePinyin: lessonMeta.pinyin,
-    exampleVi: lessonMeta.vi,
+    exampleZh: `这是${lessonMeta.zh}。`,
+    examplePinyin: `Zhè shì ${lessonMeta.pinyin}.`,
+    exampleVi: `Đây là ${lessonMeta.vi}.`,
   };
   const v2 = vocabularyList[1] || v1;
   const v3 = vocabularyList[2] || v2;
-  const teacherSpeaker = lessonMeta.level >= 7 ? '陈教授' : '林老师';
-  const teacherRole =
-    lessonMeta.level >= 7
-      ? `Giáo sư Chuyên gia HSK ${lessonMeta.level}`
-      : `Giảng viên HSK ${lessonMeta.level}`;
+  const numericId = lessonMeta.numericId || lessonMeta.id || 1;
+  const level = Number(lessonMeta.level) || 1;
+
+  // Bậc 1: Sơ cấp HSK 1–2 (câu ngắn 4–10 chữ, 100% từ vựng sơ cấp, cấm từ học thuật HSK 5–9)
+  if (level <= 2) {
+    if (numericId <= 5) {
+      return [
+        {
+          speaker: '林老师',
+          role: 'Giáo viên HSK 1',
+          zh: `你好！跟我读：“${v1.simplified}”。`,
+          pinyin: `Nǐ hǎo! Gēn wǒ dú: “${v1.pinyin}”.`,
+          vi: `Chào bạn! Đọc theo cô/thầy nhé: “${v1.simplified}” (${shortMeaningText(v1)}).`,
+        },
+        {
+          speaker: '小明',
+          role: 'Học viên',
+          zh: `“${v1.simplified}”！老师，我读得对吗？`,
+          pinyin: `“${v1.pinyin}”! Lǎoshī, wǒ dú de duì ma?`,
+          vi: `“${v1.simplified}”! Thưa cô/thầy, em đọc đúng chưa ạ?`,
+        },
+        {
+          speaker: '林老师',
+          role: 'Giáo viên HSK 1',
+          zh: `很对！我们再读“${v2.simplified}”和“${v3.simplified}”。`,
+          pinyin: `Hěn duì! Wǒmen zài dú “${v2.pinyin}” hé “${v3.pinyin}”.`,
+          vi: `Đúng rồi! Mình đọc tiếp “${v2.simplified}” (${shortMeaningText(v2)}) và “${v3.simplified}” (${shortMeaningText(v3)}).`,
+        },
+        {
+          speaker: '小明',
+          role: 'Học viên',
+          zh: `好的！“${v2.simplified}”，“${v3.simplified}”，谢谢老师！`,
+          pinyin: `Hǎo de! “${v2.pinyin}”, “${v3.pinyin}”, xièxie lǎoshī!`,
+          vi: `Vâng ạ! “${v2.simplified}”, “${v3.simplified}”, cảm ơn cô/thầy!`,
+        },
+      ];
+    }
+
+    const variant = numericId % 3;
+    const line1Zh =
+      variant === 0
+        ? `你好！今天我们学“${v1.simplified}”。`
+        : variant === 1
+          ? `请问，你会说“${v1.simplified}”吗？`
+          : `今天学新词：“${v1.simplified}”和“${v2.simplified}”。`;
+    const line1Py =
+      variant === 0
+        ? `Nǐ hǎo! Jīntiān wǒmen xué “${v1.pinyin}”.`
+        : variant === 1
+          ? `Qǐngwèn, nǐ huì shuō “${v1.pinyin}” ma?`
+          : `Jīntiān xué xīncí: “${v1.pinyin}” hé “${v2.pinyin}”.`;
+    const line1Vi =
+      variant === 0
+        ? `Chào bạn! Hôm nay chúng ta học “${v1.simplified}” (${shortMeaningText(v1)}).`
+        : variant === 1
+          ? `Xin hỏi, bạn biết nói “${v1.simplified}” (${shortMeaningText(v1)}) không?`
+          : `Hôm nay học từ mới: “${v1.simplified}” (${shortMeaningText(v1)}) và “${v2.simplified}” (${shortMeaningText(v2)}).`;
+
+    const hasSimpleExample = v1.exampleZh && v1.exampleZh.length <= 22 && !/学习《/.test(v1.exampleZh);
+    const line3Zh = hasSimpleExample ? v1.exampleZh : `你看：“${v1.simplified}”和“${v2.simplified}”很常用。`;
+    const line3Py = hasSimpleExample
+      ? v1.examplePinyin
+      : `Nǐ kàn: “${v1.pinyin}” hé “${v2.pinyin}” hěn chángyòng.`;
+    const line3Vi = hasSimpleExample
+      ? v1.exampleVi
+      : `Bạn xem nhé: “${v1.simplified}” và “${v2.simplified}” rất hay dùng.`;
+
+    return [
+      { speaker: '林老师', role: `Giáo viên HSK ${level}`, zh: line1Zh, pinyin: line1Py, vi: line1Vi },
+      {
+        speaker: '小明',
+        role: 'Học viên',
+        zh: `会一点儿！“${v1.simplified}”怎么说句子？`,
+        pinyin: `Huì yìdiǎnr! “${v1.pinyin}” zěnme shuō jùzi?`,
+        vi: `Biết một chút ạ! Đặt câu với “${v1.simplified}” thế nào ạ?`,
+      },
+      { speaker: '林老师', role: `Giáo viên HSK ${level}`, zh: line3Zh, pinyin: line3Py, vi: line3Vi },
+      {
+        speaker: '小明',
+        role: 'Học viên',
+        zh: `明白了！我记住了“${v2.simplified}” và “${v3.simplified}”。`.replace(' và ', '和'),
+        pinyin: `Míngbai le! Wǒ jìzhù le “${v2.pinyin}” hé “${v3.pinyin}”.`,
+        vi: `Em hiểu rồi! Em đã nhớ “${v2.simplified}” và “${v3.simplified}”.`,
+      },
+    ];
+  }
+
+  // Bậc 2: Trung cấp HSK 3–4 (tình huống đời sống/công sở/du lịch thực tế, lồng ghép ngữ pháp bài)
+  if (level <= 4) {
+    const patternHint = grammarDetail.patternDisplay || grammarDetail.code;
+    return [
+      {
+        speaker: '王老师',
+        role: `Giảng viên HSK ${level}`,
+        zh: `今天我们来练习“${lessonMeta.zh}”，先看看“${v1.simplified}”和“${v2.simplified}”怎么用。`,
+        pinyin: `Jīntiān wǒmen lái liànxí “${lessonMeta.pinyin}”, xiān kànkan “${v1.pinyin}” hé “${v2.pinyin}” zěnme yòng.`,
+        vi: `Hôm nay chúng ta cùng luyện chủ đề “${lessonMeta.vi}”, trước tiên xem cách dùng “${v1.simplified}” (${shortMeaningText(v1)}) và “${v2.simplified}” (${shortMeaningText(v2)}).`,
+      },
+      {
+        speaker: '小兰',
+        role: 'Học viên',
+        zh: `老师，“${v3.simplified}”跟今天学的语法点（${patternHint}）一起用，应该怎么说才自然？`,
+        pinyin: `Lǎoshī, “${v3.pinyin}” gēn jīntiān xué de yǔfǎdiǎn yìqǐ yòng, yīnggāi zěnme shuō cái zìrán?`,
+        vi: `Cô ơi, dùng từ “${v3.simplified}” (${shortMeaningText(v3)}) cùng mẫu ngữ pháp hôm nay (${patternHint}) thế nào cho tự nhiên ạ?`,
+      },
+      {
+        speaker: '王老师',
+        role: `Giảng viên HSK ${level}`,
+        zh: `你可以这样说：“${v1.exampleZh}”注意语序和虚词的位置。`,
+        pinyin: `Nǐ kěyǐ zhèyàng shuō: “${v1.examplePinyin}” Zhùyì yǔxù hé xūcí de wèizhi.`,
+        vi: `Em có thể nói như sau: “${v1.exampleVi}” Hãy chú ý trật tự từ và vị trí hư từ nhé.`,
+      },
+      {
+        speaker: '小兰',
+        role: 'Học viên',
+        zh: `清楚多了！我现在就用“${v1.simplified}”和“${v3.simplified}”造两个日常对话的句子。`,
+        pinyin: `Qīngchu duō le! Wǒ xiànzài jiù yòng “${v1.pinyin}” hé “${v3.pinyin}” zào liǎng gè rìcháng duìhuà de jùzi.`,
+        vi: `Rõ hơn nhiều rồi ạ! Em sẽ dùng ngay “${v1.simplified}” và “${v3.simplified}” để đặt hai câu hội thoại hằng ngày.`,
+      },
+    ];
+  }
+
+  // Bậc 3: Trung-Cao cấp HSK 5–6 (thảo luận xã hội/công việc, phân biệt sắc thái & văn viết)
+  if (level <= 6) {
+    return [
+      {
+        speaker: '张老师',
+        role: `Giảng viên HSK ${level}`,
+        zh: `在《${lessonMeta.zh}》这个话题中，“${v1.simplified}” và “${v2.simplified}”的书面语色彩非常典型。`.replace(' và ', '和'),
+        pinyin: `Zài “${lessonMeta.pinyin}” zhège huàtí zhōng, “${v1.pinyin}” hé “${v2.pinyin}” de shūmiànyǔ sècǎi fēicháng diǎnxíng.`,
+        vi: `Trong chủ đề “${lessonMeta.vi}”, sắc thái văn viết của “${v1.simplified}” (${shortMeaningText(v1)}) và “${v2.simplified}” (${shortMeaningText(v2)}) rất tiêu biểu.`,
+      },
+      {
+        speaker: '海登',
+        role: 'Học viên',
+        zh: `把“${v3.simplified}”融入复合句或表达（${grammarDetail.code}）时，有哪些常见误区需要注意？`,
+        pinyin: `Bǎ “${v3.pinyin}” róngrù fùhéjù huò biǎodá shí, yǒu nǎxiē chángjiàn wùqū xūyào zhùyì?`,
+        vi: `Khi đưa “${v3.simplified}” vào câu phức hoặc mẫu ${grammarDetail.code}, cần tránh những lỗi sai phổ biến nào ạ?`,
+      },
+      {
+        speaker: '张老师',
+        role: `Giảng viên HSK ${level}`,
+        zh: `可以参考例句：“${v1.exampleZh}”关键在于固定搭配与前后分句的逻辑衔接。`,
+        pinyin: `Kěyǐ cānkǎo lìjù: “${v1.examplePinyin}” Guānjiàn zàiyú gùdìng dāpèi yǔ qiánhòu fēnjù de luójí xiánjiē.`,
+        vi: `Hãy tham khảo ví dụ: “${v1.exampleVi}” Trọng tâm là kết hợp từ cố định và sự liên kết logic giữa hai vế câu.`,
+      },
+      {
+        speaker: '海登',
+        role: 'Học viên',
+        zh: `明白！我这就结合“${v1.simplified}”和“${v2.simplified}”写一段短文练习。`,
+        pinyin: `Míngbai! Wǒ zhè jiù jiéhé “${v1.pinyin}” hé “${v2.pinyin}” xiě yí duàn duǎnwén liànxí.`,
+        vi: `Em hiểu rồi! Em sẽ kết hợp “${v1.simplified}” và “${v2.simplified}” để viết một đoạn văn ngắn luyện tập.`,
+      },
+    ];
+  }
+
+  // Bậc 4: Cao cấp HSK 7–9 (tọa đàm học thuật / chuyên ngành, đa dạng lời mở đầu theo cấp 7/8/9)
+  const seminarLead =
+    level === 7
+      ? `今天我们专题分析第${numericId}课《${lessonMeta.zh}》，重点考察“${v1.simplified}”与“${v2.simplified}”在专业文本中的表达力。`
+      : level === 8
+        ? `围绕第${numericId}课《${lessonMeta.zh}》的议题，我们先梳理“${v1.simplified}”与“${v2.simplified}”在数据论证中的功能。`
+        : `立足第${numericId}课《${lessonMeta.zh}》的学术语篇，请大家辨析“${v1.simplified}”与“${v2.simplified}”在正式书面语中的精准搭配。`;
 
   return [
     {
-      speaker: teacherSpeaker,
-      role: teacherRole,
-      zh: `今天我们深入研讨第${lessonMeta.id}课《${lessonMeta.zh}》，请大家重点关注“${v1.simplified}”与“${v2.simplified}”在正式语境中的搭配。`,
-      pinyin: `Jīntiān wǒmen shēnrù yántǎo dì ${lessonMeta.id} kè “${lessonMeta.pinyin}”, qǐng dàjiā zhòngdiǎn guānzhù “${v1.pinyin}” yǔ “${v2.pinyin}” zài zhèngshì yǔjìng zhōng de dāpèi.`,
-      vi: `Hôm nay chúng ta đi sâu nghiên cứu Bài ${lessonMeta.id} “${lessonMeta.zh}”, mọi người hãy đặc biệt chú ý cách kết hợp của “${v1.simplified}” (${(v1.meaningVi || '').split(',')[0]}) và “${v2.simplified}” (${(v2.meaningVi || '').split(',')[0]}).`,
+      speaker: '陈教授',
+      role: `Giáo sư Chuyên gia HSK ${level}`,
+      zh: seminarLead,
+      pinyin: `Dì ${numericId} kè “${lessonMeta.pinyin}”: zhòngdiǎn kǎochá “${v1.pinyin}” yǔ “${v2.pinyin}”.`,
+      vi: `Bài ${numericId} “${lessonMeta.vi}”: cùng phân tích khả năng biểu đạt học thuật của “${v1.simplified}” (${shortMeaningText(v1)}) và “${v2.simplified}” (${shortMeaningText(v2)}).`,
     },
     {
       speaker: '海登',
-      role: 'Học viên',
-      zh: `请问在《${lessonMeta.zh}》的论述中，如何将“${v3.simplified}”与句式${grammarDetail.code}自然地结合起来？`,
-      pinyin: `Qǐngwèn zài “${lessonMeta.pinyin}” de lùnshù zhōng, rúhé jiāng “${v3.pinyin}” yǔ jùshì ${grammarDetail.code} zìrán de jiéhé qǐlái?`,
-      vi: `Xin hỏi trong phần bàn luận về “${lessonMeta.zh}”, làm thế nào để kết hợp tự nhiên từ “${v3.simplified}” (${(v3.meaningVi || '').split(',')[0]}) với cấu trúc ${grammarDetail.code} ạ?`,
+      role: 'Nghiên cứu sinh',
+      zh: `请问在论证中，如何将“${v3.simplified}”与句式 ${grammarDetail.code} 自然衔接，避免生硬？`,
+      pinyin: `Qǐngwèn zài lùnzhèng zhōng, rúhé jiāng “${v3.pinyin}” yǔ jùshì ${grammarDetail.code} zìrán xiánjiē?`,
+      vi: `Xin hỏi khi lập luận, làm sao kết nối tự nhiên từ “${v3.simplified}” (${shortMeaningText(v3)}) với cấu trúc ${grammarDetail.code} mà không bị gượng ạ?`,
     },
     {
-      speaker: teacherSpeaker,
-      role: teacherRole,
-      zh: `我们可以这样表达：“${v1.exampleZh}”关键是要把握住${grammarDetail.code}的逻辑重心。`,
-      pinyin: `Wǒmen kěyǐ zhèyàng biǎodá: “${v1.examplePinyin}” Guānjiàn shì yào bǎwò zhù ${grammarDetail.code} de luójí zhòngxīn.`,
-      vi: `Chúng ta có thể diễn đạt như sau: “${v1.exampleVi}” Mấu chốt là nắm vững trọng tâm logic của cấu trúc ${grammarDetail.code}.`,
+      speaker: '陈教授',
+      role: `Giáo sư Chuyên gia HSK ${level}`,
+      zh: `请看范例：“${v1.exampleZh}”关键在于把握分句之间的因果与让步逻辑。`,
+      pinyin: `Qǐng kàn fànlì: “${v1.examplePinyin}” Guānjiàn zàiyú bǎwò luójí guānxi.`,
+      vi: `Hãy xem ví dụ chuẩn: “${v1.exampleVi}” Điểm cốt lõi là kiểm soát chặt mạch logic nhân quả và nhượng bộ.`,
     },
     {
       speaker: '海登',
-      role: 'Học viên',
-      zh: `醍醐灌顶！我马上用“${v1.simplified}”和“${v2.simplified}”来进行翻译与造句实训。`,
-      pinyin: `Tíhú guàndǐng! Wǒ mǎshàng yòng “${v1.pinyin}” hé “${v2.pinyin}” lái jìnxíng fānyì yǔ zàojù shíxùn.`,
-      vi: `Thật sáng tỏ! Em sẽ dùng ngay “${v1.simplified}” và “${v2.simplified}” để thực hành luyện dịch và đặt câu.`,
+      role: 'Nghiên cứu sinh',
+      zh: `非常清晰！我将把“${v1.simplified}”和“${v2.simplified}”运用到接下来的三层翻译与议论文写作中。`,
+      pinyin: `Fēicháng qīngxī! Wǒ jiāng bǎ “${v1.pinyin}” hé “${v2.pinyin}” yùnyòng dào fānyì yǔ yìlùnwén xiězuò zhōng.`,
+      vi: `Rất rõ ràng ạ! Em sẽ vận dụng “${v1.simplified}” và “${v2.simplified}” ngay vào bài dịch 3 tầng và dàn ý nghị luận.`,
     },
   ];
 }
 
-function buildLessonMasteryQuizzes(lessonMeta, vocabularyList, grammarDetail) {
-  const targetVocab = vocabularyList[0] || {
+function placeAnswerAtSlot(correctOption, distractors, slotIndex) {
+  const uniqueDistractors = [];
+  for (const d of distractors) {
+    if (d && d !== correctOption && !uniqueDistractors.includes(d)) {
+      uniqueDistractors.push(d);
+    }
+    if (uniqueDistractors.length >= 3) break;
+  }
+  while (uniqueDistractors.length < 3) {
+    uniqueDistractors.push(`Phương án mở rộng ${uniqueDistractors.length + 1}`);
+  }
+  const slot = Math.max(0, Math.min(3, slotIndex % 4));
+  const options = [...uniqueDistractors];
+  options.splice(slot, 0, correctOption);
+  return { options, correctIndex: slot };
+}
+
+function buildLessonMasteryQuizzes(lessonMeta, vocabularyList, grammarDetail, curatedLesson = null) {
+  const numericId = lessonMeta.numericId || lessonMeta.id || 1;
+  const level = Number(lessonMeta.level) || 1;
+  const v1 = vocabularyList[0] || {
     simplified: lessonMeta.zh,
     pinyin: lessonMeta.pinyin,
     hanViet: lessonMeta.zh,
     meaningVi: lessonMeta.vi,
     exampleZh: lessonMeta.zh,
+    exampleVi: lessonMeta.vi,
   };
+  const v2 = vocabularyList[1] || v1;
+  const v3 = vocabularyList[2] || v2;
+
   const siblingLessons = ALL_180_LESSONS.filter(
     (l) => l.level === lessonMeta.level && l.id !== lessonMeta.id
   );
-  const distractorWords = siblingLessons
-    .slice(0, 3)
-    .map((l) => resolveUnifiedLexiconItem(l.keyVocab?.[0] || l.zh, l, 1).meaningVi);
+  const siblingVocabItems = siblingLessons
+    .slice(0, 5)
+    .map((l) => resolveUnifiedLexiconItem(l.keyVocab?.[0] || l.zh, l, 1));
+
+  // Kiểm tra câu hỏi biên soạn tay từ curatedLesson.step8_quiz
+  const curatedQuizItems = Array.isArray(curatedLesson?.step8_quiz)
+    ? curatedLesson.step8_quiz
+        .filter((q) => q?.question && Array.isArray(q?.options) && q.options.length >= 3 && Number.isInteger(q?.correctIndex))
+        .slice(0, 3)
+        .map((q, idx) => ({
+          id: q.id || `q${idx + 1}_${numericId}`,
+          type: 'multiple_choice',
+          prompt: q.question,
+          options: q.options.slice(0, 4),
+          correctIndex: Math.min(q.correctIndex, Math.min(q.options.length, 4) - 1),
+          explanation: q.explanation || `Đáp án đúng là: ${q.options[q.correctIndex]}.`,
+        }))
+    : [];
+
+  // Sinh đa dạng 4 dạng câu hỏi (A: Pinyin/Hán tự, B: Điền từ Cloze, C: Ngữ pháp đúng/sai, D: Giao tiếp / Sắp xếp)
+  let q1;
+  if (curatedQuizItems[0]) {
+    q1 = curatedQuizItems[0];
+  } else if (numericId % 4 === 0) {
+    // Dạng B (Cloze context) đưa lên đầu để đa dạng hóa câu mở đầu
+    const exZh = v2.exampleZh || '';
+    const masked = exZh.includes(v2.simplified)
+      ? exZh.replace(v2.simplified, '____')
+      : `请用“____”（${v2.pinyin}）完成句子。`;
+    const placed = placeAnswerAtSlot(
+      v2.simplified,
+      [v1.simplified, v3.simplified, ...siblingVocabItems.map((s) => s.simplified)],
+      numericId % 4
+    );
+    q1 = {
+      id: `q1_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Điền từ thích hợp vào chỗ trống: “${masked}”`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation: `“${v2.simplified}” (/${v2.pinyin}/) mang nghĩa "${v2.meaningVi}", phù hợp hoàn chỉnh câu mẫu.`,
+    };
+  } else if (numericId % 2 === 0 || level <= 2) {
+    // Dạng A1: Chọn chữ Hán đúng theo Pinyin & nghĩa
+    const placed = placeAnswerAtSlot(
+      v1.simplified,
+      [v2.simplified, v3.simplified, ...siblingVocabItems.map((s) => s.simplified)],
+      numericId % 4
+    );
+    q1 = {
+      id: `q1_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Chọn chữ Hán tương ứng với Pinyin /${v1.pinyin}/ (nghĩa: ${shortMeaningText(v1)}):`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation: `/${v1.pinyin}/ viết là “${v1.simplified}” (Hán Việt: ${v1.hanViet}) — ${v1.meaningVi}.`,
+    };
+  } else {
+    // Dạng A2: Nhận diện Pinyin + nghĩa đúng
+    const correctLabel = `${v1.pinyin} — ${shortMeaningText(v1)}`;
+    const distractorLabels = siblingVocabItems.map((s) => `${s.pinyin} — ${shortMeaningText(s)}`);
+    const placed = placeAnswerAtSlot(correctLabel, distractorLabels, numericId % 4);
+    q1 = {
+      id: `q1_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Phiên âm Pinyin chuẩn và nghĩa của “${v1.simplified}” trong Bài #${numericId} là gì?`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation: `“${v1.simplified}” đọc là /${v1.pinyin}/ (Hán Việt: ${v1.hanViet}), nghĩa là: ${v1.meaningVi}.`,
+    };
+  }
+
+  // Q2: Cloze hoặc nhận diện chủ điểm ngữ pháp (xoay vòng vị trí đáp án)
+  let q2;
+  if (curatedQuizItems[1]) {
+    q2 = curatedQuizItems[1];
+  } else if (numericId % 4 !== 0 && v2.exampleZh && v2.exampleZh.includes(v2.simplified)) {
+    const masked = v2.exampleZh.replace(v2.simplified, '____');
+    const placed = placeAnswerAtSlot(
+      v2.simplified,
+      [v1.simplified, v3.simplified, ...siblingVocabItems.map((s) => s.simplified)],
+      (numericId + 1) % 4
+    );
+    q2 = {
+      id: `q2_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Chọn từ điền đúng ngữ cảnh câu: “${masked}”`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation: `Câu hoàn chỉnh: “${v2.exampleZh}” (${v2.exampleVi}).`,
+    };
+  } else {
+    const placed = placeAnswerAtSlot(
+      `${lessonMeta.vi} (${grammarDetail.code})`,
+      siblingLessons.slice(0, 3).map((s) => s.vi),
+      (numericId + 1) % 4
+    );
+    q2 = {
+      id: `q2_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Điểm ngữ pháp trọng tâm của Bài #${numericId} 《${lessonMeta.zh}》 là nội dung nào?`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation: `Bài #${numericId} luyện trọng tâm: ${lessonMeta.vi} (${grammarDetail.code}).`,
+    };
+  }
+
+  // Q3: Chọn câu đúng ngữ pháp (dùng phân tầng cấp độ, không nhồi câu HSK 6 vào HSK 1–2)
+  let q3;
+  if (curatedQuizItems[2]) {
+    q3 = curatedQuizItems[2];
+  } else {
+    const rightExample =
+      grammarDetail.commonMistakes?.[0]?.right_zh?.replace(/^(?:✅|🏆)\s*/u, '') ||
+      v1.exampleZh;
+    const wrongExample =
+      grammarDetail.commonMistakes?.[0]?.wrong_zh?.replace(/^❌\s*/u, '') ||
+      (level <= 2 ? `我${v1.simplified}很。` : `把${v1.simplified}没用好。`);
+    const levelDistractors =
+      level <= 2
+        ? [wrongExample, `我是很${v1.simplified}。`, `今天很${v2.simplified}了没有？`]
+        : [
+            wrongExample,
+            `比昨天非常${v1.simplified}。`,
+            `他跑很快因为${v2.simplified}。`,
+          ];
+    const placed = placeAnswerAtSlot(rightExample, levelDistractors, (numericId + 2) % 4);
+    q3 = {
+      id: `q3_${numericId}`,
+      type: 'multiple_choice',
+      prompt: `Theo cấu trúc Bài #${numericId} (HSK ${level}), câu tiếng Trung nào đúng ngữ pháp nhất?`,
+      options: placed.options,
+      correctIndex: placed.correctIndex,
+      explanation:
+        grammarDetail.commonMistakes?.[0]?.reason_vi ||
+        `Câu đúng tuân thủ cấu trúc ${grammarDetail.patternDisplay}.`,
+    };
+  }
 
   const cleanTitle = String(lessonMeta.zh || '').replace(/[？。！，、：《》“”（）\s]/g, '');
   const tokens =
@@ -215,54 +676,16 @@ function buildLessonMasteryQuizzes(lessonMeta, vocabularyList, grammarDetail) {
           lessonMeta.zh,
         ];
 
-  return [
-    {
-      id: `q1_${lessonMeta.id}`,
-      type: 'multiple_choice',
-      prompt: `Từ/Thuật ngữ trọng tâm “${targetVocab.simplified}” (/${targetVocab.pinyin}/ — Hán Việt: ${targetVocab.hanViet}) trong Bài #${lessonMeta.id} có nghĩa chính xác là gì?`,
-      options: [targetVocab.meaningVi, ...distractorWords],
-      correctIndex: 0,
-      explanation: `“${targetVocab.simplified}” (/${targetVocab.pinyin}/, Hán Việt: ${targetVocab.hanViet}) mang nghĩa: ${targetVocab.meaningVi}.`,
-    },
-    {
-      id: `q2_${lessonMeta.id}`,
-      type: 'multiple_choice',
-      prompt: `Chủ điểm ngữ pháp & kỹ năng học thuật cốt lõi của Bài #${lessonMeta.id} 《${lessonMeta.zh}》 là gì?`,
-      options: [
-        `${lessonMeta.vi} (${grammarDetail.code})`,
-        siblingLessons[0]?.vi || 'Câu tồn hiện trạng thái tĩnh',
-        siblingLessons[1]?.vi || 'Bổ ngữ thời lượng phủ định',
-        siblingLessons[2]?.vi || 'Đại từ nghi vấn phiếm chỉ',
-      ],
-      correctIndex: 0,
-      explanation: `Bài #${lessonMeta.id} rèn luyện trực tiếp: ${lessonMeta.vi} (${grammarDetail.code}).`,
-    },
-    {
-      id: `q3_${lessonMeta.id}`,
-      type: 'multiple_choice',
-      prompt: `Theo chuẩn ngữ pháp HSK ${lessonMeta.level} (${grammarDetail.code}), cách diễn đạt nào dưới đây là CHUẨN XÁC nhất?`,
-      options: [
-        grammarDetail.commonMistakes?.[0]?.right_zh?.replace(/^(?:✅|🏆)\s*/u, '') ||
-          targetVocab.exampleZh,
-        grammarDetail.commonMistakes?.[0]?.wrong_zh?.replace(/^❌\s*/u, '') ||
-          `把${targetVocab.simplified}没用好。`,
-        `比昨天非常${targetVocab.simplified}。`,
-        `通过这次分析，使我们掌握了${targetVocab.simplified}。`,
-      ],
-      correctIndex: 0,
-      explanation:
-        grammarDetail.commonMistakes?.[0]?.reason_vi ||
-        `Câu đúng tuân thủ chuẩn cấu trúc ${grammarDetail.patternDisplay}.`,
-    },
-    {
-      id: `q4_${lessonMeta.id}`,
-      type: 'reorder',
-      prompt: `Sắp xếp các thành tố sau để ghép thành chủ đề chuẩn của Bài #${lessonMeta.id}:`,
-      shuffledTokens: [...tokens].reverse(),
-      correctAnswer: tokens.join(''),
-      explanation: `Cụm hoàn chỉnh của Bài #${lessonMeta.id} là: “${tokens.join('')}” (${lessonMeta.pinyin} — ${lessonMeta.vi}).`,
-    },
-  ];
+  const q4 = {
+    id: `q4_${numericId}`,
+    type: 'reorder',
+    prompt: `Sắp xếp các thành tố sau để ghép thành chủ đề chuẩn của Bài #${numericId}:`,
+    shuffledTokens: [...tokens].reverse(),
+    correctAnswer: tokens.join(''),
+    explanation: `Cụm hoàn chỉnh của Bài #${numericId} là: “${tokens.join('')}” (${lessonMeta.pinyin} — ${lessonMeta.vi}).`,
+  };
+
+  return [q1, q2, q3, q4];
 }
 
 function resolveLessonMeta(lessonId) {
@@ -287,7 +710,13 @@ function resolveLessonMeta(lessonId) {
 /**
  * Hàm tổng hợp dữ liệu bài học cho toàn bộ 180 bài (Bài 01 đến Bài 180)
  */
-export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGrammarRow = null) {
+export function buildSynthesizedLessonDetail(
+  lessonId,
+  dbDictRows = [],
+  dbGrammarRow = null,
+  curatedLesson = null,
+  expansionPackItems = []
+) {
   const lessonMeta = resolveLessonMeta(lessonId);
   const numericId = lessonMeta.numericId || lessonMeta.id;
   const stageMeta =
@@ -296,12 +725,12 @@ export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGramma
   const safeDbRows = Array.isArray(dbDictRows) ? dbDictRows : [];
   const dbDictMap = new Map(safeDbRows.map((row) => [row.simplified, row]));
 
-  // 1. Danh sách từ vựng
-  const vocabularyList = (lessonMeta.keyVocab || []).map((word, idx) => {
+  // 1. Danh sách từ vựng (nhóm cốt lõi + từ mở rộng từ lazy pack nếu có)
+  const coreVocabularyList = (lessonMeta.keyVocab || []).map((word, idx) => {
     const curated = resolveUnifiedLexiconItem(word, lessonMeta, idx + 1);
     const dbMatch = dbDictMap.get(word);
 
-    if (!dbMatch) return curated;
+    if (!dbMatch) return { ...curated, isExtension: false };
 
     const posMeanings = Array.isArray(dbMatch.pos_meanings) ? dbMatch.pos_meanings : [];
     const firstDefsVi = Array.isArray(posMeanings[0]?.definitions_vi)
@@ -323,8 +752,52 @@ export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGramma
       exampleZh: examples[0]?.hanzi || curated.exampleZh,
       examplePinyin: examples[0]?.pinyin || curated.examplePinyin,
       exampleVi: examples[0]?.vi || curated.exampleVi,
+      isExtension: false,
     };
   });
+
+  const coreHanziSet = new Set(coreVocabularyList.map((v) => v.simplified));
+  const expansionSource =
+    Array.isArray(expansionPackItems) && expansionPackItems.length > 0
+      ? expansionPackItems
+      : getLoadedExpansionVocab();
+  const expansionMap = new Map(
+    (expansionSource || []).filter((it) => it?.hanzi).map((it) => [it.hanzi, it])
+  );
+
+  const mapExpansionVocabItem = (hanziWord, order, isExtension) => {
+    const exp = expansionMap.get(hanziWord);
+    return {
+      order,
+      simplified: exp.hanzi,
+      traditional: exp.traditional || exp.hanzi,
+      pinyin: exp.pinyin || '',
+      hanViet: exp.sinoVietnamese || exp.hanviet || '',
+      pos: exp.pos || 'Từ vựng',
+      meaningVi: exp.meaningVi || exp.meaning || '',
+      radical: exp.radical || '—',
+      strokeCount: Number(exp.strokes) || Array.from(exp.hanzi).length * 8,
+      mnemonicVi: exp.mnemonic || '',
+      exampleZh: exp.exampleHanzi || exp.example?.hanzi || '',
+      examplePinyin: exp.examplePinyin || exp.example?.pinyin || '',
+      exampleVi: exp.exampleVi || exp.example?.meaning || '',
+      isExtension,
+    };
+  };
+
+  const expansionCandidates = (lessonMeta.expansionVocabWords || []).filter(
+    (w) => w && !coreHanziSet.has(w) && expansionMap.has(w)
+  );
+  const promoteToCoreCount = lessonMeta.level === 4 ? Math.max(0, 12 - coreVocabularyList.length) : 0;
+  const promotedCoreVocabularyList = expansionCandidates
+    .slice(0, promoteToCoreCount)
+    .map((w, idx) => mapExpansionVocabItem(w, coreVocabularyList.length + idx + 1, false));
+  const mergedCoreVocabularyList = [...coreVocabularyList, ...promotedCoreVocabularyList];
+  const expansionVocabularyList = expansionCandidates
+    .slice(promoteToCoreCount)
+    .map((w, idx) => mapExpansionVocabItem(w, mergedCoreVocabularyList.length + idx + 1, true));
+
+  const vocabularyList = [...mergedCoreVocabularyList, ...expansionVocabularyList];
 
   // 2. Điểm ngữ pháp AST
   const curatedGrammar = resolveUnifiedGrammarAST(lessonMeta);
@@ -347,8 +820,8 @@ export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGramma
       }
     : curatedGrammar;
 
-  // 3. Hội thoại / Tọa đàm học thuật
-  const dialogueLines = buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail);
+  // 3. Hội thoại phân tầng đúng cấp độ (ưu tiên hội thoại gốc biên soạn tay nếu có)
+  const dialogueLines = buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, curatedLesson);
 
   // 4. Xưởng Dịch Thuật 3 Tầng & Dàn ý Luận văn (Dành riêng cho HSK 7 - 9: Bài 121 - 180)
   const translationDrill =
@@ -358,17 +831,22 @@ export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGramma
 
   const essayBlueprint = buildAdvancedEssayBlueprint(lessonMeta, vocabularyList);
 
-  // 5. Câu hỏi Kiểm tra cuối bài
+  // 5. Câu hỏi Kiểm tra cuối bài đa dạng 4 dạng & cân bằng A/B/C/D
   const masteryQuizzes = buildLessonMasteryQuizzes(
     lessonMeta,
     vocabularyList,
-    grammarDetail
+    grammarDetail,
+    curatedLesson
   );
 
   // 6. Danh sách chữ Hán đơn lẻ để luyện viết
   const uniqueCharacters = Array.from(
     new Set(
-      (String(lessonMeta.zh || '') + (lessonMeta.keyVocab || []).join(''))
+      (
+        String(lessonMeta.zh || '') +
+        (lessonMeta.keyVocab || []).join('') +
+        (lessonMeta.expansionVocabWords || []).join('')
+      )
         .split('')
         .filter((ch) => /[\u4e00-\u9fa5]/.test(ch))
     )
@@ -380,7 +858,10 @@ export function buildSynthesizedLessonDetail(lessonId, dbDictRows = [], dbGramma
     lessonNumber: numericId,
     lessonMeta,
     stageMeta,
+    toneGuide: curatedLesson?.step1_learn?.toneGuide || null,
     vocabularyList,
+    coreVocabCount: mergedCoreVocabularyList.length,
+    extensionVocabCount: expansionVocabularyList.length,
     grammarDetail,
     dialogueLines,
     translationDrill,

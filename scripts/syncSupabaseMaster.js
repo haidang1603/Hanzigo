@@ -34,6 +34,7 @@ import {
   buildHskQuestionPayloads
 } from './seedHskExams.js';
 import { VOCABULARY_LIST } from '../src/data/chineseData.js';
+import { loadAllVocabUpTo } from '../src/data/vocab/vocabPackLoader.js';
 import { HSK6_IDIOMS_DATABASE } from '../src/data/hsk6IdiomsData.js';
 import { DEFAULT_MATERIALS } from '../src/utils/materialsStorage.js';
 import { HSK_RESOURCES } from '../src/data/hskResourcesData.js';
@@ -344,8 +345,18 @@ async function syncVocabulary() {
 
   console.log(`  Tìm thấy ${existingMap.size} từ vựng đã có trong Supabase.`);
 
-  // 2. Prepare payload from VOCABULARY_LIST (754 words)
-  const allVocab = [...VOCABULARY_LIST];
+  // 2. Prepare payload from VOCABULARY_LIST + Lazy Expansion Packs
+  const expansionVocab = await loadAllVocabUpTo(9);
+  const coreHanziSet = new Set(VOCABULARY_LIST.map((v) => v.hanzi));
+  const normalizedExpansion = (expansionVocab || [])
+    .filter((v) => v?.hanzi && !coreHanziSet.has(v.hanzi))
+    .map((v) => ({
+      ...v,
+      level: v.levelLabel || (typeof v.level === 'number' ? `HSK ${v.level}` : v.level || 'HSK 3'),
+      meaning: v.meaning || v.meaningVi || '',
+      hanviet: v.hanviet || v.sinoVietnamese || '',
+    }));
+  const allVocab = [...VOCABULARY_LIST, ...normalizedExpansion];
 
   // Append 50 idioms from HSK6_IDIOMS_DATABASE
   for (const [idiomChar, item] of Object.entries(HSK6_IDIOMS_DATABASE)) {

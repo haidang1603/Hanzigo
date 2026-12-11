@@ -524,7 +524,7 @@ export function MaterialsActionModals({
                     required
                     value={newSourceUrl}
                     onChange={(e) => setNewSourceUrl(e.target.value)}
-                    placeholder="https://chinesetest.cn... hoặc link nguồn gốc"
+                    placeholder="https://www.chinesetest.cn/ hoặc link nguồn chính thống"
                     className="w-full px-3 py-2.5 rounded-xl text-base sm:text-sm bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-white focus:outline-none focus:border-[#E85D3F]"
                   />
                 </div>
@@ -537,7 +537,7 @@ export function MaterialsActionModals({
                     type="text"
                     value={newDownloadUrl}
                     onChange={(e) => setNewDownloadUrl(e.target.value)}
-                    placeholder="https://drive.google.com/... hoặc link tải"
+                    placeholder="https://resources.allsetlearning.com/chinese/grammar/ hoặc link tài nguyên mở"
                     className="w-full px-3 py-2.5 rounded-xl text-base sm:text-sm bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-white focus:outline-none focus:border-[#E85D3F]"
                   />
                 </div>

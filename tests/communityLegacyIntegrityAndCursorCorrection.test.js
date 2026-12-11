@@ -119,7 +119,7 @@ describe('Task 24.08C.1 — Community Legacy Integrity & Cursor Correction Tests
 
     test('1.6. Static Audit: community_migration_manifest guarantees table_name with safe default and applied_at backfill across old & new schemas', () => {
       const migPath = path.resolve(process.cwd(), 'supabase/migrations/20261108_community_legacy_integrity_and_cursor_correction.sql');
-      const rollbackPath = path.resolve(process.cwd(), 'supabase/migrations/20261108_community_legacy_integrity_and_cursor_correction_rollback.sql');
+      const rollbackPath = path.resolve(process.cwd(), 'supabase/rollbacks/20261108_community_legacy_integrity_and_cursor_correction_rollback.sql');
       const migContent = fs.readFileSync(migPath, 'utf8');
       const rbContent = fs.readFileSync(rollbackPath, 'utf8');
 

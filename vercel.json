@@ -41,6 +41,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/admin/:action",
+      "destination": "/api/admin/[action]?action=:action"
+    },
+    {
       "source": "/api/ai/:action",
       "destination": "/api/ai/[action]?action=:action"
     },
@@ -73,7 +77,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|assets/|manifest\\.webmanifest$|sw\\.js$|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/((?!api/|assets/|images/|icons/|manifest\\.webmanifest$|sw\\.js$|robots\\.txt$|sitemap\\.xml$|.*\\.(?:html|json|xml|txt|js|css|svg|png|jpg|jpeg|webp|ico)$).*)",
       "destination": "/index.html"
     }
   ]

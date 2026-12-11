@@ -31,7 +31,7 @@ interface StudioAudioDeckProps {
   onSetAbRange: (startIdx: number, endIdx: number) => void;
 }
 
-const SPEED_OPTIONS: PlaybackSpeed[] = [0.6, 0.8, 1.0, 1.25, 1.5];
+const SPEED_OPTIONS: PlaybackSpeed[] = [0.6, 0.75, 1.0, 1.25, 1.5];
 
 function formatTime(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));

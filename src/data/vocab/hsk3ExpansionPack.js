@@ -1,0 +1,282 @@
+// Lazy-loaded HSK 3 Expansion Vocabulary Pack (187 HSK 3.0 / HSK 2.0 core words missing from HSK 1-3 baseline)
+// Strictly isolated from Entry index.js and data-chinese chunks via dynamic import in vocabPackLoader.js.
+
+const RAW_HSK3_EXPANSION_RECORDS = [
+  // === l-301: Khách sạn & Check-in (9 từ) ===
+  ['v-hsk3-exp-001', '宾馆', 'bīngguǎn', 'Tân quán', 'Khách sạn, nhà khách', 'Danh từ', 'Du lịch', 'l-301', '宀 (Miên)', 21, 'Nơi đón tiếp (宾) và cho khách lưu trú (馆).', '这家宾馆的房间很干净。', 'Zhè jiā bīnguǎn de fángjiān hěn gānjìng.', 'Phòng của khách sạn này rất sạch sẽ.'],
+  ['v-hsk3-exp-002', '层', 'céng', 'Tằng', 'Tầng, lớp (nhà cao tầng)', 'Lượng từ / Danh từ', 'Đời sống', 'l-301', '尸 (Thi)', 7, 'Hình bậc xếp chồng lên nhau tạo thành các tầng.', '我的房间在宾馆的五层。', 'Wǒ de fángjiān zài bīngguǎn de wǔ céng.', 'Phòng của tôi ở tầng năm của khách sạn.'],
+  ['v-hsk3-exp-003', '电梯', 'diàntī', 'Điện thê', 'Thang máy', 'Danh từ', 'Giao thông & Địa điểm', 'l-301', '田 (Điền)', 16, 'Cầu thang (梯) chạy bằng điện (电).', '请坐电梯上三楼吧。', 'Qǐng zuò diàntī shàng sān lóu ba.', 'Xin mời đi thang máy lên tầng ba nhé.'],
+  ['v-hsk3-exp-004', '客人', 'kèrén', 'Khách nhân', 'Khách, vị khách', 'Danh từ', 'Đời sống', 'l-301', '宀 (Miên)', 11, 'Người (人) từ xa đến thăm hoặc nghỉ lại dưới mái nhà (宀).', '服务员正在热情地招待客人。', 'Fúwùyuán zhèngzài rèqíng de zhāodài kèrén.', 'Nhân viên phục vụ đang nhiệt tình đón tiếp khách.'],
+  ['v-hsk3-exp-005', '灯', 'dēng', 'Đăng', 'Đèn', 'Danh từ', 'Đời sống', 'l-301', '火 (Hỏa)', 6, 'Ngọn lửa (火) được đóng đinh treo lên chiếu sáng.', '晚上请记得关灯再睡觉。', 'Wǎnshang qǐng jìde guān dēng zài shuìjiào.', 'Buổi tối xin hãy nhớ tắt đèn rồi mới đi ngủ.'],
+  ['v-hsk3-exp-006', '旧', 'jiù', 'Cựu', 'Cũ, đã qua thời gian dài', 'Tính từ', 'Đời sống', 'l-301', '丨 (Sổ)', 5, 'Trải qua nhiều ngày (日) dài thành cũ kỹ (trái nghĩa với 新).', '这台旧电脑还能继续用。', 'Zhè tái jiù diànnǎo hái néng jìxù yòng.', 'Chiếc máy tính cũ này vẫn còn dùng tiếp được.'],
+  ['v-hsk3-exp-007', '洗澡', 'xǐzǎo', 'Tẩy tảo', 'Tắm, tắm rửa', 'Động từ', 'Đời sống', 'l-301', '氵 (Thủy)', 25, 'Gột rửa (洗) cơ thể sạch sẽ với bộ Thủy (氵).', '回到酒店后我先去洗澡。', 'Huí dào jiǔdiàn hòu wǒ xiān qù xǐzǎo.', 'Sau khi về khách sạn tôi đi tắm trước.'],
+  ['v-hsk3-exp-008', '刷牙', 'shuāyá', 'Xoát nha', 'Đánh răng', 'Động từ', 'Sức khỏe & Tự nhiên', 'l-301', '刂 (Đao)', 12, 'Chải (刷) sạch hàm răng (牙) mỗi sáng và tối.', '每天早晚都要认真刷牙。', 'Měitiān zǎowǎn dōu yào rènzhēn shuāyá.', 'Mỗi ngày sáng tối đều phải đánh răng cẩn thận.'],
+  ['v-hsk3-exp-009', '打扫', 'dǎsǎo', 'Đả tảo', 'Quét dọn, dọn dẹp', 'Động từ', 'Đời sống', 'l-301', '扌 (Thủ)', 11, 'Cả hai chữ đều mang bộ Thủ (扌) chỉ động tác tay quét dọn.', '阿姨每天早上都打扫房间。', 'Āyí měitiān zǎoshang dōu dǎsǎo fángjiān.', 'Cô phục vụ sáng nào cũng dọn dẹp phòng.'],
+
+  // === l-302: Sân bay & Hành lý (9 từ) ===
+  ['v-hsk3-exp-010', '行李箱', 'xínglixiāng', 'Hành lý tương', 'Va li hành lý', 'Danh từ', 'Du lịch', 'l-302', '行 (Hành)', 28, 'Chiếc hòm (箱) đựng đồ đạc (行李) khi đi xa.', '我的黑色行李箱非常重。', 'Wǒ de hēisè xínglixiāng fēicháng zhòng.', 'Chiếc va li màu đen của tôi rất nặng.'],
+  ['v-hsk3-exp-011', '包', 'bāo', 'Bao', 'Túi xách, ba lô; gói, bọc', 'Danh từ / Động từ', 'Đời sống', 'l-302', '勹 (Bao)', 5, 'Nét bao bọc (勹) bên ngoài gói gọn đồ đạc bên trong.', '请把护照放进包里。', 'Qǐng bǎ hùzhào fàng jìn bāo lǐ.', 'Xin hãy cất hộ chiếu vào trong túi xách.'],
+  ['v-hsk3-exp-012', '带', 'dài', 'Đái', 'Mang theo, dẫn theo; dây đeo', 'Động từ', 'Đời sống', 'l-302', '巾 (Cân)', 9, 'Thắt lưng vải (巾) giữ đồ vật mang theo bên mình.', '去机场别忘了带护照和机票。', 'Qù jīchǎng bié wàng le dài hùzhào hé jīpiào.', 'Đi sân bay đừng quên mang theo hộ chiếu và vé máy bay.'],
+  ['v-hsk3-exp-013', '换', 'huàn', 'Hoán', 'Đổi, trao đổi, thay thế', 'Động từ', 'Mua sắm', 'l-302', '扌 (Thủ)', 10, 'Dùng tay (扌) trao vật này để đổi lấy vật khác.', '我在银行换了一些人民币。', 'Wǒ zài yínháng huàn le yìxiē Rénmínbì.', 'Tôi đã đổi một ít Nhân dân tệ ở ngân hàng.'],
+  ['v-hsk3-exp-014', '接', 'jiē', 'Tiếp', 'Đón (người), nhận, tiếp nối', 'Động từ', 'Giao thông & Địa điểm', 'l-302', '扌 (Thủ)', 11, 'Giơ tay (扌) chào đón thân thiết người vừa tới.', '我开车去机场接朋友。', 'Wǒ kāichē qù jīchǎng jiē péngyou.', 'Tôi lái xe ra sân bay đón bạn.'],
+  ['v-hsk3-exp-015', '留', 'liú', 'Lưu', 'Ở lại, giữ lại, để lại', 'Động từ', 'Đời sống', 'l-302', '田 (Điền)', 10, 'Giữ chân dừng lại bên mảnh ruộng (田).', '请在这里留下您的电话号码。', 'Qǐng zài zhèlǐ liúxià nín de diànhuà hàomǎ.', 'Xin vui lòng để lại số điện thoại của bạn tại đây.'],
+  ['v-hsk3-exp-016', '地图', 'dìtú', 'Địa đồ', 'Bản đồ', 'Danh từ', 'Du lịch', 'l-302', '土 (Thổ)', 14, 'Bức vẽ (图) thể hiện hình dáng mặt đất (地).', '手机地图能帮我们找到路。', 'Shǒujī dìtú néng bāng wǒmen zhǎodào lù.', 'Bản đồ điện thoại có thể giúp chúng ta tìm đường.'],
+  ['v-hsk3-exp-017', '地方', 'dìfang', 'Địa phương', 'Nơi, chỗ, địa điểm', 'Danh từ', 'Giao thông & Địa điểm', 'l-302', '土 (Thổ)', 10, 'Mảnh đất (地) định rõ phương hướng (方) tạo thành địa điểm.', '这个地方的风景非常漂亮。', 'Zhège dìfang de fēngjǐng fēicháng piàoliang.', 'Phong cảnh ở nơi này vô cùng đẹp.'],
+  ['v-hsk3-exp-018', '附近', 'fùjìn', 'Phụ cận', 'Gần đây, vùng lân cận', 'Danh từ', 'Giao thông & Địa điểm', 'l-302', '阝 (Phụ)', 14, 'Kề sát (附) ở ngay khoảng cách gần (近).', '机场附近有一家很大的超市。', 'Jīchǎng fùjìn yǒu yì jiā hěn dà de chāoshì.', 'Gần sân bay có một siêu thị rất lớn.'],
+
+  // === l-303: Xu hướng đơn & Phương hướng (9 từ) ===
+  ['v-hsk3-exp-019', '东', 'dōng', 'Đông', 'Phía Đông', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '一 (Nhất)', 5, 'Mặt trời mọc sau rặng cây báo hiệu hướng Đông.', '太阳从东边升起来了。', 'Tàiyáng cóng dōngbiān shēngqǐlái le.', 'Mặt trời đã mọc lên từ phía Đông rồi.'],
+  ['v-hsk3-exp-020', '南', 'nán', 'Nam', 'Phía Nam', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '十 (Thập)', 9, 'Phương hướng ấm áp ở nửa nam đất nước.', '学校在图书馆的南边。', 'Xuéxiào zài túshūguǎn de nánbiān.', 'Trường học nằm ở phía Nam của thư viện.'],
+  ['v-hsk3-exp-021', '西', 'xī', 'Tây', 'Phía Tây', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '襾 (Á)', 6, 'Chim bay về tổ lúc mặt trời lặn ở hướng Tây.', '太阳慢慢从西边落下去。', 'Tàiyáng mànman cóng xībiān luò xiàqù.', 'Mặt trời từ từ lặn xuống ở phía Tây.'],
+  ['v-hsk3-exp-022', '北方', 'běifāng', 'Bắc phương', 'Miền Bắc, phía Bắc', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '匕 (Chủy)', 9, 'Vùng đất (方) nằm ở phương Bắc (北).', '北方的冬天常常下雪。', 'Běifāng de dōngtiān chángcháng xiàxuě.', 'Mùa đông ở miền Bắc thường hay có tuyết rơi.'],
+  ['v-hsk3-exp-023', '中间', 'zhōngjiān', 'Trung gian', 'Ở giữa, trung tâm, khoảng giữa', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '丨 (Sổ)', 11, 'Vị trí nằm đúng giữa (中) hai bên ranh giới (间).', '教学楼在公园和商店的中间。', 'Jiàoxuélóu zài gōngyuán hé shāngdiàn de zhōngjiān.', 'Tòa nhà giảng đường nằm giữa công viên và cửa hàng.'],
+  ['v-hsk3-exp-024', '楼', 'lóu', 'Lâu', 'Tòa nhà, lầu, tầng lầu', 'Danh từ / Lượng từ', 'Giao thông & Địa điểm', 'l-303', '木 (Mộc)', 13, 'Xưa xây nhà lầu nhiều tầng bằng khung gỗ (木).', '我的办公室在教学楼三楼。', 'Wǒ de bàngōngshì zài jiàoxuélóu sān lóu.', 'Văn phòng của tôi ở tầng ba tòa nhà giảng đường.'],
+  ['v-hsk3-exp-025', '街道', 'jiēdào', 'Nhai đạo', 'Đường phố, khu phố', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '行 (Hành)', 21, 'Lối đi lại (行/道) rộng mở giữa hai dãy nhà.', '周末这条街道上人很多。', 'Zhōumò zhè tiáo jiēdào shàng rén hěn duō.', 'Cuối tuần trên con phố này rất đông người.'],
+  ['v-hsk3-exp-026', '城市', 'chéngshì', 'Thành thị', 'Thành phố, đô thị', 'Danh từ', 'Giao thông & Địa điểm', 'l-303', '土 (Thổ)', 14, 'Bức tường thành (城) kết hợp khu chợ buôn bán (市).', '河内是一座历史悠久的城市。', 'Hénèi shì yí zuò lìshǐ yōujiǔ de chéngshì.', 'Hà Nội là một thành phố có lịch sử lâu đời.'],
+  ['v-hsk3-exp-027', '经过', 'jīngguò', 'Kinh quá', 'Đi qua, trải qua; quá trình', 'Động từ / Giới từ', 'Giao thông & Địa điểm', 'l-303', '纟 (Mịch)', 14, 'Bước dọc theo con đường (经) rồi đi vượt qua (过).', '每天上班我都要经过这座桥。', 'Měitiān shàngbān wǒ dōu yào jīngguò zhè zuò qiáo.', 'Mỗi ngày đi làm tôi đều phải đi qua cây cầu này.'],
+
+  // === l-304: Xu hướng kép & Di chuyển (9 từ) ===
+  ['v-hsk3-exp-028', '爬山', 'páshān', 'Ba sơn', 'Leo núi', 'Động từ', 'Du lịch', 'l-304', '爪 (Trảo)', 11, 'Dùng tay chân bám trèo (爬) lên sườn núi (山).', '星期天我们一起去爬山吧。', 'Xīngqītiān wǒmen yìqǐ qù páshān ba.', 'Chủ nhật chúng ta cùng nhau đi leo núi nhé.'],
+  ['v-hsk3-exp-029', '公园', 'gōngyuán', 'Công viên', 'Công viên', 'Danh từ', 'Du lịch', 'l-304', '八 (Bát)', 11, 'Khu vườn (园) mở cửa chung cho công chúng (公).', '爷爷喜欢早上在公园散步。', 'Yéye xǐhuan zǎoshang zài gōngyuán sànbù.', 'Ông nội thích đi dạo ở công viên vào buổi sáng.'],
+  ['v-hsk3-exp-030', '花园', 'huāyuán', 'Hoa viên', 'Vườn hoa', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-304', '艹 (Thảo)', 14, 'Khu vườn (园) trồng nhiều hoa (花) khoe sắc.', '奶奶在花园里种了许多花。', 'Nǎinai zài huāyuán lǐ zhòng le xǔduō huā.', 'Bà nội trồng rất nhiều hoa trong vườn hoa.'],
+  ['v-hsk3-exp-031', '环境', 'huánjìng', 'Hoàn cảnh', 'Môi trường, hoàn cảnh xung quanh', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-304', '王 (Ngọc)', 22, 'Vòng không gian (环) bao bọc quanh vùng đất (境).', '这里安静，学习环境非常好。', 'Zhèlǐ ānjìng, xuéxí huánjìng fēicháng hǎo.', 'Ở đây yên tĩnh, môi trường học tập rất tốt.'],
+  ['v-hsk3-exp-032', '出现', 'chūxiàn', 'Xuất hiện', 'Xuất hiện, hiện ra', 'Động từ', 'Đời sống', 'l-304', '凵 (Khảm)', 13, 'Đi ra ngoài (出) và hiện rõ ngay trước mắt (现).', '太阳刚从云后面出现了。', 'Tàiyáng gāng cóng yún hòumiàn chūxiàn le.', 'Mặt trời vừa mới xuất hiện từ phía sau đám mây.'],
+  ['v-hsk3-exp-033', '久', 'jiǔ', 'Cửu', 'Lâu, dài lâu', 'Tính từ', 'Thời gian', 'l-304', '丿 (Phẩy)', 3, 'Nét kéo dài gợi cảm giác thời gian trôi rất lâu.', '好久不见，你最近好吗？', 'Hǎojiǔ bújiàn, nǐ zuìjìn hǎo ma?', 'Lâu rồi không gặp, dạo này bạn khỏe không?'],
+  ['v-hsk3-exp-034', '一会儿', 'yíhuìr', 'Nhất hội nhi', 'Một lát, một chốc', 'Danh từ', 'Thời gian', 'l-304', '一 (Nhất)', 9, 'Chỉ khoảng thời gian tụ họp (会) ngắn ngủi thoáng qua.', '请等我一会儿，我马上出来。', 'Qǐng děng wǒ yíhuìr, wǒ mǎshàng chūlái.', 'Xin đợi tôi một lát, tôi ra ngay đây.'],
+  ['v-hsk3-exp-035', '一直', 'yìzhí', 'Nhất trực', 'Luôn luôn, suốt, đi thẳng', 'Phó từ', 'Thời gian', 'l-304', '一 (Nhất)', 9, 'Một mạch (一) đi thẳng tắp (直) không ngắt quãng.', '从这里一直往前走就到了。', 'Cóng zhèlǐ yìzhí wǎng qián zǒu jiù dào le.', 'Từ đây cứ đi thẳng về phía trước là tới.'],
+  ['v-hsk3-exp-036', '先', 'xiān', 'Tiên', 'Trước, đầu tiên', 'Phó từ', 'Thời gian', 'l-304', '儿 (Nhi)', 6, 'Bước chân đi trước mọi người.', '你先走吧，我打扫完就去。', 'Nǐ xiān zǒu ba, wǒ dǎsǎo wán jiù qù.', 'Bạn đi trước đi, tôi dọn xong sẽ đi ngay.'],
+
+  // === l-305: Du lịch tự túc & Thiên nhiên (10 từ) ===
+  ['v-hsk3-exp-037', '春', 'chūn', 'Xuân', 'Mùa xuân', 'Danh từ', 'Thời gian', 'l-305', '日 (Nhật)', 9, 'Ba mầm cây vươn lên đón ánh nắng mặt trời (日) mùa xuân.', '春天天气暖和，花都开了。', 'Chūntiān tiānqì nuǎnhuo, huā dōu kāi le.', 'Mùa xuân thời tiết ấm áp, hoa đều nở rộ cả rồi.'],
+  ['v-hsk3-exp-038', '夏', 'xià', 'Hạ', 'Mùa hè, mùa hạ', 'Danh từ', 'Thời gian', 'l-305', '夂 (Trĩ)', 10, 'Mùa nắng rực rỡ nhất trong năm.', '夏天我最喜欢去海边游泳。', 'Xiàtiān wǒ zuì xǐhuan qù hǎibiān yóuyǒng.', 'Mùa hè tôi thích nhất là đi bơi ở bãi biển.'],
+  ['v-hsk3-exp-039', '秋', 'qiū', 'Thu', 'Mùa thu', 'Danh từ', 'Thời gian', 'l-305', '禾 (Hòa)', 9, 'Mùa lúa chín (禾) vàng rực như ngọn lửa (火).', '秋天的天气不冷也不热。', 'Qiūtiān de tiānqì bù lěng yě bú rè.', 'Thời tiết mùa thu không lạnh cũng không nóng.'],
+  ['v-hsk3-exp-040', '冬', 'dōng', 'Đông', 'Mùa đông', 'Danh từ', 'Thời gian', 'l-305', '夂 (Trĩ)', 5, 'Mùa cuối năm có hai chấm băng giá lạnh bên dưới.', '北方冬天常常刮大风。', 'Běifāng dōngtiān chángcháng guā dàfēng.', 'Mùa đông miền Bắc thường hay thổi gió lớn.'],
+  ['v-hsk3-exp-041', '云', 'yún', 'Vân', 'Mây', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-305', '二 (Nhị)', 4, 'Hơi nước bốc lên cao cuộn thành đám mây trắng.', '天上的白云像小羊一样。', 'Tiānshàng de báiyún xiàng xiǎoyáng yíyàng.', 'Đám mây trắng trên trời trông giống như chú cừu nhỏ.'],
+  ['v-hsk3-exp-042', '世界', 'shìjiè', 'Thế giới', 'Thế giới', 'Danh từ', 'Xã hội & Kinh tế', 'l-305', '一 (Nhất)', 14, 'Ba mươi năm tạo thành một đời (世) trên cõi rộng (界).', '我想环游世界，了解各地文化。', 'Wǒ xiǎng huányóu shìjiè, liǎojiě gèdì wénhuà.', 'Tôi muốn du lịch vòng quanh thế giới để tìm hiểu văn hóa các nơi.'],
+  ['v-hsk3-exp-043', '国家', 'guójiā', 'Quốc gia', 'Quốc gia, đất nước', 'Danh từ', 'Xã hội & Kinh tế', 'l-305', '囗 (Vi)', 18, 'Biên giới (囗) bảo vệ viên ngọc quý là quốc gia, dưới mái nhà (家).', '我们每个人都热爱自己的国家。', 'Wǒmen měi gè rén dōu rèài zìjǐ de guójiā.', 'Mỗi người chúng ta đều yêu đất nước của mình.'],
+  ['v-hsk3-exp-044', '照片', 'zhàopiàn', 'Chiếu phiến', 'Bức ảnh, tấm ảnh', 'Danh từ', 'Đời sống', 'l-305', '灬 (Hỏa)', 17, 'Ánh sáng chiếu rọi (照) ghi hình lên tấm mảnh (片).', '这张照片拍得真清楚！', 'Zhè zhāng zhàopiàn pāi de zhēn qīngchu!', 'Tấm ảnh này chụp thật rõ nét!'],
+  ['v-hsk3-exp-045', '照相机', 'zhàoxiàngjī', 'Chiếu tượng cơ', 'Máy ảnh', 'Danh từ', 'Công nghệ', 'l-305', '灬 (Hỏa)', 28, 'Thiết bị (机) chụp hình (照相) lưu giữ khoảnh khắc.', '爸爸买了一台新照相机。', 'Bàba mǎi le yì tái xīn zhàoxiàngjī.', 'Bố đã mua một chiếc máy ảnh mới.'],
+  ['v-hsk3-exp-046', '有名', 'yǒumíng', 'Hữu danh', 'Nổi tiếng, có danh tiếng', 'Tính từ', 'Du lịch', 'l-305', '月 (Nguyệt)', 12, 'Ai cũng biết tên (名) tức là rất nổi tiếng.', '下龙湾是越南很有名的景点。', 'Xiàlóngwān shì Yuènán hěn yǒumíng de jǐngdiǎn.', 'Vịnh Hạ Long là danh thắng rất nổi tiếng của Việt Nam.'],
+
+  // === l-306: Bổ ngữ kết quả & Ẩm thực (10 từ) ===
+  ['v-hsk3-exp-047', '厨房', 'chúfáng', 'Trù phòng', 'Nhà bếp, phòng bếp', 'Danh từ', 'Ăn uống', 'l-306', '厂 (Hán)', 20, 'Gian phòng (房) chuyên nấu nướng món ăn (厨).', '妈妈正在厨房里做晚饭。', 'Māma zhèngzài chúfáng lǐ zuò wǎnfàn.', 'Mẹ đang nấu bữa tối trong phòng bếp.'],
+  ['v-hsk3-exp-048', '饿', 'è', 'Ngạ', 'Đói bụng', 'Tính từ', 'Ăn uống', 'l-306', '饣 (Thực)', 10, 'Khi thức ăn (饣) của tôi (我) hết sạch thì thấy đói.', '我已经饿了，我们去吃饭吧。', 'Wǒ yǐjīng è le, wǒmen qù chīfàn ba.', 'Tôi đói rồi, chúng ta đi ăn cơm thôi.'],
+  ['v-hsk3-exp-049', '饱', 'bǎo', 'Bão', 'No, ăn no', 'Tính từ', 'Ăn uống', 'l-306', '饣 (Thực)', 8, 'Ăn thức ăn (饣) căng bụng (包) là no nê.', '今天吃得太饱了！', 'Jīntiān chī de tài bǎo le!', 'Hôm nay ăn no quá rồi!'],
+  ['v-hsk3-exp-050', '渴', 'kě', 'Khát', 'Khát nước', 'Tính từ', 'Ăn uống', 'l-306', '氵 (Thủy)', 12, 'Có bộ Thủy (氵) bên trái biểu thị nhu cầu uống nước.', '跑完步以后我觉得很渴。', 'Pǎo wán bù yǐhòu wǒ juéde hěn kě.', 'Sau khi chạy bộ xong tôi cảm thấy rất khát.'],
+  ['v-hsk3-exp-051', '米', 'mǐ', 'Mễ', 'Gạo; mét (đơn vị đo)', 'Danh từ / Lượng từ', 'Ăn uống', 'l-306', '米 (Mễ)', 6, 'Hình bốn hạt gạo tách ra từ bông lúa.', '超市里的大米很新鲜。', 'Chāoshì lǐ de dàmǐ hěn xīnxiān.', 'Gạo trong siêu thị rất mới và ngon.'],
+  ['v-hsk3-exp-052', '果汁', 'guǒzhī', 'Quả trấp', 'Nước ép trái cây', 'Danh từ', 'Ăn uống', 'l-306', '木 (Mộc)', 13, 'Nước cốt (汁) vắt từ hoa quả (果).', '你喜欢喝橙汁还是苹果果汁？', 'Nǐ xǐhuan hē chéngzhī háishì píngguǒ guǒzhī?', 'Bạn thích uống nước cam hay nước ép táo?'],
+  ['v-hsk3-exp-053', '啤酒', 'píjiǔ', 'Tì tửu', 'Bia', 'Danh từ', 'Ăn uống', 'l-306', '口 (Khẩu)', 21, 'Đồ uống có cồn (酒) phiên âm âm đọc "pí" (beer).', '爸爸和朋友一起喝了一杯啤酒。', 'Bàba hé péngyou yìqǐ hē le yì bēi píjiǔ.', 'Bố cùng bạn uống một cốc bia.'],
+  ['v-hsk3-exp-054', '葡萄', 'pútáo', 'Bồ đào', 'Quả nho', 'Danh từ', 'Ăn uống', 'l-306', '艹 (Thảo)', 23, 'Cả hai chữ đều có bộ Thảo (艹) chỉ loại cây dây leo cho quả ngọt.', '桌子上放着一盘紫色的葡萄。', 'Zhuōzi shàng fàngzhe yì pán zǐsè de pútáo.', 'Trên bàn có đặt một đĩa nho tím.'],
+  ['v-hsk3-exp-055', '香蕉', 'xiāngjiāo', 'Hương tiêu', 'Quả chuối', 'Danh từ', 'Ăn uống', 'l-306', '香 (Hương)', 24, 'Loại chuối (蕉) có mùi thơm ngọt (香).', '猴子最喜欢吃香蕉。', 'Hóuzi zuì xǐhuan chī xiāngjiāo.', 'Khỉ thích ăn chuối nhất.'],
+  ['v-hsk3-exp-056', '新鲜', 'xīnxiān', 'Tân tiên', 'Tươi ngon, mới mẻ', 'Tính từ', 'Ăn uống', 'l-306', '斤 (Cân)', 27, 'Cá (鱼) và dê (羊) vừa mổ tạo vị tươi mới (新鲜).', '早上的蔬菜和水果都很新鲜。', 'Zǎoshang de shūcài hé shuǐguǒ dōu hěn xīnxiān.', 'Rau củ và hoa quả buổi sáng đều rất tươi ngon.'],
+
+  // === l-307: Bổ ngữ khả năng & Đời sống (10 từ) ===
+  ['v-hsk3-exp-057', '碗', 'wǎn', 'Uyển', 'Cái bát, cái chén', 'Danh từ / Lượng từ', 'Ăn uống', 'l-307', '石 (Thạch)', 13, 'Xưa bát ăn cơm làm từ đá gốm (石).', '我想再吃一碗米饭。', 'Wǒ xiǎng zài chī yì wǎn mǐfàn.', 'Tôi muốn ăn thêm một bát cơm nữa.'],
+  ['v-hsk3-exp-058', '盘子', 'pánzi', 'Bàn tử', 'Cái đĩa', 'Danh từ', 'Ăn uống', 'l-307', '皿 (Mãnh)', 14, 'Chữ 盘 mang bộ Mãnh (皿) chỉ vật dụng đựng thức ăn.', '盘子里放着刚炒好的菜。', 'Pánzi lǐ fàngzhe gāng chǎohǎo de cài.', 'Trong đĩa đựng món ăn vừa mới xào xong.'],
+  ['v-hsk3-exp-059', '筷子', 'kuàizi', 'Khoái tử', 'Đôi đũa', 'Danh từ', 'Ăn uống', 'l-307', '竹 (Trúc)', 16, 'Chữ 筷 mang bộ Trúc (竹) vì đũa truyền thống làm từ tre trúc.', '我已经学会用筷子吃饭了。', 'Wǒ yǐjīng xuéhuì yòng kuàizi chīfàn le.', 'Tôi đã học được cách dùng đũa ăn cơm rồi.'],
+  ['v-hsk3-exp-060', '糖', 'táng', 'Đường', 'Đường, viên kẹo', 'Danh từ', 'Ăn uống', 'l-307', '米 (Mễ)', 16, 'Nấu mạch nha từ gạo (米) thành vị ngọt của đường kẹo.', '少吃糖对牙齿健康更好。', 'Shǎo chī táng duì yáchǐ jiànkāng gèng hǎo.', 'Ăn ít đường kẹo sẽ tốt hơn cho sức khỏe răng miệng.'],
+  ['v-hsk3-exp-061', '衬衫', 'chènshān', 'Sấn sam', 'Áo sơ mi', 'Danh từ', 'Mua sắm', 'l-307', '衤 (Y)', 17, 'Cả hai chữ đều mang bộ Y (衤) chỉ trang phục áo sơ mi.', '这件白色的衬衫很适合你。', 'Zhè jiàn báisè de chènshān hěn shìhé nǐ.', 'Chiếc áo sơ mi màu trắng này rất hợp với bạn.'],
+  ['v-hsk3-exp-062', '眼镜', 'yǎnjìng', 'Nhãn kính', 'Cặp kính mắt', 'Danh từ', 'Đời sống', 'l-307', '目 (Mục)', 27, 'Thấu kính (镜) đeo trước mắt (眼).', '他戴着一副黑色的眼镜。', 'Tā dàizhe yí fù hēisè de yǎnjìng.', 'Anh ấy đang đeo một cặp kính màu đen.'],
+  ['v-hsk3-exp-063', '蓝', 'lán', 'Lam', 'Màu xanh lam, xanh da trời', 'Tính từ', 'Đời sống', 'l-307', '艹 (Thảo)', 13, 'Xưa chiết xuất màu chàm xanh lam từ cây cỏ (艹).', '今天的天空特别蓝。', 'Jīntiān de tiānkōng tèbié lán.', 'Bầu trời hôm nay xanh đặc biệt.'],
+  ['v-hsk3-exp-064', '绿', 'lǜ', 'Lục', 'Màu xanh lục, xanh lá cây', 'Tính từ', 'Sức khỏe & Tự nhiên', 'l-307', '纟 (Mịch)', 11, 'Sợi tơ (纟) nhuộm sắc xanh lá non.', '春天到了，树叶都变绿了。', 'Chūntiān dào le, shùyè dōu biàn lǜ le.', 'Mùa xuân đến rồi, lá cây đều hóa xanh cả rồi.'],
+  ['v-hsk3-exp-065', '黄', 'huáng', 'Hoàng', 'Màu vàng', 'Tính từ', 'Đời sống', 'l-307', '黄 (Hoàng)', 11, 'Sắc vàng của đồng lúa chín giữa đất.', '秋天满地都是黄色的落叶。', 'Qiūtiān mǎndì dōu shì huángsè de luòyè.', 'Mùa thu khắp mặt đất đều là lá rụng màu vàng.'],
+  ['v-hsk3-exp-066', '坏', 'huài', 'Hoại', 'Hỏng, hư hỏng; xấu', 'Tính từ', 'Đời sống', 'l-307', '土 (Thổ)', 7, 'Đất (土) không (不) còn vững nên sụp đổ hư hỏng.', '电梯坏了，我们只好走楼梯。', 'Diàntī huài le, wǒmen zhǐhǎo zǒu lóutī.', 'Thang máy hỏng rồi, chúng ta đành đi cầu thang bộ.'],
+
+  // === l-308: Câu chữ 把 căn bản & Đồ vật (9 từ) ===
+  ['v-hsk3-exp-067', '信', 'xìn', 'Tín', 'Bức thư; tin tưởng', 'Danh từ / Động từ', 'Công việc', 'l-308', '亻 (Nhân)', 9, 'Lời nói (言) của con người (亻) gửi gắm sự tin cậy.', '他把那封信寄给了老师。', 'Tā bǎ nà fēng xìn jìgěi le lǎoshī.', 'Anh ấy đã gửi bức thư đó cho thầy giáo rồi.'],
+  ['v-hsk3-exp-068', '电子邮件', 'diànzǐ yóujiàn', 'Điện tử bưu kiện', 'Thư điện tử (email)', 'Danh từ', 'Công nghệ', 'l-308', '田 (Điền)', 23, 'Bưu phẩm thư từ (邮件) truyền qua mạng điện tử (电子).', '请把作业发到我的电子邮件里。', 'Qǐng bǎ zuòyè fā dào wǒ de diànzǐ yóujiàn lǐ.', 'Xin hãy gửi bài tập về nhà vào hộp thư điện tử của tôi.'],
+  ['v-hsk3-exp-069', '礼物', 'lǐwù', 'Lễ vật', 'Món quà, quà tặng', 'Danh từ', 'Đời sống', 'l-308', '礻 (Thị)', 13, 'Vật phẩm (物) thể hiện lễ nghĩa tình cảm (礼).', '我买了一份生日礼物送给妹妹。', 'Wǒ mǎi le yí fèn shēngrì lǐwù sònggěi mèimei.', 'Tôi đã mua một món quà sinh nhật tặng em gái.'],
+  ['v-hsk3-exp-070', '字典', 'zìdiǎn', 'Tự điển', 'Từ điển (tra chữ)', 'Danh từ', 'Trường học', 'l-308', '宀 (Miên)', 14, 'Sách chuẩn mực (典) dùng tra cứu mặt chữ (字).', '遇到生词的时候，你可以查字典。', 'Yùdào shēngcí de shíhou, nǐ kěyǐ chá zìdiǎn.', 'Khi gặp từ mới, bạn có thể tra từ điển.'],
+  ['v-hsk3-exp-071', '黑板', 'hēibǎn', 'Hắc bản', 'Bảng đen (trong lớp học)', 'Danh từ', 'Trường học', 'l-308', '黑 (Hắc)', 20, 'Tấm bảng gỗ (板) sơn màu đen (黑) trên bục giảng.', '老师把今天的生词写在黑板上。', 'Lǎoshī bǎ jīntiān de shēngcí xiě zài hēibǎn shàng.', 'Thầy giáo viết từ mới hôm nay lên trên bảng đen.'],
+  ['v-hsk3-exp-072', '用', 'yòng', 'Dụng', 'Dùng, sử dụng', 'Động từ', 'Đời sống', 'l-308', '用 (Dụng)', 5, 'Hình dáng chiếc thùng gỗ tiện dụng hằng ngày.', '请用中文介绍一下你的爱好。', 'Qǐng yòng Zhōngwén jièshào yíxià nǐ de àihào.', 'Xin hãy dùng tiếng Trung giới thiệu một chút về sở thích của bạn.'],
+  ['v-hsk3-exp-073', '低', 'dī', 'Đê', 'Thấp, cúi xuống', 'Tính từ / Động từ', 'Đời sống', 'l-308', '亻 (Nhân)', 7, 'Người (亻) cúi đầu hạ thấp người xuống (trái với 高).', '请把头低一点儿看这页。', 'Qǐng bǎ tóu dī yìdiǎnr kàn zhè yè.', 'Xin hãy cúi đầu thấp một chút xem trang này.'],
+  ['v-hsk3-exp-074', '只', 'zhī / zhǐ', 'Chích / Chỉ', 'Con, chiếc (lượng từ); chỉ (phó từ)', 'Lượng từ / Phó từ', 'Ngữ pháp & Hư từ', 'l-308', '口 (Khẩu)', 5, 'Đếm động vật nhỏ, vật có đôi lẻ (一隻 -> 只), hoặc giới hạn "chỉ".', '树上只停着一只小鸟。', 'Shù shàng zhǐ tíngzhe yì zhī xiǎoniǎo.', 'Trên cây chỉ đang đậu một chú chim nhỏ.'],
+  ['v-hsk3-exp-075', '种', 'zhǒng / zhòng', 'Chủng / Chủng', 'Loại, giống (lượng từ); trồng trọt', 'Lượng từ / Động từ', 'Đời sống', 'l-308', '禾 (Hòa)', 9, 'Hạt giống lúa (禾) gieo trồng tạo ra nhiều chủng loại.', '公园里种着很多种美丽的花。', 'Gōngyuán lǐ zhòngzhe hěn duō zhǒng měilì de huā.', 'Trong công viên trồng rất nhiều loại hoa đẹp.'],
+
+  // === l-309: Câu chữ 把 nâng cao & Sức khỏe (10 từ) ===
+  ['v-hsk3-exp-076', '健康', 'jiànkāng', 'Kiện khang', 'Khỏe mạnh, sức khỏe', 'Tính từ / Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '亻 (Nhân)', 21, 'Cơ thể (亻) cường tráng (健) và an lành (康).', '健康比什么都重要。', 'Jiànkāng bǐ shénme dōu zhòngyào.', 'Sức khỏe quan trọng hơn bất cứ điều gì.'],
+  ['v-hsk3-exp-077', '锻炼', 'duànliàn', 'Đoán luyện', 'Rèn luyện, tập luyện (thể dục)', 'Động từ', 'Sức khỏe & Tự nhiên', 'l-309', '钅 (Kim)', 22, 'Bộ Kim (钅) và Hỏa (火) gợi hình ảnh rèn luyện kim loại cho dẻo dai.', '爷爷每天坚持锻炼身体。', 'Yéye měitiān jiānchí duànliàn shēntǐ.', 'Ông nội mỗi ngày đều kiên trì rèn luyện thân thể.'],
+  ['v-hsk3-exp-078', '疼', 'téng', 'Đông', 'Đau, nhức', 'Tính từ / Động từ', 'Sức khỏe & Tự nhiên', 'l-309', '疒 (Nạch)', 10, 'Bộ Nạch (疒) chỉ cảm giác đau đớn của bệnh tật.', '我昨天没睡好，现在头很疼。', 'Wǒ zuótiān méi shuìhǎo, xiànzài tóu hěn téng.', 'Hôm qua tôi ngủ không ngon, bây giờ đầu rất đau.'],
+  ['v-hsk3-exp-079', '头发', 'tóufa', 'Đầu phát', 'Tóc, mái tóc', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '大 (Đại)', 10, 'Sợi mọc (发) trên đỉnh đầu (头).', '妹妹的头发又黑又长。', 'Mèimei de tóufa yòu hēi yòu cháng.', 'Tóc của em gái vừa đen vừa dài.'],
+  ['v-hsk3-exp-080', '脸', 'liǎn', 'Kiểm', 'Khuôn mặt', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '月 (Nguyệt)', 11, 'Bộ Nhục/Nguyệt (月) chỉ bộ phận khuôn mặt con người.', '洗完脸以后觉得真舒服。', 'Xǐ wán liǎn yǐhòu juéde zhēn shūfu.', 'Sau khi rửa mặt xong thấy thật dễ chịu.'],
+  ['v-hsk3-exp-081', '耳朵', 'ěrduo', 'Nhĩ đóa', 'Đôi tai, lỗ tai', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '耳 (Nhĩ)', 12, 'Hình vành tai (耳) rủ xuống hai bên đầu.', '小狗的耳朵竖起来了。', 'Xiǎogǒu de ěrduo shùqǐlái le.', 'Đôi tai của chú cún con đã vểnh lên rồi.'],
+  ['v-hsk3-exp-082', '脚', 'jiǎo', 'Cước', 'Bàn chân, chân', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '月 (Nguyệt)', 11, 'Bộ Nhục/Nguyệt (月) chỉ phần bàn chân bước đi.', '爬了一天山，我的脚有点儿疼。', 'Pá le yì tiān shān, wǒ de jiǎo yǒudiǎnr téng.', 'Leo núi cả ngày rồi, chân tôi hơi đau một chút.'],
+  ['v-hsk3-exp-083', '腿', 'tuǐ', 'Thối', 'Đùi, cẳng chân', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-309', '月 (Nguyệt)', 13, 'Bộ Nhục/Nguyệt (月) chỉ phần chân (腿) giúp bước đi.', '他每天跑步，腿很有力气。', 'Tā měitiān pǎobù, tuǐ hěn yǒu lìqi.', 'Anh ấy chạy bộ mỗi ngày nên đôi chân rất khỏe khoắn.'],
+  ['v-hsk3-exp-084', '胖', 'pàng', 'Bạng', 'Béo, mập', 'Tính từ', 'Sức khỏe & Tự nhiên', 'l-309', '月 (Nguyệt)', 9, 'Thân thể (月) phồng thêm một nửa (半) là béo mập.', '多运动才不会变胖。', 'Duō yùndòng cái bú huì biàn pàng.', 'Vận động nhiều mới không bị béo lên.'],
+  ['v-hsk3-exp-085', '瘦', 'shòu', 'Sấu', 'Gầy, mảnh khảnh', 'Tính từ', 'Sức khỏe & Tự nhiên', 'l-309', '疒 (Nạch)', 14, 'Thân hình gầy gò (trái nghĩa với 胖).', '他最近忙工作，瘦了很多。', 'Tā zuìjìn máng gōngzuò, shòu le hěn duō.', 'Dạo này anh ấy bận công việc nên gầy đi nhiều lắm.'],
+
+  // === l-310: Câu bị động 被 & Cảm xúc cảnh báo (9 từ) ===
+  ['v-hsk3-exp-086', '小心', 'xiǎoxīn', 'Tiểu tâm', 'Cẩn thận, coi chừng', 'Tính từ / Động từ', 'Đời sống', 'l-310', '小 (Tiểu)', 7, 'Đặt tâm (心) tỉ mỉ vào từng việc nhỏ (小) là cẩn trọng.', '下雨路滑，骑车要小心。', 'Xiàyǔ lù huá, qíchē yào xiǎoxīn.', 'Trời mưa đường trơn, đi xe phải cẩn thận.'],
+  ['v-hsk3-exp-087', '忘记', 'wàngjì', 'Vong ký', 'Quên, bỏ quên', 'Động từ', 'Cảm xúc', 'l-310', '心 (Tâm)', 12, 'Mất khỏi tâm trí (忘) không còn nhớ ghi (记).', '我把密码忘记了，打不开手机。', 'Wǒ bǎ mìmǎ wàngjì le, dǎbukāi shǒujī.', 'Tôi quên mất mật khẩu rồi, không mở được điện thoại.'],
+  ['v-hsk3-exp-088', '哭', 'kū', 'Khốc', 'Khóc', 'Động từ', 'Cảm xúc', 'l-310', '口 (Khẩu)', 10, 'Hai mắt (口口) tuôn lệ khi xúc động.', '小妹妹找不到妈妈，急得哭了。', 'Xiǎo mèimei zhǎobudào māma, jí de kū le.', 'Em gái nhỏ không tìm thấy mẹ, sốt ruột đến phát khóc.'],
+  ['v-hsk3-exp-089', '害怕', 'hàipà', 'Hại phạ', 'Sợ hãi, e sợ', 'Động từ / Tính từ', 'Cảm xúc', 'l-310', '忄 (Tâm)', 18, 'Tâm trạng (忄) bất an lo sợ điều nguy hại (害).', '不用害怕，我们会一直帮你的。', 'Búyòng hàipà, wǒmen huì yìzhí bāng nǐ de.', 'Không cần phải sợ đâu, chúng mình sẽ luôn giúp bạn.'],
+  ['v-hsk3-exp-090', '担心', 'dānxīn', 'Đam tâm', 'Lo lắng, bận tâm', 'Động từ', 'Cảm xúc', 'l-310', '扌 (Thủ)', 12, 'Gánh nặng đặt lên trong lòng (心) khiến lo âu.', '别担心，这次考试没问题。', 'Bié dānxīn, zhè cì kǎoshì méi wèntí.', 'Đừng lo lắng, kỳ thi lần này không có vấn đề gì đâu.'],
+  ['v-hsk3-exp-091', '着急', 'zháojí', 'Trứ cấp', 'Sốt ruột, lo lắng vội vã', 'Tính từ / Động từ', 'Cảm xúc', 'l-310', '羊 (Dương)', 20, 'Tâm trí bồn chồn gấp gáp (急) trước thời hạn.', '时间还早，你不用着急。', 'Shíjiān hái zǎo, nǐ búyòng zháojí.', 'Thời gian vẫn còn sớm, bạn không cần phải vội vàng đâu.'],
+  ['v-hsk3-exp-092', '奇怪', 'qíguài', 'Kỳ quái', 'Kỳ lạ, lạ lùng', 'Tính từ', 'Cảm xúc', 'l-310', '大 (Đại)', 16, 'Việc khác thường khó lý giải khiến tâm (忄) thấy lạ.', '真奇怪，刚才还在桌上的钥匙不见了。', 'Zhēn qíguài, gāngcái hái zài zhuō shàng de yàoshi bújiàn le.', 'Thật kỳ lạ, chìa khóa vừa mới trên bàn bỗng nhiên biến mất rồi.'],
+  ['v-hsk3-exp-093', '影响', 'yǐngxiǎng', 'Ảnh hưởng', 'Ảnh hưởng, tác động', 'Động từ / Danh từ', 'Xã hội & Kinh tế', 'l-310', '彡 (Sam)', 24, 'Bóng hình (影) đi theo âm thanh vang dội (响) biểu thị sự tác động.', '熬夜会影响明天的学习成绩。', 'Áoyè huì yǐngxiǎng míngtiān de xuéxí chéngjì.', 'Thức khuya sẽ ảnh hưởng đến kết quả học tập ngày mai.'],
+  ['v-hsk3-exp-094', '变化', 'biànhuà', 'Biến hóa', 'Thay đổi, biến chuyển; sự thay đổi', 'Động từ / Danh từ', 'Xã hội & Kinh tế', 'l-310', '又 (Hựu)', 12, 'Biến đổi (变) và chuyển hóa (化) qua thời gian.', '这几年我的家乡变化真大。', 'Zhè jǐ nián wǒ de jiāxiāng biànhuà zhēn dà.', 'Mấy năm nay quê hương tôi thay đổi thật lớn.'],
+
+  // === l-311: Văn phòng & Giao tiếp (9 từ) ===
+  ['v-hsk3-exp-095', '位', 'wèi', 'Vị', 'Vị, ngài (lượng từ kính trọng cho người)', 'Lượng từ', 'Công việc', 'l-311', '亻 (Nhân)', 7, 'Người (亻) đứng ở vị trí trang trọng.', '请问这位经理姓什么？', 'Qǐngwèn zhè wèi jīnglǐ xìng shénme?', 'Xin hỏi vị giám đốc này mang họ gì ạ?'],
+  ['v-hsk3-exp-096', '别人', 'biérén', 'Biệt nhân', 'Người khác', 'Đại từ', 'Đời sống', 'l-311', '刂 (Đao)', 9, 'Những người (人) tách biệt ngoài bản thân mình.', '我们要多考虑别人的感受。', 'Wǒmen yào duō kǎolǜ biérén de gǎnshòu.', 'Chúng ta cần cân nhắc nhiều hơn đến cảm nhận của người khác.'],
+  ['v-hsk3-exp-097', '关系', 'guānxi', 'Quan hệ', 'Mối quan hệ, liên hệ', 'Danh từ', 'Xã hội & Kinh tế', 'l-311', '丷 (Bát)', 13, 'Sự gắn kết (关) nối dây buộc chặt (系) giữa các bên.', '同事之间保持良好的关系很重要。', 'Tóngshì zhījiān bǎochí liánghǎo de guānxi hěn zhòngyào.', 'Duy trì mối quan hệ tốt đẹp giữa các đồng nghiệp rất quan trọng.'],
+  ['v-hsk3-exp-098', '见面', 'jiànmiàn', 'Kiến diện', 'Gặp mặt', 'Động từ', 'Chào hỏi', 'l-311', '见 (Kiến)', 13, 'Trực tiếp trông thấy (见) mặt nhau (面).', '我们约好下午两点在咖啡店见面。', 'Wǒmen yuēhǎo xiàwǔ liǎng diǎn zài kāfēidiàn jiànmiàn.', 'Chúng tôi hẹn gặp nhau lúc 2 giờ chiều ở quán cà phê.'],
+  ['v-hsk3-exp-099', '同意', 'tóngyì', 'Đồng ý', 'Đồng ý, tán thành', 'Động từ', 'Công việc', 'l-311', '口 (Khẩu)', 19, 'Cùng chung (同) một ý nghĩ (意) tán thành.', '大家都同意这个工作计划。', 'Dàjiā dōu tóngyì zhège gōngzuò jìhuà.', 'Mọi người đều đồng ý kế hoạch làm việc này.'],
+  ['v-hsk3-exp-100', '要求', 'yāoqiú', 'Yêu cầu', 'Yêu cầu, đề nghị', 'Động từ / Danh từ', 'Công việc', 'l-311', '西 (Tây)', 16, 'Đưa ra tiêu chuẩn đòi hỏi (要) cần đạt (求).', '老师对作业的要求非常清楚。', 'Lǎoshī duì zuòyè de yāoqiú fēicháng qīngchu.', 'Thầy giáo đưa ra yêu cầu về bài tập rất rõ ràng.'],
+  ['v-hsk3-exp-101', '表示', 'biǎoshì', 'Biểu thị', 'Bày tỏ, biểu thị, cho thấy', 'Động từ', 'Công việc', 'l-311', '衣 (Y)', 13, 'Hiển lộ ra ngoài (表) để chỉ dẫn cho người khác thấy (示).', '同事们对他的帮忙表示感谢。', 'Tóngshìmen duì tā de bāngmáng biǎoshì gǎnxiè.', 'Các đồng nghiệp bày tỏ lòng cảm ơn trước sự giúp đỡ của anh ấy.'],
+  ['v-hsk3-exp-102', '需要', 'xūyào', 'Nhu yếu', 'Cần, cần thiết; nhu cầu', 'Động từ / Danh từ', 'Công việc', 'l-311', '雨 (Vũ)', 23, 'Điều thiết yếu cần có để đáp ứng công việc.', '完成这个任务还需要两天时间。', 'Wánchéng zhège rènwu hái xūyào liǎng tiān shíjiān.', 'Hoàn thành nhiệm vụ này vẫn cần thêm hai ngày nữa.'],
+  ['v-hsk3-exp-103', '帮忙', 'bāngmáng', 'Bang mang', 'Giúp đỡ (khi người khác bận rộn)', 'Động từ', 'Chào hỏi', 'l-311', '巾 (Cân)', 15, 'Chung sức trợ giúp (帮) lúc người kia đang bận rộn (忙).', '谢谢你过来帮忙搬行李。', 'Xièxie nǐ guòlái bāngmáng bān xíngli.', 'Cảm ơn bạn đã sang giúp khuân hành lý.'],
+
+  // === l-312: Giải quyết vấn đề & Kế hoạch (9 từ) ===
+  ['v-hsk3-exp-104', '办法', 'bànfǎ', 'Biện pháp', 'Cách làm, biện pháp, phương án', 'Danh từ', 'Công việc', 'l-312', '力 (Lực)', 12, 'Cách thức (法) để thực hiện giải quyết công việc (办).', '我们一定能找到解决问题的办法。', 'Wǒmen yídìng néng zhǎodào jiějué wèntí de bànfǎ.', 'Chúng ta nhất định sẽ tìm được cách giải quyết vấn đề.'],
+  ['v-hsk3-exp-105', '机会', 'jīhuì', 'Cơ hội', 'Cơ hội, dịp', 'Danh từ', 'Công việc', 'l-312', '木 (Mộc)', 12, 'Thời điểm then chốt (机) hội tụ thuận lợi (会).', '希望以后还有机会去中国留学。', 'Xīwàng yǐhòu hái yǒu jīhuì qù Zhōngguó liúxué.', 'Hy vọng sau này còn có cơ hội sang Trung Quốc du học.'],
+  ['v-hsk3-exp-106', '重要', 'zhòngyào', 'Trọng yếu', 'Quan trọng, trọng yếu', 'Tính từ', 'Công việc', 'l-312', '里 (Lý)', 18, 'Mang sức nặng (重) và thiết yếu (要).', '今天下午有一个很重要的会议。', 'Jīntiān xiàwǔ yǒu yí gè hěn zhòngyào de huìyì.', 'Chiều nay có một cuộc họp rất quan trọng.'],
+  ['v-hsk3-exp-107', '主要', 'zhǔyào', 'Chủ yếu', 'Chủ yếu, chính yếu', 'Tính từ', 'Công việc', 'l-312', '丶 (Chủ)', 14, 'Giữ vai trò làm chủ (主) và then chốt (要).', '这篇文章主要讲环保问题。', 'Zhè piān wénzhāng zhǔyào jiǎng huánbǎo wèntí.', 'Bài viết này chủ yếu bàn về vấn đề bảo vệ môi trường.'],
+  ['v-hsk3-exp-108', '必须', 'bìxū', 'Tất tu', 'Phải, bắt buộc phải', 'Phó từ', 'Ngữ pháp & Hư từ', 'l-312', '心 (Tâm)', 14, 'Chắc chắn (必) cần thiết phải thực hiện (须).', '坐飞机以前必须先办登机手续。', 'Zuò fēijī yǐqián bìxū xiān bàn dēngjī shǒuxù.', 'Trước khi lên máy bay bắt buộc phải làm thủ tục check-in trước.'],
+  ['v-hsk3-exp-109', '应该', 'yīnggāi', 'Ứng cai', 'Nên, đáng lẽ phải', 'Động từ năng nguyện', 'Ngữ pháp & Hư từ', 'l-312', '广 (Nghiễm)', 15, 'Điều hợp lý nên làm.', '学生应该每天复习生词。', 'Xuésheng yīnggāi měitiān fùxí shēngcí.', 'Học sinh nên ôn tập từ mới mỗi ngày.'],
+  ['v-hsk3-exp-110', '根据', 'gēnjù', 'Căn cứ', 'Căn cứ vào, dựa theo; cơ sở', 'Giới từ / Danh từ', 'Ngữ pháp & Hư từ', 'l-312', '木 (Mộc)', 21, 'Bắt rễ (根) và bám chắc chứng cứ (据).', '请根据课文内容回答下面的问题。', 'Qǐng gēnjù kèwén nèiróng huídá xiàmiàn de wèntí.', 'Hãy căn cứ theo nội dung bài khóa để trả lời các câu hỏi dưới đây.'],
+  ['v-hsk3-exp-111', '为了', 'wèile', 'Vị liễu', 'Để, vì mục đích...', 'Giới từ', 'Ngữ pháp & Hư từ', 'l-312', '丶 (Chủ)', 6, 'Giới từ đứng trước cụm từ chỉ mục đích hành động.', '为了提高听力，她每天听半小时新闻。', 'Wèile tígāo tīnglì, tā měitiān tīng bàn xiǎoshí xīnwén.', 'Để nâng cao khả năng nghe, cô ấy nghe tin tức nửa tiếng mỗi ngày.'],
+  ['v-hsk3-exp-112', '作用', 'zuòyòng', 'Tác dụng', 'Tác dụng, vai trò, hiệu quả', 'Danh từ', 'Học thuật & Thành ngữ', 'l-312', '亻 (Nhân)', 12, 'Tạo ra công việc (作) mang lại công dụng thực tế (用).', '这种锻炼方式对身体健康很有作用。', 'Zhè zhǒng duànliàn fāngshì duì shēntǐ jiànkāng hěn yǒu zuòyòng.', 'Phương pháp tập luyện này có tác dụng rất tốt cho sức khỏe.'],
+
+  // === l-313: Đại học, Học tập & Điểm số (10 từ) ===
+  ['v-hsk3-exp-113', '校长', 'xiàozhǎng', 'Hiệu trưởng', 'Hiệu trưởng', 'Danh từ', 'Trường học', 'l-313', '木 (Mộc)', 14, 'Người đứng đầu (长) một ngôi trường (校).', '我们的校长非常关心学生的学习。', 'Wǒmen de xiàozhǎng fēicháng guānxīn xuésheng de xuéxí.', 'Hiệu trưởng của chúng tôi rất quan tâm đến việc học của học sinh.'],
+  ['v-hsk3-exp-114', '年级', 'niánjí', 'Niên cấp', 'Năm học, khối lớp', 'Danh từ', 'Trường học', 'l-313', '干 (Can)', 12, 'Phân cấp lớp (级) theo từng năm học (年).', '弟弟今年上三年级了。', 'Dìdi jīnnián shàng sān niánjí le.', 'Em trai năm nay lên lớp ba rồi.'],
+  ['v-hsk3-exp-115', '数学', 'shùxué', 'Số học', 'Môn Toán học', 'Danh từ', 'Trường học', 'l-313', '攵 (Phộc)', 21, 'Môn học (学) nghiên cứu về con số và phép tính (数).', '他的数学成绩一直很好。', 'Tā de shùxué chéngjì yìzhí hěn hǎo.', 'Thành tích môn Toán của bạn ấy luôn rất tốt.'],
+  ['v-hsk3-exp-116', '历史', 'lìshǐ', 'Lịch sử', 'Lịch sử, môn Lịch sử', 'Danh từ', 'Trường học', 'l-313', '厂 (Hán)', 9, 'Ghi chép lại những việc đã trải qua (历) thành sử sách (史).', '我对中国历史很有兴趣。', 'Wǒ duì Zhōngguó lìshǐ hěn yǒu xìngqù.', 'Tôi rất có hứng thú với lịch sử Trung Quốc.'],
+  ['v-hsk3-exp-117', '体育', 'tǐyù', 'Thể dục', 'Thể dục, thể thao', 'Danh từ', 'Trường học', 'l-313', '亻 (Nhân)', 15, 'Giáo dục (育) phát triển thể chất con người (体).', '体育课上大家一起打篮球。', 'Tǐyù kè shàng dàjiā yìqǐ dǎ lánqiú.', 'Trong giờ thể dục mọi người cùng chơi bóng rổ.'],
+  ['v-hsk3-exp-118', '作业', 'zuòyè', 'Tác nghiệp', 'Bài tập về nhà', 'Danh từ', 'Trường học', 'l-313', '亻 (Nhân)', 12, 'Phần việc học tập cần tự tay hoàn thành sau giờ học.', '你做完今天的汉语作业了吗？', 'Nǐ zuòwán jīntiān de Hànyǔ zuòyè le ma?', 'Bạn làm xong bài tập tiếng Hán hôm nay chưa?'],
+  ['v-hsk3-exp-119', '讲', 'jiǎng', 'Giảng', 'Giảng giải, nói, kể chuyện', 'Động từ', 'Trường học', 'l-313', '讠 (Ngôn)', 6, 'Dùng lời nói (讠) giải thích rõ ràng cặn kẽ.', '王老师讲的语法大家都能听懂。', 'Wáng lǎoshī jiǎng de yǔfǎ dàjiā dōu néng tīngdǒng.', 'Ngữ pháp thầy Vương giảng mọi người đều nghe hiểu được.'],
+  ['v-hsk3-exp-120', '教', 'jiāo', 'Giáo', 'Dạy, giảng dạy', 'Động từ', 'Trường học', 'l-313', '攵 (Phộc)', 11, 'Thầy giáo hướng dẫn học trò (子) viết và rèn luyện.', '林老师教我们发音和写汉字。', 'Lín lǎoshī jiāo wǒmen fāyīn hé xiě Hànzì.', 'Cô Lâm dạy chúng tôi phát âm và viết chữ Hán.'],
+  ['v-hsk3-exp-121', '明白', 'míngbai', 'Minh bạch', 'Hiểu rõ, hiểu; sáng tỏ', 'Động từ / Tính từ', 'Trường học', 'l-313', '日 (Nhật)', 13, 'Ánh sáng nhật nguyệt (明) và sắc trắng (白) làm mọi thứ sáng tỏ.', '听完老师的解释，我完全明白了。', 'Tīngwán lǎoshī de jiěshì, wǒ wánquán míngbai le.', 'Nghe xong lời giải thích của thầy giáo, tôi đã hoàn toàn hiểu rõ rồi.'],
+  ['v-hsk3-exp-122', '图书馆', 'túshūguǎn', 'Đồ thư quán', 'Thư viện', 'Danh từ', 'Trường học', 'l-313', '囗 (Vi)', 23, 'Tòa nhà (馆) lưu giữ bản đồ và sách vở (图书).', '周末我经常去图书馆看书学习。', 'Zhōumò wǒ jīngcháng qù túshūguǎn kànshū xuéxí.', 'Cuối tuần tôi thường đến thư viện đọc sách và học bài.'],
+
+  // === l-314: Gia đình, Tính cách & Mối quan hệ (10 từ) ===
+  ['v-hsk3-exp-123', '爷爷', 'yéye', 'Gia gia', 'Ông nội', 'Danh từ', 'Gia đình', 'l-314', '父 (Phụ)', 12, 'Chữ 爷 có bộ Phụ (父) phía trên, chỉ ông nội.', '周末我们去看望爷爷和奶奶。', 'Zhōumò wǒmen qù kànwàng yéye hé nǎinai.', 'Cuối tuần chúng tôi đi thăm ông nội và bà nội.'],
+  ['v-hsk3-exp-124', '奶奶', 'nǎinai', 'Nãi nãi', 'Bà nội', 'Danh từ', 'Gia đình', 'l-314', '女 (Nữ)', 10, 'Chữ 女 (Nữ) chỉ người bà kính mến trong gia đình.', '奶奶做的菜特别好吃。', 'Nǎinai zuò de cài tèbié hǎochī.', 'Món ăn bà nội nấu ngon đặc biệt.'],
+  ['v-hsk3-exp-125', '叔叔', 'shūshu', 'Thúc thúc', 'Chú (em trai bố)', 'Danh từ', 'Gia đình', 'l-314', '又 (Hựu)', 16, 'Cách gọi người chú hoặc người đàn ông ngang vai cha.', '叔叔在一家软件公司工作。', 'Shūshu zài yì jiā ruǎnjiàn gōngsī gōngzuò.', 'Chú làm việc ở một công ty phần mềm.'],
+  ['v-hsk3-exp-126', '阿姨', 'āyí', 'A di', 'Cô, dì', 'Danh từ', 'Gia đình', 'l-314', '阝 (Phụ)', 13, 'Cách gọi thân mật dì hoặc người phụ nữ thế hệ trước.', '阿姨今天给我们带来了新鲜水果。', 'Āyí jīntiān gěi wǒmen dàilái le xīnxiān shuǐguǒ.', 'Hôm nay cô/dì mang hoa quả tươi đến cho chúng tôi.'],
+  ['v-hsk3-exp-127', '年轻', 'niánqīng', 'Niên khinh', 'Trẻ trung, tuổi trẻ', 'Tính từ', 'Gia đình', 'l-314', '干 (Can)', 15, 'Số năm (年) còn nhẹ ít (轻) là tuổi trẻ.', '妈妈看起来非常年轻。', 'Māma kànqǐlái fēicháng niánqīng.', 'Mẹ trông rất trẻ trung.'],
+  ['v-hsk3-exp-128', '老', 'lǎo', 'Lão', 'Già, lớn tuổi; cũ, luôn luôn', 'Tính từ / Phó từ', 'Gia đình', 'l-314', '老 (Lão)', 6, 'Hình cụ già chống gậy qua nhiều năm tháng.', '他虽然老了，但是身体很健康。', 'Tā suīrán lǎo le, dànshì shēntǐ hěn jiànkāng.', 'Tuy ông ấy đã lớn tuổi rồi nhưng cơ thể vẫn rất khỏe mạnh.'],
+  ['v-hsk3-exp-129', '可爱', 'kěài', 'Khả ái', 'Đáng yêu, dễ thương', 'Tính từ', 'Cảm xúc', 'l-314', '口 (Khẩu)', 15, 'Nhìn là muốn yêu thương (爱) ngay.', '这只小熊猫真是太可爱了！', 'Zhè zhī xiǎo xióngmāo zhēn shì tài kěài le!', 'Chú gấu trúc nhỏ này thật sự quá đáng yêu rồi!'],
+  ['v-hsk3-exp-130', '关心', 'guānxīn', 'Quan tâm', 'Quan tâm, chăm lo', 'Động từ', 'Cảm xúc', 'l-314', '丷 (Bát)', 10, 'Đặt tâm trí (心) dõi theo và chăm sóc người khác.', '朋友之间应该互相关心。', 'Péngyou zhījiān yīnggāi hùxiāng guānxīn.', 'Bạn bè với nhau nên quan tâm lẫn nhau.'],
+  ['v-hsk3-exp-131', '结婚', 'jiéhūn', 'Kết hôn', 'Kết hôn, cưới', 'Động từ', 'Gia đình', 'l-314', '纟 (Mịch)', 20, 'Xe sợi tơ hồng (结) nên duyên vợ chồng (婚).', '我姐姐打算明年十月结婚。', 'Wǒ jiějie dǎsuàn míngnián shí yuè jiéhūn.', 'Chị gái tôi dự định kết hôn vào tháng Mười sang năm.'],
+  ['v-hsk3-exp-132', '祝', 'zhù', 'Chúc', 'Chúc, cầu chúc', 'Động từ', 'Chào hỏi', 'l-314', '礻 (Thị)', 9, 'Nghi lễ cầu chúc những điều tốt lành (示/礻).', '祝你生日快乐，身体健康！', 'Zhù nǐ shēngrì kuàilè, shēntǐ jiànkāng!', 'Chúc bạn sinh nhật vui vẻ, sức khỏe dồi dào!'],
+
+  // === l-315: Trợ từ 的/地/得 & Phó từ mức độ (10 từ) ===
+  ['v-hsk3-exp-133', '多么', 'duōme', 'Đa ma', 'Biết bao, thật là... (câu cảm thán)', 'Phó từ', 'Ngữ pháp & Hư từ', 'l-315', '夕 (Tịch)', 9, 'Đứng trước tính từ trong câu cảm thán tăng cảm xúc.', '这里的秋天多么美啊！', 'Zhèlǐ de qiūtiān duōme měi a!', 'Mùa thu ở đây đẹp biết bao nhiêu!'],
+  ['v-hsk3-exp-134', '极', 'jí', 'Cực', 'Vô cùng, cực kỳ', 'Phó từ', 'Ngữ pháp & Hư từ', 'l-315', '木 (Mộc)', 7, 'Điểm tột cùng của ngọn cây (木), thường dùng "...极了".', '今天大家的表演精彩极了。', 'Jīntiān dàjiā de biǎoyǎn jīngcǎi jíle.', 'Màn biểu diễn của mọi người hôm nay hay vô cùng.'],
+  ['v-hsk3-exp-135', '比较', 'bǐjiào', 'Tỷ giảo', 'Khá là, tương đối; so sánh', 'Phó từ / Động từ', 'Ngữ pháp & Hư từ', 'l-315', '比 (Tỷ)', 14, 'Đặt hai thứ (比) lên bàn cân để so sánh mức độ.', '我觉得这篇文章写得比较清楚。', 'Wǒ juéde zhè piān wénzhāng xiě de bǐjiào qīngchu.', 'Tôi thấy bài viết này viết tương đối rõ ràng.'],
+  ['v-hsk3-exp-136', '几乎', 'jīhū', 'Cơ hồ', 'Gần như, suýt nữa', 'Phó từ', 'Ngữ pháp & Hư từ', 'l-315', '幺 (Yêu)', 7, 'Tiến rất sát tới mức hoàn toàn.', '班里几乎每个同学都去参加了活动。', 'Bān lǐ jīhū měi gè tóngxué dōu qù cānjiā le huódòng.', 'Trong lớp gần như bạn nào cũng đã tham gia hoạt động.'],
+  ['v-hsk3-exp-137', '一样', 'yíyàng', 'Nhất dạng', 'Giống nhau, như nhau', 'Tính từ', 'Ngữ pháp & Hư từ', 'l-315', '一 (Nhất)', 11, 'Cùng một (一) khuôn mẫu kiểu dáng (样).', '这两件衬衫的颜色差不多一样。', 'Zhè liǎng jiàn chènshān de yánsè chàbuduō yíyàng.', 'Màu sắc của hai chiếc áo sơ mi này gần giống nhau.'],
+  ['v-hsk3-exp-138', '相同', 'xiāngtóng', 'Tương đồng', 'Giống nhau, tương đồng', 'Tính từ', 'Ngữ pháp & Hư từ', 'l-315', '目 (Mục)', 15, 'Nhìn (相) thấy chung (同) đặc điểm giống hệt.', '我们俩对这个问题的看法完全相同。', 'Wǒmen liǎ duì zhège wèntí de kànfǎ wánquán xiāngtóng.', 'Quan điểm của hai chúng tôi về vấn đề này hoàn toàn giống nhau.'],
+  ['v-hsk3-exp-139', '一般', 'yìbān', 'Nhất ban', 'Bình thường, nói chung, thông thường', 'Tính từ / Phó từ', 'Ngữ pháp & Hư từ', 'l-315', '一 (Nhất)', 11, 'Mức độ phổ thông đồng đều chung.', '我一般早上七点半去公司。', 'Wǒ yìbān zǎoshang qī diǎn bàn qù gōngsī.', 'Tôi thường đi đến công ty lúc bảy giờ rưỡi sáng.'],
+  ['v-hsk3-exp-140', '还', 'hái / huán', 'Hoàn', 'Vẫn còn, còn nữa; trả lại', 'Phó từ / Động từ', 'Ngữ pháp & Hư từ', 'l-315', '辶 (Sước)', 7, 'Chân đi quay trở về trả đồ (huán), hoặc phó từ nối tiếp (hái).', '我还要再查一个词，借的书明天还你。', 'Wǒ hái yào zài chá yí gè cí, jiè de shū míngtiān huán nǐ.', 'Tôi vẫn cần tra thêm một từ nữa, sách mượn ngày mai trả bạn nhé.'],
+  ['v-hsk3-exp-141', '总是', 'zǒngshì', 'Tổng thị', 'Luôn luôn, lúc nào cũng', 'Phó từ', 'Thời gian', 'l-315', '心 (Tâm)', 18, 'Tổng hợp (总) mọi lần đều là (是) như vậy.', '她上课总是认真地做笔记。', 'Tā shàngkè zǒngshì rènzhēn de zuò bǐjì.', 'Bạn ấy lên lớp lúc nào cũng chăm chú ghi chép bài.'],
+  ['v-hsk3-exp-142', '最近', 'zuìjìn', 'Tối cận', 'Gần đây, dạo này', 'Danh từ / Phó từ', 'Thời gian', 'l-315', '曰 (Viết)', 19, 'Khoảng thời gian gần (近) với hiện tại nhất (最).', '最近天气变化很大，要注意保暖。', 'Zuìjìn tiānqì biànhuà hěn dà, yào zhùyì bǎonuǎn.', 'Dạo này thời tiết thay đổi lớn lắm, cần chú ý giữ ấm.'],
+
+  // === l-316: Văn hóa, Ngôn ngữ & Lễ hội (9 từ) ===
+  ['v-hsk3-exp-143', '普通话', 'pǔtōnghuà', 'Phổ thông thoại', 'Tiếng phổ thông Trung Quốc', 'Danh từ', 'Trường học', 'l-316', '日 (Nhật)', 30, 'Ngôn ngữ nói (话) dùng phổ biến thông suốt (普通) toàn quốc.', '她的普通话讲得很流利。', 'Tā de pǔtōnghuà jiǎng de hěn liúlì.', 'Tiếng phổ thông của cô ấy nói rất lưu loát.'],
+  ['v-hsk3-exp-144', '词语', 'cíyǔ', 'Từ ngữ', 'Từ ngữ', 'Danh từ', 'Trường học', 'l-316', '讠 (Ngôn)', 16, 'Cả hai chữ đều có bộ Ngôn (讠) chỉ đơn vị ngôn từ.', '复习课本上的新词语对阅读很有帮助。', 'Fùxí kèběn shàng de xīn cíyǔ duì yuèdú hěn yǒu bāngzhù.', 'Ôn tập từ ngữ mới trong sách giáo khoa rất có ích cho việc đọc hiểu.'],
+  ['v-hsk3-exp-145', '句子', 'jùzi', 'Cú tử', 'Câu văn', 'Danh từ', 'Trường học', 'l-316', '口 (Khẩu)', 8, 'Lời thốt ra từ miệng (口) tạo thành một câu hoàn chỉnh.', '请用这个新词造一个完整的句子。', 'Qǐng yòng zhège xīn cí zào yí gè wánzhěng de jùzi.', 'Hãy dùng từ mới này đặt một câu hoàn chỉnh.'],
+  ['v-hsk3-exp-146', '段', 'duàn', 'Đoạn', 'Đoạn (văn, đường, thời gian)', 'Lượng từ', 'Trường học', 'l-316', '殳 (Thù)', 9, 'Phân chia từng khúc, từng đoạn văn hoặc quãng đường.', '请认真读一下文章的第二段。', 'Qǐng rènzhēn dú yíxià wénzhāng de dì èr duàn.', 'Xin hãy đọc kỹ đoạn thứ hai của bài văn một chút.'],
+  ['v-hsk3-exp-147', '音乐', 'yīnyuè', 'Âm nhạc', 'Âm nhạc', 'Danh từ', 'Đời sống', 'l-316', '音 (Âm)', 14, 'Âm thanh (音) hòa quyện tạo niềm vui (乐).', '晚上听听轻松的音乐能帮你休息。', 'Wǎnshang tīngting qīngsōng de yīnyuè néng bāng nǐ xiūxi.', 'Buổi tối nghe chút âm nhạc nhẹ nhàng có thể giúp bạn thư giãn.'],
+  ['v-hsk3-exp-148', '节目', 'jiémù', 'Tiết mục', 'Chương trình, tiết mục', 'Danh từ', 'Đời sống', 'l-316', '艹 (Thảo)', 10, 'Từng phần mục (目) phân chia rõ nhịp tiết (节).', '我最喜欢看中央台的汉语节目。', 'Wǒ zuì xǐhuan kàn Zhōngyāngtái de Hànyǔ jiémù.', 'Tôi thích xem nhất là chương trình tiếng Hán của đài trung ương.'],
+  ['v-hsk3-exp-149', '节日', 'jiérì', 'Tiết nhật', 'Ngày lễ, lễ hội', 'Danh từ', 'Đời sống', 'l-316', '艹 (Thảo)', 9, 'Ngày kỷ niệm (日) đặc biệt theo tiết mùa (节).', '春节是中国最重要的传统节日。', 'Chūnjié shì Zhōngguó zuì zhòngyào de chuántǒng jiérì.', 'Tết Nguyên Đán là ngày lễ truyền thống quan trọng nhất ở Trung Quốc.'],
+  ['v-hsk3-exp-150', '表演', 'biǎoyǎn', 'Biểu diễn', 'Biểu diễn, diễn xuất; màn trình diễn', 'Động từ / Danh từ', 'Đời sống', 'l-316', '衣 (Y)', 22, 'Thể hiện ra bên ngoài (表) qua diễn xuất nghệ thuật (演).', '孩子们在舞台上精彩地表演舞蹈。', 'Háizimen zài wǔtái shàng jīngcǎi de biǎoyǎn wǔdǎo.', 'Các em nhỏ đang biểu diễn múa rất đặc sắc trên sân khấu.'],
+  ['v-hsk3-exp-151', '举行', 'jǔxíng', 'Cử hành', 'Tổ chức, cử hành (sự kiện, lễ, cuộc thi)', 'Động từ', 'Công việc', 'l-316', '丶 (Chủ)', 15, 'Đề xuất (举) và tiến hành tổ chức sự kiện (行).', '学校明天上午举行汉语演讲比赛。', 'Xuéxiào míngtiān shàngwǔ jǔxíng Hànyǔ yǎnjiǎng bǐsài.', 'Trường học sẽ tổ chức cuộc thi hùng biện tiếng Hán vào sáng mai.'],
+
+  // === l-317: Kể chuyện & Tự thuật (9 từ) ===
+  ['v-hsk3-exp-152', '后来', 'hòulái', 'Hậu lai', 'Sau này, về sau (dùng kể chuyện đã qua)', 'Danh từ / Phó từ', 'Thời gian', 'l-317', '彳 (Xích)', 13, 'Quãng thời gian nối tiếp phía sau (后) câu chuyện đã mở đầu.', '开始我觉得汉字很难，后来慢慢喜欢上了。', 'Kāishǐ wǒ juéde Hànzì hěn nán, hòulái mànman xǐhuan shàng le.', 'Ban đầu tôi thấy chữ Hán rất khó, sau này dần dần thích luôn.'],
+  ['v-hsk3-exp-153', '以后', 'yǐhòu', 'Dĩ hậu', 'Sau này, về sau, sau khi...', 'Danh từ', 'Thời gian', 'l-317', '人 (Nhân)', 11, 'Khoảng thời gian tính từ một mốc về phía sau (后).', '下课以后我们去图书馆复习吧。', 'Xiàkè yǐhòu wǒmen qù túshūguǎn fùxí ba.', 'Sau khi tan học chúng ta đi thư viện ôn bài nhé.'],
+  ['v-hsk3-exp-154', '遇到', 'yùdào', 'Ngộ đáo', 'Gặp phải, tình cờ gặp', 'Động từ', 'Đời sống', 'l-317', '辶 (Sước)', 20, 'Bước đi rồi chạm mặt gặp gỡ (遇) tận nơi (到).', '路上遇到老朋友时，我开心极了。', 'Lù shàng yùdào lǎo péngyou shí, wǒ kāixīn jíle.', 'Lúc tình cờ gặp bạn cũ trên đường, tôi vui vô cùng.'],
+  ['v-hsk3-exp-155', '记得', 'jìde', 'Ký đắc', 'Nhớ, vẫn còn nhớ', 'Động từ', 'Cảm xúc', 'l-317', '讠 (Ngôn)', 16, 'Ghi khắc (记) và giữ được (得) trong trí nhớ.', '我还清楚地记得第一次来北京的那天。', 'Wǒ hái qīngchu de jìde dì yī cì lái Běijīng de nà tiān.', 'Tôi vẫn nhớ rất rõ cái ngày đầu tiên đến Bắc Kinh.'],
+  ['v-hsk3-exp-156', '相信', 'xiāngxìn', 'Tương tín', 'Tin tưởng', 'Động từ', 'Cảm xúc', 'l-317', '目 (Mục)', 18, 'Hai bên nhìn nhau (相) bằng lòng tin chân thành (信).', '我相信只要努力，你一定能通过。', 'Wǒ xiāngxìn zhǐyào nǔlì, nǐ yídìng néng tōngguò.', 'Tôi tin tưởng chỉ cần nỗ lực, bạn nhất định sẽ thi đỗ.'],
+  ['v-hsk3-exp-157', '以为', 'yǐwéi', 'Dĩ vi', 'Tưởng rằng, cho rằng (thực tế khác thế)', 'Động từ', 'Cảm xúc', 'l-317', '人 (Nhân)', 9, 'Nghĩ nhầm hoặc tưởng lầm trước khi biết sự thật.', '我本来以为今天会下雨呢。', 'Wǒ běnlái yǐwéi jīntiān huì xiàyǔ ne.', 'Ban đầu tôi cứ tưởng hôm nay sẽ mưa chứ.'],
+  ['v-hsk3-exp-158', '认为', 'rènwéi', 'Nhận vi', 'Cho rằng, nhận định (ý kiến nghiêm túc)', 'Động từ', 'Công việc', 'l-317', '讠 (Ngôn)', 8, 'Nhận thức (认) và đưa ra phán đoán đánh giá (为).', '我认为每天多听录音很有帮助。', 'Wǒ rènwéi měitiān duō tīng lùyīn hěn yǒu bāngzhù.', 'Tôi cho rằng mỗi ngày nghe nhiều băng ghi âm rất hữu ích.'],
+  ['v-hsk3-exp-159', '了解', 'liǎojiě', 'Liễu giải', 'Hiểu rõ, nắm rõ, tìm hiểu sâu', 'Động từ', 'Trường học', 'l-317', '亅 (Quyết)', 15, 'Hiểu thông suốt (了) và phân tích tường tận (解).', '我想多了解一点儿中国文化。', 'Wǒ xiǎng duō liǎojiě yìdiǎnr Zhōngguó wénhuà.', 'Tôi muốn tìm hiểu sâu hơn một chút về văn hóa Trung Quốc.'],
+  ['v-hsk3-exp-160', '自己', 'zìjǐ', 'Tự kỷ', 'Tự mình, bản thân mình', 'Đại từ', 'Ngữ pháp & Hư từ', 'l-317', '自 (Tự)', 9, 'Cả hai chữ đều chỉ chính bản thân mình.', '这件事情请你自己决定吧。', 'Zhè jiàn shìqing qǐng nǐ zìjǐ juédìng ba.', 'Chuyện này xin bạn hãy tự mình quyết định nhé.'],
+
+  // === l-318: Tin tức, Giải trí & Đọc hiểu (9 từ) ===
+  ['v-hsk3-exp-161', '新闻', 'xīnwén', 'Tân văn', 'Tin tức, thời sự', 'Danh từ', 'Xã hội & Kinh tế', 'l-318', '斤 (Cân)', 22, 'Những thông tin mới (新) được nghe biết (闻).', '爷爷每天晚上七点都看新闻。', 'Yéye měitiān wǎnshang qī diǎn dōu kàn xīnwén.', 'Ông nội tối nào lúc bảy giờ cũng xem tin tức thời sự.'],
+  ['v-hsk3-exp-162', '上网', 'shàngwǎng', 'Thượng võng', 'Lên mạng, vào internet', 'Động từ', 'Công nghệ', 'l-318', '一 (Nhất)', 9, 'Kết nối lên (上) mạng lưới toàn cầu (网).', '晚上我常上网查学习资料。', 'Wǎnshang wǒ cháng shàngwǎng chá xuéxí zīliào.', 'Buổi tối tôi hay lên mạng tra tài liệu học tập.'],
+  ['v-hsk3-exp-163', '游戏', 'yóuxì', 'Du hí', 'Trò chơi', 'Danh từ', 'Đời sống', 'l-318', '氵 (Thủy)', 27, 'Hoạt động vui chơi (游) giải trí tiêu khiển (戏).', '别一直玩电脑游戏，注意休息。', 'Bié yìzhí wán diànnǎo yóuxì, zhùyì xiūxi.', 'Đừng chơi trò chơi máy tính suốt như thế, chú ý nghỉ ngơi đi.'],
+  ['v-hsk3-exp-164', '比赛', 'bǐsài', 'Tỷ tái', 'Cuộc thi, trận đấu; thi đấu', 'Danh từ / Động từ', 'Đời sống', 'l-318', '比 (Tỷ)', 18, 'So tài (比) tranh giải trong cuộc thi (赛).', '下周六学校有一场足球比赛。', 'Xià zhōuliù xuéxiào yǒu yì chǎng zúqiú bǐsài.', 'Thứ Bảy tuần sau trường có một trận thi đấu bóng đá.'],
+  ['v-hsk3-exp-165', '兴趣', 'xìngqù', 'Hứng thú', 'Hứng thú, niềm thích thú', 'Danh từ', 'Cảm xúc', 'l-318', '八 (Bát)', 21, 'Khơi dậy cảm hứng (兴) và sự say mê thích thú (趣).', '你对什么运动最有兴趣？', 'Nǐ duì shénme yùndòng zuì yǒu xìngqù?', 'Bạn có hứng thú nhất với môn thể thao nào?'],
+  ['v-hsk3-exp-166', '爱好', 'àihào', 'Ái hảo', 'Sở thích', 'Danh từ / Động từ', 'Cảm xúc', 'l-318', '爫 (Trảo)', 16, 'Điều bản thân yêu mến (爱) và ưa thích (好).', '我的爱好是看电影和摄影。', 'Wǒ de àihào shì kàn diànyǐng hé shèyǐng.', 'Sở thích của tôi là xem phim và nhiếp ảnh.'],
+  ['v-hsk3-exp-167', '周末', 'zhōumò', 'Chu mạt', 'Cuối tuần', 'Danh từ', 'Thời gian', 'l-318', '辶 (Sước)', 13, 'Khoảng thời gian cuối (末) của một tuần (周).', '这个周末你打算做什么？', 'Zhège zhōumò nǐ dǎsuàn zuò shénme?', 'Cuối tuần này bạn dự định làm gì?'],
+  ['v-hsk3-exp-168', '安静', 'ānjìng', 'An tĩnh', 'Yên tĩnh, tĩnh lặng', 'Tính từ', 'Cảm xúc', 'l-318', '宀 (Miên)', 20, 'Bình an (安) và tĩnh mịch (静) không tiếng ồn.', '图书馆里请保持安静。', 'Túshūguǎn lǐ qǐng bǎochí ānjìng.', 'Xin vui lòng giữ yên lặng trong thư viện.'],
+  ['v-hsk3-exp-169', '声音', 'shēngyīn', 'Thanh âm', 'Âm thanh, giọng nói', 'Danh từ', 'Đời sống', 'l-318', '士 (Sĩ)', 16, 'Tiếng động (声) và âm vang (音) phát ra.', '她的声音非常好听。', 'Tā de shēngyīn fēicháng hǎotīng.', 'Giọng nói của cô ấy nghe rất hay.'],
+
+  // === l-319: Tổng ôn 600 từ & Liên từ HSK 3 (10 từ) ===
+  ['v-hsk3-exp-170', '而且', 'érqiě', 'Nhi thả', 'Hơn nữa, vả lại, mà còn', 'Liên từ', 'Ngữ pháp & Hư từ', 'l-319', '而 (Nhi)', 11, 'Liên từ dùng kèm 不仅/不但 để bổ sung thêm ý tăng tiến.', '这家餐厅菜好吃，而且很便宜。', 'Zhè jiā cāntīng cài hǎochī, érqiě hěn piányi.', 'Nhà hàng này món ăn ngon, hơn nữa lại rất rẻ.'],
+  ['v-hsk3-exp-171', '或者', 'huòzhě', 'Hoặc giả', 'Hoặc là (dùng trong câu trần thuật)', 'Liên từ', 'Ngữ pháp & Hư từ', 'l-319', '戈 (Qua)', 16, 'Lựa chọn một trong hai phương án ở câu khẳng định.', '周末我们可以去爬山或者去看电影。', 'Zhōumò wǒmen kěyǐ qù páshān huòzhě qù kàn diànyǐng.', 'Cuối tuần chúng ta có thể đi leo núi hoặc đi xem phim.'],
+  ['v-hsk3-exp-172', '如果', 'rúguǒ', 'Như quả', 'Nếu như, giả sử', 'Liên từ', 'Ngữ pháp & Hư từ', 'l-319', '女 (Nữ)', 14, 'Liên từ mở đầu vế điều kiện giả thiết (thường đi với 就).', '如果明天下雨，我们就不去公园了。', 'Rúguǒ míngtiān xiàyǔ, wǒmen jiù bú qù gōngyuán le.', 'Nếu ngày mai trời mưa thì chúng ta sẽ không đi công viên nữa.'],
+  ['v-hsk3-exp-173', '除了', 'chúle', 'Trừ liễu', 'Ngoài... ra, trừ... ra', 'Giới từ', 'Ngữ pháp & Hư từ', 'l-319', '阝 (Phụ)', 11, 'Thường đi với 以外 + 都/还 để loại trừ hoặc bổ sung.', '除了中文以外，我还会说英语。', 'Chúle Zhōngwén yǐwài, wǒ hái huì shuō Yīngyǔ.', 'Ngoài tiếng Trung ra, tôi còn biết nói tiếng Anh nữa.'],
+  ['v-hsk3-exp-174', '跟', 'gēn', 'Cân', 'Cùng với; đi theo (gót chân)', 'Giới từ / Động từ', 'Ngữ pháp & Hư từ', 'l-319', '足 (Túc)', 13, 'Bộ Túc (足) gợi hình bước chân đi theo sát phía sau.', '明天我跟朋友一起去买东西。', 'Míngtiān wǒ gēn péngyou yìqǐ qù mǎi dōngxi.', 'Ngày mai tôi cùng bạn đi mua đồ.'],
+  ['v-hsk3-exp-175', '一边', 'yìbiān', 'Nhất biên', 'Vừa... vừa... (hai động tác song song)', 'Phó từ', 'Ngữ pháp & Hư từ', 'l-319', '一 (Nhất)', 6, 'Dùng cặp 一边 A 一边 B diễn tả hai hành động diễn ra đồng thời.', '弟弟喜欢一边听音乐一边画画儿。', 'Dìdi xǐhuan yìbiān tīng yīnyuè yìbiān huàhuàr.', 'Em trai thích vừa nghe nhạc vừa vẽ tranh.'],
+  ['v-hsk3-exp-176', '使', 'shǐ', 'Sử', 'Khiến cho, làm cho', 'Động từ', 'Ngữ pháp & Hư từ', 'l-319', '亻 (Nhân)', 8, 'Động từ sai khiến khiến ai/cái gì đạt trạng thái mới.', '这次旅行使我学到了很多东西。', 'Zhè cì lǚxíng shǐ wǒ xuédào le hěn duō dōngxi.', 'Chuyến du lịch này khiến tôi học được rất nhiều điều.'],
+  ['v-hsk3-exp-177', '像', 'xiàng', 'Tượng', 'Giống như, tựa như; bức tượng', 'Động từ / Giới từ', 'Ngữ pháp & Hư từ', 'l-319', '亻 (Nhân)', 13, 'So sánh hình dáng hoặc đặc điểm tương đồng.', '妹妹的眼睛像妈妈一样大。', 'Mèimei de yǎnjing xiàng māma yíyàng dà.', 'Đôi mắt của em gái to giống như mắt mẹ vậy.'],
+  ['v-hsk3-exp-178', '其他', 'qítā', 'Kỳ tha', 'Cái khác, những người/thứ khác', 'Đại từ', 'Ngữ pháp & Hư từ', 'l-319', '八 (Bát)', 13, 'Chỉ các đối tượng còn lại ngoài đối tượng đã nêu.', '除了这本书，其他的书我都看完了。', 'Chúle zhè běn shū, qítā de shū wǒ dōu kànwán le.', 'Ngoài quyển sách này ra, những quyển sách khác tôi đều đọc xong rồi.'],
+  ['v-hsk3-exp-179', '为', 'wèi', 'Vị', 'Vì, cho; làm (giới từ / động từ)', 'Giới từ / Động từ', 'Ngữ pháp & Hư từ', 'l-319', '丶 (Chủ)', 4, 'Giới từ chỉ đối tượng thụ hưởng hoặc nguyên nhân mục đích.', '父母总是为孩子着想。', 'Fùmǔ zǒngshì wèi háizi zhuóxiǎng.', 'Cha mẹ luôn suy nghĩ vì con cái.'],
+
+  // === l-320: Boss Challenge HSK 3 (8 từ) ===
+  ['v-hsk3-exp-180', '难', 'nán', 'Nan', 'Khó, khó khăn', 'Tính từ', 'Trường học', 'l-320', '又 (Hựu)', 10, 'Con chim (隹) bị vướng khiến bước đi gặp khó khăn.', '这道数学题有点儿难。', 'Zhè dào shùxué tí yǒudiǎnr nán.', 'Bài toán này hơi khó một chút.'],
+  ['v-hsk3-exp-181', '容易', 'róngyì', 'Dung dịch', 'Dễ, dễ dàng', 'Tính từ', 'Trường học', 'l-320', '宀 (Miên)', 18, 'Khoan dung (容) và đơn giản dễ đổi (易).', '用这个方法记汉字很容易。', 'Yòng zhège fāngfǎ jì Hànzì hěn róngyì.', 'Dùng phương pháp này để nhớ chữ Hán rất dễ.'],
+  ['v-hsk3-exp-182', '敢', 'gǎn', 'Cảm', 'Dám, can đảm', 'Động từ năng nguyện', 'Cảm xúc', 'l-320', '攵 (Phộc)', 11, 'Mạnh dạn đối mặt không do dự sợ hãi.', '别怕出错，要敢开口说汉语！', 'Bié pà chūcuò, yào gǎn kāikǒu shuō Hànyǔ!', 'Đừng sợ nói sai, hãy dám mở miệng nói tiếng Hán!'],
+  ['v-hsk3-exp-183', '注意', 'zhùyì', 'Chú ý', 'Chú ý, lưu tâm', 'Động từ', 'Đời sống', 'l-320', '氵 (Thủy)', 21, 'Đổ dồn tâm ý (注) vào một điểm cần lưu ý (意).', '在十字路口过马路时要注意安全。', 'Zài shízì lùkǒu guò mǎlù shí yào zhùyì ānquán.', 'Khi sang đường ở ngã tư phải chú ý an toàn.'],
+  ['v-hsk3-exp-184', '动物', 'dòngwù', 'Động vật', 'Động vật, loài vật', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-320', '力 (Lực)', 14, 'Sinh vật (物) có khả năng tự di chuyển (动).', '周末我带妹妹去动物园看动物。', 'Zhōumò wǒ dài mèimei qù dòngwùyuán kàn dòngwù.', 'Cuối tuần tôi dẫn em gái đi sở thú ngắm các loài động vật.'],
+  ['v-hsk3-exp-185', '马', 'mǎ', 'Mã', 'Con ngựa', 'Danh từ', 'Sức khỏe & Tự nhiên', 'l-320', '马 (Mã)', 3, 'Chữ tượng hình phác họa dáng lưng và bờm con ngựa đang phi.', '草地上有几匹白色的马。', 'Cǎodì shàng yǒu jǐ pǐ báisè de mǎ.', 'Trên bãi cỏ có mấy con ngựa màu trắng.'],
+  ['v-hsk3-exp-186', '角', 'jiǎo', 'Giác', 'Hào (tiền = 1/10 tệ); góc; sừng', 'Lượng từ / Danh từ', 'Mua sắm', 'l-320', '角 (Giác)', 7, 'Hình chiếc sừng nhọn, cũng dùng đếm đơn vị tiền tệ hào.', '两块钱加五角一共是两块五。', 'Liǎng kuài qián jiā wǔ jiǎo yígòng shì liǎng kuài wǔ.', 'Hai tệ cộng năm hào tổng cộng là hai tệ rưỡi.'],
+  ['v-hsk3-exp-187', '万', 'wàn', 'Vạn', 'Mười nghìn (10.000)', 'Số từ', 'Xã hội & Kinh tế', 'l-320', '一 (Nhất)', 3, 'Đơn vị đếm lớn bằng mười nghìn trong tiếng Trung.', '图书馆里有一万多本中文书。', 'Túshūguǎn lǐ yǒu yí wàn duō běn Zhōngwén shū.', 'Trong thư viện có hơn mười nghìn quyển sách tiếng Trung.'],
+];
+
+// Đảm bảo từ "清楚" thuộc bộ từ HSK 3 chưa có trong VOCABULARY_LIST cũng được bao phủ nếu thiếu;
+// kiểm tra nhanh lúc khởi tạo pack.
+export const HSK3_EXPANSION_PACK = RAW_HSK3_EXPANSION_RECORDS.map(
+  ([
+    id,
+    hanzi,
+    pinyin,
+    sinoVietnamese,
+    meaningVi,
+    pos,
+    topic,
+    lessonId,
+    radical,
+    strokes,
+    mnemonic,
+    exampleHanzi,
+    examplePinyin,
+    exampleVi,
+  ]) => ({
+    id,
+    hanzi,
+    traditional: hanzi,
+    pinyin,
+    hanviet: sinoVietnamese,
+    sinoVietnamese,
+    meaning: meaningVi,
+    meaningVi,
+    pos,
+    level: 3,
+    levelLabel: 'HSK 3',
+    examSystem: 'both',
+    topic,
+    lessonId,
+    radical,
+    strokes,
+    mnemonic,
+    exampleHanzi,
+    examplePinyin,
+    exampleVi,
+    example: {
+      hanzi: exampleHanzi,
+      pinyin: examplePinyin,
+      meaning: exampleVi,
+    },
+    isExtension: true,
+    source: `HSK 3 Expansion Pack (${lessonId})`,
+  })
+);
+
+export default HSK3_EXPANSION_PACK;

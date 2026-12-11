@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TranscriptSegment } from '../../services/listeningStudioService.ts';
 import { speakChinese } from '../../utils/audio.js';
 
-export type PlaybackSpeed = 0.6 | 0.8 | 1.0 | 1.25 | 1.5;
+export type PlaybackSpeed = 0.6 | 0.75 | 0.8 | 1.0 | 1.25 | 1.5;
 export type LoopMode = 'none' | 'single' | 'ab';
 
 export interface AbLoopRange {

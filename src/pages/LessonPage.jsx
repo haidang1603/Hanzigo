@@ -10,13 +10,10 @@ import {
   MessageSquare,
   CheckCircle2,
   Volume2,
-  BookmarkPlus,
-  BookmarkCheck,
   Play,
   Eye,
   EyeOff,
   Award,
-  Layers,
   Trophy,
   HelpCircle,
   Languages,
@@ -25,8 +22,20 @@ import {
 import { supabase } from '@/lib/supabase';
 import {
   buildSynthesizedLessonDetail,
+  loadCuratedCurriculumLesson,
   ALL_180_LESSONS,
 } from '@/features/curriculum/lessonContentSynthesizer';
+import { loadVocabExpansionPack } from '../data/vocab/vocabPackLoader.js';
+import {
+  normalizeSkillDrillLessonKey,
+  readCompletedSkillDrills,
+  saveCompletedSkillDrill,
+} from '../data/curriculum/lessonSkillDrillsPack.js';
+import LessonVocabTab from '../components/learning/LessonVocabTab.jsx';
+
+const LessonSkillDrillPanel = React.lazy(() =>
+  import('../components/lesson/LessonSkillDrillPanel.jsx')
+);
 import {
   playClickSound,
   playSuccessSound,
@@ -101,11 +110,13 @@ function readInitialCompletedIds() {
 }
 
 export default function LessonPage({
+  user = null,
   setActiveTab: setGlobalAppTab,
   initialLessonId = null,
   onClearInitialLesson = null,
   onAddXp = null,
 }) {
+  const currentUserId = user?.id || user?.uid || 'guest';
   const [currentLessonId, setCurrentLessonId] = useState(() =>
     parseLessonIdFromUrl(initialLessonId)
   );
@@ -113,7 +124,12 @@ export default function LessonPage({
   const [isLoadingDb, setIsLoadingDb] = useState(false);
   const [dbDictRows, setDbDictRows] = useState([]);
   const [dbGrammarRow, setDbGrammarRow] = useState(null);
+  const [curatedLesson, setCuratedLesson] = useState(null);
+  const [expansionVocabPack, setExpansionVocabPack] = useState([]);
   const [savedWordsSet, setSavedWordsSet] = useState(() => new Set());
+  const [completedSkillDrills, setCompletedSkillDrills] = useState(() =>
+    readCompletedSkillDrills(user?.id || user?.uid || 'guest')
+  );
   const [toastMsg, setToastMsg] = useState(null);
 
   const [completedLessonIds, setCompletedLessonIds] = useState(readInitialCompletedIds);
@@ -187,7 +203,28 @@ export default function LessonPage({
     setUserTranslationInput('');
     setTranslationEvaluated(false);
     setTranslationScores(null);
-    setActiveTab((prev) => (prev === 'translation' && baseMeta.level < 7 ? 'vocab' : prev));
+    setActiveTab((prev) => {
+      if (prev === 'translation' && baseMeta.level < 7) return 'vocab';
+      if (prev === 'skill_drill' && baseMeta.level < 3) return 'vocab';
+      return prev;
+    });
+    setCompletedSkillDrills(readCompletedSkillDrills(currentUserId));
+    setCuratedLesson(null);
+    setExpansionVocabPack([]);
+
+    loadCuratedCurriculumLesson(currentLessonId)
+      .then((loaded) => {
+        if (isMounted) setCuratedLesson(loaded || null);
+      })
+      .catch(() => { });
+
+    if (baseMeta.level === 3 || baseMeta.level === 4) {
+      loadVocabExpansionPack(baseMeta.level)
+        .then((pack) => {
+          if (isMounted && Array.isArray(pack)) setExpansionVocabPack(pack);
+        })
+        .catch(() => { });
+    }
 
     async function fetchLessonSupabaseData() {
       if (!supabase) {
@@ -239,8 +276,15 @@ export default function LessonPage({
   }, [currentLessonId]);
 
   const lessonData = useMemo(
-    () => buildSynthesizedLessonDetail(currentLessonId, dbDictRows, dbGrammarRow),
-    [currentLessonId, dbDictRows, dbGrammarRow]
+    () =>
+      buildSynthesizedLessonDetail(
+        currentLessonId,
+        dbDictRows,
+        dbGrammarRow,
+        curatedLesson,
+        expansionVocabPack
+      ),
+    [currentLessonId, dbDictRows, dbGrammarRow, curatedLesson, expansionVocabPack]
   );
 
   const {
@@ -518,9 +562,8 @@ export default function LessonPage({
     playClickSound();
     const clamped = Math.max(1, Math.min(180, targetId));
     setCurrentLessonId(clamped);
-    window.location.hash = `#lesson?id=${clamped}&level=${
-      ALL_180_LESSONS.find((l) => l.id === clamped)?.level || 1
-    }`;
+    window.location.hash = `#lesson?id=${clamped}&level=${ALL_180_LESSONS.find((l) => l.id === clamped)?.level || 1
+      }`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -532,7 +575,24 @@ export default function LessonPage({
     }
   };
 
-  // Danh sách Tab linh hoạt (5 Tab cho HSK 1-6, 6 Tab cho HSK 7-9 có thêm Xưởng Dịch Thuật 3 Tầng)
+  const activeSkillDrillKey =
+    normalizeSkillDrillLessonKey(lessonMeta)?.key ||
+    lessonMeta.canonicalId ||
+    lessonMeta.stringId ||
+    String(currentLessonId);
+
+  const handleSkillDrillCompleted = useCallback(
+    (drillKey) => {
+      const targetKey = drillKey || activeSkillDrillKey;
+      const updated = saveCompletedSkillDrill(currentUserId, targetKey);
+      setCompletedSkillDrills(updated);
+      playSuccessSound();
+      showToast('Đã hoàn thành bài tập kỹ năng HSK!');
+    },
+    [activeSkillDrillKey, currentUserId, showToast]
+  );
+
+  // Danh sách Tab linh hoạt (5 Tab HSK 1-2, 6 Tab HSK 3-6 có Kỹ năng CTI, 7 Tab HSK 7-9 có Dịch & Luyện nói 口语)
   const navTabs = useMemo(() => {
     const base = [
       { id: 'vocab', label: `1. Từ vựng (${vocabularyList.length})`, icon: BookOpen },
@@ -547,6 +607,22 @@ export default function LessonPage({
         icon: Languages,
       });
       base.push({
+        id: 'skill_drill',
+        label: '6. Luyện nói 口语',
+        icon: Award,
+      });
+      base.push({
+        id: 'quiz',
+        label: `7. Kiểm tra (${masteryQuizzes.length} câu)`,
+        icon: Trophy,
+      });
+    } else if (lessonMeta.level >= 3) {
+      base.push({
+        id: 'skill_drill',
+        label: `5. Kỹ năng HSK ${lessonMeta.level}`,
+        icon: Award,
+      });
+      base.push({
         id: 'quiz',
         label: `6. Kiểm tra (${masteryQuizzes.length} câu)`,
         icon: Trophy,
@@ -559,7 +635,7 @@ export default function LessonPage({
       });
     }
     return base;
-  }, [isAdvancedHsk7to9, vocabularyList.length, uniqueCharacters.length, masteryQuizzes.length]);
+  }, [isAdvancedHsk7to9, lessonMeta.level, vocabularyList.length, uniqueCharacters.length, masteryQuizzes.length]);
 
   return (
     <div className="min-h-dvh bg-[#FFF9F2] dark:bg-[#131B24] text-[#243447] dark:text-[#F3F4F6] py-6 sm:py-8 transition-colors duration-200">
@@ -670,11 +746,10 @@ export default function LessonPage({
               <button
                 type="button"
                 onClick={markLessonAsCompleted}
-                className={`self-start lg:self-center flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold border transition cursor-pointer ${
-                  isLessonCompleted
-                    ? 'bg-[#45B97C]/25 border-[#45B97C]/60 text-emerald-200'
-                    : 'bg-gradient-to-r from-[#E85D3F] to-[#CB4529] text-white border-[#E85D3F] hover:opacity-95 shadow-lg'
-                }`}
+                className={`self-start lg:self-center flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold border transition cursor-pointer ${isLessonCompleted
+                  ? 'bg-[#45B97C]/25 border-[#45B97C]/60 text-emerald-200'
+                  : 'bg-gradient-to-r from-[#E85D3F] to-[#CB4529] text-white border-[#E85D3F] hover:opacity-95 shadow-lg'
+                  }`}
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
@@ -693,9 +768,13 @@ export default function LessonPage({
 
         {/* SUB-NAV LESSON TABS */}
         <nav
-          className={`grid grid-cols-2 ${
-            isAdvancedHsk7to9 ? 'sm:grid-cols-6' : 'sm:grid-cols-5'
-          } gap-2`}
+          className={
+            navTabs.length === 5
+              ? 'grid grid-cols-2 sm:grid-cols-5 gap-2'
+              : navTabs.length === 6
+                ? 'grid grid-cols-2 sm:grid-cols-6 gap-2'
+                : 'grid grid-cols-2 sm:grid-cols-4 gap-2'
+          }
         >
           {navTabs.map((tab) => {
             const Icon = tab.icon;
@@ -708,11 +787,10 @@ export default function LessonPage({
                   playClickSound();
                   setActiveTab(tab.id);
                 }}
-                className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border transition cursor-pointer ${
-                  isActive
-                    ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-md shadow-[#E85D3F]/25'
-                    : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:border-[#E85D3F]/40'
-                }`}
+                className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl text-xs font-bold border transition cursor-pointer ${isActive
+                  ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-md shadow-[#E85D3F]/25'
+                  : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:border-[#E85D3F]/40'
+                  }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
                 <span className="truncate">{tab.label}</span>
@@ -732,108 +810,15 @@ export default function LessonPage({
 
           {/* TAB 1: TỪ VỰNG */}
           {activeTab === 'vocab' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {vocabularyList.map((item) => {
-                const isSaved = savedWordsSet.has(item.simplified);
-                return (
-                  <div
-                    key={item.simplified}
-                    className="p-5 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F]/60 shadow-xs transition flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2.5">
-                            <span className="text-2xl sm:text-3xl font-black text-[#243447] dark:text-white font-['Noto_Serif_SC']">
-                              {item.simplified}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => speakChinese(item.simplified)}
-                              className="p-1.5 rounded-lg bg-[#FFF5F2] dark:bg-slate-800 text-[#E85D3F] hover:brightness-95 transition cursor-pointer"
-                            >
-                              <Volume2 className="w-4 h-4" />
-                            </button>
-                            <span className="px-2 py-0.5 rounded-lg bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#5B6B7F] dark:text-slate-300 text-xs font-bold uppercase">
-                              {item.pos}
-                            </span>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                            <span className="text-sm font-bold text-[#E85D3F]">
-                              /{item.pinyin}/
-                            </span>
-                            <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-[11px] font-bold uppercase">
-                              Hán Việt: {item.hanViet}
-                            </span>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleSaveWordToWorkspace(item)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition cursor-pointer ${
-                            isSaved
-                              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
-                              : 'bg-[#FFF9F2] dark:bg-[#131B24] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-slate-200 hover:border-[#E85D3F]'
-                          }`}
-                        >
-                          {isSaved ? (
-                            <>
-                              <BookmarkCheck className="w-3.5 h-3.5" />
-                              <span>Đã lưu SRS</span>
-                            </>
-                          ) : (
-                            <>
-                              <BookmarkPlus className="w-3.5 h-3.5" />
-                              <span>Lưu từ</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      <p className="text-sm font-bold text-[#243447] dark:text-slate-100">
-                        Nghĩa: {item.meaningVi}
-                      </p>
-
-                      <div className="p-3.5 rounded-2xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] text-xs space-y-1">
-                        <div className="flex items-center justify-between text-amber-700 dark:text-amber-300 font-bold">
-                          <span className="flex items-center gap-1">
-                            <Layers className="w-3.5 h-3.5 text-[#E85D3F]" />
-                            Bộ thủ: {item.radical}
-                          </span>
-                          <span className="text-[#748092] dark:text-slate-400">
-                            {item.strokeCount} nét
-                          </span>
-                        </div>
-                        <p className="text-[#5B6B7F] dark:text-slate-300 leading-relaxed">
-                          {item.mnemonicVi}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-[#F1E5D8] dark:border-[#2B3A4F] space-y-1 text-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[#243447] dark:text-white font-['Noto_Serif_SC']">
-                          {item.exampleZh}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => speakChinese(item.exampleZh)}
-                          className="text-[#E85D3F] font-bold hover:underline shrink-0 cursor-pointer"
-                        >
-                          Nghe câu
-                        </button>
-                      </div>
-                      {showPinyin && (
-                        <div className="text-[#E85D3F] font-medium">{item.examplePinyin}</div>
-                      )}
-                      <div className="text-[#748092] dark:text-slate-400">{item.exampleVi}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <LessonVocabTab
+              key={currentLessonId}
+              vocabularyList={vocabularyList}
+              savedWordsSet={savedWordsSet}
+              showPinyin={showPinyin}
+              lessonLevel={lessonMeta.level}
+              onSpeakChinese={speakChinese}
+              onSaveWord={handleSaveWordToWorkspace}
+            />
           )}
 
           {/* TAB 2: NGỮ PHÁP AST */}
@@ -859,9 +844,8 @@ export default function LessonPage({
                 ).map((tok, i, arr) => (
                   <React.Fragment key={i}>
                     <div
-                      className={`px-3.5 py-2 rounded-xl border text-xs ${
-                        AST_ROLE_STYLES[tok.role] || AST_ROLE_STYLES.Particle
-                      }`}
+                      className={`px-3.5 py-2 rounded-xl border text-xs ${AST_ROLE_STYLES[tok.role] || AST_ROLE_STYLES.Particle
+                        }`}
                     >
                       <div className="font-bold text-sm font-['Noto_Serif_SC']">
                         {tok.label_zh}
@@ -929,13 +913,12 @@ export default function LessonPage({
                           playClickSound();
                           setActiveCharIdx(idx);
                         }}
-                        className={`h-14 rounded-2xl font-bold text-2xl font-['Noto_Serif_SC'] border transition flex flex-col items-center justify-center cursor-pointer ${
-                          isCurrent
-                            ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-md'
-                            : score
+                        className={`h-14 rounded-2xl font-bold text-2xl font-['Noto_Serif_SC'] border transition flex flex-col items-center justify-center cursor-pointer ${isCurrent
+                          ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-md'
+                          : score
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                             : 'bg-[#FFF9F2] dark:bg-[#131B24] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-slate-200 hover:border-[#E85D3F]/50'
-                        }`}
+                          }`}
                       >
                         <span>{ch}</span>
                       </button>
@@ -1104,11 +1087,10 @@ export default function LessonPage({
                       return (
                         <span
                           key={kw}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-                            isUsed
-                              ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
-                              : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#E85D3F] dark:text-amber-300'
-                          }`}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${isUsed
+                            ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#E85D3F] dark:text-amber-300'
+                            }`}
                         >
                           {kw} {isUsed ? '✓ Đã dùng' : ''}
                         </span>
@@ -1292,6 +1274,24 @@ export default function LessonPage({
                 </div>
               )}
             </div>
+          )}
+
+          {/* TAB KỸ NĂNG ĐẶC THÙ CTI (LAZY-LOADED CHO HSK 3–9) */}
+          {activeTab === 'skill_drill' && lessonMeta.level >= 3 && (
+            <React.Suspense
+              fallback={
+                <div className="p-6 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-sm font-medium text-[#748092] dark:text-slate-300">
+                  Đang nạp mô-đun kỹ năng HSK...
+                </div>
+              }
+            >
+              <LessonSkillDrillPanel
+                lessonMeta={lessonMeta}
+                userId={currentUserId}
+                isCompleted={completedSkillDrills.includes(activeSkillDrillKey)}
+                onComplete={handleSkillDrillCompleted}
+              />
+            </React.Suspense>
           )}
 
           {/* TAB CUỐI: BÀI TẬP KIỂM TRA MASTERY */}

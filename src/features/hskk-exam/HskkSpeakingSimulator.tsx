@@ -152,6 +152,7 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
   const [recordSecondsLeft, setRecordSecondsLeft] = useState(0);
   const [transcripts, setTranscripts] = useState<Record<string, string>>({});
   const [scratchNotes, setScratchNotes] = useState<Record<string, string>>({});
+  const [micNotice, setMicNotice] = useState<string>('');
   const [results, setResults] = useState<HskkEvaluationResult[]>([]);
 
   const recognitionRef = useRef<{ stop?: () => void } | null>(null);
@@ -242,6 +243,7 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
 
   const startRecordingWindow = (qIdx: number, currentTranscripts: Record<string, string>) => {
     stopHardwareAndTimers();
+    setMicNotice('');
     const q = questions[qIdx];
     playBeepTone(880, 240);
     setStage('RECORDING');
@@ -256,7 +258,11 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
         (window as unknown as { webkitSpeechRecognition?: new () => Record<string, unknown> })
           .webkitSpeechRecognition;
 
-      if (SpeechRec) {
+      if (!SpeechRec) {
+        setMicNotice(
+          'Trình duyệt không hỗ trợ nhận diện giọng nói tự động — bạn vẫn có thể tự luyện nói và gõ transcript vào ô bên dưới để chấm điểm.'
+        );
+      } else {
         const rec = new SpeechRec() as {
           lang: string;
           continuous: boolean;
@@ -279,7 +285,9 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
         recognitionRef.current = rec;
       }
     } catch {
-      // Fallback sang gõ văn bản nếu trình duyệt không hỗ trợ SpeechRecognition
+      setMicNotice(
+        'Không thể khởi động nhận diện giọng nói — vui lòng nhập transcript vào ô bên dưới để chấm.'
+      );
     }
 
     // 2. Real Microphone Pitch F0 Sampling (optional hardware stream)
@@ -318,7 +326,9 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
           }, 160);
         })
         .catch(() => {
-          // Bỏ qua nếu không được cấp quyền micro
+          setMicNotice(
+            'Micro chưa được cấp quyền hoặc thiết bị không có micro — bạn có thể gõ nội dung bài nói vào ô bên dưới để hệ thống chấm chuẩn xác.'
+          );
         });
     }
 
@@ -561,7 +571,7 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
                 <button
                   type="button"
                   onClick={() => startRecordingWindow(questionIndex, transcripts)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white cursor-pointer shadow-xs"
+                  className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white cursor-pointer shadow-xs"
                 >
                   <SkipForward className="w-3.5 h-3.5" />
                   <span>Sẵn sàng — Phát BEEP &amp; Nói ngay</span>
@@ -575,6 +585,11 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
                 {scratchNotes[currentQuestion.id] && (
                   <div className="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-900 mb-2">
                     <strong>Ghi chú nháp của bạn:</strong> {scratchNotes[currentQuestion.id]}
+                  </div>
+                )}
+                {micNotice && (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 mb-2">
+                    {micNotice}
                   </div>
                 )}
                 <label className="text-xs font-bold text-slate-600">
@@ -598,7 +613,7 @@ export const HskkSpeakingSimulator: React.FC<HskkSpeakingSimulatorProps> = ({ on
                 <button
                   type="button"
                   onClick={() => advanceToNextOrFinish(questionIndex, transcripts)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                  className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-bold text-white cursor-pointer"
                 >
                   <Square className="w-3.5 h-3.5" />
                   {questionIndex + 1 < questions.length ? 'Xong câu này -> Câu tiếp' : 'Kết thúc & Chấm điểm'}

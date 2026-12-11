@@ -22,7 +22,7 @@ const RAW_ENGLISH_TERMS = /\b(win-win|job offer|quotation|counter-offer|checks a
 
 test('Flashcard Quality (1): Zero duplicate hanzi, zero missing core fields, zero numbered pinyin', () => {
   const seen = new Set();
-  assert.equal(VOCABULARY_LIST.length, 812);
+  assert.equal(VOCABULARY_LIST.length, 1022);
   for (const item of VOCABULARY_LIST) {
     assert.ok(item.hanzi && String(item.hanzi).trim(), `Missing hanzi for id ${item.id}`);
     assert.equal(seen.has(item.hanzi), false, `Duplicate hanzi: ${item.hanzi}`);

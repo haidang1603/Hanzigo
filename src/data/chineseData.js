@@ -1,5 +1,6 @@
 // Comprehensive Chinese Learning Dataset tailored for Vietnamese Learners
 import { FUNCTION_WORDS_VOCAB_LIST } from './functionWordsData.js';
+import { HSK79_VOCABULARY_ENTRIES } from './hsk79VocabularyEntries.js';
 
 export const ROADMAP_LEVELS = [
   {
@@ -14580,7 +14581,6 @@ export const VOCABULARY_LIST = [
     "pinyin": "bìngjù",
     "hanviet": "Bệnh cú",
     "meaning": "Câu sai ngữ pháp, câu lỗi logic",
-    "pos": "Từ vựng giáo trình",
     "en": "Câu sai ngữ pháp, câu lỗi logic",
     "level": "HSK 6",
     "topic": "Ngữ pháp & Hư từ",
@@ -16379,7 +16379,302 @@ export const VOCABULARY_LIST = [
     },
     "source": "Tô Đông Pha - Văn Dữ Khả họa dứu đương cốc yển trúc ký."
   },
-  ...FUNCTION_WORDS_VOCAB_LIST
+  ...FUNCTION_WORDS_VOCAB_LIST,
+  {
+    "id": 831,
+    "hanzi": "呢",
+    "traditional": "呢",
+    "pinyin": "ne",
+    "hanviet": "Ni",
+    "meaning": "Thế còn..., đâu rồi? (trợ từ ngữ khí đặt cuối câu hỏi hoặc nhấn mạnh)",
+    "pos": "Trợ từ",
+    "en": "",
+    "level": "HSK 1",
+    "topic": "Ngữ pháp & Hư từ",
+    "radical": "口 (Khẩu)",
+    "strokes": 8,
+    "mnemonic": "Mở miệng (口) hỏi lại gọn nhẹ bằng từ '呢': Còn bạn thì sao?",
+    "example": {
+      "hanzi": "我是越南人，你呢？",
+      "pinyin": "Wǒ shì Yuènán rén, nǐ ne?",
+      "meaning": "Tôi là người Việt Nam, còn bạn thì sao?"
+    },
+    "source": "HSK 1 Curriculum Sync (l-107)"
+  },
+  {
+    "id": 832,
+    "hanzi": "的",
+    "traditional": "的",
+    "pinyin": "de",
+    "hanviet": "Đích",
+    "meaning": "Của (trợ từ kết cấu nối định ngữ và danh từ trung tâm)",
+    "pos": "Trợ từ kết cấu",
+    "en": "",
+    "level": "HSK 1",
+    "topic": "Ngữ pháp & Hư từ",
+    "radical": "白 (Bạch)",
+    "strokes": 8,
+    "mnemonic": "Chữ kết nối quan trọng nhất nối phần miêu tả với danh từ phía sau.",
+    "example": {
+      "hanzi": "这是我的中文书。",
+      "pinyin": "Zhè shì wǒ de Zhōngwén shū.",
+      "meaning": "Đây là sách tiếng Trung của tôi."
+    },
+    "source": "HSK 1 Curriculum Sync (l-119)"
+  },
+  {
+    "id": 833,
+    "hanzi": "得",
+    "traditional": "得",
+    "pinyin": "de",
+    "hanviet": "Đắc",
+    "meaning": "Trợ từ kết cấu đứng sau động từ/tính từ để dẫn bổ ngữ trình độ hoặc khả năng",
+    "pos": "Trợ từ kết cấu",
+    "en": "",
+    "level": "HSK 3",
+    "topic": "Ngữ pháp & Hư từ",
+    "radical": "彳 (Xích)",
+    "strokes": 11,
+    "mnemonic": "Dùng 得 trước phần miêu tả mức độ hành động (như nói rất lưu loát).",
+    "example": {
+      "hanzi": "他的汉语说得非常流利。",
+      "pinyin": "Tā de Hànyǔ shuō de fēicháng liúlì.",
+      "meaning": "Anh ấy nói tiếng Hán vô cùng lưu loát."
+    },
+    "source": "HSK 3 Curriculum Sync (l-307)"
+  },
+  {
+    "id": 834,
+    "hanzi": "寄",
+    "traditional": "寄",
+    "pinyin": "jì",
+    "hanviet": "Ký",
+    "meaning": "Gửi (thư từ, bưu phẩm, tài liệu qua bưu điện)",
+    "pos": "Động từ",
+    "en": "",
+    "level": "HSK 3",
+    "topic": "Đời sống",
+    "radical": "宀 (Miên)",
+    "strokes": 11,
+    "mnemonic": "Đóng gói thư từ gửi từ mái nhà (宀) đi xa.",
+    "example": {
+      "hanzi": "我昨天给朋友寄了一封信。",
+      "pinyin": "Wǒ zuótiān gěi péngyou jì le yì fēng xìn.",
+      "meaning": "Hôm qua tôi đã gửi cho bạn một bức thư."
+    },
+    "source": "HSK 3 Curriculum Sync (l-309)"
+  },
+  {
+    "id": 835,
+    "hanzi": "地",
+    "traditional": "地",
+    "pinyin": "de",
+    "hanviet": "Địa",
+    "meaning": "Một cách... (trợ từ kết cấu đặt giữa trạng ngữ và động từ)",
+    "pos": "Trợ từ kết cấu",
+    "en": "",
+    "level": "HSK 3",
+    "topic": "Ngữ pháp & Hư từ",
+    "radical": "土 (Thổ)",
+    "strokes": 6,
+    "mnemonic": "Chữ 地 mang bộ Thổ (土), làm nền vững cho động từ đứng ngay phía sau.",
+    "example": {
+      "hanzi": "同学们都在认真地听老师讲课。",
+      "pinyin": "Tóngxuémen dōu zài rènzhēn de tīng lǎoshī jiǎngkè.",
+      "meaning": "Các bạn học đều đang chăm chú nghe thầy giáo giảng bài."
+    },
+    "source": "HSK 3 Curriculum Sync (l-315)"
+  },
+  {
+    "id": 836,
+    "hanzi": "画",
+    "traditional": "畫",
+    "pinyin": "huà",
+    "hanviet": "Họa",
+    "meaning": "Vẽ, phác họa / bức tranh",
+    "pos": "Động từ / Danh từ",
+    "en": "",
+    "level": "HSK 3",
+    "topic": "Đời sống",
+    "radical": "田 (Điền)",
+    "strokes": 8,
+    "mnemonic": "Khung tranh bao quanh mảnh ruộng (田) tạo thành bức họa.",
+    "example": {
+      "hanzi": "妹妹很喜欢用彩笔画风景。",
+      "pinyin": "Mèimei hěn xǐhuan yòng cǎibǐ huà fēngjǐng.",
+      "meaning": "Em gái rất thích dùng bút màu vẽ phong cảnh."
+    },
+    "source": "HSK 3 Curriculum Sync (l-316)"
+  },
+  {
+    "id": 837,
+    "hanzi": "经典",
+    "traditional": "經典",
+    "pinyin": "jīngdiǎn",
+    "hanviet": "Kinh điển",
+    "meaning": "Kinh điển, tác phẩm chuẩn mực có giá trị bền vững",
+    "pos": "Tính từ / Danh từ",
+    "en": "",
+    "level": "HSK 5",
+    "topic": "Học thuật & Thành ngữ",
+    "radical": "糸 (Mịch)",
+    "strokes": 16,
+    "mnemonic": "Sợi tơ dệt thành sách kinh điển (经典) truyền qua nhiều thế hệ.",
+    "example": {
+      "hanzi": "这部电影被誉为中国影史上的经典之作。",
+      "pinyin": "Zhè bù diànyǐng bèi yùwéi Zhōngguó yǐngshǐ shàng de jīngdiǎn zhī zuò.",
+      "meaning": "Bộ phim này được ca ngợi là tác phẩm kinh điển trong lịch sử điện ảnh Trung Quốc."
+    },
+    "source": "HSK 5 Curriculum Sync (l-505)"
+  },
+  {
+    "id": 838,
+    "hanzi": "成果",
+    "traditional": "成果",
+    "pinyin": "chéngguǒ",
+    "hanviet": "Thành quả",
+    "meaning": "Thành quả lao động, nghiên cứu hoặc sáng tạo đạt được",
+    "pos": "Danh từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Công việc",
+    "radical": "戈 (Qua)",
+    "strokes": 14,
+    "mnemonic": "Nỗ lực hoàn thành (成) mang lại quả ngọt (果).",
+    "example": {
+      "hanzi": "经过三年的攻关，科研团队终于取得了重大成果。",
+      "pinyin": "Jīngguò sān nián de gōngguān, kēyán tuánduì zhōngyú qǔdé le zhòngdà chéngguǒ.",
+      "meaning": "Sau ba năm nghiên cứu đột phá, nhóm khoa học cuối cùng đã đạt được thành quả lớn."
+    },
+    "source": "HSK 6 Curriculum Sync (l-607)"
+  },
+  {
+    "id": 839,
+    "hanzi": "克服",
+    "traditional": "克服",
+    "pinyin": "kèfú",
+    "hanviet": "Khắc phục",
+    "meaning": "Khắc phục, vượt qua khó khăn hoặc nhược điểm",
+    "pos": "Động từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Cảm xúc",
+    "radical": "十 (Thập)",
+    "strokes": 15,
+    "mnemonic": "Chinh phục (克) và chế ngự (服) mọi trở ngại.",
+    "example": {
+      "hanzi": "只要坚持练习，我们一定能克服发音上的困难。",
+      "pinyin": "Zhǐyào jiānchí liànxí, wǒmen yídìng néng kèfú fāyīn shàng de kùnnan.",
+      "meaning": "Chỉ cần kiên trì luyện tập, chúng ta nhất định có thể khắc phục khó khăn về phát âm."
+    },
+    "source": "HSK 6 Curriculum Sync (l-608)"
+  },
+  {
+    "id": 840,
+    "hanzi": "转化",
+    "traditional": "轉化",
+    "pinyin": "zhuǎnhuà",
+    "hanviet": "Chuyển hóa",
+    "meaning": "Chuyển hóa, biến đổi từ trạng thái hoặc giá trị này sang dạng khác",
+    "pos": "Động từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Công việc",
+    "radical": "车 (Xa)",
+    "strokes": 12,
+    "mnemonic": "Xoay chuyển (转) để biến đổi (化) kiến thức thành năng lực thực tế.",
+    "example": {
+      "hanzi": "如何把科研优势转化为生产力是关键课题。",
+      "pinyin": "Rúhé bǎ kēyán yōushì zhuǎnhuà wéi shēngchǎnlì shì guānjiàn kètí.",
+      "meaning": "Làm sao chuyển hóa lợi thế nghiên cứu thành năng lực sản xuất là bài toán then chốt."
+    },
+    "source": "HSK 6 Curriculum Sync (l-608)"
+  },
+  {
+    "id": 841,
+    "hanzi": "市场",
+    "traditional": "市場",
+    "pinyin": "shìchǎng",
+    "hanviet": "Thị trường",
+    "meaning": "Thị trường giao dịch hàng hóa, dịch vụ hoặc nơi buôn bán",
+    "pos": "Danh từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Xã hội & Kinh tế",
+    "radical": "巾 (Cân)",
+    "strokes": 11,
+    "mnemonic": "Khu vực tập trung giao thương tạo thành thị trường (市场).",
+    "example": {
+      "hanzi": "随着消费升级，国内新能源汽车市场持续扩大。",
+      "pinyin": "Suízhe xiāofèi shēngjí, guónèi xīn néngyuán qìchē shìchǎng chíxù kuòdà.",
+      "meaning": "Cùng với sự nâng cấp tiêu dùng, thị trường xe năng lượng mới trong nước tiếp tục mở rộng."
+    },
+    "source": "HSK 6 Curriculum Sync (l-616)"
+  },
+  {
+    "id": 842,
+    "hanzi": "严谨",
+    "traditional": "嚴謹",
+    "pinyin": "yánjǐn",
+    "hanviet": "Nghiêm cẩn",
+    "meaning": "Chặt chẽ, nghiêm cẩn, chuẩn xác đến từng chi tiết",
+    "pos": "Tính từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Học thuật & Thành ngữ",
+    "radical": "訁 (Ngôn)",
+    "strokes": 24,
+    "mnemonic": "Lời nói và văn phong nghiêm túc (严) kết hợp sự thận trọng (谨).",
+    "example": {
+      "hanzi": "撰写学术论文时，论据和逻辑必须十分严谨。",
+      "pinyin": "Zhuànxiě xuéshù lùnwén shí, lùnjù hé luójí bìxū shífēn yánjǐn.",
+      "meaning": "Khi viết luận văn học thuật, luận cứ và logic bắt buộc phải hết sức chặt chẽ."
+    },
+    "source": "HSK 6 Curriculum Sync (l-618)"
+  },
+  {
+    "id": 843,
+    "hanzi": "修改",
+    "traditional": "修改",
+    "pinyin": "xiūgǎi",
+    "hanviet": "Tu cải",
+    "meaning": "Chỉnh sửa, biên tập lại câu chữ hoặc phương án cho hoàn chỉnh",
+    "pos": "Động từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Công việc",
+    "radical": "亻 (Nhân đứng)",
+    "strokes": 16,
+    "mnemonic": "Tu chỉnh (修) và thay đổi (改) để bản viết đạt độ chính xác cao.",
+    "example": {
+      "hanzi": "这篇文章经过反复修改后，结构变得更加清晰。",
+      "pinyin": "Zhè piān wénzhāng jīngguò fǎnfù xiūgǎi hòu, jiégòu biànde gèngjiā qīngxī.",
+      "meaning": "Sau khi được chỉnh sửa nhiều lần, bài viết này có bố cục rõ ràng hơn hẳn."
+    },
+    "source": "HSK 6 Curriculum Sync (l-618)"
+  },
+  {
+    "id": 844,
+    "hanzi": "凝练",
+    "traditional": "凝練",
+    "pinyin": "níngliàn",
+    "hanviet": "Ngưng luyện",
+    "meaning": "Cô đọng, súc tích, tinh gọn từng câu chữ nhưng giàu sức nặng",
+    "pos": "Tính từ",
+    "en": "",
+    "level": "HSK 6",
+    "topic": "Học thuật & Thành ngữ",
+    "radical": "冫 (Băng)",
+    "strokes": 27,
+    "mnemonic": "Kết tụ (凝) và tôi luyện (练) để câu văn tóm tắt thật cô đọng.",
+    "example": {
+      "hanzi": "缩写记叙文需要用最凝练的语言概括核心事件。",
+      "pinyin": "Suōxiě jìxùwén xūyào yòng zuì níngliàn de yǔyán gàikuò héxīn shìjiàn.",
+      "meaning": "Tóm tắt văn tự sự cần dùng ngôn từ cô đọng nhất để khái quát sự việc cốt lõi."
+    },
+    "source": "HSK 6 Curriculum Sync (l-619)"
+  },
+  ...HSK79_VOCABULARY_ENTRIES
 ];
 
 export const TOPIC_FILTERS = [

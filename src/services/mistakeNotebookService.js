@@ -104,6 +104,15 @@ export function getUserMistakeEntries(
 
 /**
  * Ghi nhận 1 câu trả lời sai vào Sổ lỗi sai (Exam Mode, Learning Mode hoặc Luyện kỹ năng).
+ * @param {{
+ *   user?: { id?: string | null; uid?: string | null } | null,
+ *   question?: Record<string, any> | null,
+ *   userAnswer?: any,
+ *   examId?: string,
+ *   examSystem?: string,
+ *   level?: string,
+ *   mode?: string,
+ * }} [params]
  */
 export function recordMistakeEntry({
   user = null,

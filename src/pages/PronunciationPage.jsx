@@ -185,7 +185,8 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
           }
         });
       }
-      const stored = localStorage.getItem(STORAGE_CUSTOM_PRONOUNCE);
+      const customKey = getUserStorageKey(STORAGE_CUSTOM_PRONOUNCE, user);
+      const stored = localStorage.getItem(customKey) || (user ? null : localStorage.getItem(STORAGE_CUSTOM_PRONOUNCE));
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -307,12 +308,23 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
   // Stored best scores per item
   const [savedScores, setSavedScores] = useState(() => {
     try {
-      const stored = localStorage.getItem('hanzigo_pronounce_scores');
+      const scoreKey = getUserStorageKey('hanzigo_pronounce_scores', user);
+      const stored = localStorage.getItem(scoreKey) || (user ? null : localStorage.getItem('hanzigo_pronounce_scores'));
       return stored ? JSON.parse(stored) : {};
     } catch {
       return {};
     }
   });
+
+  useEffect(() => {
+    try {
+      const scoreKey = getUserStorageKey('hanzigo_pronounce_scores', user);
+      const stored = localStorage.getItem(scoreKey) || (user ? null : localStorage.getItem('hanzigo_pronounce_scores'));
+      setSavedScores(stored ? JSON.parse(stored) : {});
+    } catch {
+      setSavedScores({});
+    }
+  }, [user]);
 
   // Fetch pronunciation & flashcard vocabulary from Supabase on mount
   useEffect(() => {
@@ -472,9 +484,9 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
     setPracticeList(updatedList);
     setSelectedItem(newItem);
 
-    // Save custom items to localStorage
+    // Save custom items to localStorage (scoped by user)
     const customItems = updatedList.filter(item => item.isCustom);
-    localStorage.setItem(STORAGE_CUSTOM_PRONOUNCE, JSON.stringify(customItems));
+    localStorage.setItem(getUserStorageKey(STORAGE_CUSTOM_PRONOUNCE, user), JSON.stringify(customItems));
     
     // Also save to Supabase cloud
     addPronunciationItemToDb(newItem);
@@ -501,7 +513,7 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
     }
 
     const customItems = updated.filter(item => item.isCustom);
-    localStorage.setItem(STORAGE_CUSTOM_PRONOUNCE, JSON.stringify(customItems));
+    localStorage.setItem(getUserStorageKey(STORAGE_CUSTOM_PRONOUNCE, user), JSON.stringify(customItems));
     triggerCloudSync();
   };
 
@@ -802,7 +814,7 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
           [targetHanzi]: Math.max(prevBest, result.overall)
         };
         try {
-          localStorage.setItem('hanzigo_pronounce_scores', JSON.stringify(updated));
+          localStorage.setItem(getUserStorageKey('hanzigo_pronounce_scores', user), JSON.stringify(updated));
         } catch (e) {
           console.warn('Save scores error:', e);
         }
@@ -1150,7 +1162,7 @@ export default function PronunciationPage({ user, targetVocab, onClearTargetVoca
                     onClick={() => {
                       playClickSound();
                       setHistoryList([]);
-                      localStorage.removeItem(STORAGE_PRONOUNCE_HISTORY);
+                      localStorage.removeItem(getUserStorageKey(STORAGE_PRONOUNCE_HISTORY, user));
                     }}
                     className="text-[11px] text-red-500 hover:underline"
                   >

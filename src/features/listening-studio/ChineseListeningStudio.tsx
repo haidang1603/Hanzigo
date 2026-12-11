@@ -6,6 +6,7 @@ import {
   recordListeningProgress,
   type ListeningTrack,
 } from '../../services/listeningStudioService.ts';
+import { recordMistakeEntry } from '../../services/mistakeNotebookService.js';
 import { usePrecisionAudioPlayer } from './usePrecisionAudioPlayer.ts';
 import { StudioAudioDeck } from './StudioAudioDeck.tsx';
 import { SyncedTranscriptView } from './SyncedTranscriptView.tsx';
@@ -98,6 +99,26 @@ export const ChineseListeningStudio: React.FC<ChineseListeningStudioProps> = ({ 
 
   const handleSubmitQuiz = async () => {
     setQuizSubmitted(true);
+    questions.forEach((q) => {
+      const chosenIdx = quizAnswers[q.id];
+      if (chosenIdx !== undefined && chosenIdx !== q.correct_index) {
+        recordMistakeEntry({
+          user,
+          question: {
+            id: q.id,
+            part_type: 'listening',
+            question_type: 'multiple_choice',
+            prompt: q.question_zh || currentTrack.title_zh,
+            options: (q.options || []).map((opt) => ({ text: opt })),
+            correct_option_index: q.correct_index,
+            explanation: q.explanation_vi || '',
+          },
+          userAnswer: chosenIdx,
+          level: `HSK ${currentTrack.hsk_level || 3}`,
+          mode: 'listening_studio',
+        });
+      }
+    });
     await recordListeningProgress({
       user,
       track: currentTrack,
@@ -290,6 +311,9 @@ export const ChineseListeningStudio: React.FC<ChineseListeningStudioProps> = ({ 
             {questions.map((q, qIdx) => {
               const picked = quizAnswers[q.id];
               const isCorrect = picked === q.correct_index;
+              const optionList: string[] = Array.isArray(q.options)
+                ? q.options
+                : Object.values(q.options || {}).map((item) => String(item ?? ''));
 
               return (
                 <div key={q.id} className="rounded-xl border border-slate-200 p-4 space-y-2.5">
@@ -299,7 +323,7 @@ export const ChineseListeningStudio: React.FC<ChineseListeningStudioProps> = ({ 
                   <p className="text-xs text-slate-500">{q.question_zh}</p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {(Array.isArray(q.options) ? q.options : Object.values(q.options || {})).map((opt, optIdx) => {
+                    {optionList.map((opt, optIdx) => {
                       const selected = picked === optIdx;
                       let cls = 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300';
                       if (quizSubmitted) {

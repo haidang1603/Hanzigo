@@ -64,11 +64,13 @@ test('Phase 38.02 — Published CBT exams must have > 0 questions and hsk1-offic
   );
 });
 
-test('Phase 38.02 — HSK 7-9 flashcard pool avoids overwriting VOCABULARY_LIST and HSK 7-9 exam summary normalizes to 300 pts', async () => {
-  const baseHanziSet = new Set(VOCABULARY_LIST.map((v) => v.hanzi));
+test('Phase 38.02 — HSK 7-9 flashcard pool avoids overwriting HSK 1-6 VOCABULARY_LIST and HSK 7-9 exam summary normalizes to 300 pts', async () => {
+  const baseHsk16Set = new Set(
+    VOCABULARY_LIST.filter((v) => !/^HSK\s+[789]/.test(v.level || '')).map((v) => v.hanzi)
+  );
   const hsk79Batch = await fetchHsk30FlashcardBatch({ hskBand: 'HSK 7-9', page: 1, pageSize: 500 });
-  const overlaps = hsk79Batch.entries.filter((e) => baseHanziSet.has(e.hanzi));
-  assert.equal(overlaps.length, 0, `HSK 7-9 deck should not overlap VOCABULARY_LIST, found ${overlaps.length}`);
+  const overlaps = hsk79Batch.entries.filter((e) => baseHsk16Set.has(e.hanzi));
+  assert.equal(overlaps.length, 0, `HSK 7-9 deck should not overlap HSK 1-6 VOCABULARY_LIST, found ${overlaps.length}`);
 
   for (const meta of HSK_7_TO_9_PAPER_CATALOG) {
     const summary = getHsk7to9PaperNormalizedSummary(meta.paperCode);

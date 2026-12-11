@@ -1,5 +1,6 @@
 import { supabase, isSupabaseConfigured } from '../supabase/config.js';
 import { VOCABULARY_LIST } from '../data/chineseData.js';
+import { getLoadedExpansionVocab, loadAllVocabUpTo } from '../data/vocab/vocabPackLoader.js';
 import { HSK79_VOCAB_GLOSSARY } from '../features/curriculum/hsk79VocabGlossary.js';
 
 export const HSK_30_TOTAL_VOCAB_COUNT = 11000;
@@ -75,9 +76,28 @@ function getCuratedVietnamesePool(bandId = 'all') {
     example: v.example || null,
   }));
   const baseHanziSet = new Set(baseVocabList.map((item) => item.hanzi));
+  const expansionList = (getLoadedExpansionVocab() || [])
+    .filter((item) => item?.hanzi && !baseHanziSet.has(item.hanzi))
+    .map((item) => ({
+      id: item.id,
+      hanzi: item.hanzi,
+      traditional: item.traditional || item.hanzi,
+      pinyin: item.pinyin || '',
+      hanviet: item.hanviet || item.sinoVietnamese || '',
+      meaning: item.meaning || item.meaningVi || '',
+      pos: item.pos || 'Từ vựng',
+      level: item.levelLabel || (typeof item.level === 'number' ? `HSK ${item.level}` : item.level || 'HSK 3'),
+      topic: item.topic || 'Giáo trình chuẩn',
+      radical: item.radical || '—',
+      strokes: item.strokes,
+      mnemonic: item.mnemonic,
+      example: item.example || null,
+      isExtension: true,
+    }));
+  expansionList.forEach((item) => baseHanziSet.add(item.hanzi));
   // Loại bỏ 45 từ đã nằm trong VOCABULARY_LIST (HSK 1–6) để tránh ghi đè cấp độ khi gộp kho HSK 7–9
   const hsk79Local = getLocalHsk79Flashcards().filter((item) => !baseHanziSet.has(item.hanzi));
-  const basePool = [...baseVocabList, ...hsk79Local];
+  const basePool = [...baseVocabList, ...expansionList, ...hsk79Local];
 
   const deduped = Array.from(
     new Map(basePool.filter((it) => isPureCjkWord(it.hanzi)).map((it) => [it.hanzi, it])).values()
@@ -140,6 +160,11 @@ export async function fetchHsk30FlashcardBatch({
   const safePageSize = Math.min(100, Math.max(10, Number(pageSize) || 50));
   const safePage = Math.max(1, Number(page) || 1);
   const cleanSearch = String(searchQuery || '').trim();
+
+  // Tự động nạp các gói từ vựng mở rộng (lazy chunk) khi lọc HSK 3–4, xem tất cả hoặc tìm kiếm
+  if (band.id === 'all' || band.id === 'HSK 3' || band.id === 'HSK 4' || Boolean(cleanSearch)) {
+    await loadAllVocabUpTo(4);
+  }
 
   // 1. Luôn ưu tiên kho từ vựng tiếng Việt đã biên soạn chuẩn (HSK 1-9) ở các lô đầu
   const curatedPool = getCuratedVietnamesePool(band.id);

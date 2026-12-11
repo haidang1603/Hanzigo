@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ExternalLink,
 } from 'lucide-react';
+import { resolveMaterialSourceTier } from './materialsHelpers';
 
 export default function MaterialsCompactCard({
   item,
@@ -15,6 +16,7 @@ export default function MaterialsCompactCard({
 }) {
   const summaryText = item.summary || item.description || '';
   const estimatedMinutes = item.estimatedMinutes || 10;
+  const sourceTier = resolveMaterialSourceTier(item);
 
   return (
     <div
@@ -79,7 +81,7 @@ export default function MaterialsCompactCard({
           )}
         </div>
 
-        {item.isOfficialExternal ? (
+        {sourceTier === 'official_open' ? (
           <a
             href={item.sourceUrl || item.downloadUrl}
             target="_blank"
@@ -87,7 +89,18 @@ export default function MaterialsCompactCard({
             onClick={(e) => e.stopPropagation()}
             className="text-xs font-bold text-[#E85D3F] hover:underline inline-flex items-center gap-1 shrink-0"
           >
-            <span>Nguồn mở</span>
+            <span>Nguồn chính thống</span>
+            <ExternalLink size={13} />
+          </a>
+        ) : sourceTier === 'third_party_ref' ? (
+          <a
+            href={item.sourceUrl || item.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-xs font-bold text-[#748092] dark:text-[#94A3B8] hover:underline inline-flex items-center gap-1 shrink-0"
+          >
+            <span>Tham khảo ngoài</span>
             <ExternalLink size={13} />
           </a>
         ) : (

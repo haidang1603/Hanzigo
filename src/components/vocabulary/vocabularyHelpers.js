@@ -63,18 +63,23 @@ export function normalizeVocab(item) {
     hanzi: hanziVal,
     traditional: item.traditional || hanziVal,
     pinyin: item.pinyin || item.pinyin_display || item.pinyin_tone || '',
-    hanviet: item.hanviet || item.han_viet || '',
+    hanviet: item.hanviet || item.han_viet || item.sinoVietnamese || '',
     pos: item.pos || '',
     meaning: item.meaning || item.meaningVi || item.meaning_vi || '',
     en: item.en || item.meaningEn || '',
     level:
-      item.level ||
-      item.hsk ||
-      (item.hsk_level
-        ? Number(item.hsk_level) >= 7
+      typeof item.level === 'number'
+        ? item.level >= 7
           ? 'HSK 7-9'
-          : `HSK ${item.hsk_level}`
-        : 'HSK 1'),
+          : `HSK ${item.level}`
+        : item.levelLabel ||
+          item.level ||
+          item.hsk ||
+          (item.hsk_level
+            ? Number(item.hsk_level) >= 7
+              ? 'HSK 7-9'
+              : `HSK ${item.hsk_level}`
+            : 'HSK 1'),
     topic: item.topic || 'Đời sống',
     radical: item.radical || item.decomposition?.radical || '—',
     strokes:
@@ -98,18 +103,28 @@ export function normalizeVocab(item) {
   };
 }
 
-export function buildInitialVocabList(getStoredCustomVocab, getLocalHsk79Flashcards) {
+export function buildInitialVocabList(
+  getStoredCustomVocab,
+  getLocalHsk79Flashcards,
+  getLoadedExpansionVocab = () => []
+) {
   try {
     const custom = getStoredCustomVocab();
     const normalizedCustom = (Array.isArray(custom) ? custom : [])
       .map(normalizeVocab)
       .filter(Boolean);
     const normalizedStatic = VOCABULARY_LIST.map(normalizeVocab).filter(Boolean);
+    const normalizedExpansion = (typeof getLoadedExpansionVocab === 'function' ? getLoadedExpansionVocab() : [])
+      .map(normalizeVocab)
+      .filter(Boolean);
     const normalizedHsk79 = getLocalHsk79Flashcards()
       .map(normalizeVocab)
       .filter(Boolean);
     const map = new Map();
     normalizedStatic.forEach((item) => map.set(item.hanzi, item));
+    normalizedExpansion.forEach((item) => {
+      if (!map.has(item.hanzi)) map.set(item.hanzi, item);
+    });
     normalizedHsk79.forEach((item) => {
       if (!map.has(item.hanzi)) map.set(item.hanzi, item);
     });

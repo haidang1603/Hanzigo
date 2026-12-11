@@ -170,6 +170,68 @@ export function normalizeMaterialUrl(url, origin = CANONICAL_SITE_ORIGIN) {
   return trimmed.startsWith('/') ? `${cleanOrigin}${trimmed}` : `${cleanOrigin}/${trimmed}`;
 }
 
+export const OFFICIAL_OPEN_DOMAINS = new Set([
+  'chinesetest.cn',
+  'chinese.cn',
+  'hskmock.com',
+  'blcup.com',
+  'coursera.org',
+  'ocw.mit.edu',
+  'cctv.com',
+  'resources.allsetlearning.com',
+  'mdbg.net',
+  'cc-cedict.org',
+  'commons.wikimedia.org',
+  'hanziwriter.org',
+  'github.com',
+  'en.wiktionary.org',
+]);
+
+function extractExternalHostname(url) {
+  if (!url || typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  try {
+    const host = new URL(trimmed).hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'hanzigo.io.vn') return null;
+    return host;
+  } catch {
+    return null;
+  }
+}
+
+function isOfficialOpenHostname(host) {
+  if (!host) return false;
+  for (const domain of OFFICIAL_OPEN_DOMAINS) {
+    if (host === domain || host.endsWith(`.${domain}`)) return true;
+  }
+  return false;
+}
+
+export function resolveMaterialSourceTier(item) {
+  if (!item || typeof item !== 'object') return 'hanzigo_original';
+  const urls = [
+    item.sourceUrl || item.source_url || '',
+    item.downloadUrl || item.download_url || '',
+  ];
+  const externalHosts = urls.map(extractExternalHostname).filter(Boolean);
+
+  if (externalHosts.length > 0) {
+    if (item.isOfficialExternal === true || externalHosts.some(isOfficialOpenHostname)) {
+      return 'official_open';
+    }
+    return 'third_party_ref';
+  }
+
+  if (item.isOfficialExternal === true) return 'official_open';
+  if (item.host_type && item.host_type !== 'hanzigo_original') {
+    return item.host_type === 'official_published' || item.host_type === 'open_license'
+      ? 'official_open'
+      : 'third_party_ref';
+  }
+  return 'hanzigo_original';
+}
+
 export function enrichAndMergeMaterials(baseItems) {
   const safeBase = Array.isArray(baseItems) ? baseItems : [];
   const seenIds = new Set(safeBase.map((m) => String(m.id)));

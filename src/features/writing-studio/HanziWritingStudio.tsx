@@ -107,12 +107,17 @@ export default function HanziWritingStudio({
             <h1 className="text-xl font-black text-[#243447] dark:text-white mt-1">
               Phòng Luyện Viết Chữ Hán & Phân Tích Nét
             </h1>
+            {masteryList.length > 0 && (
+              <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">
+                Đã rèn luyện: {masteryList.length} chữ Hán trong hồ sơ tài khoản
+              </p>
+            )}
           </div>
 
           <button
             type="button"
             onClick={handleLoadSavedDeck}
-            className="px-3.5 py-2 rounded-xl bg-[#FAF6F0] dark:bg-[#0F172A] border border-[#EFE4D6] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-xs font-bold text-[#243447] dark:text-white cursor-pointer inline-flex items-center gap-1.5"
+            className="min-h-11 px-3.5 py-2 rounded-xl bg-[#FAF6F0] dark:bg-[#0F172A] border border-[#EFE4D6] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-xs font-bold text-[#243447] dark:text-white cursor-pointer inline-flex items-center gap-1.5"
           >
             <Bookmark size={14} className="text-[#E85D3F]" />
             <span>Nạp từ Bộ từ đã lưu</span>
@@ -130,7 +135,7 @@ export default function HanziWritingStudio({
           />
           <button
             type="submit"
-            className="px-4 py-2.5 rounded-xl bg-[#E85D3F] hover:bg-[#d44d30] text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+            className="min-h-11 px-4 py-2.5 rounded-xl bg-[#E85D3F] hover:bg-[#d44d30] text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
           >
             <Send size={14} />
             <span>Nạp hàng đợi</span>

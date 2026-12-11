@@ -83,8 +83,18 @@ export interface WritingEvaluationResult {
   model_rewrites: ModelRewrites;
   precheck: DeterministicPreCheckResult;
   evaluationSource: 'ai_gateway' | 'deterministic_rubric';
+  fallbackNotice?: string;
   telemetryEvent?: NormalizedLearningEvent;
   mistakeRecordsCreated?: UserMistakeRecord[];
+}
+
+function sanitizePlainWritingText(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<\/?[^>]+(>|$)/g, '')
+    .replace(/javascript:/gi, '')
+    .trim();
 }
 
 export interface WritingEvaluationInput {
@@ -505,11 +515,13 @@ export function parseWritingEvaluationResponse(
         .filter((c): c is Record<string, unknown> => Boolean(c && typeof c === 'object'))
         .map((c, idx) => ({
           id: `ai_corr_${idx}_${Date.now()}`,
-          original_span: String(c.original_span ?? ''),
-          corrected_span: String(c.corrected_span ?? ''),
+          original_span: sanitizePlainWritingText(c.original_span),
+          corrected_span: sanitizePlainWritingText(c.corrected_span),
           error_category: normalizeErrorCategory(c.error_category),
-          explanation_vi: String(c.explanation_vi ?? 'Cần điều chỉnh diễn đạt tự nhiên hơn.'),
-          hsk_grammar_point: String(c.hsk_grammar_point ?? `HSK ${task.hskLevel} Grammar`),
+          explanation_vi:
+            sanitizePlainWritingText(c.explanation_vi) || 'Cần điều chỉnh diễn đạt tự nhiên hơn.',
+          hsk_grammar_point:
+            sanitizePlainWritingText(c.hsk_grammar_point) || `HSK ${task.hskLevel} Grammar`,
         }))
     : [];
 
@@ -521,16 +533,11 @@ export function parseWritingEvaluationResponse(
   ];
 
   const rawRewrites = (parsed.model_rewrites ?? {}) as Record<string, unknown>;
+  const safeBandPass = sanitizePlainWritingText(rawRewrites.band_pass);
+  const safeHighNative = sanitizePlainWritingText(rawRewrites.high_scoring_native);
   const model_rewrites: ModelRewrites = {
-    band_pass:
-      typeof rawRewrites.band_pass === 'string' && rawRewrites.band_pass.trim()
-        ? rawRewrites.band_pass.trim()
-        : fallback.model_rewrites.band_pass,
-    high_scoring_native:
-      typeof rawRewrites.high_scoring_native === 'string' &&
-      rawRewrites.high_scoring_native.trim()
-        ? rawRewrites.high_scoring_native.trim()
-        : fallback.model_rewrites.high_scoring_native,
+    band_pass: safeBandPass || fallback.model_rewrites.band_pass,
+    high_scoring_native: safeHighNative || fallback.model_rewrites.high_scoring_native,
   };
 
   return {
@@ -590,6 +597,7 @@ export async function evaluateHskWriting(
   const precheck = runDeterministicPreChecks(input.task, input.responseText);
 
   let aiRaw = input.aiRawResponse;
+  let fallbackNotice = '';
   if (aiRaw === undefined && input.responseText.trim() && typeof fetch !== 'undefined') {
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
@@ -610,9 +618,14 @@ export async function evaluateHskWriting(
         if (payload?.success && payload?.result) {
           aiRaw = payload.result;
         }
+      } else {
+        fallbackNotice =
+          res.status === 401 || res.status === 403
+            ? 'Đang chấm bài viết theo rubric chuẩn CTI tại máy — đăng nhập để nhận phân tích sâu từ Lão Sư AI.'
+            : `Máy chủ AI tạm bận (${res.status}), đã tự động chấm theo tiêu chí HSK tại máy.`;
       }
     } catch {
-      // Fallback gracefully to deterministic rubric
+      fallbackNotice = 'Không thể kết nối AI lúc này, đã tự động chấm theo tiêu chí HSK tại máy.';
     } finally {
       if (timeoutId !== null) clearTimeout(timeoutId);
     }
@@ -624,6 +637,9 @@ export async function evaluateHskWriting(
     input.responseText,
     precheck
   );
+  if (graded.evaluationSource === 'deterministic_rubric' && fallbackNotice) {
+    graded.fallbackNotice = fallbackNotice;
+  }
 
   const isPassing = graded.overall_score >= 60;
   const telemetryRes = await recordLearningEvent({

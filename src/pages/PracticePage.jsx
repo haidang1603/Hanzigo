@@ -45,6 +45,7 @@ import {
   markAdaptiveItemMastered,
   consumeAdaptiveNavigationTarget
 } from '../services/adaptiveLearningService';
+import { recordMistakeEntry } from '../services/mistakeNotebookService';
 import { 
   PRACTICE_LEVELS, 
   GRAMMAR_DRILLS_BY_LEVEL, 
@@ -363,6 +364,21 @@ export default function PracticePage({
         targetRef: currentListeningItem.id,
         title: currentListeningItem.question || currentListeningItem.audioText || 'Bài nghe hiểu HSK',
         detail: `Chọn sai đáp án nghe câu "${currentListeningItem.audioText || ''}"`
+      });
+      recordMistakeEntry({
+        user,
+        question: {
+          id: currentListeningItem.id,
+          part_type: 'listening',
+          question_type: 'multiple_choice',
+          prompt: currentListeningItem.question || currentListeningItem.audioText,
+          options: (currentListeningItem.options || []).map((o) => ({ text: o })),
+          correct_option_index: currentListeningItem.correctIndex,
+          explanation: currentListeningItem.explanation || '',
+        },
+        userAnswer: idx,
+        level: `HSK ${currentListeningItem.level || selectedLevelId}`,
+        mode: 'practice_listening',
       });
     }
   };

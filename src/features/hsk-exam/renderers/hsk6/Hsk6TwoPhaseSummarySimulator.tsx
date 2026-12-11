@@ -27,6 +27,7 @@ import {
 
 interface Hsk6TwoPhaseSummarySimulatorProps {
   attemptKey?: string;
+  userId?: string | null;
   passageParagraphs?: string[];
   practiceMode?: boolean;
   onDraftChange?: (payload: { title: string; summary: string; charCount: number }) => void;
@@ -50,12 +51,14 @@ function formatCountdown(totalSeconds: number): string {
 
 export const Hsk6TwoPhaseSummarySimulator: React.FC<Hsk6TwoPhaseSummarySimulatorProps> = ({
   attemptKey = SAMPLE_HSK6_SUMMARY_PASSAGE.id,
+  userId = null,
   passageParagraphs = SAMPLE_HSK6_SUMMARY_PASSAGE.paragraphs,
   practiceMode = true,
   onDraftChange,
   onSubmitSummary,
 }) => {
-  const storageKey = `hanzigo_hsk6_summary_state_${attemptKey}`;
+  const safeUserSuffix = userId ? `${String(userId).replace(/[^a-zA-Z0-9_-]/g, '_')}_` : '';
+  const storageKey = `hanzigo_hsk6_summary_state_${safeUserSuffix}${attemptKey}`;
 
   const [state, setState] = useState<Hsk6SummaryPersistedState>(() =>
     loadPersistedSummaryState(storageKey, attemptKey)

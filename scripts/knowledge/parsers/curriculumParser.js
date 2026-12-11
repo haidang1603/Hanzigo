@@ -19,7 +19,7 @@ export const CURRICULUM_METADATA = {
   hsk_level: 'HSK 1 - HSK 6',
   author: 'HanziGo Academic & Pedagogical Research Department',
   publisher: 'HanziGo Education Platform',
-  source_url: 'https://hanzigo-xi.vercel.app/materials',
+  source_url: 'https://www.hanzigo.io.vn/materials',
   license_identifier: 'Educational-CC-BY-NC-SA-4.0',
   attribution: 'HanziGo Pedagogical Curriculum (Licensed under CC BY-NC-SA 4.0 for non-commercial educational use)',
   version: '2.0.0',
