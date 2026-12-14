@@ -5,13 +5,15 @@ import {
   registerWithEmail as apiRegisterWithEmail,
   loginWithGoogle as apiLoginWithGoogle,
   logoutUser as apiLogoutUser,
-  getUserProfile,
   isValidUuid,
-  flushPendingAuditLogs,
+} from '../services/authService';
+import { getUserProfile } from '../services/profileService';
+import { flushPendingAuditLogs } from '../services/auditLogService';
+import {
   mergeGuestProgressIntoUser,
   syncUserJourneyProgressFromCloud,
-  syncUserVocabSrsFromCloud
-} from '../services';
+} from '../services/learningPathService';
+import { syncUserVocabSrsFromCloud } from '../services/vocabularyService';
 import { clearLegacyUnscopedLearningKeys } from '../utils/gamification';
 import { clearTelemetryLocalState } from '../core/telemetry/learningTelemetryService';
 

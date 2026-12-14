@@ -1,5 +1,5 @@
 /// Helper for managing Documents, Materials, and Custom Content in HanziGo
-import { triggerCloudSync } from '../supabase/services.js';
+import { triggerCloudSync } from '../services/progressService.js';
 import { getUserStorageKey } from './gamification.js';
 import { DEFAULT_MATERIALS } from '../data/defaultMaterialsData.js';
 

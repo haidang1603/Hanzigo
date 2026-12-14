@@ -11,7 +11,7 @@ import {
   getGoogleOAuthClientId,
   generateUuid,
   requestPasswordReset,
-} from '../supabase/services';
+} from '../services/authService';
 
 function CustomCheckbox({
   id,

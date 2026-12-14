@@ -190,7 +190,7 @@ export default function AppSidebar({
       }
 
       return (
-        <div key={node.key} className="group relative flex items-center min-w-0">
+        <div key={node.key} className="group flex items-center gap-1 min-w-0">
           <button
             type="button"
             disabled={Boolean(isActiveExamSession)}
@@ -198,11 +198,11 @@ export default function AppSidebar({
             onTouchStart={() => prefetchRoute(node.id)}
             onClick={() => handleItemClick(node.id, node.hash || null)}
             title={isActiveExamSession ? 'Đang khóa điều hướng trong phiên thi CBT' : undefined}
-            className={`w-full min-w-0 flex items-center gap-2.5 ${
+            className={`flex-1 min-w-0 flex items-center gap-2.5 ${
               compactChild ? 'px-2.5 py-2 rounded-xl text-xs' : 'px-3 py-2 rounded-2xl text-xs'
             } font-bold transition-all duration-150 cursor-pointer ${
-              canPin ? 'pr-7' : ''
-            } ${isActive ? palette.activeParent : palette.hover}`}
+              isActive ? palette.activeParent : palette.hover
+            }`}
           >
             <Icon
               size={compactChild ? 15 : 17}
@@ -211,7 +211,7 @@ export default function AppSidebar({
             <span className="truncate text-left">{node.label}</span>
 
             {badge && !isActive && (
-              <span className="ml-auto text-[9px] font-black px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-950/60 text-[#E85D3F] shrink-0">
+              <span className="ml-auto text-[9px] font-black px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 shrink-0">
                 {badge}
               </span>
             )}
@@ -225,14 +225,15 @@ export default function AppSidebar({
             <button
               type="button"
               onClick={(e) => handleTogglePin(e, node.id)}
+              aria-label={isPinned ? `Bỏ ghim ${node.label}` : `Ghim ${node.label} lên đầu`}
               title={isPinned ? 'Bỏ ghim' : 'Ghim lên đầu'}
-              className={`absolute right-1.5 p-1 rounded-lg transition cursor-pointer ${
+              className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-lg transition cursor-pointer ${
                 isPinned
-                  ? 'opacity-100 text-amber-400'
-                  : 'opacity-0 group-hover:opacity-100 text-[#94A3B8] hover:text-[#E85D3F]'
+                  ? 'opacity-100 text-amber-700 dark:text-amber-400'
+                  : 'opacity-0 group-hover:opacity-100 text-slate-600 dark:text-[#94A3B8] hover:text-orange-700'
               }`}
             >
-              <Pin size={10} className={isPinned ? 'fill-amber-400' : ''} />
+              <Pin size={12} className={isPinned ? 'fill-amber-400' : ''} />
             </button>
           )}
         </div>
@@ -266,11 +267,11 @@ export default function AppSidebar({
                 <span className="text-xl font-black tracking-tight text-[#243447] dark:text-white">
                   Hanzi<span className="text-[#E85D3F]">Go</span>
                 </span>
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#FDEEEB] dark:bg-[#2D1E1B] text-[#E85D3F]">
+                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#FDEEEB] dark:bg-[#2D1E1B] text-orange-800 dark:text-orange-300">
                   PRO
                 </span>
               </div>
-              <p className="text-[10px] text-[#748092] dark:text-[#94A3B8] font-medium truncate">
+              <p className="text-[10px] text-slate-600 dark:text-[#94A3B8] font-medium truncate">
                 Nền tảng học tiếng Trung
               </p>
             </div>
@@ -342,7 +343,7 @@ export default function AppSidebar({
 
             {!normalizedFilter && pinnedIds.length > 0 && (
               <div className="space-y-1">
-                <p className="px-2 text-[9px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8] flex items-center gap-1">
+                <p className="px-2 text-[9px] font-black uppercase tracking-wider text-slate-600 dark:text-[#94A3B8] flex items-center gap-1">
                   <Pin size={10} className="text-[#E85D3F]" />
                   Đã ghim nhanh
                 </p>
@@ -361,7 +362,7 @@ export default function AppSidebar({
                         onClick={() => handleItemClick(pid, `#${pid}`)}
                         className={`px-2 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer ${
                           isPinActive
-                            ? 'bg-[#E85D3F] text-white shadow-2xs'
+                            ? 'bg-orange-700 text-white shadow-2xs'
                             : 'bg-white dark:bg-[#1E293B] text-[#243447] dark:text-[#CBD5E1] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] hover:text-[#E85D3F]'
                         }`}
                       >
@@ -379,7 +380,7 @@ export default function AppSidebar({
         {filteredCore.length > 0 && (
           <div className="space-y-1">
             {!isCollapsed && (
-              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
+              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#94A3B8]">
                 Học chính
               </p>
             )}
@@ -391,7 +392,7 @@ export default function AppSidebar({
         {(filteredSkills.length > 0 || filteredAdvanced.length > 0) && (
           <div className="space-y-1">
             {!isCollapsed && (
-              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
+              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#94A3B8]">
                 Luyện kỹ năng &amp; AI
               </p>
             )}
@@ -408,8 +409,8 @@ export default function AppSidebar({
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
                     isAdvancedActive
-                      ? 'text-[#E85D3F] bg-[#FDEEEB]/70 dark:bg-[#2D1E1B]/40'
-                      : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-white dark:hover:bg-[#1E293B]'
+                      ? 'text-orange-800 dark:text-orange-300 bg-[#FDEEEB]/70 dark:bg-[#2D1E1B]/40'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-white dark:hover:bg-[#1E293B]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
@@ -454,7 +455,7 @@ export default function AppSidebar({
         {filteredExplore.length > 0 && (
           <div className="space-y-1">
             {!isCollapsed && (
-              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#748092] dark:text-[#94A3B8]">
+              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-[#94A3B8]">
                 Tài liệu &amp; Cộng đồng
               </p>
             )}
@@ -466,7 +467,7 @@ export default function AppSidebar({
         {isTeacher && filteredTeacher.length > 0 && (
           <div className="space-y-1 pt-1 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
             {!isCollapsed && (
-              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Cổng Giáo viên
               </p>
             )}
@@ -477,7 +478,7 @@ export default function AppSidebar({
         {isAdmin && filteredAdmin.length > 0 && (
           <div className="space-y-1 pt-1 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
             {!isCollapsed && (
-              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-400">
                 Quản trị hệ thống
               </p>
             )}
@@ -505,7 +506,7 @@ export default function AppSidebar({
                   <p className="text-xs font-bold text-[#243447] dark:text-white truncate">
                     {user.name}
                   </p>
-                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold truncate">
+                  <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold truncate">
                     {isAdmin ? 'Quản trị viên' : user.role === 'teacher' ? 'Giáo viên' : user.level || 'HSK 1'}
                   </p>
                 </div>
@@ -543,7 +544,7 @@ export default function AppSidebar({
             if (onToggleCollapse) onToggleCollapse();
           }}
           title={isCollapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar'}
-          className="w-full py-1.5 rounded-xl border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-white dark:hover:bg-[#1E293B] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="w-full py-1.5 rounded-xl border border-[#F1E5D8] dark:border-[#2B3A4F] text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-white dark:hover:bg-[#1E293B] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           {isCollapsed ? (
             <ChevronRight size={15} />

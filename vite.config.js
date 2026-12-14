@@ -200,7 +200,7 @@ function localAiTutorDevPlugin() {
           res.setHeader('Content-Type', 'application/json');
           const urlObj = new URL(req.url, 'http://localhost');
           const targetClassId = urlObj.searchParams.get('classroomId');
-          const members = targetClassId 
+          const members = targetClassId
             ? sharedDevMembers.filter(m => (m.classroom_id === targetClassId || String(m.classroom_id) === String(targetClassId)) && m.status !== 'removed')
             : sharedDevMembers.filter(m => m.status !== 'removed');
           res.statusCode = 200;
@@ -225,8 +225,8 @@ function localAiTutorDevPlugin() {
                   status: 'active'
                 };
 
-                const existingIdx = sharedDevMembers.findIndex(m => 
-                  (m.classroom_id === targetCId || String(m.classroom_id) === String(targetCId)) && 
+                const existingIdx = sharedDevMembers.findIndex(m =>
+                  (m.classroom_id === targetCId || String(m.classroom_id) === String(targetCId)) &&
                   (m.student_id === studentId || m.id === studentId)
                 );
                 if (existingIdx >= 0) {
@@ -261,8 +261,8 @@ function localAiTutorDevPlugin() {
               const body = JSON.parse(bodyStr || '{}');
               const { classroom_id, student_id } = body;
               if (classroom_id && student_id) {
-                const idx = sharedDevMembers.findIndex(m => 
-                  (m.classroom_id === classroom_id || String(m.classroom_id) === String(classroom_id)) && 
+                const idx = sharedDevMembers.findIndex(m =>
+                  (m.classroom_id === classroom_id || String(m.classroom_id) === String(classroom_id)) &&
                   (m.student_id === student_id || m.id === student_id)
                 );
                 if (idx >= 0) {
@@ -290,8 +290,8 @@ function localAiTutorDevPlugin() {
               if (body.participant && body.session_id) {
                 const sId = body.session_id;
                 const uId = body.participant.user_id;
-                const existingIdx = sharedDevLiveParticipants.findIndex(p => 
-                  (p.session_id === sId || String(p.session_id) === String(sId)) && 
+                const existingIdx = sharedDevLiveParticipants.findIndex(p =>
+                  (p.session_id === sId || String(p.session_id) === String(sId)) &&
                   p.user_id === uId
                 );
                 const record = { ...body.participant, session_id: sId, left_at: null };
@@ -331,8 +331,8 @@ function localAiTutorDevPlugin() {
             try {
               const body = JSON.parse(bodyStr || '{}');
               if (body.sessionId && body.userId) {
-                const p = sharedDevLiveParticipants.find(x => 
-                  (x.session_id === body.sessionId || String(x.session_id) === String(body.sessionId)) && 
+                const p = sharedDevLiveParticipants.find(x =>
+                  (x.session_id === body.sessionId || String(x.session_id) === String(body.sessionId)) &&
                   x.user_id === body.userId
                 );
                 if (p) p.left_at = new Date().toISOString();
@@ -361,8 +361,8 @@ function localAiTutorDevPlugin() {
           }
 
           if (targetCId) {
-            const activeSes = sharedDevLiveSessions.find(s => 
-              (s.classroom_id === targetCId || String(s.classroom_id) === String(targetCId)) && 
+            const activeSes = sharedDevLiveSessions.find(s =>
+              (s.classroom_id === targetCId || String(s.classroom_id) === String(targetCId)) &&
               s.status === 'live'
             );
             res.statusCode = 200;
@@ -682,11 +682,51 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: 'vendor-react-core',
+              test: /\/node_modules\/(?:react|react-dom|scheduler|react-router|react-router-dom)\//,
+              priority: 30,
+            },
+            {
+              name: 'vendor-supabase',
+              test: /\/node_modules\/.*@supabase/,
+              priority: 30,
+            },
+            {
+              name: 'vendor-icons',
+              test: /\/node_modules\/lucide-react\//,
+              priority: 30,
+            },
+            {
+              name: 'feature-hskk-exam',
+              test: /\/src\/features\/hskk-exam\//,
+              includeDependenciesRecursively: false,
+              priority: 25,
+            },
+            {
+              name: 'feature-hsk6-exam',
+              test: /\/src\/features\/hsk-exam\/renderers\/hsk6\//,
+              includeDependenciesRecursively: false,
+              priority: 25,
+            },
+            {
+              name: 'feature-hsk79-exam',
+              test: /\/src\/features\/hsk-exam\/(?:components\/Hsk7to9|data\/hsk7to9)/,
+              includeDependenciesRecursively: false,
+              priority: 25,
+            },
+            {
+              name: 'lesson-skill-drill-panel',
+              test: /components\/lesson\/LessonSkillDrillPanel/,
+              includeDependenciesRecursively: false,
+              priority: 25,
+            },
+            {
               name: 'data-common-chars',
               test: /\/src\/data\/commonCharactersDict/,
               priority: 20,
             },
             {
+              debugName: 'manual-chunks',
               name(id) {
                 return resolveManualChunk(id);
               },

@@ -221,7 +221,7 @@ export default function Footer({ setActiveTab, user = null }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Highlight Banner: Warm Asian-Modern Cultural Quote Card */}
-        <div className="mb-14 px-6 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8 rounded-3xl bg-[#DF5334] shadow-xl shadow-[#DF5334]/20 relative overflow-hidden transition-all group">
+        <div className="mb-14 px-6 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8 rounded-3xl bg-orange-700 shadow-xl relative overflow-hidden transition-all group">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             
             {/* Quote Body */}
@@ -252,7 +252,7 @@ export default function Footer({ setActiveTab, user = null }) {
                 <span className="font-medium mr-1.5">{currentQuote.pinyin}</span>
                 <span>— <span className="italic">"{currentQuote.meaning}"</span></span>
                 {currentQuote.author && (
-                  <span className="text-xs text-white/80 ml-2 font-normal">({currentQuote.author})</span>
+                  <span className="text-xs text-white ml-2 font-normal">({currentQuote.author})</span>
                 )}
               </p>
             </div>
@@ -261,7 +261,7 @@ export default function Footer({ setActiveTab, user = null }) {
             <button
               type="button"
               onClick={() => speakChinese(currentQuote.hanzi)}
-              className="min-h-11 px-6 py-3 rounded-full bg-white hover:bg-orange-50 active:scale-95 text-[#DF5334] font-bold text-xs sm:text-sm shadow-lg shadow-black/15 hover:scale-105 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer shrink-0 self-start sm:self-center lg:self-center"
+              className="min-h-11 px-6 py-3 rounded-full bg-white hover:bg-orange-50 active:scale-95 text-orange-700 font-bold text-xs sm:text-sm shadow-lg shadow-black/15 hover:scale-105 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer shrink-0 self-start sm:self-center lg:self-center"
               title={`Nghe phát âm chuẩn: "${currentQuote.hanzi}"`}
             >
               <Volume2 size={16} />
@@ -452,7 +452,7 @@ export default function Footer({ setActiveTab, user = null }) {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#DF5334] hover:bg-[#C9472B] disabled:opacity-60 text-xs font-bold text-white transition-all shadow-md shadow-[#DF5334]/20 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                  className="w-full py-2.5 px-3 rounded-xl bg-orange-700 hover:bg-red-700 disabled:opacity-60 text-xs font-bold text-white transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                 >
                   {status === 'loading' ? (
                     <>
@@ -477,7 +477,7 @@ export default function Footer({ setActiveTab, user = null }) {
                   </button>
                 </div>
 
-                <p className="text-[10px] text-slate-500 leading-relaxed">
+                <p className="text-[10px] text-slate-400 leading-relaxed">
                   * Thông báo quyền riêng tư: Email chỉ dùng để gửi bài học hàng ngày, không chia sẻ cho bên thứ ba. Hủy đăng ký bất kỳ lúc nào.
                 </p>
               </form>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, Suspense } from 'react';
-import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AuthModal from './components/AuthModal';
 import AdminGuard from './components/AdminGuard';
@@ -13,7 +12,8 @@ import HomePage from './pages/HomePage';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { calculateTotalXp, awardXp, getStreakStatus, getUserStorageKey } from './utils/gamification';
-import { loadAllUserDataFromDb, triggerCloudSync, saveUserProgress } from './services';
+import { loadAllUserDataFromDb, triggerCloudSync } from './services/progressService';
+import { saveUserProgress } from './services/profileService';
 
 // Route-level code splitting with network retry & deploy-manifest auto-reload
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'), ['dashboard']);
@@ -42,8 +42,10 @@ const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'
 const PracticePage = lazyWithRetry(() => import('./pages/PracticePage'), ['practice', 'listening', 'grammar']);
 import CookieStorageConsentBanner from './components/legal/CookieStorageConsentBanner';
 import TeacherGuard from './components/TeacherGuard';
-import CommandPaletteModal from './components/dictionary/CommandPaletteModal.jsx';
-import { AppSidebar, AppHeader, MobileNavigation, SmartCommandPalette } from './components/navigation';
+import AppSidebar from './components/navigation/AppSidebar';
+import AppHeader from './components/navigation/AppHeader';
+import MobileNavigation from './components/navigation/MobileNavigation';
+const SmartCommandPalette = lazyWithRetry(() => import('./components/navigation/SmartCommandPalette'), ['command-palette']);
 import UnifiedDashboard from './components/dashboard/UnifiedDashboard';
 import { getRecommendedNextLesson, getLessonById } from './services/learningPathService';
 import { UnifiedToolsProvider, useUnifiedTools } from './core/ecosystem/UnifiedToolsContext.tsx';
@@ -810,13 +812,17 @@ function MainApp() {
       <CookieStorageConsentBanner setActiveTab={setActiveTab} />
 
       {/* 7. Global Smart Command Palette Modal (Ctrl + K) */}
-      <SmartCommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        user={user}
-        onNavigate={setActiveTab}
-        onSelectLesson={handleSelectLesson}
-      />
+      {commandPaletteOpen && (
+        <Suspense fallback={null}>
+          <SmartCommandPalette
+            isOpen={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+            user={user}
+            onNavigate={setActiveTab}
+            onSelectLesson={handleSelectLesson}
+          />
+        </Suspense>
+      )}
 
       {/* 8. Unified Ecosystem Global Overlay & Action Bar */}
       <GlobalTextSelectionActionBar />

@@ -171,12 +171,12 @@ export default function AppHeader({
               if (onOpenCommandPalette) onOpenCommandPalette();
             }}
             aria-label="Mở tìm kiếm nhanh (Ctrl + K)"
-            className="flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092] dark:text-[#94A3B8] hover:text-[#E85D3F] hover:border-[#E85D3F] text-xs font-semibold shadow-2xs transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-slate-600 dark:text-[#94A3B8] hover:text-[#E85D3F] hover:border-[#E85D3F] text-xs font-semibold shadow-2xs transition-all active:scale-95 cursor-pointer"
             title="Tìm kiếm nhanh toàn cục (Ctrl + K / Cmd + K)"
           >
             <Search size={15} className="text-[#E85D3F]" />
             <span className="hidden md:inline text-xs">Tìm kiếm...</span>
-            <kbd className="hidden md:inline-block text-[10px] font-mono px-1.5 py-0.2 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 border border-gray-200 dark:border-gray-700">
+            <kbd className="hidden md:inline-block text-[10px] font-mono px-1.5 py-0.2 rounded bg-gray-100 dark:bg-gray-800 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-gray-700">
               Ctrl K
             </kbd>
           </button>
@@ -191,7 +191,7 @@ export default function AppHeader({
                   setStreakModalOpen(true);
                 }}
                 title="Nhấn để xem chuỗi ngày học 🔥"
-                className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-[#FEF7E9] dark:bg-[#2D2619] border border-[#F4B942]/40 hover:border-[#F4B942] text-[#D97706] dark:text-amber-400 text-xs font-bold shadow-xs whitespace-nowrap transition-all cursor-pointer hover:scale-105 active:scale-95 group"
+                className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-[#FEF7E9] dark:bg-[#2D2619] border border-[#F4B942]/40 hover:border-[#F4B942] text-amber-800 dark:text-amber-400 text-xs font-bold shadow-xs whitespace-nowrap transition-all cursor-pointer hover:scale-105 active:scale-95 group"
               >
                 <Flame size={14} className="text-[#F4B942] fill-[#F4B942] group-hover:animate-bounce" />
                 <span className="text-xs">{streak} ngày</span>
@@ -201,7 +201,7 @@ export default function AppHeader({
                 type="button"
                 onClick={() => handleNavClick('leaderboard')}
                 title="Bảng vàng cao thủ XP"
-                className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FDEEEB] dark:bg-[#2D1E1B] border border-[#E85D3F]/30 text-[#E85D3F] hover:bg-[#E85D3F] hover:text-white text-xs font-bold whitespace-nowrap transition-all cursor-pointer shadow-xs hover:scale-105 active:scale-95"
+                className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FDEEEB] dark:bg-[#2D1E1B] border border-[#E85D3F]/30 text-orange-800 dark:text-orange-300 hover:bg-[#E85D3F] hover:text-white text-xs font-bold whitespace-nowrap transition-all cursor-pointer shadow-xs hover:scale-105 active:scale-95"
               >
                 <Trophy size={13} className="text-amber-500 fill-amber-500" />
                 <span>{xp >= 10000 ? `${(xp / 1000).toFixed(1)}k` : xp} XP</span>
@@ -219,7 +219,7 @@ export default function AppHeader({
               }}
               aria-label={soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh'}
               title={soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'}
-              className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-[#748092] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
             >
               {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} className="text-red-400" />}
             </button>
@@ -232,7 +232,7 @@ export default function AppHeader({
               }}
               aria-label={darkMode ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
               title={darkMode ? 'Giao diện: Tối' : 'Giao diện: Sáng'}
-              className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-[#748092] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
             >
               {darkMode ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} />}
             </button>
@@ -246,7 +246,7 @@ export default function AppHeader({
                 }}
                 aria-label="Hướng dẫn sử dụng HanziGo"
                 title="Hướng dẫn nhanh & Mở lại mẹo"
-                className="min-h-11 min-w-11 px-2 py-1.5 rounded-lg text-[#748092] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
+                className="min-h-11 min-w-11 px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
               >
                 <HelpCircle size={16} />
               </button>

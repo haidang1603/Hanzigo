@@ -95,7 +95,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Học Tập',
       meaning: 'Học hỏi, tiếp thu tri thức mới',
       tag: 'HSK 1',
-      color: '#E85D3F',
+      color: '#C2410C',
     },
     {
       hanzi: '你好',
@@ -103,7 +103,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Nhĩ Hảo',
       meaning: 'Xin chào, lời chúc tốt lành',
       tag: 'Nhập môn',
-      color: '#F4B942',
+      color: '#B45309',
     },
     {
       hanzi: '进步',
@@ -111,7 +111,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Tiến Bộ',
       meaning: 'Phát triển, vươn lên mỗi ngày',
       tag: 'HSK 2',
-      color: '#45B97C',
+      color: '#047857',
     },
   ],
   phrases: [
@@ -121,7 +121,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Hấn cao hứng nhận thức nhĩ',
       meaning: 'Rất vui được làm quen với bạn',
       tag: 'Giao tiếp',
-      color: '#3B82F6',
+      color: '#1D4ED8',
     },
     {
       hanzi: '这个多少钱？',
@@ -129,7 +129,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Giá cá đa thiếu tiền?',
       meaning: 'Cái này bao nhiêu tiền vậy?',
       tag: 'Mua sắm',
-      color: '#E85D3F',
+      color: '#C2410C',
     },
     {
       hanzi: '明天见！',
@@ -137,7 +137,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Minh thiên kiến!',
       meaning: 'Ngày mai gặp lại nhé!',
       tag: 'Tạm biệt',
-      color: '#8B5CF6',
+      color: '#6D28D9',
     },
   ],
   radicals: [
@@ -147,7 +147,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Hưu (Nghỉ ngơi)',
       meaning: 'Người (亻) tựa vào Cây (木) để dừng chân nghỉ',
       tag: 'Chiết tự',
-      color: '#45B97C',
+      color: '#047857',
     },
     {
       hanzi: '明',
@@ -155,7 +155,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Minh (Sáng tỏ)',
       meaning: 'Mặt trời (日) kết hợp Mặt trăng (月) tỏa sáng',
       tag: 'Chiết tự',
-      color: '#F4B942',
+      color: '#B45309',
     },
     {
       hanzi: '好',
@@ -163,7 +163,7 @@ const SHOWCASE_ITEMS = {
       hanViet: 'Hảo (Tốt đẹp)',
       meaning: 'Người phụ nữ (女) bồng người con (子) là trọn vẹn',
       tag: 'Chiết tự',
-      color: '#E85D3F',
+      color: '#C2410C',
     },
   ],
 };
@@ -317,19 +317,19 @@ export default function HomePage({
               <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-2xs text-xs">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-[#45B97C] animate-pulse" />
                 <span className="font-bold text-[#243447] dark:text-white">
-                  Chào mừng trở lại, <span className="text-[#E85D3F]">{user.name || 'Học viên'}</span>!
+                  Chào mừng trở lại, <span className="text-orange-700">{user.name || 'Học viên'}</span>!
                 </span>
-                <span className="font-semibold text-[#D97706] flex items-center gap-1">
+                <span className="font-semibold text-amber-800 flex items-center gap-1">
                   <Flame size={13} className="fill-[#F4B942] text-[#F4B942]" />
                   {streak || user.streak || 0} ngày
                 </span>
-                <span className="font-semibold text-[#E85D3F] flex items-center gap-1">
+                <span className="font-semibold text-orange-700 flex items-center gap-1">
                   <Sparkles size={13} />
                   {xp || user.xp || 0} XP
                 </span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#FDEEEB] dark:bg-[#2D1E1B] border border-[#E85D3F]/30 text-[#E85D3F] text-[11px] sm:text-xs font-bold">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#FDEEEB] dark:bg-[#2D1E1B] border border-[#E85D3F]/30 text-orange-800 dark:text-orange-300 text-[11px] sm:text-xs font-bold">
                 <span className="flex h-2 w-2 rounded-full bg-[#E85D3F] animate-ping" />
                 <span>🏮 Học tiếng Trung HSK 1–9 chuẩn HSK 3.0 cho người Việt</span>
               </div>
@@ -342,7 +342,7 @@ export default function HomePage({
               </span>
             </h1>
 
-            <p className="text-xs sm:text-base text-[#748092] dark:text-[#94A3B8] font-medium leading-relaxed max-w-xl mx-auto lg:mx-0 line-clamp-2 sm:line-clamp-none">
+            <p className="text-xs sm:text-base text-slate-600 dark:text-[#94A3B8] font-medium leading-relaxed max-w-xl mx-auto lg:mx-0 line-clamp-2 sm:line-clamp-none">
               Liên tưởng <strong className="text-[#243447] dark:text-white">gốc Hán-Việt</strong>, chiết tự trực quan, luyện phát âm AI và ôn tập SRS SM-2 — chỉ 15 phút mỗi ngày.
             </p>
 
@@ -399,7 +399,7 @@ export default function HomePage({
                   <button
                     type="button"
                     onClick={() => openAuthModal && openAuthModal('login')}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold text-[#748092] dark:text-[#94A3B8] hover:text-[#E85D3F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-[#94A3B8] hover:text-[#E85D3F] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <LogIn size={14} />
                     <span>Đăng nhập</span>
@@ -415,10 +415,10 @@ export default function HomePage({
                   key={stat.value}
                   className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white/90 dark:bg-[#0F172A]/70 border border-[#F1E5D8] dark:border-[#2B3A4F] text-left"
                 >
-                  <p className="text-sm sm:text-base font-black text-[#E85D3F] leading-tight">
+                  <p className="text-sm sm:text-base font-black text-orange-700 dark:text-orange-300 leading-tight">
                     {stat.value}
                   </p>
-                  <p className="text-[11px] font-semibold text-[#748092] dark:text-[#94A3B8] mt-0.5 truncate">
+                  <p className="text-[11px] font-semibold text-slate-600 dark:text-[#94A3B8] mt-0.5 truncate">
                     {stat.label}
                   </p>
                 </div>
@@ -446,8 +446,8 @@ export default function HomePage({
                       }}
                       className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         showcaseTab === tab.id
-                          ? 'bg-gradient-to-r from-[#E85D3F] to-[#CB4529] text-white shadow-xs'
-                          : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
+                          ? 'bg-orange-700 text-white shadow-xs'
+                          : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
                       }`}
                     >
                       {tab.label}
@@ -455,7 +455,7 @@ export default function HomePage({
                   ))}
                 </div>
 
-                <span className="hidden sm:inline-flex text-[11px] font-bold text-[#45B97C] bg-[#EBF8F2] dark:bg-[#162B21] px-2.5 py-1 rounded-full items-center gap-1 shrink-0">
+                <span className="hidden sm:inline-flex text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-[#EBF8F2] dark:bg-[#162B21] px-2.5 py-1 rounded-full items-center gap-1 shrink-0">
                   <Sparkles size={11} />
                   <span>Nghe chuẩn</span>
                 </span>
@@ -488,11 +488,11 @@ export default function HomePage({
                           <span className="text-xs font-black text-[#243447] dark:text-white">
                             {item.pinyin}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FEF7E9] dark:bg-[#2D2619] text-[#D97706] font-bold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FEF7E9] dark:bg-[#2D2619] text-amber-800 dark:text-amber-300 font-bold">
                             {item.hanViet}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#748092] dark:text-[#94A3B8] truncate mt-0.5">
+                        <p className="text-[11px] text-slate-600 dark:text-[#94A3B8] truncate mt-0.5">
                           {item.meaning}
                         </p>
                       </div>
@@ -504,7 +504,7 @@ export default function HomePage({
               </div>
 
               <div className="pt-2.5 border-t border-[#F1E5D8] dark:border-[#2B3A4F] flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#748092] dark:text-[#94A3B8] font-medium">
+                <span className="text-[11px] text-slate-600 dark:text-[#94A3B8] font-medium">
                   Bấm loa để nghe phát âm chuẩn
                 </span>
                 <button
@@ -519,7 +519,7 @@ export default function HomePage({
                         : 'writing'
                     );
                   }}
-                  className="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+                  className="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-orange-700 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
                 >
                   <span>Thử ngay</span>
                   <ArrowRight size={13} />
@@ -547,7 +547,7 @@ export default function HomePage({
                 <Zap size={17} className="text-[#E85D3F]" />
                 <span>Trải nghiệm ngay trong 1 phút</span>
               </h2>
-              <p className="text-xs text-[#748092] dark:text-[#94A3B8]">
+              <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
                 Thử phản xạ chữ Hán hoặc khám phá quy luật chuyển âm Hán-Việt không cần đăng ký.
               </p>
             </div>
@@ -561,8 +561,8 @@ export default function HomePage({
                 }}
                 className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   tryTab === 'quiz'
-                    ? 'bg-[#E85D3F] text-white shadow-xs'
-                    : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
+                    ? 'bg-orange-700 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
                 }`}
               >
                 Phản xạ nhanh
@@ -575,8 +575,8 @@ export default function HomePage({
                 }}
                 className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   tryTab === 'hanviet'
-                    ? 'bg-[#E85D3F] text-white shadow-xs'
-                    : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
+                    ? 'bg-orange-700 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white'
                 }`}
               >
                 Gốc Hán-Việt
@@ -587,10 +587,10 @@ export default function HomePage({
           {tryTab === 'quiz' ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-[#E85D3F] bg-[#FDEEEB] dark:bg-[#2D1E1B] px-2.5 py-1 rounded-lg">
+                <span className="text-orange-800 dark:text-orange-300 bg-[#FDEEEB] dark:bg-[#2D1E1B] px-2.5 py-1 rounded-lg">
                   Điểm thử: {practiceScore} XP
                 </span>
-                <span className="text-[#748092] dark:text-[#94A3B8]">
+                <span className="text-slate-600 dark:text-[#94A3B8]">
                   Câu {practiceIndex + 1}/{QUICK_PRACTICE.length}
                 </span>
               </div>
@@ -606,7 +606,7 @@ export default function HomePage({
                   <button
                     type="button"
                     onClick={() => speakChinese(currentPractice.hanzi)}
-                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#E85D3F] text-xs font-bold hover:border-[#E85D3F] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-orange-800 dark:text-orange-300 text-xs font-bold hover:border-[#E85D3F] transition-colors cursor-pointer"
                   >
                     <Volume2 size={14} />
                     <span>Nghe phát âm</span>
@@ -623,13 +623,13 @@ export default function HomePage({
                     if (selectedAnswer !== null) {
                       if (isCorrect) {
                         btnStyle =
-                          'bg-[#EBF8F2] dark:bg-[#162B21] border-[#45B97C] text-[#45B97C] font-bold';
+                          'bg-[#EBF8F2] dark:bg-[#162B21] border-[#45B97C] text-emerald-700 dark:text-emerald-300 font-bold';
                       } else if (isSelected) {
                         btnStyle =
-                          'bg-[#FDEEEB] dark:bg-[#2D1E1B] border-[#E85D3F] text-[#E85D3F] font-bold';
+                          'bg-[#FDEEEB] dark:bg-[#2D1E1B] border-[#E85D3F] text-orange-800 dark:text-orange-300 font-bold';
                       } else {
                         btnStyle =
-                          'opacity-50 border-[#F1E5D8] dark:border-[#2B3A4F] text-[#748092]';
+                          'opacity-50 border-[#F1E5D8] dark:border-[#2B3A4F] text-slate-600';
                       }
                     }
 
@@ -659,7 +659,7 @@ export default function HomePage({
                   <button
                     type="button"
                     onClick={handleNextPractice}
-                    className="min-h-[44px] sm:min-h-[36px] self-end sm:self-auto px-4 py-2 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[36px] self-end sm:self-auto px-4 py-2 rounded-xl bg-orange-700 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
                   >
                     <span>Câu tiếp</span>
                     <ArrowRight size={13} />
@@ -707,11 +707,11 @@ export default function HomePage({
                     <span className="text-xs font-bold text-[#243447] dark:text-white">
                       ({activeSinoWord.pinyin})
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#E85D3F]/10 text-[#E85D3F] text-[11px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[#E85D3F]/10 text-orange-800 dark:text-orange-300 text-[11px] font-bold">
                       Hán-Việt: {activeSinoWord.hanViet}
                     </span>
                   </div>
-                  <p className="text-xs text-[#748092] dark:text-[#94A3B8] mt-1">
+                  <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1">
                     Nghĩa: <strong className="text-[#243447] dark:text-white">{activeSinoWord.meaning}</strong>
                   </p>
                 </div>
@@ -724,7 +724,7 @@ export default function HomePage({
                       playClickSound();
                       setActiveTab('vocabulary');
                     }}
-                    className="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-xl bg-orange-700 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <span>Mở Flashcard</span>
                     <ArrowRight size={13} />
@@ -742,7 +742,7 @@ export default function HomePage({
               <h2 className="text-base font-black text-[#243447] dark:text-white">
                 Hệ sinh thái 6 kỹ năng cốt lõi
               </h2>
-              <p className="text-[11px] text-[#748092] dark:text-[#94A3B8]">
+              <p className="text-[11px] text-slate-600 dark:text-[#94A3B8]">
                 Chọn bất kỳ công cụ nào để trải nghiệm ngay
               </p>
             </div>
@@ -770,7 +770,7 @@ export default function HomePage({
                     <p className="text-xs font-bold text-[#243447] dark:text-white truncate group-hover:text-[#E85D3F] transition-colors">
                       {item.label}
                     </p>
-                    <p className="text-[10px] text-[#748092] dark:text-[#94A3B8] truncate">
+                    <p className="text-[10px] text-slate-600 dark:text-[#94A3B8] truncate">
                       {item.sub}
                     </p>
                   </div>
@@ -790,7 +790,7 @@ export default function HomePage({
             <h2 className="text-base sm:text-lg font-black text-[#243447] dark:text-white">
               Khám phá lộ trình & giải đáp
             </h2>
-            <p className="text-xs text-[#748092] dark:text-[#94A3B8]">
+            <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
               Xem trước bài học nhập môn, câu hỏi thường gặp hoặc các công cụ AI nâng cao.
             </p>
           </div>
@@ -819,8 +819,8 @@ export default function HomePage({
                   }}
                   className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#E85D3F] text-white shadow-sm'
-                      : 'text-[#748092] dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-[#FFF9F2] dark:hover:bg-[#131B24]'
+                      ? 'bg-orange-700 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-[#94A3B8] hover:text-[#243447] dark:hover:text-white hover:bg-[#FFF9F2] dark:hover:bg-[#131B24]'
                   }`}
                 >
                   <Icon size={14} />
@@ -851,10 +851,10 @@ export default function HomePage({
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#FDEEEB] dark:bg-[#2D1E1B] text-[#E85D3F] text-xs font-bold">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-[#FDEEEB] dark:bg-[#2D1E1B] text-orange-800 dark:text-orange-300 text-xs font-bold">
                         Bài {lesson.lessonNumber || 1} • HSK 1
                       </span>
-                      <span className="text-xs text-[#748092] dark:text-[#94A3B8] font-medium flex items-center gap-1">
+                      <span className="text-xs text-slate-600 dark:text-[#94A3B8] font-medium flex items-center gap-1">
                         <Clock size={12} />
                         <span>{lesson.durationMinutes || 15}p</span>
                       </span>
@@ -862,14 +862,14 @@ export default function HomePage({
                     <h3 className="text-sm sm:text-base font-bold text-[#243447] dark:text-white group-hover:text-[#E85D3F] transition-colors">
                       {lesson.title}
                     </h3>
-                    <p className="text-xs text-[#748092] dark:text-[#94A3B8] mt-1.5 line-clamp-2">
+                    <p className="text-xs text-slate-600 dark:text-[#94A3B8] mt-1.5 line-clamp-2">
                       {lesson.subtitle}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-[#F1E5D8] dark:border-[#2B3A4F] flex items-center justify-between text-xs font-bold">
-                    <span className="text-[#45B97C]">+{lesson.xpReward || 50} XP</span>
-                    <span className="text-[#E85D3F] inline-flex items-center gap-1">
+                    <span className="text-emerald-700 dark:text-emerald-300">+{lesson.xpReward || 50} XP</span>
+                    <span className="text-orange-800 dark:text-orange-300 inline-flex items-center gap-1">
                       <span>Học thử ngay</span>
                       <ArrowRight size={13} />
                     </span>
@@ -890,7 +890,7 @@ export default function HomePage({
                     size="xs"
                   />
                 </div>
-                <p className="text-xs text-[#748092] dark:text-[#94A3B8]">
+                <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
                   Làm nhanh bài xếp lớp Placement Test hoặc xem đầy đủ lộ trình 180 bài HSK 1–9.
                 </p>
               </div>
@@ -955,14 +955,14 @@ export default function HomePage({
                     </span>
                     <ChevronDown
                       size={16}
-                      className={`text-[#748092] shrink-0 transition-transform duration-200 ${
+                      className={`text-slate-600 shrink-0 transition-transform duration-200 ${
                         isExpanded ? 'rotate-180 text-[#E85D3F]' : ''
                       }`}
                     />
                   </button>
 
                   {isExpanded && (
-                    <div className="px-5 pb-4 pt-1 border-t border-[#F1E5D8]/50 dark:border-[#2B3A4F]/50 text-xs sm:text-sm text-[#748092] dark:text-[#94A3B8] leading-relaxed">
+                    <div className="px-5 pb-4 pt-1 border-t border-[#F1E5D8]/50 dark:border-[#2B3A4F]/50 text-xs sm:text-sm text-slate-600 dark:text-[#94A3B8] leading-relaxed">
                       {faq.a}
                     </div>
                   )}
@@ -1015,7 +1015,7 @@ export default function HomePage({
                   <h3 className="text-sm font-bold text-[#243447] dark:text-white group-hover:text-[#E85D3F]">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#748092] dark:text-[#94A3B8] leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-[#94A3B8] leading-relaxed">
                     {card.desc}
                   </p>
                 </button>
@@ -1043,7 +1043,7 @@ export default function HomePage({
             <button
               type="button"
               onClick={handleStartLearning}
-              className="min-h-[46px] px-6 py-3 rounded-xl bg-white text-[#E85D3F] hover:bg-[#FFF9F2] font-black text-sm shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              className="min-h-[46px] px-6 py-3 rounded-xl bg-white text-orange-700 hover:bg-[#FFF9F2] font-black text-sm shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
               {!user ? (
                 <>

@@ -1,4 +1,4 @@
-import { triggerCloudSync } from '../supabase/services.js';
+import { triggerCloudSync } from '../services/progressService.js';
 
 /**
  * Broadcast real-time gamification updates across windows, tabs, and components

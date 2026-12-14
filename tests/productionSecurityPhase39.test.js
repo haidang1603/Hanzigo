@@ -241,15 +241,35 @@ test('Task 39.05+ (8): newsletter/subscribe.js uses distributed checkRateLimitAn
   assert.doesNotMatch(src, /new Map\(\)/);
 });
 
-test('Task 39.05+ (9): vercel.json includes Content-Security-Policy-Report-Only with required origins', () => {
+test('Task 39.05+ (9): vercel.json enforces Content-Security-Policy, COOP/CORP, and static CORS origin', () => {
   const vercelCfg = JSON.parse(readRel('vercel.json'));
   const globalRule = vercelCfg.headers.find((h) => h.source === '/(.*)');
-  const cspHeader = globalRule.headers.find((h) => h.key === 'Content-Security-Policy-Report-Only');
-  assert.ok(cspHeader, 'Content-Security-Policy-Report-Only must be configured');
+  const reportOnlyCsp = globalRule.headers.find((h) => h.key === 'Content-Security-Policy-Report-Only');
+  assert.equal(reportOnlyCsp, undefined, 'Content-Security-Policy-Report-Only must be replaced by enforcing CSP');
+
+  const cspHeader = globalRule.headers.find((h) => h.key === 'Content-Security-Policy');
+  assert.ok(cspHeader, 'Enforcing Content-Security-Policy must be configured');
   assert.match(cspHeader.value, /default-src 'self'/);
+  assert.match(cspHeader.value, /base-uri 'self'/);
+  assert.match(cspHeader.value, /object-src 'none'/);
+  assert.match(cspHeader.value, /form-action 'self'/);
   assert.match(cspHeader.value, /fonts\.googleapis\.com/);
   assert.match(cspHeader.value, /fonts\.gstatic\.com/);
   assert.match(cspHeader.value, /\*\.supabase\.co/);
   assert.match(cspHeader.value, /\*\.livekit\.cloud/);
   assert.match(cspHeader.value, /cdn\.jsdelivr\.net/);
+  assert.match(cspHeader.value, /accounts\.google\.com/);
+  assert.match(cspHeader.value, /youtube-nocookie\.com/);
+  assert.match(cspHeader.value, /i\.ytimg\.com/);
+  assert.match(cspHeader.value, /worker-src 'self' blob:/);
+  assert.match(cspHeader.value, /upgrade-insecure-requests/);
+
+  const headerMap = new Map(globalRule.headers.map((h) => [h.key, h.value]));
+  assert.equal(headerMap.get('Cross-Origin-Opener-Policy'), 'same-origin-allow-popups');
+  assert.equal(headerMap.get('Cross-Origin-Resource-Policy'), 'same-origin');
+
+  const staticCorsRule = vercelCfg.headers.find((h) => h.source === '/((?!api/).*)');
+  assert.ok(staticCorsRule, 'Non-API static CORS rule must exist');
+  const allowOrigin = staticCorsRule.headers.find((h) => h.key === 'Access-Control-Allow-Origin');
+  assert.equal(allowOrigin?.value, 'https://www.hanzigo.io.vn');
 });

@@ -61,7 +61,7 @@ export default function AiContextBadge({
   return (
     <span 
       title={current.tooltip}
-      className={`inline-flex items-center font-medium rounded-full border transition-colors ${current.bg} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center font-medium rounded-full border ${current.bg} ${sizeClasses} ${className}`}
     >
       <Icon className={size === 'xs' ? 'w-2.5 h-2.5' : size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5'} />
       <span>{current.label}</span>
