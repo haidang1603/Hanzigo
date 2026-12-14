@@ -268,6 +268,15 @@ test('Task 39.05+ (9): vercel.json enforces Content-Security-Policy, COOP/CORP, 
   assert.equal(headerMap.get('Cross-Origin-Opener-Policy'), 'same-origin-allow-popups');
   assert.equal(headerMap.get('Cross-Origin-Resource-Policy'), 'same-origin');
 
+  const scriptSrcMatch = cspHeader.value.match(/script-src\s+([^;]+)/);
+  assert.ok(scriptSrcMatch, 'script-src directive must be present');
+  assert.match(scriptSrcMatch[1], /'self'/);
+  assert.match(scriptSrcMatch[1], /https:\/\/accounts\.google\.com/);
+  assert.doesNotMatch(scriptSrcMatch[1], /'unsafe-inline'|'unsafe-eval'|data:/);
+
+  const indexHtml = readRel('index.html');
+  assert.doesNotMatch(indexHtml, /\bon(load|click|error|change|submit)\s*=/i, 'index.html must not use inline event handlers under strict script-src');
+
   const staticCorsRule = vercelCfg.headers.find((h) => h.source === '/((?!api/).*)');
   assert.ok(staticCorsRule, 'Non-API static CORS rule must exist');
   const allowOrigin = staticCorsRule.headers.find((h) => h.key === 'Access-Control-Allow-Origin');
