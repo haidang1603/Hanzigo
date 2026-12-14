@@ -146,8 +146,10 @@ export default function LessonPage({
   // State cho Tab Luyện viết HanziWriter
   const writerContainerRef = useRef(null);
   const writerInstanceRef = useRef(null);
+  const writingSessionRef = useRef(0);
   const [activeCharIdx, setActiveCharIdx] = useState(0);
   const [writingMode, setWritingMode] = useState('guided');
+  const [isAnimatingStroke, setIsAnimatingStroke] = useState(false);
   const [strokeMistakes, setStrokeMistakes] = useState(0);
   const [charScoresMap, setCharScoresMap] = useState({});
   const [writingBanner, setWritingBanner] = useState(
@@ -309,20 +311,93 @@ export default function LessonPage({
   const isAdvancedHsk7to9 = lessonMeta.level >= 7;
   const activeHanziChar = uniqueCharacters[activeCharIdx] || uniqueCharacters[0] || '汉';
 
+  const startWritingQuiz = useCallback((writer, char, sessionToken) => {
+    if (!writer || writingSessionRef.current !== sessionToken) return;
+
+    try {
+      writer.pauseAnimation?.();
+      writer.cancelQuiz?.();
+      writer.hideCharacter?.();
+    } catch {
+      // Ignore writer state reset error
+    }
+
+    setIsAnimatingStroke(false);
+    setStrokeMistakes(0);
+    setWritingBanner(`Đang luyện chữ “${char}” — Hãy viết đúng quy tắc bút thuận`);
+
+    let sessionMistakes = 0;
+    writer.quiz({
+      onMistake: (strokeData) => {
+        if (writingSessionRef.current !== sessionToken) return;
+        sessionMistakes += 1;
+        setStrokeMistakes(sessionMistakes);
+        setWritingBanner(
+          `Sai nét số ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`
+        );
+      },
+      onCorrectStroke: (strokeData) => {
+        if (writingSessionRef.current !== sessionToken) return;
+        setWritingBanner(
+          `Chuẩn xác nét ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`
+        );
+      },
+      onComplete: async (summary) => {
+        if (writingSessionRef.current !== sessionToken) return;
+        const accuracy = Math.max(40, Math.round(100 - summary.totalMistakes * 12));
+        setCharScoresMap((prev) => ({ ...prev, [char]: accuracy }));
+        setWritingBanner(
+          `Hoàn thành chữ “${char}” — Độ chính xác bút thuận: ${accuracy}%!`
+        );
+      },
+    });
+  }, []);
+
+  const handleReturnToWriting = useCallback(() => {
+    playClickSound();
+    const nextToken = ++writingSessionRef.current;
+    startWritingQuiz(writerInstanceRef.current, activeHanziChar, nextToken);
+  }, [activeHanziChar, startWritingQuiz]);
+
+  const handlePlayStrokeOrder = useCallback(() => {
+    playClickSound();
+    const writer = writerInstanceRef.current;
+    if (!writer) return;
+
+    const animToken = ++writingSessionRef.current;
+    setIsAnimatingStroke(true);
+    setWritingBanner(`Đang phát mẫu bút thuận chữ “${activeHanziChar}”...`);
+
+    try {
+      writer.cancelQuiz?.();
+    } catch {
+      // Ignore cancelQuiz error
+    }
+
+    writer.animateCharacter({
+      onComplete: () => {
+        if (writingSessionRef.current !== animToken) return;
+        const nextToken = ++writingSessionRef.current;
+        startWritingQuiz(writerInstanceRef.current, activeHanziChar, nextToken);
+      },
+    });
+  }, [activeHanziChar, startWritingQuiz]);
+
   // Mount HanziWriter với cleanup chống rò rỉ bộ nhớ
   useEffect(() => {
     if (activeTab !== 'writing' || !writerContainerRef.current) return;
 
-    let isCancelled = false;
+    const mountToken = ++writingSessionRef.current;
     const container = writerContainerRef.current;
     container.innerHTML = '';
+    setIsAnimatingStroke(false);
     setStrokeMistakes(0);
     setWritingBanner(`Đang luyện chữ “${activeHanziChar}” — Hãy viết đúng quy tắc bút thuận`);
 
     async function mountHanziWriter() {
       try {
         const { default: HanziWriter } = await import('hanzi-writer');
-        if (isCancelled || !writerContainerRef.current) return;
+        if (writingSessionRef.current !== mountToken || !writerContainerRef.current) return;
 
         const writer = HanziWriter.create(writerContainerRef.current, activeHanziChar, {
           width: 260,
@@ -339,35 +414,11 @@ export default function LessonPage({
           showHintAfterMisses: 2,
         });
 
+        if (writingSessionRef.current !== mountToken) return;
         writerInstanceRef.current = writer;
-
-        let sessionMistakes = 0;
-        writer.quiz({
-          onMistake: (strokeData) => {
-            if (isCancelled) return;
-            sessionMistakes += 1;
-            setStrokeMistakes(sessionMistakes);
-            setWritingBanner(
-              `Sai nét số ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`
-            );
-          },
-          onCorrectStroke: (strokeData) => {
-            if (isCancelled) return;
-            setWritingBanner(
-              `Chuẩn xác nét ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét.`
-            );
-          },
-          onComplete: async (summary) => {
-            if (isCancelled) return;
-            const accuracy = Math.max(40, Math.round(100 - summary.totalMistakes * 12));
-            setCharScoresMap((prev) => ({ ...prev, [activeHanziChar]: accuracy }));
-            setWritingBanner(
-              `Hoàn thành chữ “${activeHanziChar}” — Độ chính xác bút thuận: ${accuracy}%!`
-            );
-          },
-        });
+        startWritingQuiz(writer, activeHanziChar, mountToken);
       } catch {
-        if (!isCancelled) {
+        if (writingSessionRef.current === mountToken) {
           setWritingBanner('Không thể tải khung luyện viết.');
         }
       }
@@ -375,18 +426,19 @@ export default function LessonPage({
 
     mountHanziWriter();
     return () => {
-      isCancelled = true;
+      writingSessionRef.current += 1;
       try {
         writerInstanceRef.current?.cancelQuiz?.();
         writerInstanceRef.current?.pauseAnimation?.();
       } catch {
         // Ignore cleanup error
       }
+      writerInstanceRef.current = null;
       if (container) {
         container.innerHTML = '';
       }
     };
-  }, [activeTab, activeHanziChar, writingMode]);
+  }, [activeTab, activeHanziChar, writingMode, startWritingQuiz]);
 
   const handleSaveWordToWorkspace = async (vocabItem) => {
     playClickSound();
@@ -968,14 +1020,22 @@ export default function LessonPage({
                   {writingBanner}
                 </p>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => writerInstanceRef.current?.animateCharacter()}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-[#E85D3F]/40 text-[#E85D3F] text-xs font-bold cursor-pointer hover:brightness-95"
+                    onClick={handlePlayStrokeOrder}
+                    className="min-h-11 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-[#E85D3F]/40 text-orange-800 dark:text-orange-300 text-xs font-bold cursor-pointer hover:brightness-95"
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>Xem mẫu bút thuận</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReturnToWriting}
+                    className="min-h-11 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-700 hover:bg-red-700 text-white text-xs font-bold cursor-pointer transition"
+                  >
+                    <PenTool className="w-3.5 h-3.5" />
+                    <span>{isAnimatingStroke ? 'Trở về luyện viết' : 'Luyện viết lại'}</span>
                   </button>
                 </div>
               </div>
