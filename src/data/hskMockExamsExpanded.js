@@ -331,7 +331,7 @@ export const EXPANDED_MOCK_QUESTIONS = [
       { text: '星期四', pinyin: 'Xīngqīsì', translation: 'Thứ Năm' }
     ],
     correct_option_index: 0,
-    explanation: 'Người nam khẳng định: "今天是星期三" (Hôm nay là thứ Tư). Do đó đáp án là B.',
+    explanation: 'Người nam khẳng định: "今天是星期三" (Hôm nay là thứ Tư). Do đó đáp án là A.',
     points: 20,
     relatedVocab: ['今天', '昨天', '星期三']
   },
@@ -354,7 +354,7 @@ export const EXPANDED_MOCK_QUESTIONS = [
       { text: '椅子', pinyin: 'Yǐzi', translation: 'Cái ghế' }
     ],
     correct_option_index: 1,
-    explanation: 'Đoạn ghi âm nhắc đến "杯子" (cốc, ly). Phương án đúng là A.',
+    explanation: 'Đoạn ghi âm nhắc đến "杯子" (cốc, ly). Phương án đúng là B.',
     points: 20,
     relatedVocab: ['桌子', '苹果', '杯子']
   },
@@ -579,7 +579,7 @@ export const EXPANDED_MOCK_QUESTIONS = [
       { text: '200块', pinyin: 'Liǎngbǎi kuài', translation: '200 tệ' }
     ],
     correct_option_index: 1,
-    explanation: 'Người nữ nói chiếc áo màu trắng (白色的) giá 150 tệ (一百五十块). Câu hỏi hỏi về chiếc áo màu trắng, nên đáp án là A.',
+    explanation: 'Người nữ nói chiếc áo màu trắng (白色的) giá 150 tệ (一百五十块). Câu hỏi hỏi về chiếc áo màu trắng, nên đáp án là B.',
     points: 20,
     relatedVocab: ['衣服', '便宜', '贵']
   },
@@ -598,11 +598,11 @@ export const EXPANDED_MOCK_QUESTIONS = [
     audio_script: '医生说，吃完药后要多喝水，好好休息。',
     options: [
       { text: '去上班', pinyin: 'Qù shàngbān', translation: 'Đi làm việc' },
-      { text: '多喝水、休息', pinyin: 'Hē shuǐ, xiūxi', translation: 'Uống nhiều nước và nghỉ ngơi' },
+      { text: '多喝水、休息', pinyin: 'Duō hē shuǐ, xiūxi', translation: 'Uống nhiều nước và nghỉ ngơi' },
       { text: '去旅游', pinyin: 'Qù lǚyóu', translation: 'Đi du lịch' }
     ],
     correct_option_index: 1,
-    explanation: 'Bác sĩ dặn "多喝水，好好休息" (uống nhiều nước, nghỉ ngơi thật tốt). Phương án đúng là A.',
+    explanation: 'Bác sĩ dặn "多喝水，好好休息" (uống nhiều nước, nghỉ ngơi thật tốt). Phương án đúng là B.',
     points: 20,
     relatedVocab: ['医生', '吃药', '休息']
   },
@@ -2729,13 +2729,13 @@ export const EXPANDED_MOCK_QUESTIONS = [
     "options": [
       {
         "text": "经过大家的共同努力，使我们圆满完成了这一艰巨的历史任务。",
-        "pinyin": "Jīngguò dàjiā de gòngtóng nǔlì, shǐ wǒmen...",
-        "translation": "Thiếu chủ ngữ do dùng đồng thời 经过 và 使"
+        "pinyin": "Jīngguò dàjiā de gòngtóng nǔlì, shǐ wǒmen yuánmǎn wánchéng le zhè yī jiānjù de lìshǐ rènwu.",
+        "translation": "Qua sự nỗ lực chung của mọi người, khiến chúng tôi hoàn thành mỹ mãn nhiệm vụ lịch sử gian khổ này."
       },
       {
         "text": "能否保持乐观的心态，是决定高考取得优异成绩的关键因素。",
-        "pinyin": "Néng fǒu bǎochí... shì juédìng...",
-        "translation": "Lỗi đối ứng một mặt - hai mặt (能否 vs 优异)"
+        "pinyin": "Néng fǒu bǎochí lèguān de xīntài, shì juédìng gāokǎo qǔdé yōuyì chéngjì de guānjiàn yīnsù.",
+        "translation": "Có giữ được tâm thế lạc quan hay không là nhân tố then chốt quyết định kỳ thi đại học đạt thành tích xuất sắc."
       },
       {
         "text": "通过这次深入调研，专家组掌握了大量真实可靠的第一手科学数据。",
@@ -2834,18 +2834,18 @@ export const EXPANDED_MOCK_QUESTIONS = [
     "options": [
       {
         "text": "更向世界展现了大国风范凝聚了文化软实力的持续提升。",
-        "pinyin": "Gèng xiàng shìjiè...",
-        "translation": "Đảo ngược vị trí mệnh đề liên từ"
+        "pinyin": "Gèng xiàng shìjiè zhǎnxiàn le dàguó fēngfàn níngjù le wénhuà ruǎnshílì de chíxù tíshēng.",
+        "translation": "Càng thể hiện phong thái nước lớn ra thế giới ngưng tụ sự nâng cao liên tục của sức mạnh mềm văn hóa."
       },
       {
         "text": "文化软实力的持续提升凝聚了全体人民的共同价值追求，更向世界展现了大国风范。",
-        "pinyin": "Wénhuà ruǎnshílì de chíxù tíshēng níngjù le...",
+        "pinyin": "Wénhuà ruǎnshílì de chíxù tíshēng níngjù le quántǐ rénmín de gòngtóng jiàzhí zhuīqiú, gèng xiàng shìjiè zhǎnxiàn le dàguó fēngfàn.",
         "translation": "Việc nâng cao sức mạnh mềm văn hóa đã ngưng tụ giá trị mưu cầu chung của toàn dân, đồng thời thể hiện phong thái của một nước lớn ra thế giới."
       },
       {
         "text": "大国风范凝聚了文化软实力的持续提升全体人民的共同价值追求更向世界展现了。",
-        "pinyin": "Dàguó fēngfàn níngjù le...",
-        "translation": "Lỗi xáo trộn cấu trúc câu"
+        "pinyin": "Dàguó fēngfàn níngjù le wénhuà ruǎnshílì de chíxù tíshēng quántǐ rénmín de gòngtóng jiàzhí zhuīqiú gèng xiàng shìjiè zhǎnxiàn le.",
+        "translation": "Phong thái nước lớn ngưng tụ nâng cao liên tục sức mạnh mềm văn hóa theo đuổi giá trị chung toàn dân càng thể hiện ra thế giới."
       }
     ],
     "correct_option_index": 1,
@@ -2897,13 +2897,13 @@ export const EXPANDED_MOCK_QUESTIONS = [
     "options": [
       {
         "text": "对固有认知体系的勇敢质疑与深刻重构往往伴随着真理的探索过程。",
-        "pinyin": "Duì gùyǒu rènzhī tǐxì...",
-        "translation": "Đảo lộn chiều hướng chủ khách quan"
+        "pinyin": "Duì gùyǒu rènzhī tǐxì de yǒnggǎn zhìyí yǔ shēnkè chónggòu wǎngwǎng bànsuí zhe zhēnlǐ de tànsuǒ guòchéng.",
+        "translation": "Sự hoài nghi dũng cảm và tái cấu trúc sâu sắc đối với hệ thống nhận thức vốn có thường đi kèm quá trình khám phá chân lý."
       },
       {
         "text": "往往伴随着真理的探索过程对固有认知体系的勇敢质疑。",
-        "pinyin": "Wǎngwǎng bànsuí zhe...",
-        "translation": "Sai trật tự trạng ngữ đầu câu"
+        "pinyin": "Wǎngwǎng bànsuí zhe zhēnlǐ de tànsuǒ guòchéng duì gùyǒu rènzhī tǐxì de yǒnggǎn zhìyí.",
+        "translation": "Thường đi kèm quá trình khám phá chân lý đối với hệ thống nhận thức vốn có sự hoài nghi dũng cảm."
       },
       {
         "text": "真理的探索过程往往伴随着对固有认知体系的勇敢质疑与深刻重构。",
@@ -3054,17 +3054,17 @@ export const EXPANDED_MOCK_QUESTIONS = [
       {
         "text": "自从这部反映历史沧桑的纪录片公映以来，使广大观众对那段峥嵘岁月有了更加深刻的认识。",
         "pinyin": "Zìcóng zhè bù fǎnyìng lìshǐ cāngsāng de jìlùpiàn gōngyìng yǐlái, shǐ guǎngdà guānzhòng duì nà duàn zhēngróng suìyuè yǒu le gèngjiā shēnkè de rènshi.",
-        "translation": "Câu mắc lỗi khuyết chủ ngữ do dùng đồng thời 自从……以来 và 使"
+        "translation": "Kể từ khi bộ phim tài liệu phản ánh thăng trầm lịch sử này công chiếu đến nay, khiến đông đảo khán giả có nhận thức sâu sắc hơn về những năm tháng hào hùng ấy."
       },
       {
         "text": "科学技术的日新月异，深刻改变了人类的生活方式与交往习惯。",
         "pinyin": "Kēxué jìshù de rìxīnyuèyì, shēnkè gǎibiàn le rénlèi de shēnghuó fāngshì yǔ jiāowǎng xíguàn.",
-        "translation": "Câu đúng chuẩn"
+        "translation": "Sự đổi mới từng ngày của khoa học kỹ thuật đã làm thay đổi sâu sắc phương thức sinh hoạt và thói quen giao tiếp của nhân loại."
       },
       {
         "text": "在全球气候治理进程中，各国应当恪守共同但有区别的责任原则。",
         "pinyin": "Zài quánqiú qìhòu zhìlǐ jìnchéng zhōng, gèguó yīngdāng kèshǒu gòngtóng dàn yǒu qūbié de zérèn yuánzé.",
-        "translation": "Câu đúng chuẩn"
+        "translation": "Trong tiến trình quản trị khí hậu toàn cầu, các quốc gia cần tuân thủ nguyên tắc trách nhiệm chung nhưng có phân biệt."
       }
     ],
     "correct_option_index": 0,
@@ -3117,8 +3117,8 @@ export const EXPANDED_MOCK_QUESTIONS = [
     "options": [
       {
         "text": "向前迈进的根本动力而是文明的交流互鉴绝非简单的形式模仿。",
-        "pinyin": "Xiàngqián màijìn de...",
-        "translation": "Sai trật tự liên từ và cấu trúc"
+        "pinyin": "Xiàngqián màijìn de gēnběn dònglì érshì wénmíng de jiāoliú hùjiàn juéfēi jiǎndān de xíngshì mófǎng.",
+        "translation": "Động lực căn bản tiến lên phía trước mà là sự giao lưu học hỏi văn minh tuyệt nhiên không phải bắt chước hình thức đơn giản."
       },
       {
         "text": "文明的交流互鉴绝非简单的形式模仿，而是推动人类社会向前迈进的根本动力。",
@@ -3127,8 +3127,8 @@ export const EXPANDED_MOCK_QUESTIONS = [
       },
       {
         "text": "绝非简单的形式模仿文明的交流互鉴而是推动人类社会向前迈进的根本动力。",
-        "pinyin": "Juéfēi jiǎndān de...",
-        "translation": "Đặt sai vị trí chủ ngữ chính"
+        "pinyin": "Juéfēi jiǎndān de xíngshì mófǎng wénmíng de jiāoliú hùjiàn érshì tuīdòng rénlèi shèhuì xiàngqián màijìn de gēnběn dònglì.",
+        "translation": "Tuyệt nhiên không phải bắt chước hình thức đơn giản sự giao lưu học hỏi văn minh mà là động lực căn bản thúc đẩy xã hội loài người tiến lên."
       }
     ],
     "correct_option_index": 1,
@@ -3184,8 +3184,8 @@ export const EXPANDED_MOCK_QUESTIONS = [
     "options": [
       {
         "text": "在现代化转型中不仅在于静态典藏非物质文化遗产的保护更在于实现创造性转化。",
-        "pinyin": "Zài xiàndàihuà zhuǎnxíng zhōng...",
-        "translation": "Trật tự các vế câu lộn xộn"
+        "pinyin": "Zài xiàndàihuà zhuǎnxíng zhōng bùjǐn zàiyú jìngtài diǎncáng fēiwùzhì wénhuà yíchǎn de bǎohù gèng zàiyú shíxiàn chuàngzàoxìng zhuǎnhuà.",
+        "translation": "Trong chuyển đổi hiện đại hóa không chỉ ở lưu trữ tĩnh việc bảo tồn di sản văn hóa phi vật thể mà còn ở thực hiện chuyển hóa sáng tạo."
       },
       {
         "text": "非物质文化遗产的保护不仅在于静态典藏，更在于在现代化转型中实现创造性转化。",
@@ -3194,8 +3194,8 @@ export const EXPANDED_MOCK_QUESTIONS = [
       },
       {
         "text": "更在于实现创造性转化非物质文化遗产的保护不仅在于静态典藏。",
-        "pinyin": "Gèng zàiyú...",
-        "translation": "Đảo ngược thứ tự liên từ"
+        "pinyin": "Gèng zàiyú shíxiàn chuàngzàoxìng zhuǎnhuà fēiwùzhì wénhuà yíchǎn de bǎohù bùjǐn zàiyú jìngtài diǎncáng.",
+        "translation": "Càng ở chỗ thực hiện chuyển hóa sáng tạo việc bảo tồn di sản văn hóa phi vật thể không chỉ ở lưu trữ tĩnh."
       }
     ],
     "correct_option_index": 1,

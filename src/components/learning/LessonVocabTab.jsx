@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2, BookmarkPlus, BookmarkCheck, Layers } from 'lucide-react';
+import { preloadCdnForText } from '../../utils/audio';
 
 /**
  * Renders the Vocabulary tab inside LessonPage with core + lazy-loaded expansion cards.
@@ -40,6 +41,8 @@ export default function LessonVocabTab({
                       </span>
                       <button
                         type="button"
+                        onPointerDown={() => void preloadCdnForText(item.simplified)}
+                        onMouseEnter={() => void preloadCdnForText(item.simplified)}
                         onClick={() => onSpeakChinese(item.simplified)}
                         className="p-1.5 rounded-lg bg-[#FFF5F2] dark:bg-slate-800 text-[#E85D3F] hover:brightness-95 transition cursor-pointer"
                       >
@@ -119,6 +122,8 @@ export default function LessonVocabTab({
                   </span>
                   <button
                     type="button"
+                    onPointerDown={() => void preloadCdnForText(item.exampleZh)}
+                    onMouseEnter={() => void preloadCdnForText(item.exampleZh)}
                     onClick={() => onSpeakChinese(item.exampleZh)}
                     className="text-[#E85D3F] font-bold hover:underline shrink-0 cursor-pointer"
                   >

@@ -36,6 +36,7 @@ import {
 import AudioButton from '../components/AudioButton.jsx';
 import { analyzeChineseText } from '../utils/chineseNlpEngine.js';
 import { buildSafeReaderFlashcard } from '../services/unifiedLookupService.js';
+import { enrichWordDecompositionAsync } from '../data/hanziDecomposition.js';
 import { 
   GRADED_READERS_DATA, 
   getGradedReadersByLevel, 
@@ -162,6 +163,16 @@ export default function ReaderPage({ user, setActiveTab, onSelectWritingChar, in
       });
     }
   }, [user]);
+
+  // Nạp lười bộ chiết tự IDS 3.000 chữ chỉ khi mở Word Inspector
+  useEffect(() => {
+    if (!inspectedWord?.raw) return undefined;
+    let active = true;
+    void enrichWordDecompositionAsync(inspectedWord).then((next) => {
+      if (active && next) setInspectedWord((p) => (p?.raw === next.raw ? next : p));
+    });
+    return () => { active = false; };
+  }, [inspectedWord?.raw]);
 
   // 2. Khôi phục tiến độ đọc khi mở bài đọc
   useEffect(() => {

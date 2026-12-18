@@ -32,9 +32,11 @@ import {
   saveCompletedSkillDrill,
 } from '../data/curriculum/lessonSkillDrillsPack.js';
 import LessonVocabTab from '../components/learning/LessonVocabTab.jsx';
+import LessonGrammarTab from '../components/grammar/LessonGrammarTab.jsx';
 import ContextualMicroTip from '../components/onboarding/ContextualMicroTip.jsx';
 import { markOnboardingStepDone } from '../services/onboardingGuideService.js';
 import { upsertWorkspaceVocabItem } from '../services/vocabWorkspaceService.ts';
+import { preloadHanziIdsDataset } from '../services/hanziDecompositionLoader.js';
 
 const LessonSkillDrillPanel = React.lazy(() =>
   import('../components/lesson/LessonSkillDrillPanel.jsx')
@@ -43,21 +45,10 @@ import {
   playClickSound,
   playSuccessSound,
   speakChinese as speakChineseAudio,
+  preloadCdnForTexts,
 } from '../utils/audio';
 
 const LOCAL_ROADMAP_PROGRESS_KEY = 'hanzigo_roadmap_120_progress_v1';
-
-const AST_ROLE_STYLES = {
-  S: 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300',
-  V: 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300',
-  O: 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300',
-  Keyword:
-    'bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-200 font-bold',
-  Complement:
-    'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300',
-  Particle:
-    'bg-slate-100 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300',
-};
 
 function resolveNumericLessonId(raw) {
   if (raw === null || raw === undefined || raw === '') return 1;
@@ -308,6 +299,21 @@ export default function LessonPage({
     uniqueCharacters,
   } = lessonData;
 
+  // Layer A Lookahead: Preload static CDN audio for first 2 visible vocab/dialogue items
+  useEffect(() => {
+    if (activeTab === 'vocab' && Array.isArray(vocabularyList) && vocabularyList.length > 0) {
+      const items = vocabularyList.slice(0, 2).map((v) => v?.simplified).filter(Boolean);
+      if (items.length > 0) {
+        void preloadCdnForTexts(items, { concurrency: 2 });
+      }
+    } else if (activeTab === 'dialogue' && Array.isArray(dialogueLines) && dialogueLines.length > 0) {
+      const lines = dialogueLines.slice(0, 2).map((l) => l?.zh).filter(Boolean);
+      if (lines.length > 0) {
+        void preloadCdnForTexts(lines, { concurrency: 2 });
+      }
+    }
+  }, [activeTab, currentLessonId, vocabularyList, dialogueLines]);
+
   const isAdvancedHsk7to9 = lessonMeta.level >= 7;
   const activeHanziChar = uniqueCharacters[activeCharIdx] || uniqueCharacters[0] || '汉';
 
@@ -386,6 +392,8 @@ export default function LessonPage({
   // Mount HanziWriter với cleanup chống rò rỉ bộ nhớ
   useEffect(() => {
     if (activeTab !== 'writing' || !writerContainerRef.current) return;
+
+    void preloadHanziIdsDataset();
 
     const mountToken = ++writingSessionRef.current;
     const container = writerContainerRef.current;
@@ -618,6 +626,14 @@ export default function LessonPage({
 
   const goBackToRoadmap = () => {
     playClickSound();
+    if (onClearInitialLesson) onClearInitialLesson();
+    try {
+      if ((window.location.pathname || '').replace(/^\//, '').toLowerCase() === 'lesson') {
+        window.history.replaceState(null, '', '/#roadmap');
+      }
+    } catch {
+      // Ignore history errors
+    }
     window.location.hash = '#roadmap';
     if (typeof setGlobalAppTab === 'function') {
       setGlobalAppTab('roadmap');
@@ -874,75 +890,7 @@ export default function LessonPage({
 
           {/* TAB 2: NGỮ PHÁP AST */}
           {activeTab === 'grammar' && (
-            <div className="p-6 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-xs space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs font-extrabold">
-                  Mã điểm ngữ pháp: {grammarDetail.code}
-                </span>
-                <span className="text-xs text-[#748092] dark:text-slate-400 font-semibold">
-                  {grammarDetail.category}
-                </span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-black text-[#243447] dark:text-white">
-                {grammarDetail.titleVi}
-              </h2>
-
-              <div className="p-4 rounded-2xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] flex flex-wrap items-center gap-2">
-                {(Array.isArray(grammarDetail.formulaTokens)
-                  ? grammarDetail.formulaTokens
-                  : []
-                ).map((tok, i, arr) => (
-                  <React.Fragment key={i}>
-                    <div
-                      className={`px-3.5 py-2 rounded-xl border text-xs ${AST_ROLE_STYLES[tok.role] || AST_ROLE_STYLES.Particle
-                        }`}
-                    >
-                      <div className="font-bold text-sm font-['Noto_Serif_SC']">
-                        {tok.label_zh}
-                      </div>
-                      <div className="text-[11px] opacity-85 mt-0.5">{tok.label_vi}</div>
-                    </div>
-                    {i < arr.length - 1 && (
-                      <span className="text-[#748092] font-extrabold text-base">+</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] space-y-2">
-                <h3 className="text-xs font-black uppercase tracking-wider text-[#E85D3F]">
-                  Giải thích & Quy tắc ứng dụng trong đề thi HSK {lessonMeta.level}
-                </h3>
-                <p className="text-sm text-[#243447] dark:text-slate-200 leading-relaxed whitespace-pre-line">
-                  {grammarDetail.explanationVi}
-                </p>
-              </div>
-
-              {Array.isArray(grammarDetail.commonMistakes) &&
-                grammarDetail.commonMistakes.map((mistake, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] space-y-2 text-xs sm:text-sm"
-                  >
-                    <div className="text-rose-600 dark:text-rose-400 line-through font-medium">
-                      {mistake.wrong_zh}
-                    </div>
-                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
-                      {mistake.right_zh}
-                    </div>
-                    <div className="text-xs text-[#E85D3F] font-semibold">
-                      {mistake.pinyin}
-                    </div>
-                    <div className="text-xs text-[#5B6B7F] dark:text-slate-300">
-                      {mistake.meaning_vi}
-                    </div>
-                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs">
-                      💡 <strong>Phân tích lý do sai:</strong> {mistake.reason_vi}
-                    </div>
-                  </div>
-                ))}
-            </div>
+            <LessonGrammarTab lessonMeta={lessonMeta} grammarDetail={grammarDetail} />
           )}
 
           {/* TAB 3: LUYỆN VIẾT CHỮ HÁN (touch-action: none cho Mobile) */}

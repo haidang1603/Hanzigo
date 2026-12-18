@@ -503,12 +503,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ '不见不散' dùng trong ngữ cảnh nào?",
         "options": [
+          "Khi đi lạc đường",
           "Khi chia tay vĩnh viễn",
           "Khi hẹn gặp chắc chắn với ai đó",
-          "Khi từ chối cuộc hẹn",
-          "Khi đi lạc đường"
+          "Khi từ chối cuộc hẹn"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Dùng để khẳng định quyết tâm gặp mặt."
       },
       {
@@ -516,12 +516,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền liên từ: '____下雨了，我们____在室内看电影吧。'",
         "options": [
-          "既然...就...",
           "因为...但...",
           "不仅...而且...",
-          "虽然...所以..."
+          "虽然...所以...",
+          "既然...就..."
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Cặp từ phù hợp: 既然...就..."
       }
     ],
@@ -1031,12 +1031,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ phù hợp: '____你按时完成作业，____能取得好成绩。'",
         "options": [
+          "宁可...也...",
           "因为...所以...",
           "只要...就...",
-          "虽然...但是...",
-          "宁可...也..."
+          "虽然...但是..."
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Điều kiện đủ dùng 只要...就..."
       },
       {
@@ -1044,12 +1044,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Trái nghĩa với '严格' (nghiêm khắc) là gì?",
         "options": [
-          "随便 / 松懈",
           "认真",
           "努力",
-          "勤劳"
+          "勤劳",
+          "随便 / 松懈"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "随便/松懈 mang nghĩa tùy tiện, buông lỏng."
       }
     ],
@@ -1294,12 +1294,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào miêu tả người hay pha trò khiến người khác cười vui vẻ?",
         "options": [
-          "严格",
           "幽默",
           "内向",
-          "害羞"
+          "害羞",
+          "严格"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "幽默 (hài hước)."
       },
       {
@@ -1307,12 +1307,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '北京的历史文化给游客留下了____的印象。'",
         "options": [
+          "着急",
           "深刻",
           "严格",
-          "马虎",
-          "着急"
+          "马虎"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "深刻的印象 (ấn tượng sâu sắc)."
       }
     ],
@@ -1557,12 +1557,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Phòng có 2 giường đơn trong khách sạn gọi là gì?",
         "options": [
+          "钟点房",
           "大床房",
           "标准间 (标间)",
-          "套房",
-          "钟点房"
+          "套房"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "标准间 là phòng tiêu chuẩn 2 giường đơn."
       },
       {
@@ -1570,12 +1570,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____天气怎么样，比赛____会照常进行。'",
         "options": [
-          "虽然...但是...",
-          "无论...都...",
           "因为...所以...",
-          "只要...才..."
+          "只要...才...",
+          "虽然...但是...",
+          "无论...都..."
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Vô điều kiện dùng 无论...都..."
       }
     ],
@@ -1821,12 +1821,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Trước khi rời khách sạn bạn phải làm thủ tục gì?",
         "options": [
-          "入住手续",
           "退房手续",
           "登机手续",
-          "开户手续"
+          "开户手续",
+          "入住手续"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Rời khách sạn là 退房手续 (trả phòng)."
       },
       {
@@ -1834,12 +1834,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '他太累了，____饭____不想吃。'",
         "options": [
+          "如果...就...",
           "连...都...",
           "虽然...但...",
-          "不仅...而且...",
-          "如果...就..."
+          "不仅...而且..."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Nhấn mạnh cực đoan: 连...都/也..."
       }
     ],
@@ -2086,12 +2086,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào chỉ tỷ giá trao đổi giữa hai loại tiền tệ?",
         "options": [
+          "概率 (Xác suất)",
           "利率 (Lãi suất)",
           "汇率 (Tỷ giá)",
-          "效率 (Hiệu suất)",
-          "概率 (Xác suất)"
+          "效率 (Hiệu suất)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "汇率 (huìlǜ) là tỷ giá hối đoái."
       },
       {
@@ -2099,12 +2099,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '请____医生的建议按时服药。'",
         "options": [
-          "按照",
           "既然",
           "不仅",
-          "无论"
+          "无论",
+          "按照"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Theo như lời khuyên của bác sĩ dùng 按照."
       }
     ],
@@ -2349,12 +2349,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Người dẫn đường và giới thiệu thắng cảnh cho du khách gọi là gì?",
         "options": [
-          "司机 (Tài xế)",
           "导游 (Hướng dẫn viên)",
           "经理 (Giám đốc)",
-          "服务员 (Phục vụ)"
+          "服务员 (Phục vụ)",
+          "司机 (Tài xế)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "导游 (dǎoyóu) là hướng dẫn viên."
       },
       {
@@ -2362,12 +2362,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '这里的风景____优美，环境____安静。'",
         "options": [
+          "因为...所以...",
           "既...又...",
           "虽然...但...",
-          "不仅...反而...",
-          "因为...所以..."
+          "不仅...反而..."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Đẳng lập hai đặc tính tốt dùng 既...又..."
       }
     ],
@@ -2612,12 +2612,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi bị mất đồ quý giá ở nước ngoài, nơi cần tìm kiếm sự giúp đỡ đầu tiên là gì?",
         "options": [
-          "警察局 (Đồn cảnh sát)",
-          "电影院 (Rạp phim)",
           "理发店 (Tiệm cắt tóc)",
-          "超市 (Siêu thị)"
+          "超市 (Siêu thị)",
+          "警察局 (Đồn cảnh sát)",
+          "电影院 (Rạp phim)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "警察局 là nơi hỗ trợ báo án."
       },
       {
@@ -2625,12 +2625,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '这件事情很重要，你____要准时参加。'",
         "options": [
-          "千万",
           "难道",
           "究竟",
-          "忽然"
+          "忽然",
+          "千万"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Dặn dò nhấn mạnh dùng 千万."
       }
     ],
@@ -2886,12 +2886,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào đồng nghĩa với 'xin đợi một lát'?",
         "options": [
+          "别等",
           "稍等",
           "赶快",
-          "马上走",
-          "别等"
+          "马上走"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "稍等 nghĩa là đợi một lát."
       }
     ],
@@ -3134,12 +3134,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi muốn dời cuộc họp sang ngày khác, ta dùng từ nào?",
         "options": [
+          "迟到",
           "开会",
           "改期",
-          "取消",
-          "迟到"
+          "取消"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "改期 nghĩa là đổi ngày hẹn."
       },
       {
@@ -3147,12 +3147,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '去机场前最好____两小时出发，以免堵车。'",
         "options": [
-          "提前",
           "落后",
           "推迟",
-          "准时"
+          "准时",
+          "提前"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Xuất phát sớm hơn dùng 提前."
       }
     ],
@@ -3395,12 +3395,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Tài liệu gửi kèm theo email trong tiếng Trung gọi là gì?",
         "options": [
-          "软件 (Phần mềm)",
           "附件 (Tệp đính kèm)",
           "硬件 (Phần cứng)",
-          "条件 (Điều kiện)"
+          "条件 (Điều kiện)",
+          "软件 (Phần mềm)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "附件 (fùjiàn) là tệp đính kèm."
       },
       {
@@ -3408,12 +3408,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '发现问题要____解决，不能拖延。'",
         "options": [
+          "按时",
           "及时",
           "随时",
-          "平时",
-          "按时"
+          "平时"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Kịp thời xử lý không chậm trễ dùng 及时."
       }
     ],
@@ -3658,12 +3658,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi bị ốm cần xin nghỉ làm việc, bạn làm đơn xin nghỉ gì?",
         "options": [
+          "产假 (Nghỉ thai sản)",
           "事假 (Nghỉ việc riêng)",
           "病假 (Nghỉ ốm)",
-          "年假 (Nghỉ phép năm)",
-          "产假 (Nghỉ thai sản)"
+          "年假 (Nghỉ phép năm)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Nghỉ do ốm đau là 病假."
       },
       {
@@ -3671,12 +3671,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____突发紧急情况，会议不得不推迟。'",
         "options": [
-          "由于",
           "既然",
           "不仅",
-          "即使"
+          "即使",
+          "由于"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Nêu nguyên nhân trang trọng dùng 由于."
       }
     ],
@@ -3932,12 +3932,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '团队成员之间需要多____，才能减少误会。'",
         "options": [
+          "请假",
           "沟通",
           "堵车",
-          "改期",
-          "请假"
+          "改期"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Giảm hiểu lầm cần tăng cường 沟通 (giao tiếp)."
       }
     ],
@@ -4182,12 +4182,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ thân mật mà người bán hàng online ở Trung Quốc hay gọi khách hàng là gì?",
         "options": [
-          "亲 (Thân ái / Bạn ơi)",
-          "老头",
           "朋友",
-          "先生"
+          "先生",
+          "亲 (Thân ái / Bạn ơi)",
+          "老头"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Trên Taobao, chủ shop luôn gọi khách là '亲' (qīn)."
       },
       {
@@ -4195,12 +4195,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '满一百元即可使用二十元____。'",
         "options": [
-          "优惠券",
           "发票",
           "护照",
-          "房卡"
+          "房卡",
+          "优惠券"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Phiếu giảm giá là 优惠券."
       }
     ],
@@ -4445,12 +4445,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi bưu kiện được giao đến nơi an toàn, hành động ký nhận gọi là gì?",
         "options": [
-          "退货",
           "签收",
           "催单",
-          "投诉"
+          "投诉",
+          "退货"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Ký nhận hàng là 签收 (qiānshōu)."
       },
       {
@@ -4458,12 +4458,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '我和他的中文水平____，都能过HSK 4级。'",
         "options": [
+          "千万",
           "差不多",
           "甚至",
-          "究竟",
-          "千万"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Tương đương nhau dùng 差不多."
       }
     ],
@@ -4710,12 +4710,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Hai ứng dụng thanh toán di động phổ biến nhất tại Trung Quốc là gì?",
         "options": [
+          "Twitter & Youtube",
           "Facebook & Google",
           "微信 (WeChat) & 支付宝 (Alipay)",
-          "Zalo & Momo",
-          "Twitter & Youtube"
+          "Zalo & Momo"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "微信 và 支付宝 là 2 nền tảng thanh toán quốc dân tại TQ."
       },
       {
@@ -4723,12 +4723,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '有问题请____联系我们的工作人员。'",
         "options": [
-          "随时",
           "究竟",
           "差不多",
-          "千万"
+          "千万",
+          "随时"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Liên hệ bất cứ lúc nào dùng 随时."
       }
     ],
@@ -4986,12 +4986,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____遇到挫折，我们____要保持乐观。'",
         "options": [
+          "不仅...而且...",
           "哪怕...也...",
           "既然...就...",
-          "因为...所以...",
-          "不仅...而且..."
+          "因为...所以..."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Giả thiết nhượng bộ dùng 哪怕...也..."
       }
     ],
@@ -5236,12 +5236,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điểm đạt yêu cầu (Passing Score) của kỳ thi HSK 4 chính thức là bao nhiêu điểm?",
         "options": [
+          "250 / 300",
           "120 / 300",
           "180 / 300",
-          "200 / 300",
-          "250 / 300"
+          "200 / 300"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Theo quy chuẩn CTI, tổng điểm 180/300 trở lên là Đạt."
       },
       {
@@ -5249,12 +5249,12 @@ export const HSK_4_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____长时间的训练，队员们的配合越来越默契。'",
         "options": [
-          "经过",
           "既然",
           "不仅",
-          "哪怕"
+          "哪怕",
+          "经过"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Chỉ quá trình dẫn đến kết quả tốt dùng 经过."
       }
     ],

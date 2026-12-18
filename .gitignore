@@ -29,6 +29,7 @@ supabase/.temp/
 scratch/
 .chrome_verify_profile/
 runtime_verification_results.json
+tmp/
 
 # Python
 __pycache__/

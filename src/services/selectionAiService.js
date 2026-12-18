@@ -30,6 +30,7 @@ import { evaluateRealPronunciation } from '../utils/pronunciationEvaluator.js';
 import { getClientAuthHeaders } from '../supabase/config.js';
 import { getUserStorageKey } from '../utils/gamification.js';
 import { saveUserVocabSrsCard } from './vocabularyService.js';
+import { findCachedExpansionGrammar } from './grammarEngineService.js';
 
 export {
   MAX_SELECTION_LENGTH,
@@ -61,6 +62,7 @@ export function lookupLocalSelectionEntry(selectedText = '') {
       pos: '',
       relatedCompounds: [],
       found: false,
+      isExactMatch: false,
       tokens: [],
     };
   }
@@ -88,6 +90,7 @@ export function lookupLocalSelectionEntry(selectedText = '') {
     pos: entry.pos || '',
     relatedCompounds: Array.isArray(entry.relatedCompounds) ? entry.relatedCompounds : [],
     found: Boolean(entry.found),
+    isExactMatch: Boolean(entry.isExactMatch),
     tokens,
   };
 }
@@ -166,21 +169,23 @@ export function buildLocalSelectionInsightFallback({
 }) {
   const local = lookupLocalSelectionEntry(selectedText);
   const safeSentence = redactSelectionPii(contextSentence || selectedText);
+  const cachedGrammar = findCachedExpansionGrammar(selectedText || safeSentence);
   const hasDe = selectedText.includes('的');
   const hasLe = selectedText.includes('了');
   const hasZai = selectedText.includes('在');
 
-  let grammarStructure = 'Cụm từ / Thành phần trong câu tiếng Trung';
+  let grammarStructure = cachedGrammar?.pattern || 'Cụm từ / Thành phần trong câu tiếng Trung';
   let pitfall =
+    cachedGrammar?.vietnamesePitfallVi ||
     'Chú ý trật tự từ tiếng Trung: thành phần bổ nghĩa (định ngữ/trạng ngữ) luôn đứng trước thành phần chính.';
 
-  if (hasDe) {
+  if (!cachedGrammar && hasDe) {
     grammarStructure = '[Định ngữ / Tính chất / Thời gian] + 的 + (Trung tâm ngữ)';
     pitfall = 'Cụm đứng trước 的 bổ nghĩa cho danh từ đứng sau, ngược với thứ tự “của” trong tiếng Việt.';
-  } else if (hasLe) {
+  } else if (!cachedGrammar && hasLe) {
     grammarStructure = '[Động từ / Tính từ] + 了';
     pitfall = '了 có thể biểu thị hoàn thành động tác hoặc sự thay đổi tình huống mới.';
-  } else if (hasZai) {
+  } else if (!cachedGrammar && hasZai) {
     grammarStructure = '在 + [Địa điểm / Động từ]';
     pitfall = 'Trạng ngữ “在 + địa điểm” thường đặt trước động từ thay vì đặt ở cuối câu như tiếng Việt.';
   }
@@ -210,18 +215,25 @@ export function buildLocalSelectionInsightFallback({
       : `Cụm "${selectedText}" xuất hiện trong câu "${safeSentence}". Hãy kết hợp từ điển từng chữ bên dưới.`,
     grammarStructure,
     nuanceVi:
-      action === 'grammar'
+      cachedGrammar?.explanationVi ||
+      (action === 'grammar'
         ? `Phân tích cấu trúc nội bộ (${userHskLevel}). Đăng nhập để xem sắc thái ngữ cảnh chi tiết từ AI.`
-        : `Dựa trên từ điển chuẩn nội bộ (${userHskLevel}).`,
+        : `Dựa trên từ điển chuẩn nội bộ (${userHskLevel}).`),
     breakdown,
     vietnamesePitfall: pitfall,
-    examples: [
-      {
-        chinese: safeSentence,
-        pinyin: local.pinyin || '',
-        vietnamese: local.found ? `${selectedText}: ${local.meaningVi}` : 'Câu gốc đang đọc',
-      },
-    ],
+    examples: cachedGrammar?.examples?.length
+      ? cachedGrammar.examples.map((ex) => ({
+          chinese: ex.hanzi,
+          pinyin: ex.pinyin || '',
+          vietnamese: ex.vi || '',
+        }))
+      : [
+          {
+            chinese: safeSentence,
+            pinyin: local.pinyin || '',
+            vietnamese: local.found ? `${selectedText}: ${local.meaningVi}` : 'Câu gốc đang đọc',
+          },
+        ],
   };
 }
 

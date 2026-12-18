@@ -16,6 +16,7 @@ import {
 import { speakChinese, playSuccessSound, playClickSound, playErrorSound } from '../../utils/audio';
 import AiContextBadge from '../personalization/AiContextBadge.jsx';
 import { getContextualGrammarExplanation } from '../../services/aiGateway.js';
+import GrammarExpansionLibraryPanel from '../grammar/GrammarExpansionLibraryPanel.jsx';
 
 export default function GrammarEngineView() {
   const lessons = getGrammarLessons('all');
@@ -112,6 +113,7 @@ export default function GrammarEngineView() {
   };
 
   return (
+    <div className="space-y-6">
     <div className="bg-white dark:bg-[#1E293B] rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] p-6 shadow-sm space-y-6">
       
       {/* Top Header & Lesson Switcher */}
@@ -406,6 +408,8 @@ export default function GrammarEngineView() {
 
       </div>
 
+    </div>
+    <GrammarExpansionLibraryPanel />
     </div>
   );
 }

@@ -45,6 +45,7 @@ export default function HskQuestionRenderer({
   audioFallbackActive,
   audioNotice,
   handlePlayAudio,
+  handlePrefetchQuestionAudio,
   handleChangeListeningVoice,
   handleChangeListeningRate,
   showPracticeScript,
@@ -165,6 +166,8 @@ export default function HskQuestionRenderer({
           <div className="flex items-center gap-3">
             <button
               type="button"
+              onPointerDown={() => handlePrefetchQuestionAudio?.(currentQ)}
+              onMouseEnter={() => handlePrefetchQuestionAudio?.(currentQ)}
               onClick={() => handlePlayAudio(currentQ)}
               disabled={audioPlaying || (!canPlayAudio && examMode === 'simulation')}
               className={`w-12 h-12 rounded-full flex items-center justify-center text-white transition-all cursor-pointer shrink-0 ${

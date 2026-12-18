@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react';
 import { 
   Sparkles, 
   BookOpen,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import AudioButton from '../AudioButton';
 import { getHanziDecomposition } from '../../data/hanziDecomposition.js';
+import { preloadHanziIdsDataset } from '../../services/hanziDecompositionLoader.js';
 
 export default function CharacterDetailCard({
   detail,
@@ -17,6 +19,25 @@ export default function CharacterDetailCard({
   onOpenAiTutor,
   onOpenWorksheet
 }) {
+  const [idsReadyTick, setIdsReadyTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    void preloadHanziIdsDataset().then((cache) => {
+      if (active && cache) {
+        setIdsReadyTick((t) => t + 1);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [detail?.char]);
+
+  const idsDecomp = useMemo(() => {
+    void idsReadyTick;
+    return detail?.char ? getHanziDecomposition(detail.char) : null;
+  }, [detail?.char, idsReadyTick]);
+
   if (!detail) return null;
 
   const {
@@ -39,11 +60,10 @@ export default function CharacterDetailCard({
     example
   } = detail;
 
-  const idsDecomp = getHanziDecomposition(char);
   const effectiveComponents = (components && components.length > 0) ? components : (idsDecomp?.components || []);
   const effectiveMnemonic = mnemonic || idsDecomp?.mnemonic;
-  const effectiveStructureSymbol = structure?.symbol || idsDecomp?.structureType?.symbol || '';
-  const effectiveStructureName = structure?.name || idsDecomp?.structureType?.name || 'Đơn thể';
+  const effectiveStructureSymbol = structure?.symbol || idsDecomp?.symbol || idsDecomp?.structureType?.symbol || '';
+  const effectiveStructureName = structure?.name || idsDecomp?.structureName || idsDecomp?.structureType?.name || 'Đơn thể';
 
   return (
     <div className="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-[#F1E5D8] dark:border-[#334155] shadow-sm space-y-6">

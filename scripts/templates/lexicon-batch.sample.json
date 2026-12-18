@@ -1,0 +1,41 @@
+[
+  {
+    "hanzi": "效率",
+    "traditional": "效率",
+    "pinyin": "xiàolǜ",
+    "sino_vietnamese": "Hiệu suất",
+    "meaning_vi": "Hiệu suất, hiệu quả làm việc trong một khoảng thời gian",
+    "pos_tag": "Danh từ",
+    "hsk2_level": 5,
+    "hsk3_level": 4,
+    "example_hanzi": "优化工作流程可以明显提高团队的工作效率。",
+    "example_pinyin": "Yōuhuà gōngzuò liúchéng kěyǐ míngxiǎn tígāo tuánduì de gōngzuò xiàolǜ.",
+    "example_vi": "Tối ưu hóa quy trình làm việc có thể nâng cao rõ rệt hiệu suất của cả nhóm."
+  },
+  {
+    "hanzi": "评估",
+    "traditional": "評估",
+    "pinyin": "pínggū",
+    "sino_vietnamese": "Bình cổ",
+    "meaning_vi": "Đánh giá, thẩm định giá trị hoặc mức độ rủi ro một cách có hệ thống",
+    "pos_tag": "Động từ",
+    "hsk2_level": 6,
+    "hsk3_level": 6,
+    "example_hanzi": "我们需要全面评估这项新政策可能带来的影响。",
+    "example_pinyin": "Wǒmen xūyào quánmiàn pínggū zhè xiàng xīn zhèngcè kěnéng dàilái de yǐngxiǎng.",
+    "example_vi": "Chúng ta cần đánh giá toàn diện những tác động mà chính sách mới này có thể mang lại."
+  },
+  {
+    "hanzi": "前瞻性",
+    "traditional": "前瞻性",
+    "pinyin": "qiánzhānxìng",
+    "sino_vietnamese": "Tiền chiêm tính",
+    "meaning_vi": "Tính nhìn xa trông rộng, khả năng dự báo xu hướng tương lai",
+    "pos_tag": "Danh từ",
+    "hsk2_level": null,
+    "hsk3_level": 8,
+    "example_hanzi": "这份行业研究报告具有很强的前瞻性。",
+    "example_pinyin": "Zhè fèn hángyè yánjiū bàogào jùyǒu hěn qiáng de qiánzhānxìng.",
+    "example_vi": "Bản báo cáo nghiên cứu ngành này có tính dự báo xu hướng rất cao."
+  }
+]

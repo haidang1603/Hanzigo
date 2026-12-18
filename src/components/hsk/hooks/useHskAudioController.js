@@ -5,7 +5,13 @@ import {
   getTtsFunctionalSettings,
   setTtsFunctionalSettings,
 } from '../../../utils/audio';
-import { unlockMobileAudio, prefetchTtsItems } from '../../../services/ttsAudioService.js';
+import {
+  unlockMobileAudio,
+  preloadAudioUrl,
+  playCdnAudioUrl,
+  preloadCdnForTexts,
+  stopChineseAudio,
+} from '../../../services/ttsAudioService.js';
 import { getAudioPlayLimit } from '../../../services/hskService';
 
 export function useHskAudioController({ exam, currentIdx, examMode }) {
@@ -22,27 +28,35 @@ export function useHskAudioController({ exam, currentIdx, examMode }) {
   const sharedExamAudioRef = useRef(null);
 
   const stopAllExamAudio = () => {
+    stopChineseAudio();
     try {
       if (sharedExamAudioRef.current) {
         sharedExamAudioRef.current.pause();
         sharedExamAudioRef.current.currentTime = 0;
       }
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
     } catch {}
     setAudioPlaying(false);
   };
 
+  // Layer A Lookahead: Preload strictly CDN assets for N and N+1 (never bulk `/api/audio/tts` calls)
   useEffect(() => {
     const qs = exam?.questions;
     if (!Array.isArray(qs) || qs.length === 0) return;
-    const upcomingTexts = [qs[currentIdx], qs[currentIdx + 1], qs[currentIdx + 2]]
-      .filter((item) => item && item.part_type === 'listening' && !(item.audio_url && item.audio_url.trim().length > 5))
+    const windowQuestions = [qs[currentIdx], qs[currentIdx + 1]].filter(Boolean);
+
+    const cdnUrls = windowQuestions
+      .map((item) => (typeof item.audio_url === 'string' ? item.audio_url.trim() : ''))
+      .filter((url) => url.length > 5);
+    for (const url of cdnUrls) {
+      void preloadAudioUrl(url);
+    }
+
+    const cdnFallbackTexts = windowQuestions
+      .filter((item) => item.part_type === 'listening' && !(item.audio_url && item.audio_url.trim().length > 5))
       .map((item) => item.audio_script || item.prompt)
       .filter(Boolean);
-    if (upcomingTexts.length > 0) {
-      void prefetchTtsItems(upcomingTexts, { concurrency: 2, voice: listeningVoice });
+    if (cdnFallbackTexts.length > 0) {
+      void preloadCdnForTexts(cdnFallbackTexts, { concurrency: 2, voice: listeningVoice });
     }
   }, [exam, currentIdx, listeningVoice]);
 
@@ -66,6 +80,19 @@ export function useHskAudioController({ exam, currentIdx, examMode }) {
   const handleChangeListeningVoice = (voiceProfile) => {
     setListeningVoice(voiceProfile);
     setTtsFunctionalSettings({ voice: voiceProfile });
+  };
+
+  // Layer B Prefetch on pointerdown / mouseenter (zero `/api/audio/tts` spend)
+  const handlePrefetchQuestionAudio = (q) => {
+    if (!q) return;
+    if (q.audio_url && q.audio_url.trim().length > 5) {
+      void preloadAudioUrl(q.audio_url);
+    } else if (q.part_type === 'listening') {
+      const candidateText = q.audio_script || q.prompt;
+      if (candidateText) {
+        void preloadCdnForTexts([candidateText], { voice: listeningVoice });
+      }
+    }
   };
 
   const handlePlayAudio = (q) => {
@@ -99,26 +126,11 @@ export function useHskAudioController({ exam, currentIdx, examMode }) {
     };
 
     if (q.audio_url && q.audio_url.trim().length > 5) {
-      try {
-        if (!sharedExamAudioRef.current) {
-          sharedExamAudioRef.current = new Audio();
-        }
-        const audio = sharedExamAudioRef.current;
-        audio.pause();
-        audio.src = q.audio_url;
-        audio.currentTime = 0;
-        audio.preservesPitch = true;
-        audio.webkitPreservesPitch = true;
-        audio.playbackRate = listeningRate;
-        audio.onended = () => setAudioPlaying(false);
-        audio.onerror = playFallbackSpeech;
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(playFallbackSpeech);
-        }
-      } catch {
-        playFallbackSpeech();
-      }
+      void playCdnAudioUrl(q.audio_url, {
+        rate: listeningRate,
+        onEnd: () => setAudioPlaying(false),
+        onError: playFallbackSpeech,
+      });
     } else {
       playFallbackSpeech();
     }
@@ -135,6 +147,7 @@ export function useHskAudioController({ exam, currentIdx, examMode }) {
     stopAllExamAudio,
     handleChangeListeningRate,
     handleChangeListeningVoice,
+    handlePrefetchQuestionAudio,
     handlePlayAudio,
   };
 }

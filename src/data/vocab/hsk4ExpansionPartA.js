@@ -15,7 +15,8 @@ const RAW_HSK4_PART_A = [
     "Yêu thương (爱) đi kèm che chở bảo vệ (护).",
     "请爱护公共设施和酒店里的每一件物品。",
     "Qǐng àihù gōnggòng shèshī hé jiǔdiàn lǐ de měi yí jiàn wùpǐn.",
-    "Xin hãy giữ gìn cẩn thận các tiện ích công cộng và từng đồ dùng trong khách sạn."
+    "Xin hãy giữ gìn cẩn thận các tiện ích công cộng và từng đồ dùng trong khách sạn.",
+    "愛護"
   ],
   [
     "àiqíng",
@@ -30,7 +31,8 @@ const RAW_HSK4_PART_A = [
     "Tình yêu (爱) gắn kết tình cảm sâu đậm (情).",
     "这部电影讲了一个感人的爱情故事。",
     "Zhè bù diànyǐng jiǎng le yí gè gǎnrén de àiqíng gùshi.",
-    "Bộ phim này kể một câu chuyện tình yêu cảm động."
+    "Bộ phim này kể một câu chuyện tình yêu cảm động.",
+    "愛情"
   ],
   [
     "àn",
@@ -45,7 +47,8 @@ const RAW_HSK4_PART_A = [
     "Mặt trời (日) khuất âm thanh tạo sắc tối mờ.",
     "房间里太暗了，把灯打开吧。",
     "Fángjiān lǐ tài àn le, bǎ dēng dǎkāi ba.",
-    "Trong phòng tối quá rồi, bật đèn lên đi nhé."
+    "Trong phòng tối quá rồi, bật đèn lên đi nhé.",
+    "暗"
   ],
   [
     "ānquán",
@@ -60,7 +63,8 @@ const RAW_HSK4_PART_A = [
     "Bình an (安) trọn vẹn (全) dưới mái nhà.",
     "出门旅行时，安全永远是第一位的。",
     "Chūmén lǚxíng shí, ānquán yǒngyuǎn shì dì-yī wèi de.",
-    "Khi đi du lịch xa, sự an toàn luôn là ưu tiên hàng đầu."
+    "Khi đi du lịch xa, sự an toàn luôn là ưu tiên hàng đầu.",
+    "安全"
   ],
   [
     "ānwèi",
@@ -75,7 +79,8 @@ const RAW_HSK4_PART_A = [
     "Mang lời bình an (安) đến vỗ về tấm lòng (慰).",
     "丢了钱包以后，朋友一直在安慰她。",
     "Diū le qiánbāo yǐhòu, péngyou yìzhí zài ānwèi tā.",
-    "Sau khi làm mất ví, bạn bè vẫn luôn ở bên an ủi cô ấy."
+    "Sau khi làm mất ví, bạn bè vẫn luôn ở bên an ủi cô ấy.",
+    "安慰"
   ],
   [
     "ànzhào",
@@ -90,7 +95,8 @@ const RAW_HSK4_PART_A = [
     "Làm theo đúng (按) bản soi chiếu hướng dẫn (照).",
     "请按照表格上的要求填写信息。",
     "Qǐng ànzhào biǎogé shàng de yāoqiú tiánxiě xìnxī.",
-    "Vui lòng điền thông tin theo đúng yêu cầu trên biểu mẫu."
+    "Vui lòng điền thông tin theo đúng yêu cầu trên biểu mẫu.",
+    "按照"
   ],
   [
     "bǎifēnzhī",
@@ -105,7 +111,8 @@ const RAW_HSK4_PART_A = [
     "Cách biểu thị tỷ lệ trên một trăm (百 phân chi).",
     "这家网店百分之九十的商品都包邮。",
     "Zhè jiā wǎngdiàn bǎifēnzhī jiǔshí de shāngpǐn dōu bāoyóu.",
-    "Chín mươi phần trăm hàng hóa ở cửa hàng online này đều miễn phí vận chuyển."
+    "Chín mươi phần trăm hàng hóa ở cửa hàng online này đều miễn phí vận chuyển.",
+    "百分之"
   ],
   [
     "bàng",
@@ -120,7 +127,8 @@ const RAW_HSK4_PART_A = [
     "Nghĩa gốc là chiếc gậy gỗ chắc (木), mở rộng chỉ tài giỏi xuất sắc.",
     "你今天的演讲真是太棒了！",
     "Nǐ jīntiān de yǎnjiǎng zhēn shì tài bàng le!",
-    "Bài thuyết trình hôm nay của bạn thật sự quá xuất sắc!"
+    "Bài thuyết trình hôm nay của bạn thật sự quá xuất sắc!",
+    "棒"
   ],
   [
     "bào",
@@ -135,7 +143,8 @@ const RAW_HSK4_PART_A = [
     "Vòng tay (扌) ôm chặt lấy người thân.",
     "母亲高兴地抱着刚回国的孩子。",
     "Mǔqīn gāoxìng de bàozhe gāng huíguó de háizi.",
-    "Người mẹ vui mừng ôm chặt đứa con vừa về nước."
+    "Người mẹ vui mừng ôm chặt đứa con vừa về nước.",
+    "抱"
   ],
   [
     "bāokuò",
@@ -150,7 +159,8 @@ const RAW_HSK4_PART_A = [
     "Gói gọn (包) và thâu tóm toàn bộ (括) vào trong.",
     "这次考试包括听力、阅读和写作三部分。",
     "Zhè cì kǎoshì bāokuò tīnglì, yuèdú hé xiězuò sān bùfen.",
-    "Kỳ thi lần này bao gồm ba phần: nghe, đọc và viết."
+    "Kỳ thi lần này bao gồm ba phần: nghe, đọc và viết.",
+    "包括"
   ],
   [
     "bāozi",
@@ -165,7 +175,8 @@ const RAW_HSK4_PART_A = [
     "Món bánh bột mì bọc (包) nhân bên trong.",
     "早上我经常吃两个热包子喝豆浆。",
     "Zǎoshang wǒ jīngcháng chī liǎng gè rè bāozi hē dòujiāng.",
-    "Buổi sáng tôi thường ăn hai chiếc bánh bao nóng và uống sữa đậu nành."
+    "Buổi sáng tôi thường ăn hai chiếc bánh bao nóng và uống sữa đậu nành.",
+    "包子"
   ],
   [
     "bèi",
@@ -180,7 +191,8 @@ const RAW_HSK4_PART_A = [
     "Tăng nhân lên nhiều lần.",
     "今年的销量比去年多了一倍。",
     "Jīnnián de xiāoliàng bǐ qùnián duō le yí bèi.",
-    "Doanh số năm nay nhiều hơn năm ngoái gấp đôi."
+    "Doanh số năm nay nhiều hơn năm ngoái gấp đôi.",
+    "倍"
   ],
   [
     "bèn",
@@ -195,7 +207,8 @@ const RAW_HSK4_PART_A = [
     "Chậm hiểu, xử lý lóng ngóng (thường tự khiêm).",
     "其实他一点儿也不笨，只是还不够认真。",
     "Qíshí tā yìdiǎnr yě bú bèn, zhǐshì hái búgòu rènzhēn.",
-    "Thực ra cậu ấy chẳng ngốc chút nào, chỉ là vẫn chưa đủ chăm chỉ thôi."
+    "Thực ra cậu ấy chẳng ngốc chút nào, chỉ là vẫn chưa đủ chăm chỉ thôi.",
+    "笨"
   ],
   [
     "běnlái",
@@ -210,7 +223,8 @@ const RAW_HSK4_PART_A = [
     "Khác với 原来 (vừa nhận ra sự thật ẩn giấu), 本来 nhấn mạnh sự việc vốn định thế từ đầu.",
     "我本来打算坐地铁，因为堵车才改打车了。",
     "Wǒ běnlái dǎsuàn zuò dìtiě, yīnwèi dǔchē cái gǎi dǎchē le.",
-    "Ban đầu tôi vốn định đi tàu điện ngầm, vì tắc đường mới đổi sang bắt taxi."
+    "Ban đầu tôi vốn định đi tàu điện ngầm, vì tắc đường mới đổi sang bắt taxi.",
+    "本來"
   ],
   [
     "biǎogé",
@@ -225,7 +239,8 @@ const RAW_HSK4_PART_A = [
     "Bản trình bày (表) chia thành các ô khung kẻ (格).",
     "请先填好申请表格，再发给我。",
     "Qǐng xiān tiánhǎo shēnqǐng biǎogé, zài fāgěi wǒ.",
-    "Xin hãy điền xong biểu mẫu đăng ký trước rồi gửi lại cho tôi."
+    "Xin hãy điền xong biểu mẫu đăng ký trước rồi gửi lại cho tôi.",
+    "表格"
   ],
   [
     "biǎoyáng",
@@ -240,7 +255,8 @@ const RAW_HSK4_PART_A = [
     "Nêu bật công khai (表) và đề cao (扬) thành tích tốt.",
     "老师在班上表扬了学习进步的同学。",
     "Lǎoshī zài bānshàng biǎoyáng le xuéxí jìnbù de tóngxué.",
-    "Thầy giáo đã khen ngợi những bạn học tiến bộ trước cả lớp."
+    "Thầy giáo đã khen ngợi những bạn học tiến bộ trước cả lớp.",
+    "表揚"
   ],
   [
     "biāozhǔn",
@@ -255,7 +271,8 @@ const RAW_HSK4_PART_A = [
     "Cọc mốc đánh dấu (标) cân bằng thước nước (准).",
     "她的汉语发音非常标准。",
     "Tā de Hànyǔ fāyīn fēicháng biāozhǔn.",
-    "Phát âm tiếng Hán của cô ấy vô cùng chuẩn xác."
+    "Phát âm tiếng Hán của cô ấy vô cùng chuẩn xác.",
+    "標準"
   ],
   [
     "bǐnggān",
@@ -270,7 +287,8 @@ const RAW_HSK4_PART_A = [
     "Bánh nướng (饼) làm khô giòn (干).",
     "茶歇时我们准备了咖啡和饼干。",
     "Cháxiē shí wǒmen zhǔnbèi le kāfēi hé bǐnggān.",
-    "Giờ giải lao chúng tôi có chuẩn bị cà phê và bánh quy."
+    "Giờ giải lao chúng tôi có chuẩn bị cà phê và bánh quy.",
+    "餅乾"
   ],
   [
     "bìngqiě",
@@ -285,7 +303,8 @@ const RAW_HSK4_PART_A = [
     "Nối hai hành động cùng chủ ngữ hoặc hai tính chất bổ sung.",
     "他聪明并且工作非常认真。",
     "Tā cōngming bìngqiě gōngzuò fēicháng rènzhēn.",
-    "Anh ấy thông minh và làm việc rất nghiêm túc."
+    "Anh ấy thông minh và làm việc rất nghiêm túc.",
+    "並且"
   ],
   [
     "bǐrú",
@@ -300,7 +319,8 @@ const RAW_HSK4_PART_A = [
     "Đem đối chiếu (比) giống như (如) ví dụ minh họa.",
     "我喜欢很多运动，比如游泳、健身和爬山。",
     "Wǒ xǐhuan hěn duō yùndòng, bǐrú yóuyǒng, jiànshēn hé páshān.",
-    "Tôi thích nhiều môn thể thao, ví dụ như bơi lội, tập gym và leo núi."
+    "Tôi thích nhiều môn thể thao, ví dụ như bơi lội, tập gym và leo núi.",
+    "比如"
   ],
   [
     "bóshì",
@@ -315,7 +335,8 @@ const RAW_HSK4_PART_A = [
     "Học giả uyên bác thông thái (chú ý phân biệt với 大夫 bác sĩ y khoa).",
     "我哥哥去年拿到了计算机博士学位。",
     "Wǒ gēge qùnián nádào le jìsuànjī bóshì xuéwèi.",
-    "Anh trai tôi năm ngoái đã nhận bằng Tiến sĩ ngành Khoa học máy tính."
+    "Anh trai tôi năm ngoái đã nhận bằng Tiến sĩ ngành Khoa học máy tính.",
+    "博士"
   ],
   [
     "búdàn",
@@ -330,7 +351,8 @@ const RAW_HSK4_PART_A = [
     "Cặp liên từ tăng tiến kinh điển 不但...而且....",
     "他不但会说中文，而且写得也很漂亮。",
     "Tā búdàn huì shuō Zhōngwén, érqiě xiě de yě hěn piàoliang.",
-    "Anh ấy không những biết nói tiếng Trung mà viết chữ cũng rất đẹp."
+    "Anh ấy không những biết nói tiếng Trung mà viết chữ cũng rất đẹp.",
+    "不但"
   ],
   [
     "bùdébù",
@@ -345,7 +367,8 @@ const RAW_HSK4_PART_A = [
     "Phủ định hai lần nhấn mạnh bị hoàn cảnh bắt buộc.",
     "因为突然下雨，我们不得不取消了爬山计划。",
     "Yīnwèi tūrán xiàyǔ, wǒmen bùdébù qǔxiāo le páshān jìhuà.",
-    "Vì trời đột ngột mưa, chúng tôi đành phải hủy kế hoạch leo núi."
+    "Vì trời đột ngột mưa, chúng tôi đành phải hủy kế hoạch leo núi.",
+    "不得不"
   ],
   [
     "bùfen",
@@ -360,7 +383,8 @@ const RAW_HSK4_PART_A = [
     "Một phần tách chia (分) thuộc tổng thể lớn.",
     "我已经完成了报告的大部分内容。",
     "Wǒ yǐjīng wánchéng le bàogào de dàbùfen nèiróng.",
-    "Tôi đã hoàn thành phần lớn nội dung của bản báo cáo rồi."
+    "Tôi đã hoàn thành phần lớn nội dung của bản báo cáo rồi.",
+    "部分"
   ],
   [
     "bùguǎn",
@@ -375,7 +399,8 @@ const RAW_HSK4_PART_A = [
     "Thường đi với từ nghi vấn hoặc A 还是 B + 都.",
     "不管工作多忙，他每天都坚持健身。",
     "Bùguǎn gōngzuò duō máng, tā měitiān dōu jiānchí jiànshēn.",
-    "Bất kể công việc bận rộn thế nào, anh ấy mỗi ngày vẫn kiên trì tập gym."
+    "Bất kể công việc bận rộn thế nào, anh ấy mỗi ngày vẫn kiên trì tập gym.",
+    "不管"
   ],
   [
     "búguò",
@@ -390,7 +415,8 @@ const RAW_HSK4_PART_A = [
     "Chuyển ý nhẹ nhàng hơn 但是 trong khẩu ngữ.",
     "这条裙子样子不错，不过价格有点儿贵。",
     "Zhè tiáo qúnzi yàngzi búcuò, búguò jiàgé yǒudiǎnr guì.",
-    "Chiếc váy này kiểu dáng đẹp đấy, nhưng mà giá hơi đắt một chút."
+    "Chiếc váy này kiểu dáng đẹp đấy, nhưng mà giá hơi đắt một chút.",
+    "不過"
   ],
   [
     "bùjǐn",
@@ -405,7 +431,8 @@ const RAW_HSK4_PART_A = [
     "Đi với 而且/还 nhấn mạnh phạm vi mở rộng thêm.",
     "散步不仅能放松心情，还有利于健康。",
     "Sànbù bùjǐn néng fàngsōng xīnqíng, hái yǒulìyú jiànkāng.",
-    "Đi bộ không chỉ giúp thư giãn tinh thần mà còn có lợi cho sức khỏe."
+    "Đi bộ không chỉ giúp thư giãn tinh thần mà còn có lợi cho sức khỏe.",
+    "不僅"
   ],
   [
     "cā",
@@ -420,7 +447,8 @@ const RAW_HSK4_PART_A = [
     "Dùng tay (扌) kiểm soát lau sạch bề mặt.",
     "他用毛巾擦了擦脸上的汗。",
     "Tā yòng máojīn cā le ca liǎn shàng de hàn.",
-    "Anh ấy dùng khăn mặt lau mồ hôi trên mặt."
+    "Anh ấy dùng khăn mặt lau mồ hôi trên mặt.",
+    "擦"
   ],
   [
     "cāi",
@@ -435,7 +463,8 @@ const RAW_HSK4_PART_A = [
     "Thăm dò, suy đoán chưa chắc chắn.",
     "你猜猜我包里给你带了什么礼物？",
     "Nǐ cāicai wǒ bāo lǐ gěi nǐ dài le shénme lǐwù?",
-    "Bạn đoán xem trong túi tôi mang quà gì cho bạn nào?"
+    "Bạn đoán xem trong túi tôi mang quà gì cho bạn nào?",
+    "猜"
   ],
   [
     "cáiliào",
@@ -450,7 +479,8 @@ const RAW_HSK4_PART_A = [
     "Gỗ nguyên chất (材) và tư liệu chuẩn bị (料).",
     "办理签证前要准备好全部材料。",
     "Bànlǐ qiānzhèng qián yào zhǔnbèi hǎo quánbù cáiliào.",
-    "Trước khi làm thủ tục thị thực cần chuẩn bị đủ toàn bộ hồ sơ."
+    "Trước khi làm thủ tục thị thực cần chuẩn bị đủ toàn bộ hồ sơ.",
+    "材料"
   ],
   [
     "cǎiyòng",
@@ -465,7 +495,8 @@ const RAW_HSK4_PART_A = [
     "Chọn lọc (采) và đưa vào sử dụng (用).",
     "这家快递公司采用了先进的自动分拣技术。",
     "Zhè jiā kuàidì gōngsī cǎiyòng le xiānjìn de zìdòng fēnjiǎn jìshù.",
-    "Công ty chuyển phát nhanh này đã áp dụng công nghệ phân loại tự động tiên tiến."
+    "Công ty chuyển phát nhanh này đã áp dụng công nghệ phân loại tự động tiên tiến.",
+    "採用"
   ],
   [
     "cānguān",
@@ -480,7 +511,8 @@ const RAW_HSK4_PART_A = [
     "Ghé thăm (参) và quan sát học hỏi (观).",
     "明天下午我们去参观国家博物馆。",
     "Míngtiān xiàwǔ wǒmen qù cānguān Guójiā Bówùguǎn.",
-    "Chiều mai chúng tôi đi tham quan Bảo tàng Quốc gia."
+    "Chiều mai chúng tôi đi tham quan Bảo tàng Quốc gia.",
+    "參觀"
   ],
   [
     "cāntīng",
@@ -495,7 +527,8 @@ const RAW_HSK4_PART_A = [
     "Đại sảnh (厅) phục vụ ăn uống (餐).",
     "这家宾馆三层有一家很热闹的餐厅。",
     "Zhè jiā bīnguǎn sān céng yǒu yì jiā hěn rènao de cāntīng.",
-    "Tầng ba của khách sạn này có một nhà hàng rất náo nhiệt."
+    "Tầng ba của khách sạn này có một nhà hàng rất náo nhiệt.",
+    "餐廳"
   ],
   [
     "cèsuǒ",
@@ -510,7 +543,8 @@ const RAW_HSK4_PART_A = [
     "Chỉ phòng vệ sinh công cộng hoặc trong nhà.",
     "请问附近的公共厕所在哪儿？",
     "Qǐngwèn fùjìn de gōnggòng cèsuǒ zài nǎr?",
-    "Xin hỏi nhà vệ sinh công cộng gần đây ở đâu ạ?"
+    "Xin hỏi nhà vệ sinh công cộng gần đây ở đâu ạ?",
+    "廁所"
   ],
   [
     "chàbuduō",
@@ -525,7 +559,8 @@ const RAW_HSK4_PART_A = [
     "Chênh lệch (差) không nhiều (不多).",
     "从我家到公司坐地铁差不多要半小时。",
     "Cóng wǒ jiā dào gōngsī zuò dìtiě chàbuduō yào bàn xiǎoshí.",
-    "Từ nhà tôi đến công ty đi tàu điện ngầm mất xấp xỉ nửa tiếng."
+    "Từ nhà tôi đến công ty đi tàu điện ngầm mất xấp xỉ nửa tiếng.",
+    "差不多"
   ],
   [
     "cháng",
@@ -540,7 +575,8 @@ const RAW_HSK4_PART_A = [
     "Nếm thử hương vị món ăn ngon.",
     "你快尝尝这道菜的味道怎么样。",
     "Nǐ kuài chángchang zhè dào cài de wèidao zěnmeyàng.",
-    "Bạn mau nếm thử xem hương vị món này thế nào."
+    "Bạn mau nếm thử xem hương vị món này thế nào.",
+    "嘗"
   ],
   [
     "Chángchéng",
@@ -555,7 +591,8 @@ const RAW_HSK4_PART_A = [
     "Bức tường thành (城) dài vạn dặm (长) tại Trung Quốc.",
     "不到长城非好汉，很多游客都想去看看。",
     "Bú dào Chángchéng fēi hǎohàn, hěn duō yóukè dōu xiǎng qù kànkan.",
-    "Bất đáo Trường Thành phi hảo hán, rất nhiều du khách đều muốn tới thăm."
+    "Bất đáo Trường Thành phi hảo hán, rất nhiều du khách đều muốn tới thăm.",
+    "長城"
   ],
   [
     "Chángjiāng",
@@ -570,7 +607,8 @@ const RAW_HSK4_PART_A = [
     "Con sông (江) dài nhất (长) Trung Quốc.",
     "长江是中国最长的一条河。",
     "Chángjiāng shì Zhōngguó zuì cháng de yì tiáo hé.",
-    "Trường Giang là con sông dài nhất của Trung Quốc."
+    "Trường Giang là con sông dài nhất của Trung Quốc.",
+    "長江"
   ],
   [
     "chǎnpǐn",
@@ -585,7 +623,8 @@ const RAW_HSK4_PART_A = [
     "Thành phẩm sản xuất (产) đạt phẩm chất (品).",
     "产品质量好不好，看看买家评价就知道了。",
     "Chǎnpǐn zhìliàng hǎobuhǎo, kànkan mǎijiā píngjià jiù zhīdào le.",
-    "Chất lượng sản phẩm có tốt hay không, xem đánh giá của người mua là biết ngay."
+    "Chất lượng sản phẩm có tốt hay không, xem đánh giá của người mua là biết ngay.",
+    "產品"
   ],
   [
     "chǎo",
@@ -600,7 +639,8 @@ const RAW_HSK4_PART_A = [
     "Nhiều tiếng ồn từ miệng (口) vang lên.",
     "楼下太吵了，我建议换一间安静一点儿的房间。",
     "Lóuxià tài chǎo le, wǒ jiànyì huàn yì jiān ānjìng yìdiǎnr de fángjiān.",
-    "Dưới lầu ồn quá, tôi đề nghị đổi sang một phòng yên tĩnh hơn chút."
+    "Dưới lầu ồn quá, tôi đề nghị đổi sang một phòng yên tĩnh hơn chút.",
+    "吵"
   ],
   [
     "chāoguò",
@@ -615,7 +655,8 @@ const RAW_HSK4_PART_A = [
     "Bước vượt (超) qua giới hạn định mức (过).",
     "每天玩手机的时间最好不要超过两小时。",
     "Měitiān wán shǒujī de shíjiān zuìhǎo bú yào chāoguò liǎng xiǎoshí.",
-    "Thời gian dùng điện thoại mỗi ngày tốt nhất không nên vượt quá hai tiếng."
+    "Thời gian dùng điện thoại mỗi ngày tốt nhất không nên vượt quá hai tiếng.",
+    "超過"
   ],
   [
     "chēdài",
@@ -630,7 +671,8 @@ const RAW_HSK4_PART_A = [
     "Tiền vay tín dụng (贷) để mua xe (车).",
     "买车前要根据收入计算好每个月的车贷压力。",
     "Mǎichē qián yào gēnjù shōurù jìsuàn hǎo měi gè yuè de chēdài yālì.",
-    "Trước khi mua xe cần căn cứ thu nhập tính kỹ áp lực trả góp xe mỗi tháng."
+    "Trước khi mua xe cần căn cứ thu nhập tính kỹ áp lực trả góp xe mỗi tháng.",
+    "車貸"
   ],
   [
     "chèdǐ",
@@ -645,7 +687,8 @@ const RAW_HSK4_PART_A = [
     "Thông suốt (彻) xuống tận gốc rễ đáy cùng (底).",
     "客服跟仓库配合，彻底解决了发错货的问题。",
     "Kèfú gēn cāngkù pèihé, chèdǐ jiějué le fācuò huò de wèntí.",
-    "Chăm sóc khách hàng phối hợp với kho đã giải quyết triệt để vấn đề giao nhầm hàng."
+    "Chăm sóc khách hàng phối hợp với kho đã giải quyết triệt để vấn đề giao nhầm hàng.",
+    "徹底"
   ],
   [
     "chéngdù",
@@ -660,7 +703,8 @@ const RAW_HSK4_PART_A = [
     "Mức thước đo (度) đạt được trong quá trình (程).",
     "你的汉语流利程度比半年前提高了一大截。",
     "Nǐ de Hànyǔ liúlì chéngdù bǐ bàn nián qián tígāo le yí dà jié.",
-    "Mức độ lưu loát tiếng Hán của bạn đã tăng một đoạn dài so với nửa năm trước."
+    "Mức độ lưu loát tiếng Hán của bạn đã tăng một đoạn dài so với nửa năm trước.",
+    "程度"
   ],
   [
     "chénglì",
@@ -675,7 +719,8 @@ const RAW_HSK4_PART_A = [
     "Hình thành (成) và đứng vững đi vào hoạt động (立).",
     "这家科技公司成立于十年前，如今员工上千人。",
     "Zhè jiā kējì gōngsī chénglì yú shí nián qián, rújīn yuángōng shàng qiān rén.",
-    "Công ty công nghệ này được thành lập mười năm trước, nay đã có hơn nghìn nhân viên."
+    "Công ty công nghệ này được thành lập mười năm trước, nay đã có hơn nghìn nhân viên.",
+    "成立"
   ],
   [
     "chéngshí",
@@ -690,7 +735,8 @@ const RAW_HSK4_PART_A = [
     "Lời nói (讠) chân thành (诚) gắn với sự thật (实).",
     "诚实是交朋友最重要的一条原则。",
     "Chéngshí shì jiāo péngyou zuì zhòngyào de yì tiáo yuánzé.",
-    "Trung thực là một nguyên tắc quan trọng nhất khi kết bạn."
+    "Trung thực là một nguyên tắc quan trọng nhất khi kết bạn.",
+    "誠實"
   ],
   [
     "chéngwéi",
@@ -705,7 +751,8 @@ const RAW_HSK4_PART_A = [
     "Chuyển biến thành một vai trò hoặc danh hiệu mới.",
     "他的理想是成为一名优秀的中文作家。",
     "Tā de lǐxiǎng shì chéngwéi yì míng yōuxiù de Zhōngwén zuòjiā.",
-    "Lý tưởng của anh ấy là trở thành một nhà văn tiếng Trung xuất sắc."
+    "Lý tưởng của anh ấy là trở thành một nhà văn tiếng Trung xuất sắc.",
+    "成為"
   ],
   [
     "chéngzuò",
@@ -720,7 +767,8 @@ const RAW_HSK4_PART_A = [
     "Cụm từ trang trọng dùng trong thông báo nhà ga, sân bay.",
     "感谢您乘坐本次航班，祝您旅途愉快。",
     "Gǎnxiè nín chéngzuò běn cì hángbān, zhù nín lǚtú yúkuài.",
-    "Cảm ơn quý khách đã đi chuyến bay này, chúc quý khách có chuyến đi vui vẻ."
+    "Cảm ơn quý khách đã đi chuyến bay này, chúc quý khách có chuyến đi vui vẻ.",
+    "乘坐"
   ],
   [
     "chénmò",
@@ -735,7 +783,8 @@ const RAW_HSK4_PART_A = [
     "Lặng lẽ không lên tiếng trước cuộc trò chuyện.",
     "听了他的解释后，会议室里沉默了几秒钟。",
     "Tīng le tā de jiěshì hòu, huìyìshì lǐ chénmò le jǐ miǎozhōng.",
-    "Nghe lời giải thích của anh ấy xong, cả phòng họp im lặng vài giây."
+    "Nghe lời giải thích của anh ấy xong, cả phòng họp im lặng vài giây.",
+    "沉默"
   ],
   [
     "chǐmǎ",
@@ -750,7 +799,8 @@ const RAW_HSK4_PART_A = [
     "Số đo (码) chiều dài thước tấc (尺).",
     "网上买鞋前一定要对照页面上的尺码表。",
     "Wǎngshàng mǎi xié qián yídìng yào duìzhào yèmiàn shàng de chǐmǎbiǎo.",
-    "Trước khi mua giày online nhất định phải đối chiếu bảng kích cỡ trên trang."
+    "Trước khi mua giày online nhất định phải đối chiếu bảng kích cỡ trên trang.",
+    "尺碼"
   ],
   [
     "chōngmǎn",
@@ -765,7 +815,8 @@ const RAW_HSK4_PART_A = [
     "Đổ đầy ắp (充/满) tinh thần hoặc không khí.",
     "面对四级大考，我对自己充满了信心。",
     "Miànduì sìjí dàkǎo, wǒ duì zìjǐ chōngmǎn le xìnxīn.",
-    "Đối mặt kỳ thi lớn HSK 4, tôi tràn đầy tự tin vào bản thân mình."
+    "Đối mặt kỳ thi lớn HSK 4, tôi tràn đầy tự tin vào bản thân mình.",
+    "充滿"
   ],
   [
     "chóngxīn",
@@ -780,7 +831,8 @@ const RAW_HSK4_PART_A = [
     "Làm lại hoàn toàn như mới (tinh thần bắt đầu lại).",
     "这份材料格式不对，需要重新打印一遍。",
     "Zhè fèn cáiliào géshì búduì, xūyào chóngxīn dǎyìn yíbiàn.",
-    "Tài liệu này sai định dạng rồi, cần in lại một lần nữa."
+    "Tài liệu này sai định dạng rồi, cần in lại một lần nữa.",
+    "重新"
   ],
   [
     "chōuyān",
@@ -795,7 +847,8 @@ const RAW_HSK4_PART_A = [
     "Rút thuốc (抽) và nhả khói (烟).",
     "宾馆房间和电梯内严格禁止抽烟。",
     "Bīnguǎn fángjiān hé diàntī nèi yángé jìnzhǐ chōuyān.",
-    "Trong phòng khách sạn và thang máy nghiêm cấm hút thuốc lá."
+    "Trong phòng khách sạn và thang máy nghiêm cấm hút thuốc lá.",
+    "抽煙"
   ],
   [
     "chuānghu",
@@ -810,7 +863,8 @@ const RAW_HSK4_PART_A = [
     "Ô cửa thoáng sáng (窗) gắn cánh nhà (户).",
     "早上打开窗户，房间里的空气就新鲜了。",
     "Zǎoshang dǎkāi chuānghu, fángjiān lǐ de kōngqì jiù xīnxiān le.",
-    "Buổi sáng mở cửa sổ ra là không khí trong phòng lại trong lành ngay."
+    "Buổi sáng mở cửa sổ ra là không khí trong phòng lại trong lành ngay.",
+    "窗戶"
   ],
   [
     "chuánzhēn",
@@ -825,7 +879,8 @@ const RAW_HSK4_PART_A = [
     "Truyền (传) nguyên vẹn bản thật (真) qua đường dây.",
     "请把签名后的合同用传真发过来。",
     "Qǐng bǎ qiānmíng hòu de hétong yòng chuánzhēn fāguòlái.",
-    "Xin hãy gửi bản hợp đồng đã ký qua máy fax tới đây."
+    "Xin hãy gửi bản hợp đồng đã ký qua máy fax tới đây.",
+    "傳真"
   ],
   [
     "chūchāi",
@@ -840,7 +895,8 @@ const RAW_HSK4_PART_A = [
     "Ra ngoài (出) thực hiện công vụ do cơ quan cử đi (差).",
     "王经理下周要去上海出差三天。",
     "Wáng jīnglǐ xiàzhōu yào qù Shànghǎi chūchāi sān tiān.",
-    "Giám đốc Vương tuần tới phải đi Thượng Hải công tác ba ngày."
+    "Giám đốc Vương tuần tới phải đi Thượng Hải công tác ba ngày.",
+    "出差"
   ],
   [
     "chūfā",
@@ -855,7 +911,8 @@ const RAW_HSK4_PART_A = [
     "Rời điểm ban đầu (出) bắt đầu hành trình (发).",
     "旅游大巴明天早上七点准时出发。",
     "Lǚyóu dàbā míngtiān zǎoshang qī diǎn zhǔnshí chūfā.",
-    "Xe buýt du lịch khởi hành đúng bảy giờ sáng mai."
+    "Xe buýt du lịch khởi hành đúng bảy giờ sáng mai.",
+    "出發"
   ],
   [
     "chǔlǐ",
@@ -870,7 +927,8 @@ const RAW_HSK4_PART_A = [
     "Sắp xếp giải quyết gọn gàng vấn đề phát sinh.",
     "客服部门正在加紧处理这笔退货申请。",
     "Kèfú bùmén zhèngzài jiājǐn chǔlǐ zhè bǐ tuìhuò shēnqǐng.",
-    "Bộ phận chăm sóc khách hàng đang gấp rút xử lý yêu cầu trả hàng này."
+    "Bộ phận chăm sóc khách hàng đang gấp rút xử lý yêu cầu trả hàng này.",
+    "處理"
   ],
   [
     "chūshēng",
@@ -885,7 +943,8 @@ const RAW_HSK4_PART_A = [
     "Ra đời (出) đón sự sống (生).",
     "妹妹是两千零五年春天出生的。",
     "Mèimei shì liǎngqiān líng wǔ nián chūntiān chūshēng de.",
-    "Em gái tôi sinh vào mùa xuân năm 2005."
+    "Em gái tôi sinh vào mùa xuân năm 2005.",
+    "出生"
   ],
   [
     "cǐwài",
@@ -900,7 +959,8 @@ const RAW_HSK4_PART_A = [
     "Ngoài việc này (此) ra (外).",
     "除了合同附件，此外还需提交银行账号确认单。",
     "Chúle hétong fùjiàn, cǐwài hái xū tíjiāo yínháng zhànghào quèrèndān.",
-    "Ngoài tệp đính kèm hợp đồng, bên cạnh đó còn cần nộp giấy xác nhận tài khoản ngân hàng."
+    "Ngoài tệp đính kèm hợp đồng, bên cạnh đó còn cần nộp giấy xác nhận tài khoản ngân hàng.",
+    "此外"
   ],
   [
     "cóngcǐ",
@@ -915,7 +975,8 @@ const RAW_HSK4_PART_A = [
     "Kể từ mốc này (此) trở về sau.",
     "加了微信以后，他们俩从此经常联系分享生活。",
     "Jiā le Wēixìn yǐhòu, tāmen liǎ cóngcǐ jīngcháng liánxì fēnxiǎng shēnghuó.",
-    "Sau khi kết bạn WeChat, từ đó hai người thường xuyên liên lạc chia sẻ cuộc sống."
+    "Sau khi kết bạn WeChat, từ đó hai người thường xuyên liên lạc chia sẻ cuộc sống.",
+    "從此"
   ],
   [
     "cónglái",
@@ -930,7 +991,8 @@ const RAW_HSK4_PART_A = [
     "Từ quá khứ (从) kéo tới hiện tại (来).",
     "她学习一直很认真，上课从来不迟到。",
     "Tā xuéxí yìzhí hěn rènzhēn, shàngkè cónglái bù chídào.",
-    "Cô ấy học hành luôn rất chăm chỉ, đi học chưa bao giờ đến muộn."
+    "Cô ấy học hành luôn rất chăm chỉ, đi học chưa bao giờ đến muộn.",
+    "從來"
   ],
   [
     "cún",
@@ -945,7 +1007,8 @@ const RAW_HSK4_PART_A = [
     "Bảo toàn gìn giữ tiền bạc hoặc dữ liệu.",
     "每个月发工资后，我都存一部分钱在银行。",
     "Měi gè yuè fā gōngzī hòu, wǒ dōu cún yí bùfen qián zài yínháng.",
-    "Mỗi tháng sau khi nhận lương tôi đều gửi tiết kiệm một phần vào ngân hàng."
+    "Mỗi tháng sau khi nhận lương tôi đều gửi tiết kiệm một phần vào ngân hàng.",
+    "存"
   ],
   [
     "cūxīn",
@@ -960,7 +1023,8 @@ const RAW_HSK4_PART_A = [
     "Tâm trí (心) thô sơ không tỉ mỉ dễ sai sót.",
     "做题时别太粗心，一定要仔细检查。",
     "Zuòtí shí bié tài cūxīn, yídìng yào zǐxì jiǎnchá.",
-    "Khi làm bài đừng quá bất cẩn, nhất định phải kiểm tra cẩn thận."
+    "Khi làm bài đừng quá bất cẩn, nhất định phải kiểm tra cẩn thận.",
+    "粗心"
   ],
   [
     "dáàn",
@@ -975,7 +1039,8 @@ const RAW_HSK4_PART_A = [
     "Lời giải đáp (答) chốt lại hồ sơ văn án (案).",
     "请核对一下练习册后面的标准答案。",
     "Qǐng héduì yíxià liànxícè hòumiàn de biāozhǔn dáàn.",
-    "Hãy đối chiếu đáp án chuẩn ở phía sau sách bài tập."
+    "Hãy đối chiếu đáp án chuẩn ở phía sau sách bài tập.",
+    "答案"
   ],
   [
     "dǎban",
@@ -990,7 +1055,8 @@ const RAW_HSK4_PART_A = [
     "Cả hai chữ mang bộ Thủ (扌) chỉ tay sửa sang diện mạo.",
     "今天去参加聚会，她特意打扮了一番。",
     "Jīntiān qù cānjiā jùhuì, tā tèyì dǎban le yì fān.",
-    "Hôm nay đi dự tiệc họp mặt, cô ấy cố ý trang điểm rất chỉn chu."
+    "Hôm nay đi dự tiệc họp mặt, cô ấy cố ý trang điểm rất chỉn chu.",
+    "打扮"
   ],
   [
     "dáchéng",
@@ -1005,7 +1071,8 @@ const RAW_HSK4_PART_A = [
     "Đi tới đích hoàn thành thỏa thuận giữa các bên.",
     "经过两个小时商量，双方终于达成了一致意见。",
     "Jīngguò liǎng gè xiǎoshí shāngliang, shuāngfāng zhōngyú dáchéng le yízhì yìjiàn.",
-    "Sau hai tiếng bàn bạc, hai bên cuối cùng đã đạt được ý kiến thống nhất."
+    "Sau hai tiếng bàn bạc, hai bên cuối cùng đã đạt được ý kiến thống nhất.",
+    "達成"
   ],
   [
     "dài",
@@ -1020,7 +1087,8 @@ const RAW_HSK4_PART_A = [
     "Phân biệt với 穿 (mặc quần áo/đi giày): đồ phụ kiện đội lên đầu/tay/mắt dùng 戴.",
     "他习惯外出时戴一副太阳镜。",
     "Tā xíguàn wàichū shí dài yí fù tàiyángjìng.",
-    "Anh ấy quen đeo một cặp kính râm khi ra ngoài."
+    "Anh ấy quen đeo một cặp kính râm khi ra ngoài.",
+    "戴"
   ],
   [
     "dài",
@@ -1035,7 +1103,8 @@ const RAW_HSK4_PART_A = [
     "Người (亻) đứng thay mặt cho người khác hoặc chỉ một thế hệ.",
     "如果您不方便接听，我可以代您记录留言。",
     "Rúguǒ nín bù fāngbiàn jiētīng, wǒ kěyǐ dài nín jìlù liúyán.",
-    "Nếu quý vị không tiện nghe máy, tôi có thể ghi lại lời nhắn thay ngài."
+    "Nếu quý vị không tiện nghe máy, tôi có thể ghi lại lời nhắn thay ngài.",
+    "代"
   ],
   [
     "dàifu",
@@ -1050,7 +1119,8 @@ const RAW_HSK4_PART_A = [
     "Đọc là dàifu (không đọc dài fū) khi chỉ thầy thuốc, bác sĩ.",
     "大夫让我多喝水、按时吃药。",
     "Dàifu ràng wǒ duō hē shuǐ, ànshí chīyào.",
-    "Bác sĩ dặn tôi uống nhiều nước và uống thuốc đúng giờ."
+    "Bác sĩ dặn tôi uống nhiều nước và uống thuốc đúng giờ.",
+    "大夫"
   ],
   [
     "dàlù",
@@ -1065,7 +1135,8 @@ const RAW_HSK4_PART_A = [
     "Vùng đất liền rộng lớn.",
     "去中国大陆旅行可以直接使用支付宝扫码付款。",
     "Qù Zhōngguó dàlù lǚxíng kěyǐ zhíjiē shǐyòng Zhīfùbǎo sǎomǎ fùkuǎn.",
-    "Đi du lịch Trung Quốc đại lục có thể trực tiếp dùng Alipay quét mã thanh toán."
+    "Đi du lịch Trung Quốc đại lục có thể trực tiếp dùng Alipay quét mã thanh toán.",
+    "大陸"
   ],
   [
     "dāng",
@@ -1080,7 +1151,8 @@ const RAW_HSK4_PART_A = [
     "Đảm nhận vị trí hoặc mở đầu khung thời gian.",
     "毕业以后，我希望能当一名翻译。",
     "Bìyè yǐhòu, wǒ xīwàng néng dāng yì míng fānyì.",
-    "Sau khi tốt nghiệp, tôi hy vọng có thể làm một phiên dịch viên."
+    "Sau khi tốt nghiệp, tôi hy vọng có thể làm một phiên dịch viên.",
+    "當"
   ],
   [
     "dāngshí",
@@ -1095,7 +1167,8 @@ const RAW_HSK4_PART_A = [
     "Đúng ngay thời điểm (时) sự việc đã qua ấy.",
     "当时现场人很多，大家都在排队。",
     "Dāngshí xiànchǎng rén hěn duō, dàjiā dōu zài páiduì.",
-    "Lúc bấy giờ hiện trường rất đông người, mọi người đều đang xếp hàng."
+    "Lúc bấy giờ hiện trường rất đông người, mọi người đều đang xếp hàng.",
+    "當時"
   ],
   [
     "dǎnjiàn",
@@ -1110,7 +1183,8 @@ const RAW_HSK4_PART_A = [
     "Chỉ từng món hàng đơn lẻ.",
     "单件商品满九十九元即可享受包邮服务。",
     "Dānjiàn shāngpǐn mǎn jiǔshíjiǔ yuán jí kě xiǎngshòu bāoyóu fúwù.",
-    "Mỗi sản phẩm đơn lẻ đủ 99 tệ là được hưởng dịch vụ miễn phí vận chuyển."
+    "Mỗi sản phẩm đơn lẻ đủ 99 tệ là được hưởng dịch vụ miễn phí vận chuyển.",
+    "單件"
   ],
   [
     "dào",
@@ -1125,7 +1199,8 @@ const RAW_HSK4_PART_A = [
     "Đọc dǎo (té ngã/đổ sản nghiệp) và dào (rót trà, lộn ngược, trái lại).",
     "请先坐下喝口茶，我给你倒一杯水。",
     "Qǐng xiān zuòxià hē kǒu chá, wǒ gěi nǐ dào yì bēi shuǐ.",
-    "Mời ngồi uống chén trà trước đã, tôi rót cho bạn một cốc nước."
+    "Mời ngồi uống chén trà trước đã, tôi rót cho bạn một cốc nước.",
+    "倒"
   ],
   [
     "dāo",
@@ -1140,7 +1215,8 @@ const RAW_HSK4_PART_A = [
     "Hình dáng lưỡi dao cong.",
     "切水果的时候小心别伤到手，用小刀吧。",
     "Qiē shuǐguǒ de shíhou xiǎoxīn bié shāngdào shǒu, yòng xiǎodāo ba.",
-    "Khi cắt hoa quả cẩn thận đừng làm đứt tay, dùng con dao nhỏ nhé."
+    "Khi cắt hoa quả cẩn thận đừng làm đứt tay, dùng con dao nhỏ nhé.",
+    "刀"
   ],
   [
     "dàochù",
@@ -1155,7 +1231,8 @@ const RAW_HSK4_PART_A = [
     "Đến bất kỳ chốn nào (处) cũng thấy.",
     "春天的公园里到处都是鲜花。",
     "Chūntiān de gōngyuán lǐ dàochù dōu shì xiānhuā.",
-    "Trong công viên mùa xuân khắp nơi đều là hoa tươi."
+    "Trong công viên mùa xuân khắp nơi đều là hoa tươi.",
+    "到處"
   ],
   [
     "dàodǐ",
@@ -1170,7 +1247,8 @@ const RAW_HSK4_PART_A = [
     "Khác 终于 (mang sắc thái hài lòng/nhẹ nhõm), 到底 thường dùng trong câu hỏi truy vấn hoặc nhấn mạnh kết cục.",
     "这件事到底是谁负责处理的？",
     "Zhè jiàn shì dàodǐ shì shéi fùzé chǔlǐ de?",
-    "Rốt cuộc chuyện này là ai phụ trách xử lý vậy?"
+    "Rốt cuộc chuyện này là ai phụ trách xử lý vậy?",
+    "到底"
   ],
   [
     "dàoqiàn",
@@ -1185,7 +1263,8 @@ const RAW_HSK4_PART_A = [
     "Thú nhận điều thiếu sót (歉) để cầu mong thông cảm.",
     "因为发货延迟，客服主动向顾客道歉。",
     "Yīnwèi fāhuò yánchí, kèfú zhǔdòng xiàng gùkè dàoqiàn.",
-    "Vì giao hàng chậm trễ, nhân viên chăm sóc khách hàng chủ động xin lỗi khách."
+    "Vì giao hàng chậm trễ, nhân viên chăm sóc khách hàng chủ động xin lỗi khách.",
+    "道歉"
   ],
   [
     "dàshǐguǎn",
@@ -1200,7 +1279,8 @@ const RAW_HSK4_PART_A = [
     "Cơ quan ngoại giao cao nhất (大使) tại nước sở tại (馆).",
     "护照丢失后应立刻联系本国大使馆。",
     "Hùzhào diūshī hòu yīng lìkè liánxì běnguó dàshǐguǎn.",
-    "Sau khi mất hộ chiếu cần lập tức liên hệ Đại sứ quán nước mình."
+    "Sau khi mất hộ chiếu cần lập tức liên hệ Đại sứ quán nước mình.",
+    "大使館"
   ],
   [
     "dǎyìn",
@@ -1215,7 +1295,8 @@ const RAW_HSK4_PART_A = [
     "Đóng dấu in chữ ra trang giấy.",
     "登机牌在机场可以免费打印。",
     "Dēngjīpái zài jīchǎng kěyǐ miǎnfèi dǎyìn.",
-    "Thẻ lên máy bay có thể in miễn phí tại sân bay."
+    "Thẻ lên máy bay có thể in miễn phí tại sân bay.",
+    "打印"
   ],
   [
     "dàyuē",
@@ -1230,7 +1311,8 @@ const RAW_HSK4_PART_A = [
     "Khác 大概 (dùng được cho suy đoán sự việc), 大约 chỉ ước lượng số liệu.",
     "从酒店到长城大约需要一个半小时。",
     "Cóng jiǔdiàn dào Chángchéng dàyuē xūyào yí gè bàn xiǎoshí.",
-    "Từ khách sạn đến Trường Thành mất khoảng chừng một tiếng rưỡi."
+    "Từ khách sạn đến Trường Thành mất khoảng chừng một tiếng rưỡi.",
+    "大約"
   ],
   [
     "dǎzhāohu",
@@ -1245,7 +1327,8 @@ const RAW_HSK4_PART_A = [
     "Cử chỉ lời nói ra hiệu chào thân thiện.",
     "遇见邻居或同事时要主动打招呼。",
     "Yùjiàn línjū huò tóngshì shí yào zhǔdòng dǎzhāohu.",
-    "Khi gặp hàng xóm hoặc đồng nghiệp nên chủ động chào hỏi."
+    "Khi gặp hàng xóm hoặc đồng nghiệp nên chủ động chào hỏi.",
+    "打招呼"
   ],
   [
     "dǎzhēn",
@@ -1260,7 +1343,8 @@ const RAW_HSK4_PART_A = [
     "Cầm mũi kim y tế (针) tiêm chữa bệnh.",
     "小孩子生病去医院最怕打针。",
     "Xiǎo háizi shēngbìng qù yīyuàn zuì pà dǎzhēn.",
-    "Trẻ con ốm đi bệnh viện sợ nhất là tiêm thuốc."
+    "Trẻ con ốm đi bệnh viện sợ nhất là tiêm thuốc.",
+    "打針"
   ],
   [
     "dàzhòng",
@@ -1275,7 +1359,8 @@ const RAW_HSK4_PART_A = [
     "Số đông người tiêu dùng và xã hội nói chung.",
     "这款高性价比的产品很受大众欢迎。",
     "Zhè kuǎn gāo xìngjiàbǐ de chǎnpǐn hěn shòu dàzhòng huānyíng.",
-    "Sản phẩm có tỷ lệ hiệu năng/giá tốt này rất được đông đảo công chúng ưa chuộng."
+    "Sản phẩm có tỷ lệ hiệu năng/giá tốt này rất được đông đảo công chúng ưa chuộng.",
+    "大眾"
   ],
   [
     "děngdài",
@@ -1290,7 +1375,8 @@ const RAW_HSK4_PART_A = [
     "Đứng chờ đợi (等/待) kiên nhẫn.",
     "电话占线中，感谢您的耐心等待。",
     "Diànhuà zhànxiàn zhōng, gǎnxiè nín de nàixīn děngdài.",
-    "Đường dây đang bận, cảm ơn quý khách đã kiên nhẫn chờ đợi."
+    "Đường dây đang bận, cảm ơn quý khách đã kiên nhẫn chờ đợi.",
+    "等待"
   ],
   [
     "dēngjì",
@@ -1305,7 +1391,8 @@ const RAW_HSK4_PART_A = [
     "Ghi chép tên tuổi lên sổ (登/记).",
     "办理入住前，请先出示护照登记一下信息。",
     "Bànlǐ rùzhù qián, qǐng xiān chūshì hùzhào dēngjì yíxià xìnxī.",
-    "Trước khi làm thủ tục nhận phòng, vui lòng xuất trình hộ chiếu đăng ký thông tin."
+    "Trước khi làm thủ tục nhận phòng, vui lòng xuất trình hộ chiếu đăng ký thông tin.",
+    "登記"
   ],
   [
     "déyì",
@@ -1320,7 +1407,8 @@ const RAW_HSK4_PART_A = [
     "Đạt được ý nguyện (tự hào hoặc hơi tự kiêu).",
     "拿到高分后他有点儿得意了。",
     "Nádào gāofēn hòu tā yǒudiǎnr déyì le.",
-    "Sau khi đạt điểm cao cậu ấy hơi đắc ý rồi đấy."
+    "Sau khi đạt điểm cao cậu ấy hơi đắc ý rồi đấy.",
+    "得意"
   ],
   [
     "dǐ",
@@ -1335,7 +1423,8 @@ const RAW_HSK4_PART_A = [
     "Phần thấp sát dưới cùng của vật hoặc thời gian.",
     "我们月底前必须完成这个项目总结。",
     "Wǒmen yuèdǐ qián bìxū wánchéng zhège xiàngmù zǒngjié.",
-    "Trước cuối tháng chúng ta phải hoàn thành tổng kết dự án này."
+    "Trước cuối tháng chúng ta phải hoàn thành tổng kết dự án này.",
+    "底"
   ],
   [
     "diànqì",
@@ -1350,7 +1439,8 @@ const RAW_HSK4_PART_A = [
     "Thiết bị máy móc (器) vận hành bằng điện (电).",
     "退房时，检查一下房间里的电器是否都已关闭。",
     "Tuìfáng shí, jiǎnchá yíxià fángjiān lǐ de diànqì shìfǒu dōu yǐ guānbì.",
-    "Khi trả phòng, hãy kiểm tra xem thiết bị điện trong phòng đã tắt hết chưa."
+    "Khi trả phòng, hãy kiểm tra xem thiết bị điện trong phòng đã tắt hết chưa.",
+    "電器"
   ],
   [
     "diànshāng",
@@ -1365,7 +1455,8 @@ const RAW_HSK4_PART_A = [
     "Hoạt động buôn bán thương mại (商) qua mạng điện tử (电).",
     "近年来电商平台经常推出满减优惠活动。",
     "Jìnniánlái diànshāng píngtái jīngcháng tuīchū mǎnjiǎn yōuhuì huódòng.",
-    "Những năm gần đây các nền tảng thương mại điện tử thường xuyên tung ưu đãi giảm giá."
+    "Những năm gần đây các nền tảng thương mại điện tử thường xuyên tung ưu đãi giảm giá.",
+    "電商"
   ],
   [
     "diào",
@@ -1380,7 +1471,8 @@ const RAW_HSK4_PART_A = [
     "Rời tay (扌) rơi rụng xuống dưới.",
     "我的房卡刚才不小心掉在地上了。",
     "Wǒ de fángkǎ gāngcái bù xiǎoxīn diào zài dìshàng le.",
-    "Thẻ phòng của tôi vừa nãy lỡ đánh rơi xuống đất rồi."
+    "Thẻ phòng của tôi vừa nãy lỡ đánh rơi xuống đất rồi.",
+    "掉"
   ],
   [
     "diàochá",
@@ -1395,7 +1487,8 @@ const RAW_HSK4_PART_A = [
     "Tìm hiểu (调) và kiểm tra thực tế (查).",
     "公司对顾客的满意度做了一次调查。",
     "Gōngsī duì gùkè de mǎnyìdù zuò le yí cì diàochá.",
-    "Công ty đã thực hiện một cuộc khảo sát mức độ hài lòng của khách hàng."
+    "Công ty đã thực hiện một cuộc khảo sát mức độ hài lòng của khách hàng.",
+    "調查"
   ],
   [
     "dìdiǎn",
@@ -1410,7 +1503,8 @@ const RAW_HSK4_PART_A = [
     "Khu đất (地) định vị chính xác điểm mốc (点).",
     "会议的时间和地点已经确认好了。",
     "Huìyì de shíjiān hé dìdiǎn yǐjīng quèrèn hǎo le.",
-    "Thời gian và địa điểm cuộc họp đã được xác nhận xong rồi."
+    "Thời gian và địa điểm cuộc họp đã được xác nhận xong rồi.",
+    "地點"
   ],
   [
     "dìqiú",
@@ -1425,7 +1519,8 @@ const RAW_HSK4_PART_A = [
     "Hành tinh hình khối cầu (球) chúng ta sinh sống (地).",
     "保护地球环境是每个人的责任。",
     "Bǎohù dìqiú huánjìng shì měi gè rén de zérèn.",
-    "Bảo vệ môi trường Trái Đất là trách nhiệm của mỗi người."
+    "Bảo vệ môi trường Trái Đất là trách nhiệm của mỗi người.",
+    "地球"
   ],
   [
     "diū",
@@ -1440,7 +1535,8 @@ const RAW_HSK4_PART_A = [
     "Rơi mất đồ quan trọng hoặc ném bỏ đi.",
     "我在火车站把钱包弄丢了，心里很着急。",
     "Wǒ zài huǒchēzhàn bǎ qiánbāo nòngdiū le, xīnlǐ hěn zháojí.",
-    "Tôi làm mất ví tiền ở ga tàu hỏa, trong lòng rất sốt ruột."
+    "Tôi làm mất ví tiền ở ga tàu hỏa, trong lòng rất sốt ruột.",
+    "丟"
   ],
   [
     "dìzhǐ",
@@ -1455,7 +1551,8 @@ const RAW_HSK4_PART_A = [
     "Nơi chốn (地) và dấu mốc cố định (址).",
     "下单时请仔细核对您的收货地址。",
     "Xiàdān shí qǐng zǐxì héduì nín de shōuhuò dìzhǐ.",
-    "Khi đặt hàng xin kiểm tra kỹ địa chỉ nhận hàng của bạn."
+    "Khi đặt hàng xin kiểm tra kỹ địa chỉ nhận hàng của bạn.",
+    "地址"
   ],
   [
     "dòngzuò",
@@ -1470,7 +1567,8 @@ const RAW_HSK4_PART_A = [
     "Cử động (动) và thao tác (作) của cơ thể.",
     "教练教的健身动作非常标准。",
     "Jiàoliàn jiāo de jiànshēn dòngzuò fēicháng biāozhǔn.",
-    "Động tác tập gym do huấn luyện viên dạy rất chuẩn."
+    "Động tác tập gym do huấn luyện viên dạy rất chuẩn.",
+    "動作"
   ],
   [
     "duǎnxìn",
@@ -1485,7 +1583,8 @@ const RAW_HSK4_PART_A = [
     "Bức thư (信) ngắn gọn tức thời (短).",
     "收到快递短信通知后就可以去拿包裹了。",
     "Shōudào kuàidì duǎnxìn tōngzhī hòu jiù kěyǐ qù ná bāoguǒ le.",
-    "Sau khi nhận tin nhắn thông báo chuyển phát nhanh là có thể đi lấy kiện hàng rồi."
+    "Sau khi nhận tin nhắn thông báo chuyển phát nhanh là có thể đi lấy kiện hàng rồi.",
+    "短信"
   ],
   [
     "duìhuà",
@@ -1500,7 +1599,8 @@ const RAW_HSK4_PART_A = [
     "Hai người đối diện (对) nói chuyện với nhau (话).",
     "请先听两遍对话，再回答问题。",
     "Qǐng xiān tīng liǎng biàn duìhuà, zài huídá wèntí.",
-    "Hãy nghe đoạn hội thoại hai lần trước rồi mới trả lời câu hỏi."
+    "Hãy nghe đoạn hội thoại hai lần trước rồi mới trả lời câu hỏi.",
+    "對話"
   ],
   [
     "duìmiàn",
@@ -1515,7 +1615,8 @@ const RAW_HSK4_PART_A = [
     "Mặt (面) hướng thẳng đối chọi nhau (对).",
     "银行就在我们酒店马路对面。",
     "Yínháng jiù zài wǒmen jiǔdiàn mǎlù duìmiàn.",
-    "Ngân hàng nằm ngay phía đối diện bên kia đường khách sạn của chúng ta."
+    "Ngân hàng nằm ngay phía đối diện bên kia đường khách sạn của chúng ta.",
+    "對面"
   ],
   [
     "dùzi",
@@ -1530,7 +1631,8 @@ const RAW_HSK4_PART_A = [
     "Bộ Nhục/Nguyệt (月) chỉ vùng bụng cơ thể.",
     "吃太多辣的食物以后，我肚子有点儿疼。",
     "Chī tài duō là de shíwù yǐhòu, wǒ dùzi yǒudiǎnr téng.",
-    "Sau khi ăn quá nhiều đồ cay, bụng tôi hơi đau một chút."
+    "Sau khi ăn quá nhiều đồ cay, bụng tôi hơi đau một chút.",
+    "肚子"
   ],
   [
     "ér",
@@ -1545,7 +1647,8 @@ const RAW_HSK4_PART_A = [
     "Vừa nối song song vừa biểu thị tương phản tùy ngữ cảnh.",
     "这家餐厅味道香而价格不高。",
     "Zhè jiā cāntīng wèidao xiāng ér jiàgé bù gāo.",
-    "Nhà hàng này hương vị thơm ngon mà giá cả lại không cao."
+    "Nhà hàng này hương vị thơm ngon mà giá cả lại không cao.",
+    "而"
   ],
   [
     "értóng",
@@ -1560,7 +1663,8 @@ const RAW_HSK4_PART_A = [
     "Trẻ nhỏ nói chung trong văn bản trang trọng.",
     "六岁以下的儿童可以免费参观博物馆。",
     "Liù suì yǐxià de értóng kěyǐ miǎnfèi cānguān bówùguǎn.",
-    "Trẻ em dưới 6 tuổi được miễn phí tham quan bảo tàng."
+    "Trẻ em dưới 6 tuổi được miễn phí tham quan bảo tàng.",
+    "兒童"
   ],
   [
     "fǎlǜ",
@@ -1575,7 +1679,8 @@ const RAW_HSK4_PART_A = [
     "Quy chuẩn công bằng như mặt nước phẳng (法) và kỷ luật (律).",
     "消费者退换货的权利受到法律保护。",
     "Xiāofèizhě tuìhuànhuò de quánlì shòudào fǎlǜ bǎohù.",
-    "Quyền đổi trả hàng của người tiêu dùng được pháp luật bảo vệ."
+    "Quyền đổi trả hàng của người tiêu dùng được pháp luật bảo vệ.",
+    "法律"
   ],
   [
     "fǎnduì",
@@ -1590,7 +1695,8 @@ const RAW_HSK4_PART_A = [
     "Đối nghịch ngược lại (反) với đề xuất.",
     "大部分同事都支持这个建议，没有人反对。",
     "Dàbùfen tóngshì dōu zhīchí zhège jiànyì, méiyǒu rén fǎnduì.",
-    "Phần lớn đồng nghiệp đều ủng hộ đề xuất này, không ai phản đối cả."
+    "Phần lớn đồng nghiệp đều ủng hộ đề xuất này, không ai phản đối cả.",
+    "反對"
   ],
   [
     "fángdōng",
@@ -1605,7 +1711,8 @@ const RAW_HSK4_PART_A = [
     "Người nắm quyền chủ hộ (东) căn nhà (房).",
     "房东人很好，房间设备坏了马上找人修。",
     "Fángdōng rén hěn hǎo, fángjiān shèbèi huài le mǎshàng zhǎorén xiū.",
-    "Chủ nhà rất tốt, thiết bị phòng hỏng là lập tức gọi người sửa."
+    "Chủ nhà rất tốt, thiết bị phòng hỏng là lập tức gọi người sửa.",
+    "房東"
   ],
   [
     "fāngfǎ",
@@ -1620,7 +1727,8 @@ const RAW_HSK4_PART_A = [
     "Định hướng (方) kết hợp cách thực hiện (法).",
     "找到适合自己的学习方法非常重要。",
     "Zhǎodào shìhé zìjǐ de xuéxí fāngfǎ fēicháng zhòngyào.",
-    "Tìm được phương pháp học phù hợp với bản thân là rất quan trọng."
+    "Tìm được phương pháp học phù hợp với bản thân là rất quan trọng.",
+    "方法"
   ],
   [
     "fāngmiàn",
@@ -1635,7 +1743,8 @@ const RAW_HSK4_PART_A = [
     "Một góc nhìn hay lĩnh vực cụ thể.",
     "在口语和写作两个方面，他都有了很大进步。",
     "Zài kǒuyǔ hé xiězuò liǎng gè fāngmiàn, tā dōu yǒu le hěn dà jìnbù.",
-    "Ở cả hai phương diện nói và viết, anh ấy đều có tiến bộ rất lớn."
+    "Ở cả hai phương diện nói và viết, anh ấy đều có tiến bộ rất lớn.",
+    "方面"
   ],
   [
     "fàngshǔjià",
@@ -1650,7 +1759,8 @@ const RAW_HSK4_PART_A = [
     "Cho nghỉ (放) kỳ nghỉ mùa nóng (暑假).",
     "一放暑假，我就回老家陪爷爷奶奶。",
     "Yí fàng shǔjià, wǒ jiù huí lǎojiā péi yéye nǎinai.",
-    "Hễ được nghỉ hè là tôi về quê thăm ông bà nội ngay."
+    "Hễ được nghỉ hè là tôi về quê thăm ông bà nội ngay.",
+    "放暑假"
   ],
   [
     "fàngsōng",
@@ -1665,7 +1775,8 @@ const RAW_HSK4_PART_A = [
     "Buông lỏng (放/松) sự căng thẳng tinh thần hoặc cơ bắp.",
     "周末去郊区散散步，可以好好放松一下。",
     "Zhōumò qù jiāoqū sànsan bù, kěyǐ hǎohao fàngsōng yíxià.",
-    "Cuối tuần ra ngoại ô đi dạo có thể thư giãn thật thoải mái."
+    "Cuối tuần ra ngoại ô đi dạo có thể thư giãn thật thoải mái.",
+    "放鬆"
   ],
   [
     "fāngxiàng",
@@ -1680,7 +1791,8 @@ const RAW_HSK4_PART_A = [
     "Phía (方) đang hướng mặt nhìn tới (向).",
     "拿好手机地图，就不会走错方向。",
     "Náhǎo shǒujī dìtú, jiù bú huì zǒucuò fāngxiàng.",
-    "Cầm chắc bản đồ điện thoại thì sẽ không đi nhầm hướng."
+    "Cầm chắc bản đồ điện thoại thì sẽ không đi nhầm hướng.",
+    "方向"
   ],
   [
     "fánnǎo",
@@ -1695,7 +1807,8 @@ const RAW_HSK4_PART_A = [
     "Lòng nóng như lửa (烦) khiến đầu óc nặng nề (恼).",
     "听听音乐能帮我们忘记生活中的烦恼。",
     "Tīngting yīnyuè néng bāng wǒmen wàngjì shēnghuó zhōng de fánnǎo.",
-    "Nghe chút âm nhạc giúp chúng ta quên đi những phiền muộn trong cuộc sống."
+    "Nghe chút âm nhạc giúp chúng ta quên đi những phiền muộn trong cuộc sống.",
+    "煩惱"
   ],
   [
     "fāshēng",
@@ -1710,7 +1823,8 @@ const RAW_HSK4_PART_A = [
     "Bùng phát (发) và nảy sinh (生) sự việc ngoài dự kiến.",
     "如果路上发生堵车，请提前通知同事。",
     "Rúguǒ lù shàng fāshēng dǔchē, qǐng tíqián tōngzhī tóngshì.",
-    "Nếu trên đường xảy ra tắc đường, vui lòng báo trước cho đồng nghiệp."
+    "Nếu trên đường xảy ra tắc đường, vui lòng báo trước cho đồng nghiệp.",
+    "發生"
   ],
   [
     "fāzhǎn",
@@ -1725,7 +1839,8 @@ const RAW_HSK4_PART_A = [
     "Mở ra (发) và vươn rộng (展) không ngừng.",
     "这几年线上支付发展得非常快。",
     "Zhè jǐ nián xiànshàng zhīfù fāzhǎn de fēicháng kuài.",
-    "Mấy năm nay thanh toán trực tuyến phát triển vô cùng nhanh chóng."
+    "Mấy năm nay thanh toán trực tuyến phát triển vô cùng nhanh chóng.",
+    "發展"
   ],
   [
     "fèn",
@@ -1740,7 +1855,8 @@ const RAW_HSK4_PART_A = [
     "Lượng từ đếm tài liệu, quà, phần ăn hay một công việc.",
     "请在周五前提交一份详细的汇报。",
     "Qǐng zài Zhōuwǔ qián tíjiāo yí fèn xiángxì de huìbào.",
-    "Vui lòng nộp một bản báo cáo chi tiết trước thứ Sáu."
+    "Vui lòng nộp một bản báo cáo chi tiết trước thứ Sáu.",
+    "份"
   ],
   [
     "fǒuzé",
@@ -1755,7 +1871,8 @@ const RAW_HSK4_PART_A = [
     "Nêu kết quả bất lợi nếu điều kiện vế trước không xảy ra.",
     "提前订酒店吧，否则旅游旺季就没房间了。",
     "Tíqián dìng jiǔdiàn ba, fǒuzé lǚyóu wàngjì jiù méi fángjiān le.",
-    "Đặt khách sạn trước đi, nếu không mùa du lịch cao điểm sẽ hết phòng đấy."
+    "Đặt khách sạn trước đi, nếu không mùa du lịch cao điểm sẽ hết phòng đấy.",
+    "否則"
   ],
   [
     "fù",
@@ -1770,7 +1887,8 @@ const RAW_HSK4_PART_A = [
     "Dưới mái nhà (宀) đầy ắp ruộng đồng (畐).",
     "精神丰富往往比单纯有钱更让人幸福。",
     "Jīngshén fēngfù wǎngwǎng bǐ dānchún yǒuqián gèng ràng rén xìngfú.",
-    "Tinh thần phong phú thường khiến con người hạnh phúc hơn là chỉ giàu tiền bạc."
+    "Tinh thần phong phú thường khiến con người hạnh phúc hơn là chỉ giàu tiền bạc.",
+    "富"
   ],
   [
     "fúhé",
@@ -1785,7 +1903,8 @@ const RAW_HSK4_PART_A = [
     "Khớp đúng tiêu chuẩn quy định, không mang nghĩa \"vừa vặn\" như 合适.",
     "这个方案完全符合公司的安全规定。",
     "Zhège fāngàn wánquán fúhé gōngsī de ānquán guīdìng.",
-    "Phương án này hoàn toàn phù hợp với quy định an toàn của công ty."
+    "Phương án này hoàn toàn phù hợp với quy định an toàn của công ty.",
+    "符合"
   ],
   [
     "fùkuǎn",
@@ -1800,7 +1919,8 @@ const RAW_HSK4_PART_A = [
     "Chi trả (付) khoản tiền hàng hóa (款).",
     "您可以选择扫码付款或者现金结账。",
     "Nín kěyǐ xuǎnzé sǎomǎ fùkuǎn huòzhě xiànjīn jiézhàng.",
-    "Quý khách có thể chọn quét mã thanh toán hoặc trả tiền mặt."
+    "Quý khách có thể chọn quét mã thanh toán hoặc trả tiền mặt.",
+    "付款"
   ],
   [
     "fùqīn",
@@ -1815,7 +1935,8 @@ const RAW_HSK4_PART_A = [
     "Dùng trong hồ sơ, giới thiệu trang trọng hoặc văn viết.",
     "我父亲是一位有丰富经验的教授。",
     "Wǒ fùqīn shì yí wèi yǒu fēngfù jīngyàn de jiàoshòu.",
-    "Cha tôi là một vị giáo sư giàu kinh nghiệm."
+    "Cha tôi là một vị giáo sư giàu kinh nghiệm.",
+    "父親"
   ],
   [
     "fùyìn",
@@ -1830,7 +1951,8 @@ const RAW_HSK4_PART_A = [
     "Nhân bản (复) in ra thêm (印) từ bản gốc.",
     "办理手续需要复印一下您的身份证。",
     "Bànlǐ shǒuxù xūyào fùyìn yíxià nín de shēnfènzhèng.",
-    "Làm thủ tục cần sao chụp chứng minh thư của quý khách."
+    "Làm thủ tục cần sao chụp chứng minh thư của quý khách.",
+    "複印"
   ],
   [
     "fùzá",
@@ -1845,7 +1967,8 @@ const RAW_HSK4_PART_A = [
     "Nhiều lớp chồng chéo (复) pha trộn lẫn lộn (杂).",
     "换货流程其实并不复杂，几分钟就能办好。",
     "Huànhuò liúchéng qíshí bìng bù fùzá, jǐ fēnzhōng jiù néng bànhǎo.",
-    "Quy trình đổi hàng thực ra không hề phức tạp, mấy phút là làm xong."
+    "Quy trình đổi hàng thực ra không hề phức tạp, mấy phút là làm xong.",
+    "複雜"
   ],
   [
     "gǎibiàn",
@@ -1860,7 +1983,8 @@ const RAW_HSK4_PART_A = [
     "Sửa đổi (改) để chuyển sang diện mạo mới (变).",
     "坚持早起锻炼彻底改变了他的生活习惯。",
     "Jiānchí zǎoqǐ duànliàn chèdǐ gǎibiàn le tā de shēnghuó xíguàn.",
-    "Kiên trì dậy sớm tập luyện đã thay đổi hoàn toàn thói quen sinh hoạt của anh ấy."
+    "Kiên trì dậy sớm tập luyện đã thay đổi hoàn toàn thói quen sinh hoạt của anh ấy.",
+    "改變"
   ],
   [
     "gǎn",
@@ -1875,7 +1999,8 @@ const RAW_HSK4_PART_A = [
     "Chạy nhanh (走) để kịp giờ (干).",
     "时间来不及了，我们得快点儿赶去机场。",
     "Shíjiān láibují le, wǒmen děi kuàidiǎnr gǎnqù jīchǎng.",
-    "Không kịp mất rồi, chúng ta phải nhanh chóng chạy kịp ra sân bay."
+    "Không kịp mất rồi, chúng ta phải nhanh chóng chạy kịp ra sân bay.",
+    "趕"
   ],
   [
     "gān",
@@ -1890,7 +2015,8 @@ const RAW_HSK4_PART_A = [
     "Hai âm đọc chuẩn: gān (khô/cạn) và gàn (làm việc, cán bộ).",
     "今天的衣服已经晒干了，可以收起来了。",
     "Jīntiān de yīfu yǐjīng shàigān le, kěyǐ shōu qǐlái le.",
-    "Quần áo hôm nay đã phơi khô rồi, có thể thu vào được rồi."
+    "Quần áo hôm nay đã phơi khô rồi, có thể thu vào được rồi.",
+    "乾"
   ],
   [
     "gānbēi",
@@ -1905,7 +2031,8 @@ const RAW_HSK4_PART_A = [
     "Uống cạn (干) chén rượu (杯) chúc mừng.",
     "为了我们的友谊顺利长久，干杯！",
     "Wèile wǒmen de yǒuyì shùnlì chángjiǔ, gānbēi!",
-    "Vì tình bạn bền lâu thuận lợi của chúng ta, cạn ly!"
+    "Vì tình bạn bền lâu thuận lợi của chúng ta, cạn ly!",
+    "乾杯"
   ],
   [
     "gǎndòng",
@@ -1920,7 +2047,8 @@ const RAW_HSK4_PART_A = [
     "Chạm vào lòng (感) khiến tâm trạng lay động (动).",
     "朋友生病时大家的关心让他非常感动。",
     "Péngyou shēngbìng shí dàjiā de guānxīn ràng tā fēicháng gǎndòng.",
-    "Sự quan tâm của mọi người lúc bạn ốm khiến cậu ấy vô cùng cảm động."
+    "Sự quan tâm của mọi người lúc bạn ốm khiến cậu ấy vô cùng cảm động.",
+    "感動"
   ],
   [
     "gānggāng",
@@ -1935,7 +2063,8 @@ const RAW_HSK4_PART_A = [
     "Nhấn mạnh hành động vừa kết thúc cách hiện tại rất ngắn.",
     "快递员刚刚把您的包裹放在前台了。",
     "Kuàidìyuán gānggāng bǎ nín de bāoguǒ fàng zài qiántái le.",
-    "Nhân viên giao hàng vừa mới đặt kiện hàng của bạn ở quầy lễ tân."
+    "Nhân viên giao hàng vừa mới đặt kiện hàng của bạn ở quầy lễ tân.",
+    "剛剛"
   ],
   [
     "gǎnjué",
@@ -1950,7 +2079,8 @@ const RAW_HSK4_PART_A = [
     "Nhận thức bằng giác quan hoặc trực giác trong lòng.",
     "刚做完瑜伽，我感觉身体轻松多了。",
     "Gāng zuòwán yújiā, wǒ gǎnjué shēntǐ qīngsōng duō le.",
-    "Vừa tập yoga xong, tôi cảm thấy cơ thể nhẹ nhõm hơn hẳn."
+    "Vừa tập yoga xong, tôi cảm thấy cơ thể nhẹ nhõm hơn hẳn.",
+    "感覺"
   ],
   [
     "gǎnqíng",
@@ -1965,7 +2095,8 @@ const RAW_HSK4_PART_A = [
     "Mối tình cảm gắn bó giữa người với người.",
     "我们俩一起工作三年，感情非常深。",
     "Wǒmen liǎ yìqǐ gōngzuò sān nián, gǎnqíng fēicháng shēn.",
-    "Hai chúng tôi làm việc cùng nhau ba năm, tình cảm vô cùng sâu sắc."
+    "Hai chúng tôi làm việc cùng nhau ba năm, tình cảm vô cùng sâu sắc.",
+    "感情"
   ],
   [
     "gǎnxiè",
@@ -1980,7 +2111,8 @@ const RAW_HSK4_PART_A = [
     "Bày tỏ lòng biết ơn trang trọng trong thư từ, phát biểu.",
     "非常感谢大家这段时间的大力配合。",
     "Fēicháng gǎnxiè dàjiā zhè duàn shíjiān de dàlì pèihé.",
-    "Chân thành cảm ơn mọi người đã hết lòng phối hợp thời gian qua."
+    "Chân thành cảm ơn mọi người đã hết lòng phối hợp thời gian qua.",
+    "感謝"
   ],
   [
     "gāojí",
@@ -1995,7 +2127,8 @@ const RAW_HSK4_PART_A = [
     "Cấp bậc (级) ở tầng cao (高).",
     "他预订了一间高级标准间，还包含免费早餐。",
     "Tā yùdìng le yì jiān gāojí biāozhǔnjiān, hái bāohán miǎnfèi zǎocān.",
-    "Anh ấy đã đặt một phòng tiêu chuẩn cao cấp, còn bao gồm bữa sáng miễn phí."
+    "Anh ấy đã đặt một phòng tiêu chuẩn cao cấp, còn bao gồm bữa sáng miễn phí.",
+    "高級"
   ],
   [
     "gè",
@@ -2010,7 +2143,8 @@ const RAW_HSK4_PART_A = [
     "Chỉ từng cá nhân, từng nơi hoặc từng loại riêng biệt (各国, 各种).",
     "来自各国的客人齐聚一堂参加交流会。",
     "Láizì gèguó de kèrén qíjù yì táng cānjiā jiāoliúhuì.",
-    "Khách quý đến từ các nước cùng hội tụ tham gia buổi giao lưu."
+    "Khách quý đến từ các nước cùng hội tụ tham gia buổi giao lưu.",
+    "各"
   ],
   [
     "gōngfu",
@@ -2025,7 +2159,8 @@ const RAW_HSK4_PART_A = [
     "Kỹ năng luyện tập lâu năm đạt độ tinh xảo.",
     "很多外国朋友对少林中国功夫特别感兴趣。",
     "Hěn duō wàiguó péngyou duì Shàolín Zhōngguó gōngfu tèbié gǎn xìngqù.",
-    "Nhiều bạn bè nước ngoài đặc biệt hứng thú với võ thuật Thiếu Lâm Trung Quốc."
+    "Nhiều bạn bè nước ngoài đặc biệt hứng thú với võ thuật Thiếu Lâm Trung Quốc.",
+    "功夫"
   ],
   [
     "gòngtóng",
@@ -2040,7 +2175,8 @@ const RAW_HSK4_PART_A = [
     "Chung sức (共) và đồng lòng (同).",
     "这是大家共同努力取得的成绩。",
     "Zhè shì dàjiā gòngtóng nǔlì qǔdé de chéngjì.",
-    "Đây là thành tích đạt được nhờ sự nỗ lực chung của tất cả mọi người."
+    "Đây là thành tích đạt được nhờ sự nỗ lực chung của tất cả mọi người.",
+    "共同"
   ],
   [
     "gòu",
@@ -2054,8 +2190,9 @@ const RAW_HSK4_PART_A = [
     11,
     "Đủ số lượng hoặc mức độ cần thiết.",
     "这张银行卡里的余额已经够支付房费了。",
-    "Zhè zhāng yínhángkǎ lǐ de yúé yǐjīng gòu zhīfù fángfèi le.",
-    "Số dư trong thẻ ngân hàng này đã đủ để trả tiền phòng rồi."
+    "Zhè zhāng yínhángkǎ lǐ de yú'é yǐjīng gòu zhīfù fángfèi le.",
+    "Số dư trong thẻ ngân hàng này đã đủ để trả tiền phòng rồi.",
+    "夠"
   ],
   [
     "gòuwù",
@@ -2070,7 +2207,8 @@ const RAW_HSK4_PART_A = [
     "Chi tiền (贝) mua hàng hóa vật dụng (物).",
     "现代人越来越习惯用手机网上购物。",
     "Xiàndàirén yuèláiyuè xíguàn yòng shǒujī wǎngshàng gòuwù.",
-    "Người hiện đại ngày càng quen dùng điện thoại mua sắm trực tuyến."
+    "Người hiện đại ngày càng quen dùng điện thoại mua sắm trực tuyến.",
+    "購物"
   ],
   [
     "guà",
@@ -2085,7 +2223,8 @@ const RAW_HSK4_PART_A = [
     "Dùng tay (扌) móc hoặc treo vật lên cao; cúp máy.",
     "电话突然断了，先别急着挂，我再打过去。",
     "Diànhuà tūrán duàn le, xiān bié jízhe guà, wǒ zài dǎ guòqù.",
-    "Điện thoại bỗng dưng bị ngắt, khoan cúp máy vội, tôi gọi lại ngay."
+    "Điện thoại bỗng dưng bị ngắt, khoan cúp máy vội, tôi gọi lại ngay.",
+    "掛"
   ],
   [
     "guàng",
@@ -2100,7 +2239,8 @@ const RAW_HSK4_PART_A = [
     "Bước chân (辶) thong thả dạo chơi ngắm cảnh.",
     "周末我喜欢约朋友一起去逛街喝咖啡。",
     "Zhōumò wǒ xǐhuan yuē péngyou yìqǐ qù guàngjiē hē kāfēi.",
-    "Cuối tuần tôi thích hẹn bạn cùng đi dạo phố và uống cà phê."
+    "Cuối tuần tôi thích hẹn bạn cùng đi dạo phố và uống cà phê.",
+    "逛"
   ],
   [
     "guāng",
@@ -2115,7 +2255,8 @@ const RAW_HSK4_PART_A = [
     "Hào quang sáng rực; còn mang nghĩa \"chỉ mỗi...\" (光靠...).",
     "学外语光背单词不够，还要多听多说。",
     "Xué wàiyǔ guāng bèi dāncí búgòu, hái yào duō tīng duō shuō.",
-    "Học ngoại ngữ chỉ học thuộc từ mới thôi chưa đủ, còn phải nghe nói nhiều."
+    "Học ngoại ngữ chỉ học thuộc từ mới thôi chưa đủ, còn phải nghe nói nhiều.",
+    "光"
   ],
   [
     "guǎngbō",
@@ -2130,7 +2271,8 @@ const RAW_HSK4_PART_A = [
     "Phát tín hiệu lan tỏa rộng rãi (广/播).",
     "请仔细听机场广播里的登机通知。",
     "Qǐng zǐxì tīng jīchǎng guǎngbō lǐ de dēngjī tōngzhī.",
-    "Xin chú ý lắng nghe thông báo lên máy bay trên loa phát thanh sân bay."
+    "Xin chú ý lắng nghe thông báo lên máy bay trên loa phát thanh sân bay.",
+    "廣播"
   ],
   [
     "guǎnggào",
@@ -2145,7 +2287,8 @@ const RAW_HSK4_PART_A = [
     "Thông báo rộng rãi (广) cho công chúng biết (告).",
     "现在网站上的优惠广告越来越多。",
     "Xiànzài wǎngzhàn shàng de yōuhuì guǎnggào yuèláiyuè duō.",
-    "Hiện nay quảng cáo ưu đãi trên trang web ngày càng nhiều."
+    "Hiện nay quảng cáo ưu đãi trên trang web ngày càng nhiều.",
+    "廣告"
   ],
   [
     "guānjiàn",
@@ -2160,7 +2303,8 @@ const RAW_HSK4_PART_A = [
     "Chốt khóa cửa quan trọng nhất quyết định thành bại.",
     "复习时抓住重点和关键句型能事半功倍。",
     "Fùxí shí zhuāzhù zhòngdiǎn hé guānjiàn jùxíng néng shìbàn-gōngbèi.",
-    "Khi ôn tập nắm được trọng điểm và mẫu câu then chốt sẽ đạt hiệu quả gấp đôi."
+    "Khi ôn tập nắm được trọng điểm và mẫu câu then chốt sẽ đạt hiệu quả gấp đôi.",
+    "關鍵"
   ],
   [
     "guǎnlǐ",
@@ -2175,7 +2319,8 @@ const RAW_HSK4_PART_A = [
     "Quản giữ (管) và sắp xếp có trật tự (理).",
     "学会科学管理时间能提高工作效率。",
     "Xuéhuì kēxué guǎnlǐ shíjiān néng tígāo gōngzuò xiàolǜ.",
-    "Học cách quản lý thời gian khoa học có thể nâng cao hiệu suất làm việc."
+    "Học cách quản lý thời gian khoa học có thể nâng cao hiệu suất làm việc.",
+    "管理"
   ],
   [
     "guānzhòng",
@@ -2190,7 +2335,8 @@ const RAW_HSK4_PART_A = [
     "Đám đông người (众) cùng xem (观) biểu diễn hoặc phim.",
     "电影还没开始，电影院里已经坐满了观众。",
     "Diànyǐng hái méi kāishǐ, diànyǐngyuàn lǐ yǐjīng zuòmǎn le guānzhòng.",
-    "Phim còn chưa bắt đầu mà trong rạp đã ngồi kín khán giả rồi."
+    "Phim còn chưa bắt đầu mà trong rạp đã ngồi kín khán giả rồi.",
+    "觀眾"
   ],
   [
     "guīdìng",
@@ -2205,7 +2351,8 @@ const RAW_HSK4_PART_A = [
     "Đặt ra khuôn thước (规) cố định phải tuân thủ (定).",
     "请假需要按公司的规定提前申请。",
     "Qǐngjià xūyào àn gōngsī de guīdìng tíqián shēnqǐng.",
-    "Xin nghỉ phép cần đăng ký trước theo quy định của công ty."
+    "Xin nghỉ phép cần đăng ký trước theo quy định của công ty.",
+    "規定"
   ],
   [
     "gūjì",
@@ -2220,7 +2367,8 @@ const RAW_HSK4_PART_A = [
     "Suy tính (计) và ước lượng xác suất xảy ra (估).",
     "看物流信息，估计包裹明天下午能送到。",
     "Kàn wùliú xìnxī, gūjì bāoguǒ míngtiān xiàwǔ néng sòngdào.",
-    "Xem thông tin vận chuyển thì ước chừng kiện hàng chiều mai sẽ giao tới."
+    "Xem thông tin vận chuyển thì ước chừng kiện hàng chiều mai sẽ giao tới.",
+    "估計"
   ],
   [
     "gùkè",
@@ -2235,7 +2383,8 @@ const RAW_HSK4_PART_A = [
     "Người mua hàng (khác 客人 là khách tới nhà/nhà hàng).",
     "这家网店的客服对每位顾客都很耐心。",
     "Zhè jiā wǎngdiàn de kèfú duì měi wèi gùkè dōu hěn nàixīn.",
-    "Nhân viên chăm sóc khách hàng của shop online này rất kiên nhẫn với từng khách mua."
+    "Nhân viên chăm sóc khách hàng của shop online này rất kiên nhẫn với từng khách mua.",
+    "顧客"
   ],
   [
     "gǔlì",
@@ -2250,7 +2399,8 @@ const RAW_HSK4_PART_A = [
     "Khích lệ tinh thần giúp người khác tự tin hơn.",
     "父母的鼓励让我更有信心面对挑战。",
     "Fùmǔ de gǔlì ràng wǒ gèng yǒu xìnxīn miànduì tiǎozhàn.",
-    "Sự động viên của bố mẹ giúp tôi tự tin hơn khi đối mặt thử thách."
+    "Sự động viên của bố mẹ giúp tôi tự tin hơn khi đối mặt thử thách.",
+    "鼓勵"
   ],
   [
     "guòchéng",
@@ -2265,7 +2415,8 @@ const RAW_HSK4_PART_A = [
     "Chặng đường (程) trải qua từ đầu tới cuối (过).",
     "学习汉语重在每天坚持的积累过程。",
     "Xuéxí Hànyǔ zhòngzài měitiān jiānchí de jīlěi guòchéng.",
-    "Học tiếng Hán quan trọng nhất ở quá trình kiên trì tích lũy mỗi ngày."
+    "Học tiếng Hán quan trọng nhất ở quá trình kiên trì tích lũy mỗi ngày.",
+    "過程"
   ],
   [
     "guójí",
@@ -2280,7 +2431,8 @@ const RAW_HSK4_PART_A = [
     "Hồ sơ đăng ký công dân (籍) của một quốc gia (国).",
     "办理入住手续时需要登记姓名和国籍。",
     "Bànlǐ rùzhù shǒuxù shí xūyào dēngjì xìngmíng hé guójí.",
-    "Khi làm thủ tục nhận phòng cần đăng ký họ tên và quốc tịch."
+    "Khi làm thủ tục nhận phòng cần đăng ký họ tên và quốc tịch.",
+    "國籍"
   ],
   [
     "guójì",
@@ -2295,7 +2447,8 @@ const RAW_HSK4_PART_A = [
     "Ranh giới giao lưu giữa các quốc gia (国/际).",
     "现在国际航班的机票方便多了。",
     "Xiànzài guójì hángbān de jīpiào fāngbiàn duō le.",
-    "Vé máy bay các chuyến bay quốc tế bây giờ tiện lợi hơn nhiều rồi."
+    "Vé máy bay các chuyến bay quốc tế bây giờ tiện lợi hơn nhiều rồi.",
+    "國際"
   ],
   [
     "gùyì",
@@ -2310,7 +2463,8 @@ const RAW_HSK4_PART_A = [
     "Có chủ đích (意) thực hiện hành vi.",
     "对不起，我真不是故意打扰你休息的。",
     "Duìbuqǐ, wǒ zhēn bú shì gùyì dǎrǎo nǐ xiūxi de.",
-    "Xin lỗi, tôi thật sự không cố ý làm phiền bạn nghỉ ngơi đâu."
+    "Xin lỗi, tôi thật sự không cố ý làm phiền bạn nghỉ ngơi đâu.",
+    "故意"
   ],
   [
     "hàixiū",
@@ -2325,7 +2479,8 @@ const RAW_HSK4_PART_A = [
     "E ngại đỏ mặt khi giao tiếp trước đám đông.",
     "她刚开始跟陌生人说话还有点儿害羞。",
     "Tā gāng kāishǐ gēn mòshēngrén shuōhuà hái yǒudiǎnr hàixiū.",
-    "Lúc mới nói chuyện với người lạ cô ấy vẫn còn hơi ngại ngùng một chút."
+    "Lúc mới nói chuyện với người lạ cô ấy vẫn còn hơi ngại ngùng một chút.",
+    "害羞"
   ],
   [
     "hǎiyáng",
@@ -2340,7 +2495,8 @@ const RAW_HSK4_PART_A = [
     "Hai chữ đều mang bộ Thủy (氵) chỉ vùng nước biển rộng lớn.",
     "减少塑料袋使用能保护海洋动物。",
     "Jiǎnshǎo sùliàodài shǐyòng néng bǎohù hǎiyáng dòngwù.",
-    "Giảm sử dụng túi ni lông có thể bảo vệ sinh vật đại dương."
+    "Giảm sử dụng túi ni lông có thể bảo vệ sinh vật đại dương.",
+    "海洋"
   ],
   [
     "hàn",
@@ -2355,7 +2511,8 @@ const RAW_HSK4_PART_A = [
     "Giọt nước (氵) tiết ra trên da khi vận động nóng bức.",
     "跑完五公里以后，他满头都是汗。",
     "Pǎowán wǔ gōnglǐ yǐhòu, tā mǎntóu dōu shì hàn.",
-    "Sau khi chạy xong 5 km, đầu anh ấy đẫm mồ hôi."
+    "Sau khi chạy xong 5 km, đầu anh ấy đẫm mồ hôi.",
+    "汗"
   ],
   [
     "hánjià",
@@ -2370,7 +2527,8 @@ const RAW_HSK4_PART_A = [
     "Kỳ nghỉ (假) vào mùa giá lạnh (寒).",
     "今年寒假我想留在学校认真复习。",
     "Jīnnián hánjià wǒ xiǎng liú zài xuéxiào rènzhēn fùxí.",
-    "Kỳ nghỉ đông năm nay tôi muốn ở lại trường ôn tập nghiêm túc."
+    "Kỳ nghỉ đông năm nay tôi muốn ở lại trường ôn tập nghiêm túc.",
+    "寒假"
   ],
   [
     "hǎochù",
@@ -2385,7 +2543,8 @@ const RAW_HSK4_PART_A = [
     "Mặt tích cực tốt đẹp (好) có lợi (trái với 坏处).",
     "每天坚持运动对身体有很多好处。",
     "Měitiān jiānchí yùndòng duì shēntǐ yǒu hěn duō hǎochù.",
-    "Kiên trì vận động mỗi ngày mang lại rất nhiều lợi ích cho cơ thể."
+    "Kiên trì vận động mỗi ngày mang lại rất nhiều lợi ích cho cơ thể.",
+    "好處"
   ],
   [
     "hǎoxiàng",
@@ -2400,7 +2559,8 @@ const RAW_HSK4_PART_A = [
     "Khẩu ngữ tự nhiên hơn 似乎, hay dùng để phỏng đoán hoặc ví von.",
     "她今天心情好像特别不错，一直笑着聊天。",
     "Tā jīntiān xīnqíng hǎoxiàng tèbié búcuò, yìzhí xiàozhe liáotiān.",
-    "Hôm nay tâm trạng cô ấy hình như rất vui, cứ cười nói trò chuyện suốt."
+    "Hôm nay tâm trạng cô ấy hình như rất vui, cứ cười nói trò chuyện suốt.",
+    "好像"
   ],
   [
     "héshì",
@@ -2415,7 +2575,8 @@ const RAW_HSK4_PART_A = [
     "Khác 适合 (động từ nhận tân ngữ trực tiếp: 适合我), 合适 là tính từ dùng \"很合适\", KHÔNG có tân ngữ sau.",
     "这件衬衫的尺码和颜色都很合适。",
     "Zhè jiàn chènshān de chǐmǎ hé yánsè dōu hěn héshì.",
-    "Kích cỡ và màu sắc của chiếc áo sơ mi này đều rất vừa vặn phù hợp."
+    "Kích cỡ và màu sắc của chiếc áo sơ mi này đều rất vừa vặn phù hợp.",
+    "合適"
   ],
   [
     "hézi",
@@ -2430,7 +2591,8 @@ const RAW_HSK4_PART_A = [
     "Vật dụng đựng đồ có nắp (合) hình khay (皿).",
     "快递盒子里包着一层保护膜。",
     "Kuàidì hézi lǐ bāozhe yì céng bǎohùmó.",
-    "Trong hộp chuyển phát nhanh có bọc một lớp màng bảo vệ."
+    "Trong hộp chuyển phát nhanh có bọc một lớp màng bảo vệ.",
+    "盒子"
   ],
   [
     "hòu",
@@ -2445,7 +2607,8 @@ const RAW_HSK4_PART_A = [
     "Độ dày chắc chắn của vật liệu hoặc trang sách.",
     "这本中文词典很厚，查起来内容很全面。",
     "Zhè běn Zhōngwén cídiǎn hěn hòu, chá qǐlái nèiróng hěn quánmiàn.",
-    "Quyển từ điển tiếng Trung này rất dày, tra cứu nội dung rất đầy đủ."
+    "Quyển từ điển tiếng Trung này rất dày, tra cứu nội dung rất đầy đủ.",
+    "厚"
   ],
   [
     "hòuhuǐ",
@@ -2460,7 +2623,8 @@ const RAW_HSK4_PART_A = [
     "Tấm lòng (忄) day dứt ngoái lại nhìn việc đã qua (后).",
     "买之前没看清评价，拿到后我有点儿后悔。",
     "Mǎi zhīqián méi kànqīng píngjià, nádào hòu wǒ yǒudiǎnr hòuhuǐ.",
-    "Trước khi mua không xem kỹ đánh giá, nhận hàng xong tôi hơi hối hận."
+    "Trước khi mua không xem kỹ đánh giá, nhận hàng xong tôi hơi hối hận.",
+    "後悔"
   ],
   [
     "huáiyí",
@@ -2475,7 +2639,8 @@ const RAW_HSK4_PART_A = [
     "Trong tâm (忄) ôm giữ điều nghi vấn (疑).",
     "如果验证码有误，请怀疑是不是输入错了。",
     "Rúguǒ yànzhèngmǎ yǒuwù, qǐng huáiyí shìbushì shūrù cuò le.",
-    "Nếu mã xác thực báo sai, hãy kiểm tra xem có phải nhập nhầm không."
+    "Nếu mã xác thực báo sai, hãy kiểm tra xem có phải nhập nhầm không.",
+    "懷疑"
   ],
   [
     "huíyì",
@@ -2490,7 +2655,8 @@ const RAW_HSK4_PART_A = [
     "Quay ngược lại (回) gợi nhớ ký ức trong tâm (忆).",
     "大学生活给我们留下了许多美好的回忆。",
     "Dàxué shēnghuó gěi wǒmen liúxià le xǔduō měihǎo de huíyì.",
-    "Quãng đời đại học đã để lại cho chúng ta rất nhiều kỷ niệm tươi đẹp."
+    "Quãng đời đại học đã để lại cho chúng ta rất nhiều kỷ niệm tươi đẹp.",
+    "回憶"
   ],
   [
     "hùliánwǎng",
@@ -2505,7 +2671,8 @@ const RAW_HSK4_PART_A = [
     "Mạng lưới (网) kết nối tương tác qua lại (互联) toàn cầu.",
     "互联网购物让日常生活变得更加便捷。",
     "Hùliánwǎng gòuwù ràng rìcháng shēnghuó biànde gèngjiā biànjié.",
-    "Mua sắm qua Internet giúp cuộc sống hằng ngày trở nên tiện lợi hơn nhiều."
+    "Mua sắm qua Internet giúp cuộc sống hằng ngày trở nên tiện lợi hơn nhiều.",
+    "互聯網"
   ],
   [
     "huòdé",
@@ -2520,7 +2687,8 @@ const RAW_HSK4_PART_A = [
     "Thu hoạch nắm chắc về tay (văn phong chuẩn hơn 拿到).",
     "他的摄影作品在国际比赛中获得了一等奖。",
     "Tā de shèyǐng zuòpǐn zài guójì bǐsài zhōng huòdé le yīděngjiǎng.",
-    "Tác phẩm nhiếp ảnh của anh ấy đã đoạt giải Nhất trong cuộc thi quốc tế."
+    "Tác phẩm nhiếp ảnh của anh ấy đã đoạt giải Nhất trong cuộc thi quốc tế.",
+    "獲得"
   ],
   [
     "huódòng",
@@ -2535,7 +2703,8 @@ const RAW_HSK4_PART_A = [
     "Sự vận động sinh động (活/动) hoặc sinh hoạt tập thể.",
     "学校经常举办体育和文化交流活动。",
     "Xuéxiào jīngcháng jǔbàn tǐyù hé wénhuà jiāoliú huódòng.",
-    "Nhà trường thường xuyên tổ chức các hoạt động giao lưu thể thao và văn hóa."
+    "Nhà trường thường xuyên tổ chức các hoạt động giao lưu thể thao và văn hóa.",
+    "活動"
   ],
   [
     "huópō",
@@ -2550,7 +2719,8 @@ const RAW_HSK4_PART_A = [
     "Sinh khí tràn đầy như dòng nước chảy linh hoạt.",
     "这个小姑娘性格开朗又活泼。",
     "Zhège xiǎo gūniang xìnggé kāilǎng yòu huópō.",
-    "Cô bé này tính tình cởi mở lại hoạt bát."
+    "Cô bé này tính tình cởi mở lại hoạt bát.",
+    "活潑"
   ],
   [
     "hùshi",
@@ -2565,7 +2735,8 @@ const RAW_HSK4_PART_A = [
     "Người chăm sóc che chở (护) và phụ giúp bác sĩ.",
     "医院里的护士照顾病人非常细心。",
     "Yīyuàn lǐ de hùshi zhàogù bìngrén fēicháng xìxīn.",
-    "Các y tá trong bệnh viện chăm sóc bệnh nhân rất chu đáo."
+    "Các y tá trong bệnh viện chăm sóc bệnh nhân rất chu đáo.",
+    "護士"
   ],
   [
     "hùxiāng",
@@ -2580,7 +2751,8 @@ const RAW_HSK4_PART_A = [
     "Hành động tác động hai chiều (互相帮助, 互相理解).",
     "同事之间互相支持，任务就能顺利完成。",
     "Tóngshì zhījiān hùxiāng zhīchí, rènwu jiù néng shùnlì wánchéng.",
-    "Giữa các đồng nghiệp hỗ trợ lẫn nhau thì nhiệm vụ sẽ hoàn thành thuận lợi."
+    "Giữa các đồng nghiệp hỗ trợ lẫn nhau thì nhiệm vụ sẽ hoàn thành thuận lợi.",
+    "互相"
   ],
   [
     "jiǎ",
@@ -2595,7 +2767,8 @@ const RAW_HSK4_PART_A = [
     "Chú ý hai thanh điệu: jiǎ (hàng giả, giả vờ) và jià (ngày nghỉ).",
     "一定要在正规网站买东西，小心买到假货。",
     "Yídìng yào zài zhèngguī wǎngzhàn mǎi dōngxi, xiǎoxīn mǎidào jiǎhuò.",
-    "Nhất định phải mua đồ trên website chính thức, coi chừng mua phải hàng giả."
+    "Nhất định phải mua đồ trên website chính thức, coi chừng mua phải hàng giả.",
+    "假"
   ],
   [
     "jiābān",
@@ -2610,7 +2783,8 @@ const RAW_HSK4_PART_A = [
     "Thêm (加) ca làm việc (班).",
     "因为要赶着发邮件，今天晚上他得加班一小时。",
     "Yīnwèi yào gǎnzhe fā yóujiàn, jīntiān wǎnshang tā děi jiābān yì xiǎoshí.",
-    "Vì phải gấp rút gửi email, tối nay anh ấy phải làm thêm một tiếng."
+    "Vì phải gấp rút gửi email, tối nay anh ấy phải làm thêm một tiếng.",
+    "加班"
   ],
   [
     "jiàgé",
@@ -2625,7 +2799,8 @@ const RAW_HSK4_PART_A = [
     "Mức giá trị niêm yết (价/格) dùng trong kinh doanh, mua bán.",
     "用了优惠券以后，价格便宜了不少。",
     "Yòng le yōuhuìquàn yǐhòu, jiàgé piányi le bùshǎo.",
-    "Sau khi dùng phiếu giảm giá thì giá cả rẻ đi đáng kể."
+    "Sau khi dùng phiếu giảm giá thì giá cả rẻ đi đáng kể.",
+    "價格"
   ],
   [
     "jiājù",
@@ -2640,7 +2815,8 @@ const RAW_HSK4_PART_A = [
     "Dụng cụ bài trí trong gia đình (家/具).",
     "这套公寓虽然不大，但是家具非常齐全。",
     "Zhè tào gōngyù suīrán bú dà, dànshì jiājù fēicháng qíquán.",
-    "Căn hộ này tuy không lớn nhưng đồ nội thất vô cùng đầy đủ."
+    "Căn hộ này tuy không lớn nhưng đồ nội thất vô cùng đầy đủ.",
+    "家具"
   ],
   [
     "jiǎnféi",
@@ -2655,7 +2831,8 @@ const RAW_HSK4_PART_A = [
     "Giảm bớt (减) lượng mỡ thừa (肥).",
     "为了健康减肥，她每天坚持跑步和控制饮食。",
     "Wèile jiànkāng jiǎnféi, tā měitiān jiānchí pǎobù hé kòngzhì yǐnshí.",
-    "Để giảm cân lành mạnh, cô ấy kiên trì chạy bộ và kiểm soát ăn uống mỗi ngày."
+    "Để giảm cân lành mạnh, cô ấy kiên trì chạy bộ và kiểm soát ăn uống mỗi ngày.",
+    "減肥"
   ],
   [
     "jiǎngdī",
@@ -2670,7 +2847,8 @@ const RAW_HSK4_PART_A = [
     "Kéo hạ (降) xuống mức thấp hơn (低).",
     "使用线上工具能大幅降低沟通成本。",
     "Shǐyòng xiànshàng gōngjù néng dàfú jiàngdī gōutōng chéngběn.",
-    "Dùng công cụ trực tuyến có thể giảm mạnh chi phí trao đổi công việc."
+    "Dùng công cụ trực tuyến có thể giảm mạnh chi phí trao đổi công việc.",
+    "降低"
   ],
   [
     "jiānglái",
@@ -2685,7 +2863,8 @@ const RAW_HSK4_PART_A = [
     "Thời gian sắp tiến tới phía trước.",
     "努力学好专业课，对将来的工作很有帮助。",
     "Nǔlì xuéhǎo zhuānyèkè, duì jiānglái de gōngzuò hěn yǒu bāngzhù.",
-    "Nỗ lực học tốt môn chuyên ngành rất có ích cho công việc tương lai."
+    "Nỗ lực học tốt môn chuyên ngành rất có ích cho công việc tương lai.",
+    "將來"
   ],
   [
     "jiǎnshǎo",
@@ -2700,7 +2879,8 @@ const RAW_HSK4_PART_A = [
     "Giảm đi (减) khiến ít dần lại (少).",
     "把流程简化一下可以减少大家的工作压力。",
     "Bǎ liúchéng jiǎnhuà yíxià kěyǐ jiǎnshǎo dàjiā de gōngzuò yālì.",
-    "Đơn giản hóa quy trình một chút có thể giảm bớt áp lực công việc cho mọi người."
+    "Đơn giản hóa quy trình một chút có thể giảm bớt áp lực công việc cho mọi người.",
+    "減少"
   ],
   [
     "jiàoshòu",
@@ -2715,7 +2895,8 @@ const RAW_HSK4_PART_A = [
     "Người giảng dạy (教) truyền đạt tri thức (授) bậc đại học.",
     "李教授在语言学领域发表了很多文章。",
     "Lǐ jiàoshòu zài yǔyánxué lǐngyù fābiǎo le hěn duō wénzhāng.",
-    "Giáo sư Lý đã công bố nhiều bài viết trong lĩnh vực ngôn ngữ học."
+    "Giáo sư Lý đã công bố nhiều bài viết trong lĩnh vực ngôn ngữ học.",
+    "教授"
   ],
   [
     "jiàoyù",
@@ -2730,7 +2911,8 @@ const RAW_HSK4_PART_A = [
     "Dạy dỗ (教) và nuôi dưỡng phát triển nhân cách (育).",
     "家庭教育和学校教育一样重要。",
     "Jiātíng jiàoyù hé xuéxiào jiàoyù yíyàng zhòngyào.",
-    "Giáo dục gia đình và giáo dục nhà trường quan trọng như nhau."
+    "Giáo dục gia đình và giáo dục nhà trường quan trọng như nhau.",
+    "教育"
   ],
   [
     "jīchǔ",
@@ -2745,7 +2927,8 @@ const RAW_HSK4_PART_A = [
     "Nền đất vững (基) và tảng đá kê cột nhà (础).",
     "打好拼音和词汇基础非常关键。",
     "Dǎhǎo pīnyīn hé cíhuì jīchǔ fēicháng guānjiàn.",
-    "Xây dựng vững nền tảng Pinyin và từ vựng là điều rất then chốt."
+    "Xây dựng vững nền tảng Pinyin và từ vựng là điều rất then chốt.",
+    "基礎"
   ],
   [
     "jīdòng",
@@ -2760,7 +2943,8 @@ const RAW_HSK4_PART_A = [
     "Sóng lòng dâng trào mạnh mẽ trước tin vui.",
     "收到录取通知书时，他激动得说不出话来。",
     "Shōudào lùqǔ tōngzhīshū shí, tā jīdòng de shuōbuchū huà lái.",
-    "Khi nhận giấy báo trúng tuyển, cậu ấy xúc động đến mức không nói nên lời."
+    "Khi nhận giấy báo trúng tuyển, cậu ấy xúc động đến mức không nói nên lời.",
+    "激動"
   ],
   [
     "jié",
@@ -2775,7 +2959,8 @@ const RAW_HSK4_PART_A = [
     "Đốt tre phân từng đoạn, dùng đếm tiết học (一节课).",
     "今天上午我们有两节口语课。",
     "Jīntiān shàngwǔ wǒmen yǒu liǎng jié kǒuyǔ kè.",
-    "Sáng nay chúng tôi có hai tiết học khẩu ngữ."
+    "Sáng nay chúng tôi có hai tiết học khẩu ngữ.",
+    "節"
   ],
   [
     "jiéguǒ",
@@ -2790,7 +2975,8 @@ const RAW_HSK4_PART_A = [
     "Quả ngọt thu được sau một quá trình (thường ở cuối câu/kết luận).",
     "比赛结果明天上午才会正式公布。",
     "Bǐsài jiéguǒ míngtiān shàngwǔ cái huì zhèngshì gōngbù.",
-    "Kết quả cuộc thi sáng mai mới được công bố chính thức."
+    "Kết quả cuộc thi sáng mai mới được công bố chính thức.",
+    "結果"
   ],
   [
     "jiěshì",
@@ -2805,7 +2991,8 @@ const RAW_HSK4_PART_A = [
     "Mổ xẻ gỡ rối (解) và làm sáng tỏ (释).",
     "迟到以后最好认真向经理解释清楚原因。",
     "Chídào yǐhòu zuìhǎo rènzhēn xiàng jīnglǐ jiěshì qīngchu yuányīn.",
-    "Sau khi đến muộn tốt nhất nên giải thích rõ ràng nguyên nhân với giám đốc."
+    "Sau khi đến muộn tốt nhất nên giải thích rõ ràng nguyên nhân với giám đốc.",
+    "解釋"
   ],
   [
     "jiēshòu",
@@ -2820,7 +3007,8 @@ const RAW_HSK4_PART_A = [
     "Đón nhận (接) và thu vào (受).",
     "我诚恳地接受大家的宝贵意见。",
     "Wǒ chéngkěn de jiēshòu dàjiā de bǎoguì yìjiàn.",
-    "Tôi thành khẩn tiếp thu những ý kiến quý báu của mọi người."
+    "Tôi thành khẩn tiếp thu những ý kiến quý báu của mọi người.",
+    "接受"
   ],
   [
     "jiéyuē",
@@ -2835,7 +3023,8 @@ const RAW_HSK4_PART_A = [
     "Kiểm soát giữ mực (节) và thu gọn bớt chi tiêu (约).",
     "离开房间时随手关灯，养成节约用电的习惯。",
     "Líkāi fángjiān shí suíshǒu guān dēng, yǎngchéng jiéyuē yòngdiàn de xíguàn.",
-    "Khi rời phòng nhớ tiện tay tắt đèn, hình thành thói quen tiết kiệm điện."
+    "Khi rời phòng nhớ tiện tay tắt đèn, hình thành thói quen tiết kiệm điện.",
+    "節約"
   ],
   [
     "jiēzhe",
@@ -2850,7 +3039,8 @@ const RAW_HSK4_PART_A = [
     "Nối tiếp liền mạch với động tác vừa diễn ra.",
     "他先办了入住，接着就把行李箱放进房间。",
     "Tā xiān bàn le rùzhù, jiēzhe jiù bǎ xínglixiāng fàng jìn fángjiān.",
-    "Anh ấy làm thủ tục nhận phòng trước, tiếp đó liền mang va li vào phòng."
+    "Anh ấy làm thủ tục nhận phòng trước, tiếp đó liền mang va li vào phòng.",
+    "接著"
   ],
   [
     "jījí",
@@ -2865,7 +3055,8 @@ const RAW_HSK4_PART_A = [
     "Tích tụ (积) lên đỉnh cao (极) biểu thị tinh thần hăng hái.",
     "大家在讨论中都非常积极地发言。",
     "Dàjiā zài tǎolùn zhōng dōu fēicháng jījí de fāyán.",
-    "Mọi người đều phát biểu rất tích cực trong buổi thảo luận."
+    "Mọi người đều phát biểu rất tích cực trong buổi thảo luận.",
+    "積極"
   ],
   [
     "jǐngchá",
@@ -2880,7 +3071,8 @@ const RAW_HSK4_PART_A = [
     "Người canh giữ trật tự và tra xét (警/察).",
     "护照丢失后要及时找警察帮忙记录。",
     "Hùzhào diūshī hòu yào jíshí zhǎo jǐngchá bāngmáng jìlù.",
-    "Sau khi mất hộ chiếu cần kịp thời tìm cảnh sát hỗ trợ lập biên bản."
+    "Sau khi mất hộ chiếu cần kịp thời tìm cảnh sát hỗ trợ lập biên bản.",
+    "警察"
   ],
   [
     "jīngjì",
@@ -2895,7 +3087,8 @@ const RAW_HSK4_PART_A = [
     "Tài chính vận hành quốc gia hoặc mức giá phải chăng.",
     "乘地铁上班既准时又非常经济。",
     "Chéng dìtiě shàngbān jì zhǔnshí yòu fēicháng jīngjì.",
-    "Đi làm bằng tàu điện ngầm vừa đúng giờ lại rất tiết kiệm kinh tế."
+    "Đi làm bằng tàu điện ngầm vừa đúng giờ lại rất tiết kiệm kinh tế.",
+    "經濟"
   ],
   [
     "jīngjù",
@@ -2910,7 +3103,8 @@ const RAW_HSK4_PART_A = [
     "Kịch hát truyền thống (剧) phát triển tại Kinh thành Bắc Kinh (京).",
     "周末我陪爷爷去看了场精彩的京剧演出。",
     "Zhōumò wǒ péi yéye qù kàn le chǎng jīngcǎi de jīngjù yǎnchū.",
-    "Cuối tuần tôi đi cùng ông nội xem một buổi biểu diễn Kinh kịch đặc sắc."
+    "Cuối tuần tôi đi cùng ông nội xem một buổi biểu diễn Kinh kịch đặc sắc.",
+    "京劇"
   ],
   [
     "jǐnguǎn",
@@ -2925,7 +3119,8 @@ const RAW_HSK4_PART_A = [
     "Khác 虽然 ở sắc thái: 尽管 công nhận hẳn sự việc có thật rồi mới lật ngược ý.",
     "尽管遇到了很多困难，我们还是按时完成了任务。",
     "Jǐnguǎn yùdào le hěn duō kùnnan, wǒmen háishì ànshí wánchéng le rènwu.",
-    "Tuy gặp phải rất nhiều khó khăn, chúng tôi vẫn hoàn thành nhiệm vụ đúng hạn."
+    "Tuy gặp phải rất nhiều khó khăn, chúng tôi vẫn hoàn thành nhiệm vụ đúng hạn.",
+    "盡管"
   ],
   [
     "jīngyàn",
@@ -2940,7 +3135,8 @@ const RAW_HSK4_PART_A = [
     "Phân biệt với 经历 (quá trình từng trải); 经验 chỉ bài học/kỹ năng rút ra được.",
     "她在客户沟通方面有十分丰富的工作经验。",
     "Tā zài kèhù gōutōng fāngmiàn yǒu shífēn fēngfù de gōngzuò jīngyàn.",
-    "Cô ấy có kinh nghiệm làm việc rất phong phú trong việc giao tiếp với khách hàng."
+    "Cô ấy có kinh nghiệm làm việc rất phong phú trong việc giao tiếp với khách hàng.",
+    "經驗"
   ],
   [
     "jìngzi",
@@ -2955,7 +3151,8 @@ const RAW_HSK4_PART_A = [
     "Gương đồng xưa chế từ kim loại (钅) phản chiếu ảnh.",
     "她照了照镜子，整理好头发才出门。",
     "Tā zhào le zhào jìngzi, zhěnglǐ hǎo tóufa cái chūmén.",
-    "Cô ấy soi gương chỉnh lại mái tóc rồi mới ra khỏi cửa."
+    "Cô ấy soi gương chỉnh lại mái tóc rồi mới ra khỏi cửa.",
+    "鏡子"
   ],
   [
     "jìnxíng",
@@ -2970,7 +3167,8 @@ const RAW_HSK4_PART_A = [
     "Dùng trước hành động mang tính chính thức như họp, thảo luận, điều tra.",
     "下午两点将在三号会议室进行讨论。",
     "Xiàwǔ liǎng diǎn jiāng zài sān hào huìyìshì jìnxíng tǎolùn.",
-    "Hai giờ chiều sẽ tiến hành thảo luận tại phòng họp số ba."
+    "Hai giờ chiều sẽ tiến hành thảo luận tại phòng họp số ba.",
+    "進行"
   ],
   [
     "jìrán",
@@ -2985,7 +3183,8 @@ const RAW_HSK4_PART_A = [
     "Đi với 就/那就, khác 因为 ở chỗ cả hai người nói đều đã biết sự thật đó.",
     "既然明天有空儿，我们就一起去看电影吧。",
     "Jìrán míngtiān yǒukòngr, wǒmen jiù yìqǐ qù kàn diànyǐng ba.",
-    "Đã rảnh rỗi vào ngày mai thì chúng ta cùng nhau đi xem phim nhé."
+    "Đã rảnh rỗi vào ngày mai thì chúng ta cùng nhau đi xem phim nhé.",
+    "既然"
   ],
   [
     "jíshí",
@@ -3000,7 +3199,8 @@ const RAW_HSK4_PART_A = [
     "Đuổi kịp (及) đúng thời điểm cần thiết (时) để tránh hậu quả.",
     "发现丢失钱包后，他及时报警并冻结了银行卡。",
     "Fāxiàn diūshī qiánbāo hòu, tā jíshí bàojǐng bìng dòngjié le yínhángkǎ.",
-    "Sau khi phát hiện mất ví tiền, anh ấy kịp thời báo cảnh sát và khóa thẻ ngân hàng."
+    "Sau khi phát hiện mất ví tiền, anh ấy kịp thời báo cảnh sát và khóa thẻ ngân hàng.",
+    "及時"
   ],
   [
     "jíshǐ",
@@ -3015,7 +3215,8 @@ const RAW_HSK4_PART_A = [
     "Cặp liên từ giả thiết nhượng bộ 即使...也....",
     "即使工作很累，他周末也抽空去健身房。",
     "Jíshǐ gōngzuò hěn lèi, tā zhōumò yě chōukòng qù jiànshēnfáng.",
-    "Cho dù công việc rất mệt, cuối tuần anh ấy cũng tranh thủ đi phòng gym."
+    "Cho dù công việc rất mệt, cuối tuần anh ấy cũng tranh thủ đi phòng gym.",
+    "即使"
   ],
   [
     "jìshù",
@@ -3030,7 +3231,8 @@ const RAW_HSK4_PART_A = [
     "Tay nghề tinh xảo (技) và phương thuật thực hành (术).",
     "现代物流技术让送货速度越来越快。",
     "Xiàndài wùliú jìshù ràng sònghuò sùdù yuèláiyuè kuài.",
-    "Kỹ thuật logistics hiện đại khiến tốc độ giao hàng ngày càng nhanh."
+    "Kỹ thuật logistics hiện đại khiến tốc độ giao hàng ngày càng nhanh.",
+    "技術"
   ],
   [
     "jiūjìng",
@@ -3045,7 +3247,8 @@ const RAW_HSK4_PART_A = [
     "Hơi trang trọng hơn 到底, truy hỏi đến tận gốc rễ vấn đề.",
     "你究竟为什么决定退掉这件衣服？",
     "Nǐ jiūjìng wèishénme juédìng tuìdiào zhè jiàn yīfu?",
-    "Rốt cuộc vì sao bạn quyết định trả lại chiếc áo này thế?"
+    "Rốt cuộc vì sao bạn quyết định trả lại chiếc áo này thế?",
+    "究竟"
   ],
   [
     "jìxù",
@@ -3060,7 +3263,8 @@ const RAW_HSK4_PART_A = [
     "Hai chữ mang bộ Mịch (纟) nối liền mạch sợi tơ không đứt.",
     "休息五分钟后，我们继续练习听力。",
     "Xiūxi wǔ fēnzhōng hòu, wǒmen jìxù liànxí tīnglì.",
-    "Nghỉ năm phút xong, chúng ta tiếp tục luyện nghe nhé."
+    "Nghỉ năm phút xong, chúng ta tiếp tục luyện nghe nhé.",
+    "繼續"
   ],
   [
     "jìzhě",
@@ -3075,7 +3279,8 @@ const RAW_HSK4_PART_A = [
     "Người (者) ghi chép tường thuật (记) tin tức.",
     "记者正在采访这位著名的女作家。",
     "Jìzhě zhèngzài cǎifǎng zhè wèi zhùmíng de nǚ zuòjiā.",
-    "Phóng viên đang phỏng vấn nữ nhà văn nổi tiếng này."
+    "Phóng viên đang phỏng vấn nữ nhà văn nổi tiếng này.",
+    "記者"
   ],
   [
     "jǔbàn",
@@ -3090,7 +3295,8 @@ const RAW_HSK4_PART_A = [
     "Đề xướng (举) và điều hành tổ chức (办).",
     "公司每年年底都会举办一次总结会。",
     "Gōngsī měinián niándǐ dōu huì jǔbàn yí cì zǒngjiéhuì.",
-    "Công ty cuối mỗi năm đều tổ chức một buổi họp tổng kết."
+    "Công ty cuối mỗi năm đều tổ chức một buổi họp tổng kết.",
+    "舉辦"
   ],
   [
     "jùhuì",
@@ -3105,7 +3311,8 @@ const RAW_HSK4_PART_A = [
     "Quây quần (聚) gặp gỡ hội tụ (会).",
     "这个周末我们有个老同学聚会。",
     "Zhège zhōumò wǒmen yǒu gè lǎo tóngxué jùhuì.",
-    "Cuối tuần này chúng tôi có một buổi họp mặt bạn học cũ."
+    "Cuối tuần này chúng tôi có một buổi họp mặt bạn học cũ.",
+    "聚會"
   ],
   [
     "jùjué",
@@ -3120,7 +3327,8 @@ const RAW_HSK4_PART_A = [
     "Đẩy tay ra (拒) cắt đứt lời mời/đề nghị (绝).",
     "因为不符合退货条件，商家拒绝了这次退款申请。",
     "Yīnwèi bù fúhé tuìhuò tiáojiàn, shāngjiā jùjué le zhè cì tuìkuǎn shēnqǐng.",
-    "Vì không đáp ứng điều kiện trả hàng, cửa hàng đã từ chối yêu cầu hoàn tiền này."
+    "Vì không đáp ứng điều kiện trả hàng, cửa hàng đã từ chối yêu cầu hoàn tiền này.",
+    "拒絕"
   ],
   [
     "kāixīn",
@@ -3135,7 +3343,8 @@ const RAW_HSK4_PART_A = [
     "Mở rộng (开) cõi lòng (心) đón niềm vui.",
     "大家一起吃饭聊天，觉得非常开心。",
     "Dàjiā yìqǐ chīfàn liáotiān, juéde fēicháng kāixīn.",
-    "Mọi người cùng nhau ăn cơm trò chuyện, thấy vô cùng vui vẻ."
+    "Mọi người cùng nhau ăn cơm trò chuyện, thấy vô cùng vui vẻ.",
+    "開心"
   ],
   [
     "kělián",
@@ -3150,7 +3359,8 @@ const RAW_HSK4_PART_A = [
     "Khiến người khác động lòng thương cảm (怜).",
     "雨下得这么大，小狗没有伞真是太可怜了。",
     "Yǔ xià de zhème dà, xiǎogǒu méiyǒu sǎn zhēn shì tài kělián le.",
-    "Mưa to thế này, chú cún con không có chỗ trú thật là đáng thương quá."
+    "Mưa to thế này, chú cún con không có chỗ trú thật là đáng thương quá.",
+    "可憐"
   ],
   [
     "kěndìng",
@@ -3165,7 +3375,8 @@ const RAW_HSK4_PART_A = [
     "Xác nhận chắc chắn 100%, không còn nghi ngờ.",
     "你这么用心准备，这次考试肯定能通过！",
     "Nǐ zhème yòngxīn zhǔnbèi, zhè cì kǎoshì kěndìng néng tōngguò!",
-    "Bạn chuẩn bị tâm huyết thế này, kỳ thi lần này chắc chắn sẽ đỗ!"
+    "Bạn chuẩn bị tâm huyết thế này, kỳ thi lần này chắc chắn sẽ đỗ!",
+    "肯定"
   ],
   [
     "késou",
@@ -3180,7 +3391,8 @@ const RAW_HSK4_PART_A = [
     "Cơn ho bật qua miệng (口).",
     "天气太干，我有点儿咳嗽，得去买盒润喉糖。",
     "Tiānqì tài gān, wǒ yǒudiǎnr késou, děi qù mǎi hé rùnhóutáng.",
-    "Thời tiết khô quá, tôi hơi bị ho, phải đi mua hộp kẹo ngậm họng."
+    "Thời tiết khô quá, tôi hơi bị ho, phải đi mua hộp kẹo ngậm họng.",
+    "咳嗽"
   ],
   [
     "kètīng",
@@ -3195,7 +3407,8 @@ const RAW_HSK4_PART_A = [
     "Gian sảnh (厅) tiếp đón khách (客) trong nhà.",
     "套房里面带有一个宽敞明亮的客厅。",
     "Tàofáng lǐmiàn dài yǒu yí gè kuānchǎng míngliàng de kètīng.",
-    "Bên trong căn phòng suite có kèm một phòng khách rộng rãi sáng sủa."
+    "Bên trong căn phòng suite có kèm một phòng khách rộng rãi sáng sủa.",
+    "客廳"
   ],
   [
     "kěxī",
@@ -3210,7 +3423,8 @@ const RAW_HSK4_PART_A = [
     "Làm tâm (忄) thấy tiếc nuối (惜).",
     "今天的演出精彩极了，你没去看真可惜。",
     "Jīntiān de yǎnchū jīngcǎi jíle, nǐ méi qù kàn zhēn kěxī.",
-    "Buổi diễn hôm nay đặc sắc vô cùng, bạn không đi xem thật đáng tiếc."
+    "Buổi diễn hôm nay đặc sắc vô cùng, bạn không đi xem thật đáng tiếc.",
+    "可惜"
   ],
   [
     "kōng",
@@ -3225,7 +3439,8 @@ const RAW_HSK4_PART_A = [
     "Hang hốc trống bên trong (kōng), lúc rảnh rỗi (kòng).",
     "下午三点以后我有空，咱们一起喝杯咖啡。",
     "Xiàwǔ sān diǎn yǐhòu wǒ yǒukòng, zánmen yìqǐ hē bēi kāfēi.",
-    "Sau ba giờ chiều tôi có thời gian rảnh, chúng mình cùng uống cốc cà phê nhé."
+    "Sau ba giờ chiều tôi có thời gian rảnh, chúng mình cùng uống cốc cà phê nhé.",
+    "空"
   ],
   [
     "kǔ",
@@ -3240,7 +3455,8 @@ const RAW_HSK4_PART_A = [
     "Vị đắng của thảo mộc (艹) hoặc nỗi vất vả gian lao.",
     "黑咖啡有点儿苦，加一点儿牛奶吧。",
     "Hēi kāfēi yǒudiǎnr kǔ, jiā yìdiǎnr niúnǎi ba.",
-    "Cà phê đen hơi đắng, thêm một chút sữa tươi vào nhé."
+    "Cà phê đen hơi đắng, thêm một chút sữa tươi vào nhé.",
+    "苦"
   ],
   [
     "kùnnan",
@@ -3255,7 +3471,8 @@ const RAW_HSK4_PART_A = [
     "Bị vây khốn (困) và gian nan (难).",
     "无论遇到什么困难，都不要轻易放弃。",
     "Wúlùn yùdào shénme kùnnan, dōu bú yào qīngyì fàngqì.",
-    "Cho dù gặp phải khó khăn gì cũng đừng dễ dàng bỏ cuộc."
+    "Cho dù gặp phải khó khăn gì cũng đừng dễ dàng bỏ cuộc.",
+    "困難"
   ],
   [
     "lā",
@@ -3270,7 +3487,8 @@ const RAW_HSK4_PART_A = [
     "Dùng lực tay (扌) kéo dịch vật về phía mình.",
     "他拉着行李箱匆忙走进了机场大厅。",
     "Tā lāzhe xínglixiāng cōngmáng zǒujìn le jīchǎng dàtīng.",
-    "Anh ấy kéo theo chiếc va li vội vã bước vào đại sảnh sân bay."
+    "Anh ấy kéo theo chiếc va li vội vã bước vào đại sảnh sân bay.",
+    "拉"
   ],
   [
     "láidejí",
@@ -3285,7 +3503,8 @@ const RAW_HSK4_PART_A = [
     "Vẫn đủ thời gian hoàn thành trước mốc hẹn.",
     "别着急，提前出发应该还来得及。",
     "Bié zháojí, tíqián chūfā yīnggāi hái láidejí.",
-    "Đừng sốt ruột, xuất phát sớm chút chắc vẫn còn kịp đấy."
+    "Đừng sốt ruột, xuất phát sớm chút chắc vẫn còn kịp đấy.",
+    "來得及"
   ],
   [
     "láizì",
@@ -3300,7 +3519,8 @@ const RAW_HSK4_PART_A = [
     "Xuất phát đi tới (来) từ nơi khởi nguồn (自).",
     "这些留学生分别来自十几个不同的国家。",
     "Zhèxiē liúxuéshēng fēnbié láizì shí jǐ gè bùtóng de guójiā.",
-    "Những lưu học sinh này lần lượt đến từ hơn mười quốc gia khác nhau."
+    "Những lưu học sinh này lần lượt đến từ hơn mười quốc gia khác nhau.",
+    "來自"
   ],
   [
     "lājītǒng",
@@ -3315,7 +3535,8 @@ const RAW_HSK4_PART_A = [
     "Cái thùng gỗ (桶) đựng rác bẩn (垃圾).",
     "请把用完的塑料瓶扔进旁边的垃圾桶。",
     "Qǐng bǎ yòngwán de sùliàopíng rēng jìn pángbiān de lājītǒng.",
-    "Xin hãy vứt vỏ chai nhựa dùng xong vào thùng rác bên cạnh."
+    "Xin hãy vứt vỏ chai nhựa dùng xong vào thùng rác bên cạnh.",
+    "垃圾桶"
   ],
   [
     "làngfèi",
@@ -3330,7 +3551,8 @@ const RAW_HSK4_PART_A = [
     "Buông trôi như sóng nước (浪) tiêu hao vô ích (费).",
     "点餐时要适量，千万别浪费粮食。",
     "Diǎncān shí yào shìliàng, qiānwàn bié làngfèi liángshi.",
-    "Khi gọi món hãy gọi vừa đủ ăn, tuyệt đối đừng lãng phí thức ăn."
+    "Khi gọi món hãy gọi vừa đủ ăn, tuyệt đối đừng lãng phí thức ăn.",
+    "浪費"
   ],
   [
     "làngmàn",
@@ -3345,7 +3567,8 @@ const RAW_HSK4_PART_A = [
     "Cảm xúc dạt dào đầy chất thơ.",
     "海边日落时分，这里的夜景显得特别浪漫。",
     "Hǎibiān rìluò shífēn, zhèlǐ de yèjǐng xiǎnde tèbié làngmàn.",
-    "Lúc hoàng hôn bên bờ biển, cảnh đêm nơi đây trông thật lãng mạn."
+    "Lúc hoàng hôn bên bờ biển, cảnh đêm nơi đây trông thật lãng mạn.",
+    "浪漫"
   ],
   [
     "lěngjìng",
@@ -3360,7 +3583,8 @@ const RAW_HSK4_PART_A = [
     "Lòng giữ mát lạnh (冷) và tĩnh lặng (静) trước sự cố.",
     "遇到突发情况时，最重要的是保持冷静。",
     "Yùdào tūfā qíngkuàng shí, zuì zhòngyào de shì bǎochí lěngjìng.",
-    "Khi gặp tình huống bất ngờ, điều quan trọng nhất là giữ bình tĩnh."
+    "Khi gặp tình huống bất ngờ, điều quan trọng nhất là giữ bình tĩnh.",
+    "冷靜"
   ],
   [
     "lián",
@@ -3375,7 +3599,8 @@ const RAW_HSK4_PART_A = [
     "Cấu trúc kinh điển nhấn mạnh thái cực: 连 + [Chủ thể] + 都/也....",
     "他忙得连午饭都忘了吃了。",
     "Tā máng de lián wǔfàn dōu wàng le chī le.",
-    "Anh ấy bận đến mức ngay cả cơm trưa cũng quên mất chưa ăn."
+    "Anh ấy bận đến mức ngay cả cơm trưa cũng quên mất chưa ăn.",
+    "連"
   ],
   [
     "lǐfà",
@@ -3390,7 +3615,8 @@ const RAW_HSK4_PART_A = [
     "Chỉnh sửa gọn gàng (理) mái tóc (发).",
     "明天要拍简历照片，我下班后先去理发。",
     "Míngtiān yào pāi jiǎnlì zhàopiàn, wǒ xiàbān hòu xiān qù lǐfà.",
-    "Ngày mai phải chụp ảnh hồ sơ, tan làm xong tôi đi cắt tóc trước."
+    "Ngày mai phải chụp ảnh hồ sơ, tan làm xong tôi đi cắt tóc trước.",
+    "理髮"
   ],
   [
     "língqián",
@@ -3405,7 +3631,8 @@ const RAW_HSK4_PART_A = [
     "Khoản tiền nhỏ lẻ (零) tiện trả hằng ngày (钱).",
     "坐公交车时，口袋里备一点儿零钱比较方便。",
     "Zuò gōngjiāochē shí, kǒudài lǐ bèi yìdiǎnr língqián bǐjiào fāngbiàn.",
-    "Khi đi xe buýt, chuẩn bị sẵn một ít tiền lẻ trong túi sẽ tiện hơn."
+    "Khi đi xe buýt, chuẩn bị sẵn một ít tiền lẻ trong túi sẽ tiện hơn.",
+    "零錢"
   ],
   [
     "lìrú",
@@ -3420,7 +3647,8 @@ const RAW_HSK4_PART_A = [
     "Dẫn chứng minh họa trong báo cáo hoặc bài viết.",
     "网上支付十分快捷，例如微信支付和支付宝。",
     "Wǎngshàng zhīfù shífēn kuàijié, lìrú Wēixìn Zhīfù hé Zhīfùbǎo.",
-    "Thanh toán trực tuyến rất nhanh gọn, ví dụ như WeChat Pay và Alipay."
+    "Thanh toán trực tuyến rất nhanh gọn, ví dụ như WeChat Pay và Alipay.",
+    "例如"
   ],
   [
     "liúxíng",
@@ -3435,7 +3663,8 @@ const RAW_HSK4_PART_A = [
     "Lan chảy rộng khắp (流) và lưu thông phổ biến (行).",
     "这首流行歌曲今年在年轻人中间特别火。",
     "Zhè shǒu liúxíng gēqǔ jīnnián zài niánqīngrén zhōngjiān tèbié huǒ.",
-    "Bài hát nhạc trẻ này năm nay rất thịnh hành trong giới trẻ."
+    "Bài hát nhạc trẻ này năm nay rất thịnh hành trong giới trẻ.",
+    "流行"
   ],
   [
     "lǐxiǎng",
@@ -3450,7 +3679,8 @@ const RAW_HSK4_PART_A = [
     "Mục tiêu đẹp đẽ mà con người theo đuổi lâu dài.",
     "这个工作环境比我预期的还要理想。",
     "Zhège gōngzuò huánjìng bǐ wǒ yùqī de hái yào lǐxiǎng.",
-    "Môi trường làm việc này còn lý tưởng hơn cả kỳ vọng của tôi."
+    "Môi trường làm việc này còn lý tưởng hơn cả kỳ vọng của tôi.",
+    "理想"
   ],
   [
     "luàn",
@@ -3465,7 +3695,8 @@ const RAW_HSK4_PART_A = [
     "Rối tung không theo thứ tự (整理 tốt sẽ không 乱).",
     "桌上的文件太乱了，请你整理整齐。",
     "Zhuō shàng de wénjiàn tài luàn le, qǐng nǐ zhěnglǐ zhěngqí.",
-    "Tài liệu trên bàn bừa bộn quá rồi, bạn giúp sắp xếp gọn gàng nhé."
+    "Tài liệu trên bàn bừa bộn quá rồi, bạn giúp sắp xếp gọn gàng nhé.",
+    "亂"
   ],
   [
     "lǜshī",
@@ -3480,7 +3711,8 @@ const RAW_HSK4_PART_A = [
     "Người am hiểu chuyên sâu về luật pháp (律/师).",
     "遇到重要的合同问题时，可以咨询专业律师。",
     "Yùdào zhòngyào de hétong wèntí shí, kěyǐ zīxún zhuānyè lǜshī.",
-    "Khi gặp vấn đề hợp đồng quan trọng, có thể tham vấn luật sư chuyên nghiệp."
+    "Khi gặp vấn đề hợp đồng quan trọng, có thể tham vấn luật sư chuyên nghiệp.",
+    "律師"
   ],
   [
     "máfan",
@@ -3495,7 +3727,8 @@ const RAW_HSK4_PART_A = [
     "Lời nhờ vả lịch sự kinh điển: 麻烦您 + [động từ].",
     "麻烦您帮我转接一下市场部的张经理。",
     "Máfan nín bāng wǒ zhuǎnjiē yíxià shìchǎngbù de Zhāng jīnglǐ.",
-    "Phiền anh/chị nối máy giúp tôi tới Giám đốc Trương phòng Marketing ạ."
+    "Phiền anh/chị nối máy giúp tôi tới Giám đốc Trương phòng Marketing ạ.",
+    "麻煩"
   ],
   [
     "mǎn",
@@ -3510,7 +3743,8 @@ const RAW_HSK4_PART_A = [
     "Nước tràn đầy ắp không còn chỗ trống.",
     "旅游旺季时，附近宾馆常常客满。",
     "Lǚyóu wàngjì shí, fùjìn bīnguǎn chángcháng kèmǎn.",
-    "Vào mùa cao điểm du lịch, khách sạn quanh đây thường xuyên kín phòng."
+    "Vào mùa cao điểm du lịch, khách sạn quanh đây thường xuyên kín phòng.",
+    "滿"
   ],
   [
     "máo",
@@ -3525,7 +3759,8 @@ const RAW_HSK4_PART_A = [
     "Trong giao tiếp hằng ngày hay dùng 毛 thay 角 cho tiền lẻ.",
     "一共九块五毛钱，扫码支付就行了。",
     "Yígòng jiǔ kuài wǔ máo qián, sǎomǎ zhīfù jiù xíng le.",
-    "Tổng cộng chín tệ năm hào, quét mã thanh toán là được rồi."
+    "Tổng cộng chín tệ năm hào, quét mã thanh toán là được rồi.",
+    "毛"
   ],
   [
     "máojīn",
@@ -3540,7 +3775,8 @@ const RAW_HSK4_PART_A = [
     "Khăn vải (巾) mềm mại có sợi bông mịn (毛).",
     "宾馆浴室里每天都换干净的白毛巾。",
     "Bīnguǎn yùshì lǐ měitiān dōu huàn gānjìng de bái máojīn.",
-    "Phòng tắm khách sạn mỗi ngày đều thay khăn trắng sạch sẽ."
+    "Phòng tắm khách sạn mỗi ngày đều thay khăn trắng sạch sẽ.",
+    "毛巾"
   ],
   [
     "miǎo",
@@ -3555,7 +3791,8 @@ const RAW_HSK4_PART_A = [
     "Đơn vị thời gian siêu nhỏ tính bằng giây.",
     "快捷支付只需要几秒钟就能完成。",
     "Kuàijié zhīfù zhǐ xūyào jǐ miǎozhōng jiù néng wánchéng.",
-    "Thanh toán nhanh chỉ mất vài giây là có thể hoàn thành."
+    "Thanh toán nhanh chỉ mất vài giây là có thể hoàn thành.",
+    "秒"
   ],
   [
     "mìmǎ",
@@ -3570,7 +3807,8 @@ const RAW_HSK4_PART_A = [
     "Chuỗi ký hiệu (码) được bảo mật kín đáo (密).",
     "不要把银行卡密码告诉陌生人。",
     "Bú yào bǎ yínhángkǎ mìmǎ gàosu mòshēngrén.",
-    "Đừng tiết lộ mật khẩu thẻ ngân hàng cho người lạ."
+    "Đừng tiết lộ mật khẩu thẻ ngân hàng cho người lạ.",
+    "密碼"
   ],
   [
     "mùdì",
@@ -3585,7 +3823,8 @@ const RAW_HSK4_PART_A = [
     "Điểm đích ngắm (的) mà đôi mắt (目) hướng tới.",
     "这次出差的主要目的是跟客户确认新合同。",
     "Zhè cì chūchāi de zhǔyào mùdì shì gēn kèhù quèrèn xīn hétong.",
-    "Mục đích chính của chuyến công tác lần này là xác nhận hợp đồng mới với khách hàng."
+    "Mục đích chính của chuyến công tác lần này là xác nhận hợp đồng mới với khách hàng.",
+    "目的"
   ],
   [
     "mǔqīn",
@@ -3600,7 +3839,8 @@ const RAW_HSK4_PART_A = [
     "Từ trang trọng chỉ mẹ ruột.",
     "每天再忙，我也会抽空给母亲打个电话。",
     "Měitiān zài máng, wǒ yě huì chōukòng gěi mǔqīn dǎ gè diànhuà.",
-    "Mỗi ngày dù bận mấy tôi cũng tranh thủ gọi điện hỏi thăm mẹ."
+    "Mỗi ngày dù bận mấy tôi cũng tranh thủ gọi điện hỏi thăm mẹ.",
+    "母親"
   ]
 ];
 
@@ -3620,12 +3860,13 @@ export const HSK4_EXPANSION_PART_A = RAW_HSK4_PART_A.map(
       exampleHanzi,
       examplePinyin,
       exampleVi,
+      traditional,
     ],
     idx
   ) => ({
     id: `v-hsk4-exp-${String(idx + 1).padStart(3, '0')}`,
     hanzi,
-    traditional: hanzi,
+    traditional: traditional || hanzi,
     pinyin,
     hanviet: sinoVietnamese,
     sinoVietnamese,

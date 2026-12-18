@@ -8,6 +8,7 @@ export const VALID_VOCAB_VIEWS = [
   'flashcard',
   'grid',
   'quiz',
+  'lexicon',
   'dictionary',
   'workspace',
   'chengyu',

@@ -24,6 +24,7 @@ import {
   isValidVietnameseMeaning,
 } from '../../services/selectionAiService.js';
 import { markOnboardingStepDone } from '../../services/onboardingGuideService.js';
+import { preloadHanziIdsDataset } from '../../services/hanziDecompositionLoader.js';
 
 const TABS = [
   { id: 'dictionary', label: 'Tra từ', Icon: BookOpen },
@@ -46,12 +47,43 @@ export default function SelectionAiPopover({
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
   );
+  const [idsDatasetVersion, setIdsDatasetVersion] = useState(0);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let active = true;
+    void preloadHanziIdsDataset().then((cache) => {
+      if (active && cache) {
+        setIdsDatasetVersion((v) => v + 1);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
 
   // Local dictionary entry (0ms, zero network)
-  const localEntry = useMemo(
-    () => lookupLocalSelectionEntry(selectedText),
-    [selectedText]
-  );
+  const localEntry = useMemo(() => {
+    void idsDatasetVersion;
+    return lookupLocalSelectionEntry(selectedText);
+  }, [selectedText, idsDatasetVersion]);
+
+  // Tra cứu Tầng 2 trên Supabase nếu mục từ chưa khớp chính xác trong kho lõi Tầng 1
+  useEffect(() => {
+    if (!isOpen || !selectedText || localEntry.isExactMatch) return undefined;
+    let active = true;
+    void import('../../services/lexiconDatabaseService.js')
+      .then((mod) => mod.lookupUnifiedChineseWordAsync?.(selectedText))
+      .then((hit) => {
+        if (active && hit?.found) {
+          setIdsDatasetVersion((v) => v + 1);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, selectedText, localEntry.found]);
 
   const userHskLevel = user?.hskLevel || localEntry.hskLevel || 'HSK 1';
 

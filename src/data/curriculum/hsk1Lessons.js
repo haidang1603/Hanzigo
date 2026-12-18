@@ -280,12 +280,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Thanh mẫu nào sau đây là âm bật hơi mạnh đẩy luồng gió ra môi?",
         "options": [
-          "b",
           "p",
           "m",
-          "d"
+          "d",
+          "b"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Âm \"p\" là âm bật hơi mạnh, khi phát âm giấy ăn trước môi sẽ bay mạnh."
       },
       {
@@ -547,12 +547,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi viết chữ \"十\" (Số 10), nét nào được viết trước?",
         "options": [
+          "Tùy ý viết nét nào cũng được",
           "Nét sổ viết trước",
           "Nét ngang viết trước",
-          "Nét chấm viết trước",
-          "Tùy ý viết nét nào cũng được"
+          "Nét chấm viết trước"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Theo quy tắc thuận bút chữ Hán: Ngang trước sổ sau."
       },
       {
@@ -560,12 +560,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Vận mẫu ü trong tiếng Trung cần giữ khẩu hình thế nào?",
         "options": [
-          "Môi bè rộng như cười",
-          "Môi tròn chúm lại không thay đổi",
           "Há to miệng hết cỡ",
-          "Uốn cong lưỡi lên ngạc cứng"
+          "Uốn cong lưỡi lên ngạc cứng",
+          "Môi bè rộng như cười",
+          "Môi tròn chúm lại không thay đổi"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Âm ü là âm tròn môi, phải giữ chặt khẩu hình chúm tròn từ đầu đến cuối."
       }
     ],
@@ -824,12 +824,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi phát âm thanh mẫu \"ch\" (trong chữ 吃 chī), đầu lưỡi và luồng hơi hoạt động thế nào?",
         "options": [
-          "Lưỡi thẳng, không bật hơi",
           "Uốn cong đầu lưỡi lên ngạc cứng và bật hơi mạnh",
           "Đầu lưỡi chạm răng dưới",
-          "Không dùng luồng hơi"
+          "Không dùng luồng hơi",
+          "Lưỡi thẳng, không bật hơi"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "ch là âm uốn lưỡi và có bật hơi mạnh mẽ từ khoang miệng."
       },
       {
@@ -1095,12 +1095,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Bộ thủ \"氵\" (Ba chấm thủy) thường xuất hiện trong những chữ Hán mang nghĩa liên quan đến:",
         "options": [
-          "Nước, sông hồ, chất lỏng",
-          "Lửa, nhiệt độ cao",
           "Cây cối, rừng rậm",
-          "Lời nói, giao tiếp"
+          "Lời nói, giao tiếp",
+          "Nước, sông hồ, chất lỏng",
+          "Lửa, nhiệt độ cao"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Bộ Ba chấm thủy (氵) biểu thị nước hoặc chất lỏng."
       },
       {
@@ -1108,12 +1108,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Chữ \"森\" (sēn - Rừng rậm) được tạo thành từ 3 chữ nào ghép lại?",
         "options": [
-          "3 chữ Hỏa (火)",
-          "3 chữ Mộc (木)",
           "3 chữ Thủy (水)",
-          "3 chữ Nhật (日)"
+          "3 chữ Nhật (日)",
+          "3 chữ Hỏa (火)",
+          "3 chữ Mộc (木)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Chữ 森 gồm 3 chữ Mộc (木) hợp thành chỉ rừng rậm bạt ngàn."
       }
     ],
@@ -1348,12 +1348,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm từ \"一个\" (yī + gè) sẽ được phát âm biến điệu thế nào khi chữ 个 mang thanh 4?",
         "options": [
-          "yī gè",
           "yí gè",
           "yì gè",
-          "yǐ gè"
+          "yǐ gè",
+          "yī gè"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Chữ 一 đứng trước thanh 4 biến thành thanh 2: yí gè."
       },
       {
@@ -1361,12 +1361,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong câu \"我很好\" (wǒ hěn hǎo), có ba thanh 3 đi liền nhau thì biến điệu thông thường ra sao?",
         "options": [
+          "đổi thành wò hèn hào",
           "wǒ hén hǎo (2-2-3 hoặc 3-2-3)",
           "giữ nguyên cả ba thanh 3",
-          "đổi cả ba thành thanh 1",
-          "đổi thành wò hèn hào"
+          "đổi cả ba thành thanh 1"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Ba thanh 3 đi liền nhau thường ngắt cụm wǒ + (hén hǎo) đọc là wǒ hén hǎo."
       }
     ],
@@ -1607,12 +1607,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi nói chuyện với khách hàng hoặc người lớn tuổi, ta nên dùng đại từ nào thay cho \"你\"?",
         "options": [
+          "谁 (shéi)",
           "他 (tā)",
           "您 (nín)",
-          "我 (wǒ)",
-          "谁 (shéi)"
+          "我 (wǒ)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "您 (nín) là đại từ ngôi thứ 2 mang sắc thái tôn kính."
       },
       {
@@ -1620,12 +1620,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi ai đó giúp đỡ và nói \"谢谢\", câu đáp lại lịch thiệp nhất là:",
         "options": [
-          "再见 (Zàijiàn)",
-          "不客气 (Bú kèqi)",
           "你好 (Nǐ hǎo)",
-          "对不起 (Duìbuqǐ)"
+          "对不起 (Duìbuqǐ)",
+          "再见 (Zàijiàn)",
+          "不客气 (Bú kèqi)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "不客气 (Đừng khách sáo) là câu đáp lại chuẩn mực cho lời cảm ơn."
       }
     ],
@@ -2129,12 +2129,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Để hỏi một người bạn nước ngoài \"Bạn là người nước nào?\", câu nói chuẩn là:",
         "options": [
-          "你是哪国人？",
-          "你是谁人？",
           "你是什么国？",
-          "你在哪里？"
+          "你在哪里？",
+          "你是哪国人？",
+          "你是谁人？"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Cấu trúc chuẩn xác: 你是哪国人？ (Nǐ shì nǎ guó rén?)."
       },
       {
@@ -2142,12 +2142,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Chữ Hán nào mang nghĩa \"Việt Nam\"?",
         "options": [
-          "中国 (Zhōngguó)",
-          "越南 (Yuènán)",
           "美国 (Měiguó)",
-          "英国 (Yīngguó)"
+          "英国 (Yīngguó)",
+          "中国 (Zhōngguó)",
+          "越南 (Yuènán)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "越南 (Yuènán) âm Hán Việt là Việt Nam."
       }
     ],
@@ -2376,12 +2376,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Số 35 trong tiếng Trung ghép như thế nào?",
         "options": [
-          "五十三 (wǔshísān)",
           "三十五 (sānshíwǔ)",
           "三五 (sānwǔ)",
-          "五三 (wǔsān)"
+          "五三 (wǔsān)",
+          "五十三 (wǔshísān)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "35 = sān (3) + shí (10) + wǔ (5) ➔ 三十五 (sānshíwǔ)."
       },
       {
@@ -2603,12 +2603,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi đối tác nói \"很高兴认识你！\", bạn nên đáp lại tự nhiên nhất là:",
         "options": [
-          "认识你我也很高兴！",
-          "我不客气！",
           "明天见！",
-          "你叫什么名字？"
+          "你叫什么名字？",
+          "认识你我也很高兴！",
+          "我不客气！"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Đáp lại: \"认识你我也很高兴！\" (Được quen bạn tôi cũng rất vui!)."
       },
       {
@@ -2616,12 +2616,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Tổng hợp kiến thức Module 1.2: Từ nào sau đây KHÔNG phải là một đại từ?",
         "options": [
+          "什么 (shénme)",
           "你 (nǐ)",
           "谁 (shéi)",
-          "老师 (lǎoshī)",
-          "什么 (shénme)"
+          "老师 (lǎoshī)"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "老师 là danh từ chỉ nghề nghiệp/người, không phải đại từ."
       }
     ],
@@ -2859,12 +2859,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Câu nào sau đây phủ định đúng về sở hữu?",
         "options": [
-          "我不有姐姐",
           "我没有姐姐",
           "我没姐姐有",
-          "我不姐姐"
+          "我不姐姐",
+          "我不有姐姐"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Phủ định của 有 bắt buộc là 没有."
       },
       {
@@ -3115,12 +3115,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong tiếng Trung, 'Thứ Hai' được nói là gì?",
         "options": [
-          "星期一",
-          "星期二",
           "星期天",
-          "星期日"
+          "星期日",
+          "星期一",
+          "星期二"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Thứ Hai tương ứng số 1: 星期一."
       },
       {
@@ -3128,12 +3128,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Cách nói ngày 1 tháng 1 chuẩn là:",
         "options": [
-          "一号一月",
-          "一月一号",
           "一号月一",
-          "一月号一"
+          "一月号一",
+          "一号一月",
+          "一月一号"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Tháng trước ngày sau: 一月一号."
       }
     ],
@@ -3633,12 +3633,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Chọn câu đúng ngữ pháp nói 'Tôi đọc sách ở nhà':",
         "options": [
+          "我书看在家",
           "我看书在家",
           "我在家看书",
-          "在家我书看",
-          "我书看在家"
+          "在家我书看"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Cấu trúc chuẩn: 在家 (Ở nhà) + 看书 (Đọc sách)."
       },
       {
@@ -3646,12 +3646,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ để hỏi 'Ở đâu' trong tiếng Trung là:",
         "options": [
-          "什么 (shénme)",
-          "哪儿 (nǎr)",
           "谁 (shéi)",
-          "几 (jǐ)"
+          "几 (jǐ)",
+          "什么 (shénme)",
+          "哪儿 (nǎr)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "哪儿 mang nghĩa là ở đâu, chỗ nào."
       }
     ],
@@ -3888,12 +3888,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ khẩu ngữ chỉ đồng tiền tệ Trung Quốc là:",
         "options": [
-          "元 (yuán)",
           "块 (kuài)",
           "角 (jiǎo)",
-          "分 (fēn)"
+          "分 (fēn)",
+          "元 (yuán)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Trong khẩu ngữ hàng ngày dùng 块 (kuài)."
       },
       {
@@ -4145,12 +4145,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là 'Uống'?",
         "options": [
+          "看 (kàn)",
           "吃 (chī)",
           "喝 (hē)",
-          "买 (mǎi)",
-          "看 (kàn)"
+          "买 (mǎi)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "喝 (hē) là uống."
       },
       {
@@ -4158,12 +4158,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Phủ định của 'Tôi thích ăn cơm' là:",
         "options": [
-          "我没喜欢吃米饭",
-          "我不喜欢吃米饭",
           "我喜欢不吃米饭",
-          "我不吃米饭喜欢"
+          "我不吃米饭喜欢",
+          "我没喜欢吃米饭",
+          "我不喜欢吃米饭"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Phủ định sở thích dùng 不: 我不喜欢吃米饭."
       }
     ],
@@ -4402,12 +4402,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Để diễn tả 'kỹ năng biết làm gì qua học tập rèn luyện', ta dùng từ:",
         "options": [
-          "想 (xiǎng)",
           "会 (huì)",
           "去 (qù)",
-          "在 (zài)"
+          "在 (zài)",
+          "想 (xiǎng)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Từ 会 biểu thị kỹ năng do học tập có được."
       },
       {
@@ -4415,12 +4415,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Chọn câu phủ định đúng:",
         "options": [
+          "我不想学校去",
           "我不想去学校",
           "我没想去学校",
-          "我去不想学校",
-          "我不想学校去"
+          "我去不想学校"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Phủ định của 想 là 不想."
       }
     ],
@@ -4659,12 +4659,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là 'Trời mưa'?",
         "options": [
+          "晴天 (qíngtiān)",
           "下雪 (xià xuě)",
           "下雨 (xià yǔ)",
-          "刮风 (guā fēng)",
-          "晴天 (qíngtiān)"
+          "刮风 (guā fēng)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "下雨 (xià yǔ) là trời mưa."
       },
       {
@@ -4672,12 +4672,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '不冷也不热' mang nghĩa:",
         "options": [
-          "Vừa lạnh vừa nóng",
-          "Không lạnh cũng không nóng",
           "Rất lạnh",
-          "Rất nóng"
+          "Rất nóng",
+          "Vừa lạnh vừa nóng",
+          "Không lạnh cũng không nóng"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Không lạnh cũng không nóng, thời tiết ôn hòa."
       }
     ],
@@ -4888,12 +4888,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong câu '这是 ___ 汉语书', điền từ sở hữu nào phù hợp nhất?",
         "options": [
-          "我",
           "我的",
           "我很",
-          "我都"
+          "我都",
+          "我"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Biểu thị sở hữu dùng 我的 (của tôi)."
       },
       {
@@ -5114,12 +5114,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Chúc mừng bạn đến với câu hỏi tốt nghiệp HSK 1: Câu nào sau đây hoàn toàn đúng chuẩn ngữ pháp tiếng Trung?",
         "options": [
-          "我今天下午在学校学汉语",
-          "我学汉语在学校今天下午",
           "今天下午我学汉语在学校",
-          "在学校我学汉语今天下午"
+          "在学校我学汉语今天下午",
+          "我今天下午在学校学汉语",
+          "我学汉语在学校今天下午"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Trật tự vàng: Chủ ngữ (我) + Thời gian (今天下午) + Địa điểm (在学校) + Động từ tân ngữ (学汉语)."
       },
       {
@@ -5127,12 +5127,12 @@ export const HSK_1_LESSONS = [
         "type": "multiple-choice",
         "question": "Số lượng từ vựng cốt lõi mà người học làm chủ sau khi hoàn thành Level 1 là:",
         "options": [
+          "1000 từ",
           "50 từ",
           "100 từ",
-          "150 từ vựng cốt lõi",
-          "1000 từ"
+          "150 từ vựng cốt lõi"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "HSK 1 trang bị chuẩn 150 từ vựng quốc tế và hệ thống ngữ âm nền móng."
       }
     ],

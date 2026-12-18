@@ -13,6 +13,7 @@ import {
   type HanziCharacterMasteryRecord,
   type HanziWritingLogRecord,
 } from '../../services/writingStudioService.ts';
+import { preloadHanziIdsDataset } from '../../services/hanziDecompositionLoader.js';
 import HanziCanvasStage from './HanziCanvasStage.tsx';
 import StrokeBreakdownStrip from './StrokeBreakdownStrip.tsx';
 import { useHanziWriterStudio } from './useHanziWriterStudio.ts';
@@ -46,6 +47,10 @@ export default function HanziWritingStudio({
   useEffect(() => {
     refreshHistory();
   }, [refreshHistory]);
+
+  useEffect(() => {
+    void preloadHanziIdsDataset();
+  }, []);
 
   const queueItems = useMemo(() => {
     void queueVersion;

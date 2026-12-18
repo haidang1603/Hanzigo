@@ -266,12 +266,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ mang nghĩa 'Hộ chiếu' trong tiếng Trung là:",
         "options": [
-          "签证 (qiānzhèng)",
           "护照 (hùzhào)",
           "机票 (jīpiào)",
-          "身份证 (shēnfènzhèng)"
+          "身份证 (shēnfènzhèng)",
+          "签证 (qiānzhèng)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "护照 (Hộ chiếu) là passport."
       },
       {
@@ -552,12 +552,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là 'Thẻ lên máy bay'?",
         "options": [
+          "车票 (chēpiào)",
           "护照 (hùzhào)",
           "登机牌 (dēngjīpái)",
-          "门票 (ménpiào)",
-          "车票 (chēpiào)"
+          "门票 (ménpiào)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "登机牌 là Boarding pass."
       },
       {
@@ -565,12 +565,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '准时' (zhǔnshí) mang nghĩa là:",
         "options": [
-          "Đúng giờ",
           "Chậm trễ",
           "Hủy bỏ",
-          "Đặt trước"
+          "Đặt trước",
+          "Đúng giờ"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Chuẩn thời nghĩa là đúng giờ."
       }
     ],
@@ -831,12 +831,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Chọn câu đúng ngữ pháp có tân ngữ nơi chốn:",
         "options": [
-          "他进去了教室",
           "他进教室去了",
           "教室进他去",
-          "他去进教室"
+          "他去进教室",
+          "他进去了教室"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Nơi chốn bắt buộc nằm kẹp ở giữa: 进教室去."
       },
       {
@@ -1111,12 +1111,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '拿出来' (ná chūlái) có nghĩa là gì?",
         "options": [
-          "Cất vào trong",
-          "Lấy ra / Lôi ra ngoài này",
           "Vứt đi",
-          "Mua về"
+          "Mua về",
+          "Cất vào trong",
+          "Lấy ra / Lôi ra ngoài này"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "拿出来 là lấy ra ngoài."
       }
     ],
@@ -1338,12 +1338,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '自由行' (zìyóuxíng) mang nghĩa là hình thức du lịch nào?",
         "options": [
-          "Du lịch theo đoàn tour",
           "Du lịch tự túc / Tự do khám phá",
           "Đi công tác",
-          "Về quê"
+          "Về quê",
+          "Du lịch theo đoàn tour"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "自由行 là du lịch tự túc."
       },
       {
@@ -1606,12 +1606,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Chọn câu phủ định đúng với bổ ngữ kết quả:",
         "options": [
+          "我买没票",
           "我不买到票",
           "我没买到票",
-          "我买不到票了",
-          "我买没票"
+          "我买不到票了"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Phủ định bổ ngữ kết quả dùng 没: 我没买到票."
       },
       {
@@ -1619,12 +1619,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '完' trong '吃完了' đóng vai trò ngữ pháp là gì?",
         "options": [
-          "Bổ ngữ xu hướng",
-          "Bổ ngữ kết quả",
           "Bổ ngữ thời lượng",
-          "Trạng từ"
+          "Trạng từ",
+          "Bổ ngữ xu hướng",
+          "Bổ ngữ kết quả"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "完 là bổ ngữ kết quả chỉ sự hoàn tất."
       }
     ],
@@ -1858,12 +1858,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Dạng phủ định của '看得懂' (Đọc hiểu được) là:",
         "options": [
-          "不看懂",
           "看不懂 (kàn bu dǒng)",
           "没看得懂",
-          "看得不懂"
+          "看得不懂",
+          "不看懂"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Phủ định bổ ngữ khả năng thay 得 bằng 不: 看不懂."
       },
       {
@@ -2125,12 +2125,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong câu chữ 把, từ phủ định '没' phải đứng ở vị trí nào?",
         "options": [
-          "Đứng trước chữ 把 (S + 没 + 把 + O + V)",
-          "Đứng sau chữ 把",
           "Đứng sau động từ",
-          "Đứng cuối câu"
+          "Đứng cuối câu",
+          "Đứng trước chữ 把 (S + 没 + 把 + O + V)",
+          "Đứng sau chữ 把"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Phó từ phủ định bắt buộc đứng trước 把: 我没把手机带来."
       },
       {
@@ -2138,12 +2138,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Câu nào sau đây phạm lỗi 'động từ đứng cô độc' trong câu chữ 把?",
         "options": [
-          "我把苹果吃了",
-          "我把书看",
           "我把衣服洗干净了",
-          "我把门关上了"
+          "我把门关上了",
+          "我把苹果吃了",
+          "我把书看"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Câu '我把书看' sai vì động từ 看 không có thành phần bổ trợ."
       }
     ],
@@ -2390,12 +2390,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '交上来' (jiāo shànglái) có nghĩa là:",
         "options": [
+          "Giấu đi",
           "Nộp lên đây",
           "Cầm đi",
-          "Bỏ xuống",
-          "Giấu đi"
+          "Bỏ xuống"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Nộp bài lên trên hướng về phía thầy giáo."
       }
     ],
@@ -2644,12 +2644,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong câu chữ 被, tác nhân gây ra hành động có thể được lược bỏ không?",
         "options": [
+          "Chỉ dùng cho động vật",
           "Bắt buộc phải có",
           "Có thể lược bỏ (Ví dụ: 钱包被偷了)",
-          "Không được dùng",
-          "Chỉ dùng cho động vật"
+          "Không được dùng"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Trong câu chữ 被, tác nhân có thể được ẩn đi: 钱包被偷了."
       },
       {
@@ -2657,12 +2657,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Chuyển câu '他打破了杯子' sang câu chữ 被 đúng là:",
         "options": [
-          "杯子被他打破了",
           "他被杯子打破了",
           "杯子他被打破",
-          "被杯子他打破"
+          "被杯子他打破",
+          "杯子被他打破了"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Cấu trúc bị động: 杯子 (Vật bị vỡ) + 被他 + 打破了."
       }
     ],
@@ -2914,12 +2914,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ mang nghĩa 'Đồng nghiệp' trong tiếng Trung là:",
         "options": [
-          "朋友 (péngyou)",
-          "同学 (tóngxué)",
           "同事 (tóngshì)",
-          "邻居 (línjū)"
+          "邻居 (línjū)",
+          "朋友 (péngyou)",
+          "同学 (tóngxué)"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "同事 là đồng nghiệp cùng làm việc."
       },
       {
@@ -3178,12 +3178,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '按时' (ànshí) mang nghĩa là gì?",
         "options": [
-          "Muộn giờ",
-          "Đúng giờ / Đúng hạn",
           "Thỉnh thoảng",
-          "Bất cứ lúc nào"
+          "Bất cứ lúc nào",
+          "Muộn giờ",
+          "Đúng giờ / Đúng hạn"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "按时 là đúng giờ, đúng hạn định."
       }
     ],
@@ -3714,12 +3714,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Cấu trúc '又...又...' dùng để làm gì?",
         "options": [
-          "So sánh hơn kém",
-          "Biểu thị hai đặc điểm phẩm chất đồng thời (Vừa...lại vừa...)",
           "Nguyên nhân kết quả",
-          "Câu hỏi lựa chọn"
+          "Câu hỏi lựa chọn",
+          "So sánh hơn kém",
+          "Biểu thị hai đặc điểm phẩm chất đồng thời (Vừa...lại vừa...)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "又...又... biểu thị hai phẩm chất song hành."
       }
     ],
@@ -3942,12 +3942,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ thích hợp vào chỗ trống: 他认真 ___ 看着书。",
         "options": [
-          "的",
           "地 (dì/de)",
           "得",
-          "着"
+          "着",
+          "的"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Đứng trước động từ (看着书) dùng trợ từ trạng ngữ 地."
       },
       {
@@ -3955,12 +3955,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ thích hợp vào chỗ trống: 他汉字写 ___ 非常漂亮。",
         "options": [
-          "的",
           "地",
           "得 (de)",
-          "了"
+          "了",
+          "的"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Đứng sau động từ (写) và trước mức độ (非常漂亮) bắt buộc dùng 得."
       }
     ],
@@ -4194,12 +4194,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ '入乡随俗' tương đương với câu tục ngữ nào trong tiếng Việt?",
         "options": [
-          "Nhập gia tùy tục",
-          "Một nắng hai sương",
           "Uống nước nhớ nguồn",
-          "Tay làm hàm nhai"
+          "Tay làm hàm nhai",
+          "Nhập gia tùy tục",
+          "Một nắng hai sương"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Nhập hương tùy tục nghĩa là Nhập gia tùy tục."
       },
       {
@@ -4207,12 +4207,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi ai đó khiêm tốn nhận xét khả năng của mình 'tàm tạm thôi', họ thường dùng:",
         "options": [
-          "入乡随俗",
-          "马马虎虎 (mǎmǎhūhū)",
           "最好",
-          "特别高"
+          "特别高",
+          "入乡随俗",
+          "马马虎虎 (mǎmǎhūhū)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "马马虎虎 là tàm tạm, bình thường."
       }
     ],
@@ -4445,12 +4445,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Liên từ mang nghĩa 'Đầu tiên, trước hết' là:",
         "options": [
-          "然后 (ránhòu)",
           "首先 (shǒuxiān)",
           "最后 (zuìhòu)",
-          "虽然 (suīrán)"
+          "虽然 (suīrán)",
+          "然后 (ránhòu)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "首先 là đầu tiên, trước hết."
       },
       {
@@ -4458,12 +4458,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Chuỗi liên từ kể chuyện chuẩn mực trong tiếng Trung gồm:",
         "options": [
+          "如果 ➔ 就 ➔ 那么",
           "首先 ➔ 然后 ➔ 最后",
           "因为 ➔ 所以 ➔ 但是",
-          "第一 ➔ 第二 ➔ 第四",
-          "如果 ➔ 就 ➔ 那么"
+          "第一 ➔ 第二 ➔ 第四"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Cấu trúc kể chuyện: 首先 -> 然后 -> 最后."
       }
     ],
@@ -4696,12 +4696,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '其实' (qíshí) mang nghĩa là gì?",
         "options": [
+          "Có lẽ",
           "Tất nhiên",
           "Thực ra / Kỳ thực",
-          "Bởi vì",
-          "Có lẽ"
+          "Bởi vì"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "其实 là thực ra, trên thực tế."
       },
       {
@@ -4709,12 +4709,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Chiến thuật làm bài đọc hiểu HSK 3 tốt nhất là:",
         "options": [
-          "Đọc kỹ từng chữ từ đầu đến cuối trước",
-          "Đọc câu hỏi và từ khóa trước rồi quét tìm trong bài",
           "Đoán mò không cần đọc",
-          "Bỏ qua phần đọc hiểu"
+          "Bỏ qua phần đọc hiểu",
+          "Đọc kỹ từng chữ từ đầu đến cuối trước",
+          "Đọc câu hỏi và từ khóa trước rồi quét tìm trong bài"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Đọc câu hỏi trước để tìm mục tiêu thông tin nhanh chóng."
       }
     ],
@@ -4947,12 +4947,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Hành trình HSK 1 đến HSK 3 của HanziGo trang bị bao nhiêu bài học sư phạm chuẩn hóa?",
         "options": [
-          "20 bài",
-          "40 bài",
           "60 bài học sư phạm khép kín (Levels 1–3)",
-          "10 bài"
+          "10 bài",
+          "20 bài",
+          "40 bài"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "Trọn bộ 60 bài học 9 bước sư phạm khép kín."
       },
       {
@@ -4960,12 +4960,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Khái niệm 'Stage 1: HSK 1–3' trong khung chương trình HanziGo mang tên là:",
         "options": [
+          "Thương mại quốc tế",
           "Sơ cấp & Giao tiếp độc lập",
           "Dịch cabin",
-          "Cổ phong thi họa",
-          "Thương mại quốc tế"
+          "Cổ phong thi họa"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Stage 1 là giai đoạn Sơ cấp & Giao tiếp độc lập."
       }
     ],
@@ -5198,12 +5198,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Điểm khác biệt then chốt giữa phần Đọc hiểu HSK 3 và HSK 1-2 là gì?",
         "options": [
+          "Dễ hơn HSK 1",
           "Có nhiều tranh hơn",
           "HSK 3 hoàn toàn KHÔNG CÒN PINYIN hỗ trợ trong đề thi đọc hiểu",
-          "Bài thi ngắn hơn",
-          "Dễ hơn HSK 1"
+          "Bài thi ngắn hơn"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "HSK 3 là kỳ thi chính thức cắt bỏ hoàn toàn Pinyin trong bài đọc hiểu."
       },
       {
@@ -5211,12 +5211,12 @@ export const HSK_3_LESSONS = [
         "type": "multiple-choice",
         "question": "Sau khi hoàn thành 60 bài học Levels 1–3, bạn đã chính thức làm chủ:",
         "options": [
-          "100 chữ Hán",
-          "600 từ vựng cốt lõi, 144 điểm ngữ pháp và khả năng du lịch, sinh hoạt, làm việc độc lập",
           "Chỉ biết nghe bập bõm",
-          "Không thể tự đi lại"
+          "Không thể tự đi lại",
+          "100 chữ Hán",
+          "600 từ vựng cốt lõi, 144 điểm ngữ pháp và khả năng du lịch, sinh hoạt, làm việc độc lập"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Khẳng định trọn vẹn thành quả sư phạm nghiên cứu của HanziGo."
       }
     ],

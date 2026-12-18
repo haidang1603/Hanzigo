@@ -71,7 +71,7 @@ export {
 const TTS_REGISTRY_TABLE = 'tts_audio_cache_registry';
 const MAX_TEXT_LENGTH = MAX_TTS_TEXT_LENGTH;
 const CDN_HEAD_TIMEOUT_MS = 1500;
-const AZURE_TTS_TIMEOUT_MS = 12000;
+const AZURE_TTS_TIMEOUT_MS = 6000;
 
 /**
  * Normalize Chinese text for deterministic hashing.
@@ -203,7 +203,7 @@ async function synthesizeAzureDirect({ text, voiceProfile, fetchImpl = fetch }) 
 
 function respondWithCdnHit(res, { publicUrl, cacheState, voiceProfile, cdnHash, cacheKey, wantsBinaryRedirect }) {
   res.setHeader('X-TTS-Cache', cacheState);
-  res.setHeader('Cache-Control', cacheState === 'HIT' ? 'public, max-age=86400' : 'public, max-age=31536000, immutable');
+  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, immutable');
 
   if (wantsBinaryRedirect && publicUrl && typeof res.redirect === 'function') {
     return res.redirect(302, publicUrl);
@@ -399,10 +399,15 @@ export default async function handler(req, res) {
       });
     }
 
-    // 6. Upload MP3 to Supabase Storage `hsk-audio` (idempotent upsert)
+    // 6. Upload MP3 to Supabase Storage `hsk-audio` + optional registry bookkeeping in parallel
     if (admin?.storage) {
       try {
-        const { error: uploadError } = await admin.storage
+        const expectedOrResolvedUrl =
+          expectedCdnUrl ||
+          admin.storage.from(HSK_AUDIO_BUCKET).getPublicUrl(cdnStoragePath)?.data?.publicUrl ||
+          null;
+
+        const uploadPromise = admin.storage
           .from(HSK_AUDIO_BUCKET)
           .upload(cdnStoragePath, synthResult.buffer, {
             contentType: 'audio/mpeg',
@@ -410,10 +415,32 @@ export default async function handler(req, res) {
             upsert: true,
           });
 
+        const registryPromise =
+          expectedOrResolvedUrl && typeof admin.from === 'function'
+            ? Promise.resolve(
+                admin
+                  .from(TTS_REGISTRY_TABLE)
+                  .upsert(
+                    {
+                      cache_key: cacheKey,
+                      public_url: expectedOrResolvedUrl,
+                      provider: synthResult.provider || 'azure_neural',
+                    },
+                    { onConflict: 'cache_key' }
+                  )
+              ).catch(() => null)
+            : Promise.resolve(null);
+
+        const [uploadOutcome] = await Promise.allSettled([uploadPromise, registryPromise]);
+        const uploadError =
+          uploadOutcome.status === 'fulfilled'
+            ? uploadOutcome.value?.error
+            : uploadOutcome.reason;
+
         if (!uploadError) {
           const publicUrl =
             admin.storage.from(HSK_AUDIO_BUCKET).getPublicUrl(cdnStoragePath)?.data?.publicUrl ||
-            expectedCdnUrl;
+            expectedOrResolvedUrl;
 
           if (publicUrl) {
             return respondWithCdnHit(res, {

@@ -295,7 +295,7 @@ export const HSK6_DRILLS = {
         'Lý Bạch giác ngộ quay lại khổ luyện; việc học cũng cần kiên trì không bỏ cuộc.',
       ],
       modelSummaryZh:
-        '少年李白读书遇难想放弃，下山途经溪边时看见一位老奶奶正专注磨大铁棒。老奶奶说要把铁棒磨成绣花针，并表示只要功夫深终能成功。李白恍然大悟，立刻重返书院发奋苦读，终于成为大诗人。故事说明学习必须坚持不懈，切忌半途而废。',
+        '少年李白读书遇难想放弃，下山途经溪边时看见一位白发老奶奶正专注磨大铁棒。老奶奶解释说要把铁棒磨成精细的绣花针，并表示只要功夫深终能成功。李白恍然大悟，立刻重返书院发奋苦读，终于成为大诗人。故事说明学习必须坚持不懈，切忌半途而废。',
       modelSummaryVi:
         'Thuở nhỏ Lý Bạch đọc sách gặp khó định bỏ cuộc, trên đường xuống núi thấy bà lão mài thanh sắt to thành kim thêu bên suối. Bà bảo chỉ cần đủ công phu ắt thành công. Lý Bạch ngộ ra, quay về khổ luyện thành đại thi nhân, nhắc ta học tập phải kiên trì.',
     },
@@ -330,7 +330,7 @@ export const HSK6_DRILLS = {
         'Lâm Viễn đổi cách giao tiếp tích cực hơn, giúp tập thể hòa thuận và đạt hiệu suất cao.',
       ],
       modelSummaryZh:
-        '项目经理林远因经常严厉批评下属，导致团队气氛紧张并在突发状况时互相推诿。经顾问提醒要设身处地尊重他人后，他改善沟通方式，先肯定后共商对策。此后团队变得和睦高效，他也明白真诚尊重远胜严厉指责。',
+        '跨国公司项目经理林远因在例会上经常严厉批评下属，导致团队气氛紧张并在突发状况时互相推诿、延误进度。经资深顾问提醒要设身处地维护他人尊严后，他改善沟通方式，批评前先肯定并共商对策。此后团队变得和睦高效，他也明白真诚尊重远胜严厉催促。',
       modelSummaryVi:
         'Quản lý Lâm Viễn hay chỉ trích gắt khiến đội ngũ căng thẳng và đùn đẩy nhau khi có sự cố. Nhờ cố vấn khuyên biết đặt mình vào vị trí người khác, anh thay đổi cách trao đổi tích cực hơn, giúp cả nhóm gắn kết và làm việc hiệu quả.',
     },
@@ -365,7 +365,7 @@ export const HSK6_DRILLS = {
         'Nhà thiết kế ấn tượng mời anh thực tập, chứng tỏ cơ hội chỉ thuộc về người chuẩn bị kỹ.',
       ],
       modelSummaryZh:
-        '毕业生陈晨在展览临闭馆时发现著名设计师正关注自己的模型，便抓住这稍纵即逝的机会上前用五分钟清晰展示手稿与改进设想。设计师深受打动并邀其前往实习。这表明机会总是青睐平时争分夺秒做好充分准备的人。',
+        '工业设计毕业生陈晨在创新展览临闭馆时，发现著名首席设计师正关注自己的作品模型，便抓住这稍纵即逝的良机上前，在五分钟内清晰展示设计手稿并坦诚说明改进方向。设计师深受打动，一周后邀其前往研发中心实习。这表明机会总是青睐平时争分夺秒做好准备的人。',
       modelSummaryVi:
         'Sinh viên Trần Thần thấy nhà thiết kế nổi tiếng chú ý mô hình của mình lúc sắp đóng triển lãm liền chớp thời cơ trình bày súc tích ý tưởng và hướng cải tiến trong 5 phút. Nhà thiết kế ấn tượng mời anh thực tập, cho thấy cơ hội luôn ưu ái người chuẩn bị kỹ.',
     },
@@ -378,7 +378,7 @@ export const HSK6_DRILLS = {
         '创业者既要敢于破釜沉舟地改革创新，也要脚踏实地控制财务风险。',
         '写文章讲究精炼传神，过多无关紧要的修饰反而如同画蛇添足。',
         '只有经过反复实践检验，才不会陷入纸上谈兵的窘境。',
-        '赛翁失马的故事告诉我们，切忌不要因眼前的短期挫折而丧失长远信心。',
+        '塞翁失马的故事告诉我们，切忌不要因眼前的短期挫折而丧失长远信心。',
       ],
       correctIndex: 3,
       errorType: '否定不当 (Phủ định hai lần sai nghĩa)',
@@ -400,7 +400,7 @@ export const HSK6_DRILLS = {
         'Cô chế tạo thành công van tưới tiết kiệm gần 40% nước, hiểu ra lý thuyết suông không thay được thực hành.',
       ],
       modelSummaryZh:
-        '研究生苏晴的实验室节水模型最初无法适应农田复杂环境，一度令她十分沮丧。在老农鼓励下，她天天深入田间测量记录，最终结合实际研发出实用滴灌阀门，大幅节水近四成。她由此体会到实践远胜纸上谈兵。',
+        '农业大学研究生苏晴在实验室建立的节水模型最初无法适应农田复杂泥地环境，几次险些改坏水渠，一度令她十分沮丧。在当地老农的安慰和鼓励下，她每天清晨深入田间实地测量记录，最终结合实际研发出便宜耐用的滴灌阀门，使当地节水近四成，体会到实践远胜纸上谈兵。',
       modelSummaryVi:
         'Nghiên cứu sinh Tô Tình ban đầu thất vọng vì mô hình phòng thí nghiệm không áp dụng được ngoài ruộng. Được nông dân khích lệ, cô bám ruộng đo đạc mỗi ngày và cải tiến thành công van tưới tiết kiệm gần 40% nước, rút ra bài học thực tiễn thắng lý thuyết suông.',
     },
@@ -424,7 +424,7 @@ export const HSK6_DRILLS = {
       titleZh: '好演讲的画龙点睛之笔',
       titleVi: 'Nét chấm phá đắt giá làm nên bài diễn thuyết hay',
       sourcePassageZh:
-        '青年学者周明受邀参加一场面向非专业观众的科普论坛，主题是复杂的人工智能算法。起初他准备了一整套堆满专业术语和公式的讲稿，预演时，坐在台下的朋友听得昏昏欲睡，直言“完全不知所云”。周明猛然意识到自己犯了脱离听众的毛病，于是连夜重写讲稿。他果断删掉冗长的推导过程，改用快递分拣员、下棋学徒等生活例子深入浅出地解释原理，并在最后引用“千里之行，始于足下”激励年轻人拥抱变化。论坛当天，台下掌声不断，提问环节气氛格外热烈。周明事后总结说，高深的知识更需要平易的表达，恰如其分的例证就像画龙点睛，能让枯燥概念焕发生机；相反，一味追求辞藻华丽只会适得其反。',
+        '青年学者周明受邀参加一场面向非专业观众的科普论坛，主题是复杂的人工智能算法。起初他准备了一整套堆满专业术语和公式的讲稿，预演时，坐在台下的朋友听得昏昏欲睡，直言“完全不知所云”。周明猛然意识到自己犯了脱离听众的毛病，于是连夜重写讲稿。他果断删掉冗长的推导过程，改用快递分拣员、下棋学徒等生活例子深入浅出地解释原理，并在最后引用“千里之行，始于足下”激励年轻人拥抱变化。为了增强互动效果，他还精心设计了两个现场小问答来拉近与听众的距离。论坛当天，台下掌声不断，提问环节气氛格外热烈。周明事后总结说，高深的知识更需要平易的表达，恰如其分的例证就像画龙点睛，能让枯燥概念焕发生机；相反，一味追求辞藻华丽只会适得其反。',
       readTimeSec: 120,
       targetMinChars: 100,
       targetMaxChars: 150,
@@ -435,7 +435,7 @@ export const HSK6_DRILLS = {
         'Buổi diễn thuyết thành công vang dội, chứng minh ví dụ xác đáng giúp tri thức sâu sắc dễ hiểu.',
       ],
       modelSummaryZh:
-        '学者周明原本准备了满是专业术语的演讲稿，试讲效果很差。随后他连夜删去繁琐推导，改用生活例子深入浅出地讲解算法，并以恰当名言收尾。正式演讲反响热烈，这说明深入浅出与画龙点睛远胜空洞炫技。',
+        '青年学者周明在面向大众的科普论坛前原本准备了满是专业术语和公式的演讲稿，试讲效果很差。察觉问题后，他连夜删去繁琐推导，改用快递分拣员等生活例子深入浅出地讲解原理，并以恰当名言激励听众。正式演讲现场掌声不断、反响热烈，说明平易例证与画龙点睛远胜晦涩炫技。',
       modelSummaryVi:
         'Học giả Châu Minh ban đầu soạn bài giảng đầy thuật ngữ khó hiểu khiến người nghe thử buồn ngủ. Anh liền viết lại, dùng ví dụ đời sống mộc mạc giải thích sâu sắc kèm câu kết đắt giá, giúp buổi diễn thuyết thành công rực rỡ.',
     },
@@ -470,7 +470,7 @@ export const HSK6_DRILLS = {
         'Chưa đầy một tuần sau cô nhận liên tiếp 3 thư mời phỏng vấn.',
       ],
       modelSummaryZh:
-        '毕业生王琳投简历屡屡无果，经做HR的表姐指出问题在于内容空洞、缺乏亮点后，她改用具体数据和量化成果凸显与岗位匹配的实力。调整简历一周内她便收到三份面试邀约，由此体会到用实绩说话比空泛自夸更有效。',
+        '应届毕业生王琳往名企投递简历屡屡石沉大海，经在人力资源部工作的表姐一针见血地指出其内容空洞、缺乏量化亮点后，她重构简历，改用具体数据成果和精准匹配岗位的能力展示自己。调整简历不到一周她便接连收到三份面试邀约，由此体会到用实绩说话远胜空泛自夸。',
       modelSummaryVi:
         'Sinh viên Vương Lâm rải CV mãi không được phản hồi, nhờ chị họ làm nhân sự chỉ lỗi viết chung chung. Cô sửa lại CV theo kết quả định lượng khớp vị trí ứng tuyển và lập tức nhận 3 lời mời phỏng vấn trong một tuần.',
     },
@@ -505,7 +505,7 @@ export const HSK6_DRILLS = {
         'Công trình xong đúng hạn mà lượng khách còn tăng 25%, khẳng định giá trị của điều phối hài hòa.',
       ],
       modelSummaryZh:
-        '老街改造项目因施工方与商户分歧险些停滞，新任负责人赵勇深入一线统筹协调，既调整噪声施工时间又增设导流指示牌化解矛盾。最终项目按期完工且客流反增两成五，说明高效协调与尊重多方利益是破局关键。',
+        '老城区商业街改造项目因管线复杂与施工方、商户分歧不断而险些停滞，新任负责人赵勇深入现场统筹进度，每周面对面协调，既将噪声作业调至商户休息时段，又增设临时导流牌化解矛盾。最终项目按期完工且客流反增两成五，印证协调多方利益并激发共同突破才是领导力关键。',
       modelSummaryVi:
         'Dự án cải tạo phố cổ suýt đình trệ do mâu thuẫn lợi ích giữa đội thi công và hộ kinh doanh. Trưởng dự án Triệu Dũng bám sát thực tế điều phối giờ làm hợp lý và đặt biển dẫn khách, giúp dự án xong đúng hạn mà lượng khách còn tăng 25%.',
     },
@@ -540,7 +540,7 @@ export const HSK6_DRILLS = {
         'Giám khảo đánh giá cao sự trung thực và năng lực tự điều chỉnh để ứng phó thử thách.',
       ],
       modelSummaryZh:
-        '终面被问及缺点时，候选人张宇没有套路化地变相自夸，而是坦承自己曾因过度扣细节影响进度，并详细说明已通过清单和限时工具成功克服。主考官十分认可这种客观自省与行动力，认为他足以应对未来挑战。',
+        '跨国软件企业终面中被问及最明显缺点时，候选人张宇没有照搬套路变相自夸，而是坦承自己早期曾因处理邮件时过度扣细节而耽误整体节点，并详细说明半年来已通过优先级清单与严格限时成功克服。主考官十分认可这种客观审视短板并积极行动的态度，认为他进入团队后定能从容应对挑战。',
       modelSummaryVi:
         'Khi bị hỏi điểm yếu ở vòng phỏng vấn cuối, Trương Vũ không tự tâng bốc khéo mà thẳng thắn nhận từng sa vào tiểu tiết, đồng thời nêu rõ giải pháp giới hạn thời gian đã giúp anh khắc phục hiệu quả, ghi điểm tuyệt đối với nhà tuyển dụng.',
     },
@@ -575,7 +575,7 @@ export const HSK6_DRILLS = {
         'Sau một năm gánh vác dự án thực tế, thu nhập tổng thể của anh vượt xa mức khởi điểm kia.',
       ],
       modelSummaryZh:
-        '毕业生方晓在两份录用通知间犹豫时，听取导师建议放眼长远成长，放弃了起步薪资略高但发展单一的岗位，转而选择有导师体系与激励奖金的公司。一年后他凭借扎实能力挑起大梁，综合薪酬反而超越了当初高薪选择。',
+        '硕士毕业生方晓在两份录用通知间犹豫时，听取导师算的一笔长远职业成长账，放弃了起步月薪高出一成五但晋升单一的岗位，转而选择有完善导师培养体系与绩效激励机制的公司。一年后他凭借在跨境实战中积累的扎实能力挑起大梁，年底综合薪酬反而远远超越了当初高薪选择。',
       modelSummaryVi:
         'Tốt nghiệp thạc sĩ, Phương Hiểu nghe lời thầy bỏ qua mức lương đầu nhỉnh hơn nhưng ít phát triển để chọn môi trường đào tạo bài bản và thưởng hiệu suất tốt. Một năm sau năng lực bứt phá giúp tổng thu nhập của anh vượt xa lựa chọn còn lại.',
     },
@@ -599,7 +599,7 @@ export const HSK6_DRILLS = {
       titleZh: '入职第一周的融入密码',
       titleVi: 'Bí quyết hòa nhập trong tuần đầu tiên nhận việc mới',
       sourcePassageZh:
-        '名校毕业的小刘收到著名外企聘书那天兴奋异常，心想凭自己流利的英语和优秀成绩单，一定能很快融入新环境。然而入职第一周，他却遇到了意想不到的碰壁：他自顾自按大学做题的方式闭门写方案，既不主动向老同事了解公司惯例，开会发言时又谈吐过于急切，结果提交的报告因为格式和需求不符被直接打回重做。部门前辈看到他失落的样子，友善地拉着他复盘：“拿到聘书只是千里之行的第一步，职场和考场最大的不同在于协同共事。”小刘虚心接受建议，每天主动记下团队沟通细节，有疑问先请教再动手。一个月后，他不仅彻底融入团队，还与前辈配合完成了一次重要的海外客户汇报。',
+        '名校毕业的小刘收到著名外企聘书那天兴奋异常，心想凭自己流利的英语和优秀成绩单，一定能很快融入新环境。然而入职第一周，他却遇到了意想不到的碰壁：他自顾自按大学做题的方式闭门写方案，既不主动向老同事了解公司惯例，开会发言时又谈吐过于急切，结果提交的报告因为格式和需求不符被直接打回重做。部门前辈看到他失落的样子，友善地拉着他复盘：“拿到聘书只是千里之行的第一步，职场和考场最大的不同在于协同共事。”前辈还进一步提醒他，认真倾听客户诉求与尊重团队现有节奏，往往比急于表现个人才华更加重要。小刘虚心接受建议，每天主动记下团队沟通细节，有疑问先请教再动手。一个月后，他不仅彻底融入团队，还与前辈配合完成了一次重要的海外客户汇报。',
       readTimeSec: 120,
       targetMinChars: 100,
       targetMaxChars: 150,
@@ -610,7 +610,7 @@ export const HSK6_DRILLS = {
         'Sau một tháng anh hòa nhập hoàn toàn và cùng đồng nghiệp báo cáo thành công cho khách hàng.',
       ],
       modelSummaryZh:
-        '小刘入职初期因沿用独自闷头做事习惯、忽略沟通而导致方案被打回。在前辈点拨职场重在协同后，他学会虚心请教并留意工作细节。一个月后他不仅顺利融入团队，还圆满完成了重要的海外客户汇报任务。',
+        '名校毕业的小刘入职外企初期自恃成绩优异，却因沿用独自闭门做事习惯、未了解公司惯例且发言急切，导致首份报告被打回。经部门前辈友善复盘并点拨职场重在倾听与协同后，他每天虚心请教并留意团队沟通细节。一个月后他不仅顺利融入团队，还与前辈协同完成了海外客户汇报。',
       modelSummaryVi:
         'Tiểu Lưu mới đi làm vấp lỗi làm việc khép kín khiến báo cáo bị trả lại. Nhờ đàn anh nhắc nhở tầm quan trọng của phối hợp công sở, anh khiêm tốn học hỏi và hòa nhập trọn vẹn sau một tháng.',
     },
@@ -645,7 +645,7 @@ export const HSK6_DRILLS = {
         'Đối tác Đức ấn tượng và đặt ngay lô thử nghiệm 20.000 sản phẩm.',
       ],
       modelSummaryZh:
-        '家具厂接到德国买家的紧急询价后，业务主管孙婷一改以往简陋模式，制作了涵盖尺寸规格、分级报价、实拍图与有效期的规范报价单。德国买家对这种专业高效极为赞赏，当即决定下单两万件试销，证实严谨报价单更具竞争力。',
+        '家居制造厂接到德国买家的紧急询价后，新任业务主管孙婷一改以往只写单价的简陋模式，按国际贸易标准制作了涵盖尺寸规格、环保认证、分级批量报价、实拍图与有效期限的规范报价单。德国买家对这种专业高效极为赞赏，当天便确认下单两万件试销，证实标准报价单更具竞争力。',
       modelSummaryVi:
         'Nhận được yêu cầu hỏi giá gấp từ khách Đức, trưởng nhóm Tôn Đình thiết kế bảng báo giá chuẩn mực kèm đủ quy cách, giá theo bậc và ảnh thật. Khách hàng khen ngợi sự chuyên nghiệp và đặt ngay đơn thử 20.000 chiếc.',
     },
@@ -680,7 +680,7 @@ export const HSK6_DRILLS = {
         'Khách hàng thấy tiết kiệm chi phí ẩn lớn hơn mức chiết khấu và vui vẻ ký hợp đồng năm.',
       ],
       modelSummaryZh:
-        '面对老客户要求额外降价八个点的强硬还价，销售总监林涛没有硬性拒绝，而是坦诚展示成本构成，并改以免费包装设计、优先排产及两年破损补发作为增值让步。客户核算后发现更划算，双方愉快签署了全年合同。',
+        '面对老客户远东集团要求额外降价八个点的强硬还价，销售总监林涛没有硬性拒绝，而是坦诚展示原材料与物流成本清单，证明利润已无让步空间，转而以免费专属包装设计、优先排产通道及两年破损免费补发作为增值服务方案。客户核算后发现更省运营成本，双方微笑签署了全年合同。',
       modelSummaryVi:
         'Khi khách đòi giảm thêm 8%, giám đốc Lâm Đào không từ chối cứng nhắc mà minh bạch chi phí, rồi đề xuất tặng thiết kế bao bì, ưu tiên sản xuất và bảo hành đổi bù 2 năm. Khách thấy có lợi hơn nhiều và vui vẻ ký hợp đồng cả năm.',
     },
@@ -715,7 +715,7 @@ export const HSK6_DRILLS = {
         'Cô thức đêm liên hệ sửa L/C và vận đơn trước giờ tàu chạy 6 tiếng, bảo vệ an toàn khoản tiền.',
       ],
       modelSummaryZh:
-        '一笔三十万美元的信用证出口货物临开船前，单证员小周复核时敏锐发现收货方名称少了一个字母，存在银行拒付风险。她立刻连夜联系买方修改信用证并更正提单，终于在开船前六小时确保单证完全一致，保住了全部货款。',
+        '机械出口公司一笔三十万美元的信用证订单临开船前，单证员小周复核正本与提单文件时敏锐发现收货方英文名称少了一个字母，极易遭银行严格审单拒付。她立刻顶着时差连夜联系买方修改信用证条文并同步更正提单，终于在开船前六小时确保单证完全合规，保住了全部货款。',
       modelSummaryVi:
         'Trước giờ tàu chạy, nhân viên chứng từ Tiểu Chu phát hiện tên bên nhận trên L/C 300.000 USD thiếu một chữ cái có nguy cơ bị ngân hàng từ chối thanh toán. Cô thức đêm phối hợp sửa khớp L/C và vận đơn trước 6 tiếng, bảo toàn tiền hàng.',
     },
@@ -739,7 +739,7 @@ export const HSK6_DRILLS = {
       titleZh: '不可抗力条款的温度与尺度',
       titleVi: 'Độ chuẩn xác và nhân văn của điều khoản Bất khả kháng',
       sourcePassageZh:
-        '年初的一场罕见特大暴风雪封锁了北方多条高速公路，导致一家食品供应商连续四天无法按合同条款把冷冻原料送到南方某连锁餐厅。餐厅因备货中断损失惨重，一怒之下依据违约责任条款要求索赔二十万元，甚至准备提请商事仲裁。所幸供应商在签订合同时提前听取了法务建议，把极端气象封路明确列为不可抗力免责范围，且保留了气象局停运通知及交警高速封闭证明。调解过程中，供应商不仅依约出示了完整证据，还主动承担了部分加急空运费用协助餐厅尽快恢复营业。最终餐厅被这份既守法规又重情义的担当打动，撤回了索赔并续签了三年供货协议。',
+        '年初的一场罕见特大暴风雪封锁了北方多条高速公路，导致一家食品供应商连续四天无法按合同条款把冷冻原料送到南方某连锁餐厅。餐厅因备货中断损失惨重，一怒之下依据违约责任条款要求索赔二十万元，甚至准备提请商事仲裁。双方一度剑拔弩张，日常配送合作也差点被迫全面终止。所幸供应商在签订合同时提前听取了法务建议，把极端气象封路明确列为不可抗力免责范围，且保留了气象局停运通知及交警高速封闭证明。调解过程中，供应商不仅依约出示了完整证据，还主动承担了部分加急空运费用协助餐厅尽快恢复营业。最终餐厅被这份既守法规又重情义的担当打动，撤回了索赔并续签了三年供货协议。',
       readTimeSec: 120,
       targetMinChars: 100,
       targetMaxChars: 150,
@@ -750,7 +750,7 @@ export const HSK6_DRILLS = {
         'Nhà cung cấp còn chủ động hỗ trợ chi phí hàng không khẩn, giữ trọn đối tác ký tiếp 3 năm.',
       ],
       modelSummaryZh:
-        '暴雪封路导致一家食品供应商违约延误交货，遭受损餐厅索赔并拟提请仲裁。幸运的是双方此前已在合同中明确列举不可抗力条款，供应商及时出示了官方封路证明，并主动支援加急空运助力复工，最终化解争端并赢得三年续约。',
+        '暴雪封路导致一家食品供应商延误交货四天，受损餐厅依据条款索赔二十万元并拟提请商事仲裁。幸运的是供应商此前听取法务建议在合同中明确了不可抗力免责范围，调解时及时出示气象与交警官方证明，并主动分担加急空运助力复工，最终既守法规又重情义地化解争端并续约三年。',
       modelSummaryVi:
         'Bão tuyết làm nhà cung cấp giao chậm 4 ngày, nhà hàng đòi bồi thường ra trọng tài. Nhờ hợp đồng quy định rõ điều khoản bất khả kháng kèm giấy xác nhận chính quyền và thiện chí hỗ trợ giao hàng không khẩn cấp, hai bên hóa giải và ký tiếp 3 năm.',
     },
@@ -774,7 +774,7 @@ export const HSK6_DRILLS = {
       titleZh: '把对手变成伙伴的备忘录',
       titleVi: 'Biên bản ghi nhớ biến đối thủ thành đối tác đồng hành',
       sourcePassageZh:
-        '几年前，同处一片工业园区的两家包装企业一直为了争夺本地饮料大厂的订单而互相压价，结果利润越来越薄，谁也没有多余资金研发环保材料。后来在行业协会组织的座谈会上，两位总经理坐在一起推己及人地深入交流，意外发现彼此其实正好优势互补：甲厂擅长高速彩印技术，乙厂则拥有稳定低耗的纸浆成型生产线。经过两个月详细探讨，两家决定不再内耗，共同签署了战略合作备忘录，明确约定围绕互惠互利原则联合投标大型国际订单，各自分担最擅长的工序。半年之内，合体后的产能和品质立刻获得了多家跨国企业的青睐，利润率不仅翻了一番，双方还共建了一座绿色循环实验室。',
+        '几年前，同处一片工业园区的两家包装企业一直为了争夺本地饮料大厂的订单而互相压价，结果利润越来越薄，谁也没有多余资金研发环保材料。眼看设备更新缓慢、技术落后，两家企业甚至都面临着客户流失的生存压力。后来在行业协会组织的座谈会上，两位总经理坐在一起推己及人地深入交流，意外发现彼此其实正好优势互补：甲厂擅长高速彩印技术，乙厂则拥有稳定低耗的纸浆成型生产线。经过两个月详细探讨，两家决定不再内耗，共同签署了战略合作备忘录，明确约定围绕互惠互利原则联合投标大型国际订单，各自分担最擅长的工序。半年之内，合体后的产能和品质立刻获得了多家跨国企业的青睐，利润率不仅翻了一番，双方还共建了一座绿色循环实验室。',
       readTimeSec: 120,
       targetMinChars: 100,
       targetMaxChars: 150,
@@ -785,7 +785,7 @@ export const HSK6_DRILLS = {
         'Sau nửa năm lợi nhuận tăng gấp đôi và hai bên cùng xây dựng phòng thí nghiệm xanh.',
       ],
       modelSummaryZh:
-        '同园区的两家包装厂长期恶性低价竞争，导致双方利润微薄。经深入交流发现各自恰好拥有彩印与成型技术互补优势后，两厂决定签署合作备忘录联合接单、分工协作。半年后双方不仅利润翻番，还共建了环保研发中心。',
+        '同工业园区的两家包装企业长期为争夺订单而互相压价内耗，导致利润微薄且无力研发。经座谈深入交流发现彼此恰好拥有高速彩印与纸浆成型互补优势后，两厂共同签署战略合作备忘录，联合投标大型国际订单并各展所长。半年后合体产能赢得跨国客户青睐，利润翻番并共建绿色实验室。',
       modelSummaryVi:
         'Hai nhà máy bao bì từng phá giá lẫn nhau khiến lợi nhuận suy giảm. Sau khi nhận ra thế mạnh in ấn và tạo hình bổ trợ nhau, họ ký biên bản ghi nhớ hợp tác chia khâu sản xuất, giúp lợi nhuận tăng gấp đôi sau nửa năm.',
     },
@@ -820,7 +820,7 @@ export const HSK6_DRILLS = {
         'Hiểu quy luật vĩ mô giúp mỗi gia đình đọc tin tức chuẩn xác và quản lý tài chính sáng suốt.',
       ],
       modelSummaryZh:
-        '人们常觉得宏观经济指标遥远，其实它们直接关系着日常物价与就业。调控通胀能保护储蓄购买力，减税促消费则帮助企业恢复活力增加岗位。理解这些宏观逻辑，有助于普通家庭理性判断经济趋势并做出更合理的理财决定。',
+        '人们常觉得国内生产总值与货币调控等宏观指标十分遥远，其实它们直接映照在每日菜篮子的物价与就业机会中。适度调控通胀能稳住物价、保护储蓄真实购买力，减税降费与刺激政策则帮助企业恢复活力并增加岗位。读懂这些基础规律，有助于普通家庭理性判断经济趋势与理财决策。',
       modelSummaryVi:
         'Nhiều người tưởng kinh tế vĩ mô xa xôi, song nó gắn thẳng với giá cả hằng ngày và việc làm. Kiểm soát lạm phát bảo vệ sức mua tiền gửi, còn giảm thuế kích thích kinh tế tạo việc làm, giúp gia đình ra quyết định tài chính đúng đắn.',
     },
@@ -855,7 +855,7 @@ export const HSK6_DRILLS = {
         'Tỷ lệ hàng lỗi giảm 70% và nhà máy giành được đơn hàng thể thao cao cấp nước ngoài.',
       ],
       modelSummaryZh:
-        '一家老纺织厂面对人工质检漏检率高的问题，引入人工智能视觉识别和大数据分析升级产线。系统快速精准识别瑕疵并提醒停机，老师傅得以专注高价值工艺调整，打消了失业顾虑。最终该厂次品率大降七成并赢得高端大单。',
+        '江南一家老牌纺织厂面对订单萎缩与人工目测质检易疲劳漏检的双重困境，打破质疑在老织布机上引入人工智能视觉识别与大数据分析系统。算法零点一秒即可精准标出瑕疵并自动停机提示，老师傅得以解放出来专注工艺调优，彻底打消失业顾虑。最终该厂次品率大降七成并赢得海外大单。',
       modelSummaryVi:
         'Một nhà máy dệt cũ khắc phục lỗi kiểm tra thủ công bằng cách tích hợp camera AI và dữ liệu lớn. AI phát hiện lỗi trong tích tắc giúp thợ lành nghề tập trung chỉnh quy trình chuyên sâu, kéo giảm 70% phế phẩm và thắng đơn hàng lớn.',
     },
@@ -925,7 +925,7 @@ export const HSK6_DRILLS = {
         'Tác phẩm giúp ông tìm lại niềm vui sáng tác và cho thấy sức mạnh của tình bạn, đam mê.',
       ],
       modelSummaryZh:
-        '老画家顾先生因视力下降在养老院被迫停笔，护工小唐便每天用生动的语言为他描绘园中的四季色彩。两年后，顾先生通过口述构图与青年合力完成新画展，重拾创作热情。故事展现了真诚陪伴与热爱能帮助人跨越身体局限。',
+        '老画家顾先生暮年因视力急剧下降被迫停笔住进养老院，年轻护工小唐便每天抽空用生动明亮的语言为他细致描绘园中趣事和四季花木色彩。两年后，顾先生凭回忆口述构图与光影层次，与年轻助手合力在秋季画展推出新作，重拾创作喜悦，展现出真诚陪伴与热爱跨越身体局限的奇迹。',
       modelSummaryVi:
         'Họa sĩ già họ Cố mất thị lực phải bỏ bút, được hộ lý Tiểu Đường ngày ngày miêu tả sắc màu thiên nhiên cho nghe. Hai năm sau ông đọc ý tưởng để nhóm bạn trẻ vẽ hộ nên bộ tranh mới, giúp ông tìm lại niềm vui nghệ thuật.',
     },
@@ -936,7 +936,7 @@ export const HSK6_DRILLS = {
       promptVi: 'Chọn câu CÓ LỖI SAI NGỮ PHÁP (病句) trong 4 lựa chọn sau:',
       options: [
         '唯有经过千日以上的厚积薄发，语言运用才能真正接近登峰造极的从容境界。',
-        '通过系统复习六级全真题库，我们不仅领略了当代汉语之美，也巩固了学术思辨。',
+        '通过系统复习六级全真题库，我们不仅领略了当代汉语之美，也巩固了学术思辨能力。',
         '把前五级积累的词汇语法融会贯通之后，阅读长篇报刊文章就会变得轻松许多。',
         '无论遇到多么晦涩的生词，只要善于结合上下文线索推理和咨询，就能很快破解大概含义。',
       ],
@@ -960,7 +960,7 @@ export const HSK6_DRILLS = {
         'Ba tháng sau anh thi chính thức đạt điểm cao, hiểu ra giá trị của tích lũy sâu và tự soi lỗi.',
       ],
       modelSummaryZh:
-        '留学生黎明盲目刷题却成绩停滞不前，向学姐请教后发现症结在于从未归类反思反复犯错的题型。于是他暂停题海，改用专属错题本定期归纳重测。三个月后他顺利考取高分，领悟到厚积薄发与精准总结的重要性。',
+        '留学生黎明备考汉语最高级别时每天起早贪黑盲目刷题，模拟分却始终停留在及格线边缘，令他焦虑不已。经高分学姐查看卷子并指出病根在于从不归类反复犯错的同类型题目后，他暂停题海战术，改建专属错题本按类归档并每周重测。三个月后他顺利考取高分，领悟到厚积薄发与精准反思的重要性。',
       modelSummaryVi:
         'Lê Minh luyện ồ ạt nhiều đề nhưng điểm vẫn giậm chân vì không hệ thống lỗi lặp lại. Nghe đàn chị khuyên, anh chuyển sang lập sổ phân loại lỗi sai và ôn định kỳ hàng tuần, ba tháng sau bứt phá đạt điểm cao.',
     },

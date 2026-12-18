@@ -194,18 +194,24 @@ export function useVocabularySrs({ user, initialView = 'flashcard', onRecordSrsT
     playClickSound();
     try {
       const hanziKey = item.hanzi || item.simplified;
+      const resolvedMeaning =
+        item.meaningVi ||
+        (Array.isArray(item.definitions) && item.definitions[0]
+          ? item.definitions[0]
+          : item.meaningEn || item.meaning || '');
       const savedObj = {
         id: `dict-vocab-${hanziKey}`,
         hanzi: hanziKey,
+        traditional: item.traditional || hanziKey,
         pinyin: item.pinyin || '',
-        hanviet: item.hanviet || '',
-        meaning:
-          item.meaningVi ||
-          (Array.isArray(item.definitions) && item.definitions[0]
-            ? item.definitions[0]
-            : item.meaningEn || ''),
+        hanviet: item.hanviet || item.sinoVietnamese || '',
+        meaning: resolvedMeaning,
+        meaningVi: resolvedMeaning,
         level: item.level || 'Tự chọn',
-        topic: item.topic || 'Từ điển CC-CEDICT',
+        hsk2Level: item.hsk2Level ?? null,
+        hsk3Level: item.hsk3Level ?? null,
+        topic: item.topic || (item.sourceTier ? 'Kho HSK Database-First' : 'Từ điển CC-CEDICT'),
+        example: item.example || (item.exampleHanzi ? { hanzi: item.exampleHanzi, pinyin: item.examplePinyin || '', meaning: item.exampleVi || '' } : undefined),
         isCustom: true,
       };
       saveCustomVocab(savedObj);

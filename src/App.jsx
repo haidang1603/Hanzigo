@@ -86,7 +86,12 @@ function MainApp() {
       const path = (window.location.pathname || '').replace(/^\//, '').toLowerCase();
       const searchParams = new URLSearchParams(window.location.search || '');
       const searchLessonId = searchParams.get('id');
-      if (path === 'lesson') {
+      const rawHash = (window.location.hash || '');
+      const hasExplicitHashRoute =
+        rawHash.length > 1 &&
+        !rawHash.includes('access_token=') &&
+        !rawHash.includes('error=');
+      if (path === 'lesson' && !hasExplicitHashRoute) {
         return { tab: 'lesson', sub: searchLessonId || null, param: null, extra: null };
       }
       if (path === 'privacy-policy' || path === 'privacy') return { tab: 'privacy', sub: null, param: null, extra: null };
@@ -97,7 +102,6 @@ function MainApp() {
       if (path === 'reset-password' || path === 'reset') return { tab: 'reset-password', sub: null, param: null, extra: null };
 
       // Recovery flow detection: if URL hash contains recovery token, route directly to reset-password
-      const rawHash = (window.location.hash || '');
       if (rawHash.includes('type=recovery') || rawHash.includes('reset-password')) {
         return { tab: 'reset-password', sub: null, param: null, extra: null };
       }
@@ -145,9 +149,13 @@ function MainApp() {
     try {
       localStorage.setItem('hanzigo_active_tab', activeTab);
       if (!window.location.hash.includes('access_token=') && !window.location.hash.includes('error=')) {
+        if ((window.location.pathname || '').replace(/^\//, '').toLowerCase() === 'lesson' && activeTab !== 'lesson') {
+          window.history.replaceState(null, '', `/#${activeTab}`);
+        }
         const parsed = parseCurrentRoute();
-        if (parsed.tab !== activeTab && !(activeTab === 'roadmap' && parsed.tab === 'lesson')) {
+        if (parsed.tab !== activeTab) {
           window.location.hash = `#${activeTab}`;
+          setRouteInfo(parseCurrentRoute());
         }
       }
     } catch {}
@@ -494,7 +502,7 @@ function MainApp() {
             <RoadmapPage 
               user={user}
               setActiveTab={setActiveTab} 
-              initialLessonId={targetRoadmapLessonId || routeInfo.sub}
+              initialLessonId={targetRoadmapLessonId || (routeInfo.tab === 'roadmap' ? routeInfo.sub : null)}
               onClearInitialLesson={() => setTargetRoadmapLessonId(null)}
               onAddXp={handleAddXp}
               onSelectWriting={handleSelectWriting}
@@ -506,7 +514,7 @@ function MainApp() {
             <LessonPage
               user={user}
               setActiveTab={setActiveTab}
-              initialLessonId={targetRoadmapLessonId || routeInfo.sub}
+              initialLessonId={targetRoadmapLessonId || (routeInfo.tab === 'lesson' ? routeInfo.sub : null)}
               onClearInitialLesson={() => setTargetRoadmapLessonId(null)}
               onAddXp={handleAddXp}
             />

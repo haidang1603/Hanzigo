@@ -4917,7 +4917,7 @@ export const VOCABULARY_LIST = [
   {
     "id": 231,
     "hanzi": "解决",
-    "traditional": "解决",
+    "traditional": "解決",
     "pinyin": "jiějué",
     "hanviet": "Giải quyết",
     "meaning": "Giải quyết (vấn đề, khó khăn)",
@@ -5043,7 +5043,7 @@ export const VOCABULARY_LIST = [
   {
     "id": 237,
     "hanzi": "练习",
-    "traditional": "练习",
+    "traditional": "練習",
     "pinyin": "liànxí",
     "hanviet": "Luyện tập",
     "meaning": "Luyện tập, bài tập",
@@ -5190,7 +5190,7 @@ export const VOCABULARY_LIST = [
   {
     "id": 244,
     "hanzi": "发现",
-    "traditional": "髮現",
+    "traditional": "發現",
     "pinyin": "fāxiàn",
     "hanviet": "Phát hiện",
     "meaning": "Phát hiện, nhận thấy",
@@ -8823,7 +8823,7 @@ export const VOCABULARY_LIST = [
   {
     "id": 417,
     "hanzi": "复习",
-    "traditional": "复习",
+    "traditional": "複習",
     "pinyin": "fùxí",
     "hanviet": "Phức tập",
     "meaning": " n tập, xem lại bài",
@@ -11944,7 +11944,7 @@ export const VOCABULARY_LIST = [
     "mnemonic": "Chữ 规 mang bộ thủ  ().",
     "example": {
       "hanzi": "餐桌上的规矩虽然多，但也体现了传统礼仪。",
-      "pinyin": "Cānzhuō shang de guīju suīrán duō, yě tǐxiàn le chuántǒng lǐyí.",
+      "pinyin": "Cānzhuō shang de guīju suīrán duō, dàn yě tǐxiàn le chuántǒng lǐyí.",
       "meaning": "Quy củ trên bàn ăn tuy nhiều nhưng cũng thể hiện lễ nghi truyền thống."
     },
     "source": "HanziGo Curriculum & HSK Standard"

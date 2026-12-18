@@ -46,6 +46,7 @@ import { playClickSound, playSuccessSound, playErrorSound, playLevelUpSound } fr
 import { captureWeakVocabulary } from '../../utils/srsEngine.js';
 import { saveCustomVocab } from '../../utils/materialsStorage.js';
 import { getHanziDecomposition } from '../../data/hanziDecomposition.js';
+import { preloadHanziIdsDataset } from '../../services/hanziDecompositionLoader.js';
 import RoleplayStudioModal from './RoleplayStudioModal.jsx';
 import { buildScenarioForLesson } from '../../utils/roleplayScenarioBuilder.js';
 import StrokeOrderPlayer from '../dictionary/StrokeOrderPlayer';
@@ -111,6 +112,20 @@ export default function InteractiveLessonPlayer({
   const [selectedDictWord, setSelectedDictWord] = useState(null);
   const [dictModalTab, setDictModalTab] = useState('detail'); // 'detail' | 'stroke' | 'write'
   const [dictCharIndex, setDictCharIndex] = useState(0);
+  const [idsReadyTick, setIdsReadyTick] = useState(0);
+
+  useEffect(() => {
+    if (!selectedDictWord) return undefined;
+    let active = true;
+    void preloadHanziIdsDataset().then((cache) => {
+      if (active && cache) {
+        setIdsReadyTick((t) => t + 1);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedDictWord]);
   const [activeInlineHanzi, setActiveInlineHanzi] = useState({}); // { [hanzi]: 'stroke' | 'write' }
   const [savedFlashcardIds, setSavedFlashcardIds] = useState(() => new Set());
   const [flashcardToast, setFlashcardToast] = useState(null);
@@ -1278,6 +1293,7 @@ export default function InteractiveLessonPlayer({
 
       {/* INLINE DICTIONARY WORD INSPECTOR MODAL */}
       {selectedDictWord && (() => {
+        void idsReadyTick;
         const hanziChars = Array.from(selectedDictWord.hanzi).filter(ch => /[\u4e00-\u9fa5]/.test(ch));
         const activeChar = hanziChars[dictCharIndex] || hanziChars[0] || selectedDictWord.hanzi;
         const decomp = getHanziDecomposition(activeChar);

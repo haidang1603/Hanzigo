@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Sparkles, Play, PenTool } from 'lucide-react';
 import { getHanziDecomposition } from '../../../data/hanziDecomposition.js';
+import { preloadHanziIdsDataset } from '../../../services/hanziDecompositionLoader.js';
 import StrokeOrderPlayer from '../../dictionary/StrokeOrderPlayer';
 import InteractiveWritingPad from '../../dictionary/InteractiveWritingPad';
 
@@ -11,10 +12,24 @@ export default function Step3Hanzi({
   playClickSound,
   onSelectWriting
 }) {
+  const [idsReadyTick, setIdsReadyTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    void preloadHanziIdsDataset().then((cache) => {
+      if (active && cache) {
+        setIdsReadyTick((t) => t + 1);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   if (!lesson?.step3_hanzi) return null;
 
   return (
-    <div className="space-y-4 animate-in fade-in">
+    <div className="space-y-4 animate-in fade-in" data-ids-tick={idsReadyTick}>
       <div className="p-4 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F]">
         <h3 className="text-base font-bold text-[#243447] dark:text-white">
           Phân tích cấu tạo & Thuận bút chữ Hán

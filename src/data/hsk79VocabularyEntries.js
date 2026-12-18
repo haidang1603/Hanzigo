@@ -3,7 +3,7 @@ export const HSK79_VOCABULARY_ENTRIES = [
   {
     "id": 845,
     "hanzi": "转型",
-    "traditional": "转型",
+    "traditional": "轉型",
     "pinyin": "zhuǎn xíng",
     "hanviet": "CHUYỂN HÌNH",
     "meaning": "Chuyển đổi mô hình / chuyển dịch cơ cấu",
@@ -17,16 +17,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Khác với 改变 (thay đổi nói chung), 转型 chỉ sự thay đổi căn bản về mô hình tăng trưởng, cơ cấu ngành hoặc phương thức vận hành. Cụm từ thường gặp: 产业转型升级 · 绿色低碳转型 · 数字化转型.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“转型”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhuǎn xíng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng chuyển đổi mô hình / chuyển dịch cơ cấu (“转型”)."
+      "hanzi": "传统制造业正依托工业互联网加快数字化转型步伐。",
+      "pinyin": "Chuántǒng zhìzàoyè zhèng yītuō gōngyè hùliánwǎng jiākuài shùzìhuà zhuǎnxíng bùfá.",
+      "meaning": "Ngành sản xuất truyền thống đang dựa vào internet công nghiệp để đẩy nhanh bước chuyển đổi số."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-121)"
   },
   {
     "id": 846,
     "hanzi": "相辅相成",
-    "traditional": "相辅相成",
+    "traditional": "相輔相成",
     "pinyin": "xiāng fǔ xiāng chéng",
     "hanviet": "TƯƠNG PHỤ TƯƠNG THÀNH",
     "meaning": "Bổ trợ và thúc đẩy lẫn nhau cùng phát triển",
@@ -40,16 +40,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Khác với 互相帮助 (cụ thể giữa người với người), 相辅相成 dùng cho hai khái niệm, chính sách hoặc trụ cột trừu tượng. Cụm từ thường gặp: 二者相辅相成 · 发展与安全相辅相成 · 线上线下相辅相成.",
     "example": {
-      "hanzi": "这句话精准地诠释了“相辅相成”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xiāng fǔ xiāng chéng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “相辅相成” (bổ trợ và thúc đẩy lẫn nhau cùng phát triển)."
+      "hanzi": "宏观政策调控与微观市场活力之间向来相辅相成。",
+      "pinyin": "Hóngguān zhèngcè tiáokòng yǔ wēiguān shìchǎng huólì zhījiān xiànglái xiāngfǔ-xiāngchéng.",
+      "meaning": "Điều tiết chính sách vĩ mô và sức sống thị trường vi mô vốn luôn bổ trợ và thúc đẩy lẫn nhau."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-121)"
   },
   {
     "id": 847,
     "hanzi": "瓶颈",
-    "traditional": "瓶颈",
+    "traditional": "瓶頸",
     "pinyin": "píng jǐng",
     "hanviet": "BÌNH CẢNH",
     "meaning": "Nút thắt cổ chai, điểm nghẽn phát triển",
@@ -63,16 +63,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Nghĩa bóng chỉ khâu then chốt cản trở toàn bộ tiến trình tăng trưởng hoặc vận hành, hẹp và cụ thể hơn 困难 (khó khăn nói chung). Cụm từ thường gặp: 突破技术瓶颈 · 遭遇发展瓶颈 · 缓解供应链瓶颈.",
     "example": {
-      "hanzi": "本报告重点分析了“瓶颈”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “píng jǐng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của nút thắt cổ chai, điểm nghẽn phát triển (“瓶颈”)."
+      "hanzi": "突破高精尖芯片工艺瓶颈仍是当前产业升级的首要任务。",
+      "pinyin": "Tūpò gāojīngjiān xīnpiàn gōngyì píngjǐng réng shì dāngqián chǎnyè shēngjí de shǒuyào rènwu.",
+      "meaning": "Đột phá nút thắt công nghệ chip tinh vi vẫn là nhiệm vụ hàng đầu trong nâng cấp công nghiệp hiện nay."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-121)"
   },
   {
     "id": 848,
     "hanzi": "韧性",
-    "traditional": "韧性",
+    "traditional": "韌性",
     "pinyin": "rèn xìng",
     "hanviet": "NHẬN TÍNH",
     "meaning": "Sức bền dẻo dai, khả năng chống chịu và phục hồi trước cú sốc",
@@ -86,16 +86,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Từ khóa cực hot HSK 7-9: không chỉ \"cứng\" mà là dẻo dai chịu lực và bật dậy sau khủng hoảng. Cụm từ thường gặp: 增强供应链韧性 · 城市抗灾韧性 · 保持心理韧性.",
     "example": {
-      "hanzi": "本报告重点分析了“韧性”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “rèn xìng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của sức bền dẻo dai, khả năng chống chịu và phục hồi trước cú sốc (“韧性”)."
+      "hanzi": "多元化供应商网络显著增强了全球供应链的抗冲击韧性。",
+      "pinyin": "Duōyuánhuà gōngyìngshāng wǎngluò xiǎnzhù zēngqiáng le quánqiú gōngyìngliàn de kàngchōngjī rènxìng.",
+      "meaning": "Mạng lưới nhà cung ứng đa dạng hóa đã tăng cường rõ rệt sức chống chịu và phục hồi trước cú sốc của chuỗi cung ứng toàn cầu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-122)"
   },
   {
     "id": 849,
     "hanzi": "诚然",
-    "traditional": "诚然",
+    "traditional": "誠然",
     "pinyin": "chéngrán",
     "hanviet": "THÀNH NHIÊN",
     "meaning": "quả thực là, đành rằng (nhượng bộ trước khi chuyển ý)",
@@ -109,16 +109,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "诚然 (THÀNH NHIÊN) — quả thực là, đành rằng (nhượng bộ trước khi chuyển ý) · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 诚然的深入应用 · 围绕诚然展开论述 · 精准运用诚然.",
     "example": {
-      "hanzi": "在正式论述中，“诚然”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “chéngrán” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “诚然” (quả thực là, đành rằng (nhượng bộ trước khi chuyển ý)) giúp làm rõ mạch logic."
+      "hanzi": "新技术诚然大幅提升了生产效率，但其引发的隐私问题亦不容忽视。",
+      "pinyin": "Xīn jìshù chéngrán dàfú tíshēng le shēngchǎn xiàolǜ, dàn qí yǐnfā de yǐnsī wèntí yì bùróng hūshì.",
+      "meaning": "Công nghệ mới quả thực giúp nâng cao đáng kể hiệu suất sản xuất, nhưng vấn đề quyền riêng tư phát sinh cũng không thể xem nhẹ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-122)"
   },
   {
     "id": 850,
     "hanzi": "息息相关",
-    "traditional": "息息相关",
+    "traditional": "息息相關",
     "pinyin": "xī xī xiāng guān",
     "hanviet": "TỨC TỨC TƯƠNG QUAN",
     "meaning": "gắn bó mật thiết như hơi thở, liên quan chặt chẽ",
@@ -132,9 +132,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "息息相关 (TỨC TỨC TƯƠNG QUAN) — gắn bó mật thiết như hơi thở, liên quan chặt chẽ · Bộ thủ: 心 (Tâm). Cụm từ thường gặp: 息息相关的深入应用 · 围绕息息相关展开论述 · 精准运用息息相关.",
     "example": {
-      "hanzi": "这句话精准地诠释了“息息相关”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xī xī xiāng guān” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “息息相关” (gắn bó mật thiết như hơi thở, liên quan chặt chẽ)."
+      "hanzi": "气候变化与粮食安全、公共卫生等民生议题息息相关。",
+      "pinyin": "Qìhòu biànhuà yǔ liángshi ānquán, gōnggòng wèishēng děng mínshēng yìtí xīxī-xiāngguān.",
+      "meaning": "Biến đổi khí hậu gắn bó mật thiết với các vấn đề dân sinh như an ninh lương thực và y tế công cộng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-122)"
   },
@@ -155,9 +155,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "尚且 (THƯỢNG THẢ) — huống hồ là, ngay cả... mà còn... (đi với 何况) · Bộ thủ: 小 (Tiểu). Cụm từ thường gặp: 尚且的深入应用 · 围绕尚且展开论述 · 精准运用尚且.",
     "example": {
-      "hanzi": "这种观点表达得十分“尚且”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “shàngqiě”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất huống hồ là, ngay cả... mà còn... (đi với 何况) (“尚且”), giàu sức thuyết phục."
+      "hanzi": "熟练的本土译员尚且需要反复推敲，何况刚刚入门的初学者？",
+      "pinyin": "Shúliàn de běntǔ yìyuán shàngqiě xūyào fǎnfù tuīqiāo, hékuàng gānggāng rùmén de chūxuézhě?",
+      "meaning": "Biên dịch viên bản địa lành nghề còn phải cân nhắc lặp đi lặp lại, huống hồ là người mới bước vào nghề?"
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-123)"
   },
@@ -178,16 +178,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "崛起 (QUẬT KHỞI) — trỗi dậy mạnh mẽ, vươn lên thành thế lực lớn · Bộ thủ: 山 (Sơn). Cụm từ thường gặp: 崛起的深入应用 · 围绕崛起展开论述 · 精准运用崛起.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“崛起”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “juéqǐ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng trỗi dậy mạnh mẽ, vươn lên thành thế lực lớn (“崛起”)."
+      "hanzi": "近十年来，新能源汽车品牌在国际舞台上迅速崛起。",
+      "pinyin": "Jìn shí nián lái, xīn néngyuán qìchē pǐnpái zài guójì wǔtái shàng xùnsù juéqǐ.",
+      "meaning": "Trong mười năm gần đây, các thương hiệu xe năng lượng mới đã trỗi dậy nhanh chóng trên trường quốc tế."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-123)"
   },
   {
     "id": 853,
     "hanzi": "日新月异",
-    "traditional": "日新月异",
+    "traditional": "日新月異",
     "pinyin": "rì xīn yuè yì",
     "hanviet": "NHẬT TÂN NGUYỆT DỊ",
     "meaning": "Ngày đổi mới, tháng khác đi (biến đổi phát triển nhanh chóng từng ngày)",
@@ -201,16 +201,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Nhấn mạnh tốc độ đổi mới liên tục trong khoa học kỹ thuật và diện mạo đô thị. Cụm từ thường gặp: 当代科技进步日新月异 · 航天技术日新月异 · 面对日新月异的技术浪潮.",
     "example": {
-      "hanzi": "这句话精准地诠释了“日新月异”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “rì xīn yuè yì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “日新月异” (ngày đổi mới, tháng khác đi (biến đổi phát triển nhanh chóng từng ngày))."
+      "hanzi": "随着算力持续跃升，生成式人工智能的应用可谓日新月异。",
+      "pinyin": "Suízhe suànlì chíxù yuèshēng, shēngchéngshì réngōng zhìnéng de yìngyòng kěwèi rìxīn-yuèyì.",
+      "meaning": "Cùng với sự bứt phá liên tục của năng lực tính toán, ứng dụng của AI tạo sinh đổi mới từng ngày từng tháng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-123)"
   },
   {
     "id": 854,
     "hanzi": "层出不穷",
-    "traditional": "层出不穷",
+    "traditional": "層出不窮",
     "pinyin": "céng chū bù qióng",
     "hanviet": "TẦNG XUẤT BẤT CÙNG",
     "meaning": "Liên tiếp xuất hiện hết lớp này đến lớp khác không dứt",
@@ -224,16 +224,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Dùng được cho cả hiện tượng tích cực (sản phẩm mới, nhân tài) lẫn tiêu cực (thủ đoạn lừa đảo), tùy ngữ cảnh. Cụm từ thường gặp: 新业态层出不穷 · 诈骗手段层出不穷 · 创新成果层出不穷.",
     "example": {
-      "hanzi": "这句话精准地诠释了“层出不穷”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “céng chū bù qióng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “层出不穷” (liên tiếp xuất hiện hết lớp này đến lớp khác không dứt)."
+      "hanzi": "针对跨境消费者的网络诈骗手段层出不穷，监管必须跟上。",
+      "pinyin": "Zhēnduì kuàjìng xiāofèizhě de wǎngluò zhàpiàn shǒuduàn céngchū-bùqióng, jiānguǎn bìxū gēnshàng.",
+      "meaning": "Các thủ đoạn lừa đảo mạng nhằm vào người tiêu dùng xuyên biên giới xuất hiện lớp lớp không ngừng, công tác giám sát phải theo kịp."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-123)"
   },
   {
     "id": 855,
     "hanzi": "契机",
-    "traditional": "契机",
+    "traditional": "契機",
     "pinyin": "qì jī",
     "hanviet": "KHẾ CƠ",
     "meaning": "Thời cơ then chốt, bước ngoặt thuận lợi",
@@ -247,16 +247,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trang trọng hơn 机会, thường chỉ điều kiện chuyển biến tạo đà đột phá chiến lược. Cụm từ thường gặp: 以此为契机 · 迎来转型契机 · 深化合作的契机.",
     "example": {
-      "hanzi": "本报告重点分析了“契机”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “qì jī” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của thời cơ then chốt, bước ngoặt thuận lợi (“契机”)."
+      "hanzi": "区域自贸协定的生效为沿线中小企业提供了拓展市场的新契机。",
+      "pinyin": "Qūyù zìmào xiédìng de shēngxiào wèi yánxiàn zhōngxiǎo qǐyè tígōng le tuòzhǎn shìchǎng de xīn qìjī.",
+      "meaning": "Hiệp định thương mại tự do khu vực có hiệu lực đã mang lại thời cơ mới cho doanh nghiệp vừa và nhỏ mở rộng thị trường."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-124)"
   },
   {
     "id": 856,
     "hanzi": "互利共赢",
-    "traditional": "互利共赢",
+    "traditional": "互利共贏",
     "pinyin": "hù lì gòng yíng",
     "hanviet": "HỖ LỢI CỘNG DOANH",
     "meaning": "Đôi bên cùng có lợi; hợp tác cùng thắng",
@@ -270,16 +270,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Trang trọng hơn 双方都有好处, chuẩn mực trong thông cáo hợp tác kinh tế quốc tế. Cụm từ thường gặp: 实现互利共赢 · 坚持互利共赢原则 · 构建互利共赢的伙伴关系.",
     "example": {
-      "hanzi": "这句话精准地诠释了“互利共赢”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “hù lì gòng yíng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “互利共赢” (đôi bên cùng có lợi; hợp tác cùng thắng)."
+      "hanzi": "经贸合作的根本基础在于尊重市场规律、实现互利共赢。",
+      "pinyin": "Jīngmào hézuò de gēnběn jīchǔ zàiyú zūnzhòng shìchǎng guīlǜ, shíxiàn hùlì-gòngyíng.",
+      "meaning": "Nền tảng căn bản của hợp tác kinh tế thương mại nằm ở việc tôn trọng quy luật thị trường và thực hiện đôi bên cùng có lợi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-124)"
   },
   {
     "id": 857,
     "hanzi": "举足轻重",
-    "traditional": "举足轻重",
+    "traditional": "舉足輕重",
     "pinyin": "jǔ zú qīng zhòng",
     "hanviet": "CỬ TÚC KHINH TRỌNG",
     "meaning": "có vị trí/vai trò cực kỳ quan trọng, ảnh hưởng tới đại cục",
@@ -293,9 +293,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "举足轻重 (CỬ TÚC KHINH TRỌNG) — có vị trí/vai trò cực kỳ quan trọng, ảnh hưởng tới đại cục · Bộ thủ: 足 (Túc). Cụm từ thường gặp: 举足轻重的深入应用 · 围绕举足轻重展开论述 · 精准运用举足轻重.",
     "example": {
-      "hanzi": "这句话精准地诠释了“举足轻重”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jǔ zú qīng zhòng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “举足轻重” (có vị trí/vai trò cực kỳ quan trọng, ảnh hưởng tới đại cục)."
+      "hanzi": "港口物流枢纽在保障大宗商品顺畅流通中发挥着举足轻重的作用。",
+      "pinyin": "Gǎngkǒu wùliú shūniǔ zài bǎozhàng dàzōng shāngpǐn shùnchàng liútōng zhōng fāhuī zhe jǔzú-qīngzhòng de zuòyòng.",
+      "meaning": "Đầu mối logistics cảng biển đóng vai trò cực kỳ quan trọng trong việc bảo đảm lưu thông thông suốt hàng hóa khối lượng lớn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-124)"
   },
@@ -316,16 +316,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Không dùng trong khẩu ngữ; câu văn viết cô đọng thay thế cho 目的是为了……. Cụm từ thường gặp: 该政策旨在激发创新 · 此举旨在规范市场秩序 · 会议旨在凝聚各方共识.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“旨在”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhǐ zài”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng nhằm mục đích..., có tôn chỉ hướng tới... (“旨在”)."
+      "hanzi": "本次专项立法旨在规范数据跨境流动并保护个人核心信息。",
+      "pinyin": "Běn cì zhuānxiàng lìfǎ zhǐzài guīfàn shùjù kuàjìng liúdòng bìng bǎohù gèrén héxīn xìnxī.",
+      "meaning": "Đợt lập pháp chuyên đề lần này nhằm chuẩn hóa dòng chảy dữ liệu xuyên biên giới và bảo vệ thông tin cốt lõi cá nhân."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-125)"
   },
   {
     "id": 859,
     "hanzi": "稳中求进",
-    "traditional": "稳中求进",
+    "traditional": "穩中求進",
     "pinyin": "wěn zhōng qiú jìn",
     "hanviet": "ỔN TRUNG CẦU TIẾN",
     "meaning": "Trong thế ổn định vững vàng mà chủ động tiến bước đột phá",
@@ -339,16 +339,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Cân bằng giữa phòng rủi ro (稳) và cải cách tăng trưởng (进). Cụm từ thường gặp: 坚持稳中求进工作总基调 · 实现经济稳中求进、以进促稳 · 在风险可控前提下稳中求进.",
     "example": {
-      "hanzi": "这句话精准地诠释了“稳中求进”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “wěn zhōng qiú jìn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “稳中求进” (trong thế ổn định vững vàng mà chủ động tiến bước đột phá)."
+      "hanzi": "央行在制定明年货币政策时坚持稳中求进的总基调。",
+      "pinyin": "Yāngháng zài zhìdìng míngnián huòbì zhèngcè shí jiānchí wěnzhōng-qiújìn de zǒng jīdiào.",
+      "meaning": "Ngân hàng trung ương kiên trì định hướng giữ thế ổn định để tiến bước đột phá khi hoạch định chính sách tiền tệ năm tới."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-125)"
   },
   {
     "id": 860,
     "hanzi": "立竿见影",
-    "traditional": "立竿见影",
+    "traditional": "立竿見影",
     "pinyin": "lì gān jiàn yǐng",
     "hanviet": "LẬP CAN KIẾN ẢNH",
     "meaning": "Dựng sào lên thấy bóng ngay (hiệu quả tức thì nhìn thấy ngay lập tức)",
@@ -362,9 +362,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Thường đối chiếu với 久久为功 khi nói nghiên cứu cơ bản không dễ 立竿见影. Cụm từ thường gặp: 难以产生立竿见影的收益 · 收到立竿见影的治理成效 · 不追求立竿见影的短期暴利.",
     "example": {
-      "hanzi": "这句话精准地诠释了“立竿见影”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “lì gān jiàn yǐng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “立竿见影” (dựng sào lên thấy bóng ngay (hiệu quả tức thì nhìn thấy ngay lập tức))."
+      "hanzi": "针对高耗能车间实施余热回收后，节能降本效果立竿见影。",
+      "pinyin": "Zhēnduì gāohàonéng chējiān shíshī yúrè huíshōu hòu, jiénéng jiàngběn xiàoguǒ lìgān-jiànyǐng.",
+      "meaning": "Sau khi triển khai thu hồi nhiệt dư cho phân xưởng tiêu hao năng lượng cao, hiệu quả tiết kiệm điện giảm chi phí thấy rõ ngay lập tức."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-125)"
   },
@@ -385,16 +385,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "取代 (THỦ ĐẠI) — thay thế, thế chỗ · Bộ thủ: 又 (Hựu). Cụm từ thường gặp: 取代的深入应用 · 围绕取代展开论述 · 精准运用取代.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“取代”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “qǔdài”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thay thế, thế chỗ (“取代”)."
+      "hanzi": "自动化系统并未完全取代人工，而是促使劳动者转向更高价值岗位。",
+      "pinyin": "Zìdònghuà xìtǒng bìng wèi wánquán qǔdài réngōng, érshì cùshǐ láodòngzhě zhuǎnxiàng gèng gāo jiàzhí gǎngwèi.",
+      "meaning": "Hệ thống tự động hóa không hề thay thế hoàn toàn con người mà thúc đẩy người lao động chuyển sang vị trí giá trị cao hơn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-126)"
   },
   {
     "id": 862,
     "hanzi": "任重道远",
-    "traditional": "任重道远",
+    "traditional": "任重道遠",
     "pinyin": "rèn zhòng dào yuǎn",
     "hanviet": "NHIỆM TRỌNG ĐẠO VIỄN",
     "meaning": "Trọng trách nặng nề, đường đi còn xa (cần kiên trì bền bỉ lâu dài)",
@@ -408,9 +408,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Xuất xứ Luận Ngữ; chuyên dùng kết luận về mục tiêu chiến lược lớn. Cụm từ thường gặp: 转型之路任重道远 · 绿碳治理依然任重道远 · 使命光荣、任重道远.",
     "example": {
-      "hanzi": "这句话精准地诠释了“任重道远”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “rèn zhòng dào yuǎn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “任重道远” (trọng trách nặng nề, đường đi còn xa (cần kiên trì bền bỉ lâu dài))."
+      "hanzi": "缩小城乡数字基础设施差距依然任重道远，需要持续投入。",
+      "pinyin": "Suōxiǎo chéngxiāng shùzì jīchǔ shèshī chājù yīrán rènzhòng-dàoyuǎn, xūyào chíxù tóurù.",
+      "meaning": "Thu hẹp khoảng cách hạ tầng số giữa đô thị và nông thôn vẫn còn trọng trách nặng nề, đòi hỏi đầu tư bền bỉ lâu dài."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-126)"
   },
@@ -431,16 +431,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Rộng hơn 管理 ở tầm thiết chế (公司治理 Corporate Governance, 全球治理 Global Governance). Cụm từ thường gặp: 完善现代公司治理结构 · 提升全球气候治理效能 · 生态环境系统治理.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“治理”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhì lǐ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng quản trị công, quản lý hệ thống hoặc xử lý môi trường (“治理”)."
+      "hanzi": "流域水环境综合治理离不开上下游城市之间的联防联控。",
+      "pinyin": "Liúyù shuǐ huánjìng zōnghé zhìlǐ líbukāi shàngxiàyóu chéngshì zhījiān de liánfáng-liánkòng.",
+      "meaning": "Quản trị tổng hợp môi trường nước lưu vực không thể tách rời cơ chế phối hợp phòng kiểm soát giữa các đô thị thượng hạ lưu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-127)"
   },
   {
     "id": 864,
     "hanzi": "拥堵",
-    "traditional": "拥堵",
+    "traditional": "擁堵",
     "pinyin": "yōngdǔ",
     "hanviet": "UNG ĐỔ",
     "meaning": "ùn tắc, tắc nghẽn nghiêm trọng (giao thông, mạng lưới)",
@@ -454,9 +454,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "拥堵 (UNG ĐỔ) — ùn tắc, tắc nghẽn nghiêm trọng (giao thông, mạng lưới) · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 拥堵的深入应用 · 围绕拥堵展开论述 · 精准运用拥堵.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“拥堵”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “yōngdǔ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng ùn tắc, tắc nghẽn nghiêm trọng (giao thông, mạng lưới) (“拥堵”)."
+      "hanzi": "早晚高峰时段主干道频繁拥堵，亟需优化公交专用道配置。",
+      "pinyin": "Zǎowǎn gāofēng shíduàn zhǔgàndào pínfán yōngdǔ, jíxū yōuhuà gōngjiāo zhuānyòngdào pèizhì.",
+      "meaning": "Các trục đường chính thường xuyên ùn tắc vào giờ cao điểm sáng tối, rất cần tối ưu hóa bố trí làn xe buýt chuyên dụng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-127)"
   },
@@ -477,16 +477,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Trái nghĩa với 一刀切 (áp đặt rập khuôn đồng loạt không xét thực tế). Cụm từ thường gặp: 坚持因地制宜 · 因地制宜发展特色产业 · 拒绝一刀切，讲究因地制宜.",
     "example": {
-      "hanzi": "这句话精准地诠释了“因地制宜”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yīn dì zhì yí” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “因地制宜” (tùy theo điều kiện cụ thể từng địa phương mà áp dụng biện pháp phù hợp)."
+      "hanzi": "地方文旅项目开发必须因地制宜，切忌盲目照搬外地模板。",
+      "pinyin": "Dìfāng wénlǚ xiàngmù kāifā bìxū yīndì-zhìyí, qièjì mángmù zhàobān wàidì múbǎn.",
+      "meaning": "Phát triển dự án văn hóa du lịch địa phương phải tùy điều kiện cụ thể từng nơi mà triển khai, tối kỵ rập khuôn máy móc nơi khác."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-127)"
   },
   {
     "id": 866,
     "hanzi": "多管齐下",
-    "traditional": "多管齐下",
+    "traditional": "多管齊下",
     "pinyin": "duō guǎn qí xià",
     "hanviet": "ĐA QUẢN TỀ HẠ",
     "meaning": "triển khai đồng bộ nhiều giải pháp cùng lúc",
@@ -500,9 +500,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "多管齐下 (ĐA QUẢN TỀ HẠ) — triển khai đồng bộ nhiều giải pháp cùng lúc · Bộ thủ: 竹 (Trúc). Cụm từ thường gặp: 多管齐下的深入应用 · 围绕多管齐下展开论述 · 精准运用多管齐下.",
     "example": {
-      "hanzi": "这句话精准地诠释了“多管齐下”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “duō guǎn qí xià” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “多管齐下” (triển khai đồng bộ nhiều giải pháp cùng lúc)."
+      "hanzi": "治理城市噪声污染需要立法执法、技术隔音与公众监督多管齐下。",
+      "pinyin": "Zhìlǐ chéngshì zàoshēng wūrǎn xūyào lìfǎ zhífǎ, jìshù géyīn yǔ gōngzhòng jiāndū duōguǎn-qíxià.",
+      "meaning": "Kiểm soát ô nhiễm tiếng ồn đô thị cần kết hợp đồng bộ lập pháp thực thi, công nghệ cách âm và giám sát cộng đồng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-127)"
   },
@@ -523,16 +523,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Mạnh và trang trọng hơn 很紧急; chuyên dùng cho cải cách, chuyển đổi, ứng phó khủng hoảng. Cụm từ thường gặp: 改革迫在眉睫 · 转型升级迫在眉睫 · 解决养老短板迫在眉睫.",
     "example": {
-      "hanzi": "这句话精准地诠释了“迫在眉睫”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “pò zài méi jié” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “迫在眉睫” (cấp bách ngay trước mắt, không thể chậm trễ)."
+      "hanzi": "加快老化电网储能改造已是迫在眉睫的能源安全课题。",
+      "pinyin": "Jiākuài lǎohuà diànwǎng chǔnéng gǎizào yǐ shì pòzài-méijié de néngyuán ānquán kètí.",
+      "meaning": "Đẩy nhanh cải tạo hệ thống lưu trữ cho lưới điện già cỗi đã là bài toán an ninh năng lượng cấp bách ngay trước mắt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-128)"
   },
   {
     "id": 868,
     "hanzi": "濒危",
-    "traditional": "濒危",
+    "traditional": "瀕危",
     "pinyin": "bīn wēi",
     "hanviet": "TÂN NGUY",
     "meaning": "Đứng trước bờ vực nguy cấp / nguy cơ tuyệt chủng hoặc thất truyền",
@@ -546,16 +546,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Chuyên đi với động vật quý hiếm (濒危物种) và di sản/ngôn ngữ sắp mai một. Cụm từ thường gặp: 抢救濒危民间艺术 · 保护濒危野生动物 · 濒危遗产名录.",
     "example": {
-      "hanzi": "这种观点表达得十分“濒危”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “bīn wēi”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất đứng trước bờ vực nguy cấp / nguy cơ tuyệt chủng hoặc thất truyền (“濒危”), giàu sức thuyết phục."
+      "hanzi": "设立生态保护红线后，多种濒危候鸟的栖息环境显著改善。",
+      "pinyin": "Shèlì shēngtài bǎohù hóngxiàn hòu, duō zhǒng bīnwēi hòuniǎo de qīxī huánjìng xiǎnzhù gǎishàn.",
+      "meaning": "Sau khi thiết lập ranh giới bảo vệ sinh thái, môi trường cư trú của nhiều loài chim di cư nguy cấp đã cải thiện rõ rệt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-128)"
   },
   {
     "id": 869,
     "hanzi": "休戚与共",
-    "traditional": "休戚与共",
+    "traditional": "休戚與共",
     "pinyin": "xiū qī yǔ gòng",
     "hanviet": "HƯU THÍCH DỮ CỘNG",
     "meaning": "Chia ngọt sẻ bùi, chung vận mệnh họa phúc bên nhau",
@@ -569,16 +569,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Cao và gắn bó hơn 同甘共苦 ở tầng vận mệnh chung toàn nhân loại. Cụm từ thường gặp: 人与自然休戚与共 · 人类命运休戚与共 · 休戚与共的利益共同体.",
     "example": {
-      "hanzi": "这句话精准地诠释了“休戚与共”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xiū qī yǔ gòng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “休戚与共” (chia ngọt sẻ bùi, chung vận mệnh họa phúc bên nhau)."
+      "hanzi": "全人类在应对全球变暖与极端气象灾害方面休戚与共。",
+      "pinyin": "Quán rénlèi zài yìngduì quánqiú biànnuǎn yǔ jíduān qìxiàng zāihài fāngmiàn xiūqī-yǔgòng.",
+      "meaning": "Toàn nhân loại chung vận mệnh họa phúc trong việc ứng phó với nóng lên toàn cầu và thiên tai khí hậu cực đoan."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-128)"
   },
   {
     "id": 870,
     "hanzi": "防患于未然",
-    "traditional": "防患于未然",
+    "traditional": "防患於未然",
     "pinyin": "fáng huàn yú wèi rán",
     "hanviet": "PHÒNG HOẠN Ư VỊ NHIÊN",
     "meaning": "ngăn chặn tai họa ngay từ khi nó chưa kịp phát sinh",
@@ -592,9 +592,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 40,
     "mnemonic": "防患于未然 (PHÒNG HOẠN Ư VỊ NHIÊN) — ngăn chặn tai họa ngay từ khi nó chưa kịp phát sinh · Bộ thủ: 阝 (Phụ). Cụm từ thường gặp: 防患于未然的深入应用 · 围绕防患于未然展开论述 · 精准运用防患于未然.",
     "example": {
-      "hanzi": "这句话精准地诠释了“防患于未然”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “fáng huàn yú wèi rán” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “防患于未然” (ngăn chặn tai họa ngay từ khi nó chưa kịp phát sinh)."
+      "hanzi": "企业定期开展网络渗透测试，正是为了防患于未然。",
+      "pinyin": "Qǐyè dìngqī kāizhǎn wǎngluò shèntòu cèshì, zhèng shì wèile fánghuàn-yú-wèirán.",
+      "meaning": "Doanh nghiệp định kỳ kiểm thử xâm nhập mạng chính là nhằm ngăn ngừa sự cố từ khi chưa phát sinh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-128)"
   },
@@ -615,9 +615,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "倘若 (THẢNG NHƯỢC) — giả sử, nếu như (liên từ giả định văn viết) · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 倘若的深入应用 · 围绕倘若展开论述 · 精准运用倘若.",
     "example": {
-      "hanzi": "在正式论述中，“倘若”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “tǎngruò” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “倘若” (giả sử, nếu như (liên từ giả định văn viết)) giúp làm rõ mạch logic."
+      "hanzi": "倘若缺乏长期稳定资金支持，基础科研团队便难以安心攻关。",
+      "pinyin": "Tǎngruò quēfá chángqī wěndìng zījīn zhīchí, jīchǔ kēyán tuánduì biàn nányǐ ānxīn gōngguān.",
+      "meaning": "Giả sử thiếu nguồn vốn ổn định dài hạn, đội ngũ nghiên cứu cơ bản sẽ khó yên tâm đột phá chuyên sâu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-129)"
   },
@@ -638,16 +638,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "耗竭 (HÁO KIỆT) — cạn kiệt, vắt kiệt (tài nguyên, năng lượng) · Bộ thủ: 耒 (Lỗi). Cụm từ thường gặp: 耗竭的深入应用 · 围绕耗竭展开论述 · 精准运用耗竭.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“耗竭”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “hàojié”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng cạn kiệt, vắt kiệt (tài nguyên, năng lượng) (“耗竭”)."
+      "hanzi": "无节制开采地下水会导致含水层不可逆转地耗竭。",
+      "pinyin": "Wú jiézhì kāicǎi dìxiàshuǐ huì dǎozhì hánshuǐcéng bù kě nìzhuǎn de hàojié.",
+      "meaning": "Khai thác nước ngầm thiếu kiểm soát sẽ khiến tầng chứa nước cạn kiệt không thể đảo ngược."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-129)"
   },
   {
     "id": 873,
     "hanzi": "变废为宝",
-    "traditional": "变废为宝",
+    "traditional": "變廢為寶",
     "pinyin": "biàn fèi wéi bǎo",
     "hanviet": "BIẾN PHẾ VI BẢO",
     "meaning": "biến rác thải/phế liệu thành tài nguyên quý giá",
@@ -661,16 +661,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "变废为宝 (BIẾN PHẾ VI BẢO) — biến rác thải/phế liệu thành tài nguyên quý giá · Bộ thủ: 宀 (Miên). Cụm từ thường gặp: 变废为宝的深入应用 · 围绕变废为宝展开论述 · 精准运用变废为宝.",
     "example": {
-      "hanzi": "这句话精准地诠释了“变废为宝”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “biàn fèi wéi bǎo” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “变废为宝” (biến rác thải/phế liệu thành tài nguyên quý giá)."
+      "hanzi": "农业合作社将稻壳转化为生物质燃料，真正实现了变废为宝。",
+      "pinyin": "Nóngyè hézuòshè jiāng dàoké zhuǎnhuà wéi shēngwùzhì ránliào, zhēnzhèng shíxiàn le biànfèi-wéibǎo.",
+      "meaning": "Hợp tác xã nông nghiệp chuyển hóa trấu thành nhiên liệu sinh khối, thực sự biến phế phẩm thành tài nguyên quý."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-129)"
   },
   {
     "id": 874,
     "hanzi": "持之以恒",
-    "traditional": "持之以恒",
+    "traditional": "持之以恆",
     "pinyin": "chí zhī yǐ héng",
     "hanviet": "TRÌ CHI DĨ HẰNG",
     "meaning": "kiên trì bền bỉ đến cùng với ý chí trước sau như một",
@@ -684,16 +684,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "持之以恒 (TRÌ CHI DĨ HẰNG) — kiên trì bền bỉ đến cùng với ý chí trước sau như một · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 持之以恒的深入应用 · 围绕持之以恒展开论述 · 精准运用持之以恒.",
     "example": {
-      "hanzi": "这句话精准地诠释了“持之以恒”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “chí zhī yǐ héng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “持之以恒” (kiên trì bền bỉ đến cùng với ý chí trước sau như một)."
+      "hanzi": "高阶语言能力绝非一朝一夕可得，唯靠持之以恒的阅读与写作。",
+      "pinyin": "Gāojiē yǔyán nénglì juéfēi yìzhāo-yìxī kě dé, wéi kào chízhī-yǐhéng de yuèdú yǔ xiězuò.",
+      "meaning": "Năng lực ngôn ngữ bậc cao tuyệt nhiên không thể có trong ngày một ngày hai, chỉ có thể dựa vào việc đọc và viết bền bỉ đến cùng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-129)"
   },
   {
     "id": 875,
     "hanzi": "振兴",
-    "traditional": "振兴",
+    "traditional": "振興",
     "pinyin": "zhèn xīng",
     "hanviet": "CHẤN HƯNG",
     "meaning": "Chấn hưng, vực dậy phát triển hưng thịnh",
@@ -707,16 +707,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Mang tầm vóc lịch sử quốc gia/ngành nghề, mạnh hơn 恢复 hoặc 改善. Cụm từ thường gặp: 全面推进乡村振兴 · 振兴实体经济 · 老工业基地全面振兴.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“振兴”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhèn xīng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng chấn hưng, vực dậy phát triển hưng thịnh (“振兴”)."
+      "hanzi": "立足特色生态农产品，当地走出了一条产业振兴与增收共进的新路。",
+      "pinyin": "Lìzú tèsè shēngtài nóngchǎnpǐn, dāngdì zǒuchū le yì tiáo chǎnyè zhènxīng yǔ zēngshōu gòngjìn de xīn lù.",
+      "meaning": "Dựa vào nông sản sinh thái đặc trưng, địa phương đã mở ra con đường chấn hưng ngành nghề gắn liền tăng thu nhập."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-130)"
   },
   {
     "id": 876,
     "hanzi": "禀赋",
-    "traditional": "禀赋",
+    "traditional": "稟賦",
     "pinyin": "bǐngfù",
     "hanviet": "BẨM PHÚ",
     "meaning": "tư chất thiên phú, điều kiện tài nguyên sẵn có",
@@ -730,9 +730,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "禀赋 (BẨM PHÚ) — tư chất thiên phú, điều kiện tài nguyên sẵn có · Bộ thủ: 禾 (Hòa). Cụm từ thường gặp: 禀赋的深入应用 · 围绕禀赋展开论述 · 精准运用禀赋.",
     "example": {
-      "hanzi": "本报告重点分析了“禀赋”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “bǐngfù” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tư chất thiên phú, điều kiện tài nguyên sẵn có (“禀赋”)."
+      "hanzi": "各国应立足自身资源禀赋，找准在全球分工体系中的比较优势。",
+      "pinyin": "Gèguó yīng lìzú zìshēn zīyuán bǐngfù, zhǎozhǔn zài quánqiú fēngōng tǐxì zhōng de bǐjiào yōushì.",
+      "meaning": "Các quốc gia cần căn cứ vào điều kiện tài nguyên sẵn có của mình để xác định đúng lợi thế so sánh trong chuỗi phân công toàn cầu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-130)"
   },
@@ -753,9 +753,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Khác với 方法 (phương pháp chung), 算法 là logic tính toán và suy diễn của phần mềm/AI. Cụm từ thường gặp: 推荐算法优化 · 算法透明度审查 · 算法偏见治理.",
     "example": {
-      "hanzi": "本报告重点分析了“算法”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “suàn fǎ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của thuật toán, quy trình tính toán máy tính (“算法”)."
+      "hanzi": "公开推荐算法的权重规则有助于减少平台对用户的隐性诱导。",
+      "pinyin": "Gōngkāi tuījiàn suànfǎ de quánzhòng guīzé yǒuzhùyú jiǎnshǎo píngtái duì yònghù de yǐnxìng yòudǎo.",
+      "meaning": "Công khai quy tắc trọng số của thuật toán gợi ý giúp giảm bớt sự dẫn dụ ngầm của nền tảng đối với người dùng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-131)"
   },
@@ -776,16 +776,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "局限 (CỤC HẠN) — sự giới hạn, hạn chế trong phạm vi hẹp · Bộ thủ: 尸 (Thi). Cụm từ thường gặp: 局限的深入应用 · 围绕局限展开论述 · 精准运用局限.",
     "example": {
-      "hanzi": "本报告重点分析了“局限”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “júxiàn” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của sự giới hạn, hạn chế trong phạm vi hẹp (“局限”)."
+      "hanzi": "单一样本调查存在明显代表性局限，不能直接推及全国总体。",
+      "pinyin": "Dānyī yàngběn diàochá cúnzài míngxiǎn dàibiǎoxìng júxiàn, bù néng zhíjiē tuījí quánguó zǒngtǐ.",
+      "meaning": "Khảo sát một mẫu đơn lẻ tồn tại hạn chế rõ rệt về tính đại diện, không thể suy rộng thẳng ra tổng thể toàn quốc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-131)"
   },
   {
     "id": 879,
     "hanzi": "先入为主",
-    "traditional": "先入为主",
+    "traditional": "先入為主",
     "pinyin": "xiān rù wéi zhǔ",
     "hanviet": "TIÊN NHẬP VI CHỦ",
     "meaning": "định kiến có trước chi phối nhận thức về sau",
@@ -799,16 +799,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "先入为主 (TIÊN NHẬP VI CHỦ) — định kiến có trước chi phối nhận thức về sau · Bộ thủ: 儿 (Nhân). Cụm từ thường gặp: 先入为主的深入应用 · 围绕先入为主展开论述 · 精准运用先入为主.",
     "example": {
-      "hanzi": "这句话精准地诠释了“先入为主”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xiān rù wéi zhǔ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “先入为主” (định kiến có trước chi phối nhận thức về sau)."
+      "hanzi": "跨文化交流最忌先入为主，应先倾听对方真实语境再作判断。",
+      "pinyin": "Kuàwénhuà jiāoliú zuì jì xiānrù-wéizhǔ, yīng xiān qīngtīng duìfāng zhēnshí yǔjìng zài zuò pànduàn.",
+      "meaning": "Giao lưu liên văn hóa tối kỵ định kiến có trước, nên lắng nghe ngữ cảnh thực tế của đối phương trước khi phán xét."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-131)"
   },
   {
     "id": 880,
     "hanzi": "司空见惯",
-    "traditional": "司空见惯",
+    "traditional": "司空見慣",
     "pinyin": "sī kōng jiàn guàn",
     "hanviet": "TƯ KHÔNG KIẾN QUÁN",
     "meaning": "chuyện thường ngày ở huyện, nhìn mãi thành quen",
@@ -822,9 +822,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "司空见惯 (TƯ KHÔNG KIẾN QUÁN) — chuyện thường ngày ở huyện, nhìn mãi thành quen · Bộ thủ: 见 (Kiến). Cụm từ thường gặp: 司空见惯的深入应用 · 围绕司空见惯展开论述 · 精准运用司空见惯.",
     "example": {
-      "hanzi": "这句话精准地诠释了“司空见惯”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “sī kōng jiàn guàn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “司空见惯” (chuyện thường ngày ở huyện, nhìn mãi thành quen)."
+      "hanzi": "无现金扫码支付如今在一线及县城集市都已司空见惯。",
+      "pinyin": "Wú xiànjīn sǎomǎ zhīfù rújīn zài yīxiàn jí xiànchéng jíshì dōu yǐ sīkōng-jiànguàn.",
+      "meaning": "Thanh toán quét mã không tiền mặt ngày nay đã trở nên quá đỗi quen thuộc từ đô thị lớn đến chợ huyện."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-131)"
   },
@@ -845,16 +845,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "倦怠 (QUYỆN ĐÃI) — mệt mỏi uể oải, kiệt sức chán nghề · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 倦怠的深入应用 · 围绕倦怠展开论述 · 精准运用倦怠.",
     "example": {
-      "hanzi": "这种观点表达得十分“倦怠”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “juàndài”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất mệt mỏi uể oải, kiệt sức chán nghề (“倦怠”), giàu sức thuyết phục."
+      "hanzi": "长期高频加班且缺乏职业成长反馈，极易诱发青年员工的职业倦怠。",
+      "pinyin": "Chángqī gāopín jiābān qiě quēfá zhíyè chéngzhǎng fǎnkuì, jí yì yòufā qīngnián yuángōng de zhíyè juàndài.",
+      "meaning": "Làm thêm giờ tần suất cao kéo dài mà thiếu phản hồi thăng tiến rất dễ dẫn tới tình trạng kiệt sức chán nghề ở nhân sự trẻ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-132)"
   },
   {
     "id": 882,
     "hanzi": "学无止境",
-    "traditional": "学无止境",
+    "traditional": "學無止境",
     "pinyin": "xué wú zhǐ jìng",
     "hanviet": "HỌC VÔ CHỈ CẢNH",
     "meaning": "biển học vô bờ, sự học không có điểm dừng",
@@ -868,9 +868,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "学无止境 (HỌC VÔ CHỈ CẢNH) — biển học vô bờ, sự học không có điểm dừng · Bộ thủ: 子 (Tử). Cụm từ thường gặp: 学无止境的深入应用 · 围绕学无止境展开论述 · 精准运用学无止境.",
     "example": {
-      "hanzi": "这句话精准地诠释了“学无止境”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xué wú zhǐ jìng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “学无止境” (biển học vô bờ, sự học không có điểm dừng)."
+      "hanzi": "学无止境，即便资深同声传译员依然每天坚持跟读最新政经语料。",
+      "pinyin": "Xuéwú-zhǐjìng, jíbiàn zīshēn tóngshēng chuányìyuán yīrán měitiān jiānchí gēndú zuìxīn zhèngjīng yǔliào.",
+      "meaning": "Sự học không có điểm dừng; ngay cả phiên dịch viên cabin kỳ cựu vẫn kiên trì luyện đọc ngữ liệu chính trị kinh tế mới mỗi ngày."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-132)"
   },
@@ -891,9 +891,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "迎刃而解 (NGHÊNH NHẬN NHI GIẢI) — giải quyết trơn tru dễ dàng khi đã nắm đúng mấu chốt · Bộ thủ: 刀 (Đao). Cụm từ thường gặp: 迎刃而解的深入应用 · 围绕迎刃而解展开论述 · 精准运用迎刃而解.",
     "example": {
-      "hanzi": "这句话精准地诠释了“迎刃而解”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yíng rèn ér jiě” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “迎刃而解” (giải quyết trơn tru dễ dàng khi đã nắm đúng mấu chốt)."
+      "hanzi": "一旦理顺跨部门权责清单，长期拖延的审批堵点便迎刃而解。",
+      "pinyin": "Yídàn lǐshùn kuàbùmén quánzé qīngdān, chángqī tuōyán de shěnpī dǔdiǎn biàn yíngrèn-érjiě.",
+      "meaning": "Một khi sắp xếp thông suốt bảng phân quyền trách nhiệm liên phòng ban, điểm nghẽn phê duyệt kéo dài lập tức được tháo gỡ trơn tru."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-132)"
   },
@@ -914,9 +914,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "得以 (ĐẮC DĨ) — nhờ đó mà có thể (phó động từ văn viết đi trước động từ 2 âm tiết) · Bộ thủ: 彳 (Xích). Cụm từ thường gặp: 得以的深入应用 · 围绕得以展开论述 · 精准运用得以.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“得以”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “déyǐ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng nhờ đó mà có thể (phó động từ văn viết đi trước động từ 2 âm tiết) (“得以”)."
+      "hanzi": "借助云端实时协同工具，跨国科研团队的研究进度得以大幅加快。",
+      "pinyin": "Jièzhù yúnduān shíshí xiétóng gōngjù, kuàguó kēyán tuánduì de yánjiū jìndù déyǐ dàfú jiākuài.",
+      "meaning": "Nhờ công cụ cộng tác thời gian thực trên đám mây, tiến độ nghiên cứu của nhóm khoa học xuyên quốc gia đã có thể đẩy nhanh vượt bậc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-133)"
   },
@@ -937,16 +937,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Cao hơn 用心 ở chiều sâu nghệ thuật và bề dày nghề nghiệp. Cụm từ thường gặp: 独具匠心的设计 · 匠心打造精品 · 恪守初心与匠心.",
     "example": {
-      "hanzi": "本报告重点分析了“匠心”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “jiàng xīn” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tâm huyết tinh xảo, sự tỉ mỉ sáng tạo của người nghệ nhân (“匠心”)."
+      "hanzi": "这组漆器修复作品凝聚了老手艺人四十余载精雕细琢的匠心。",
+      "pinyin": "Zhè zǔ qīqì xiūfù zuòpǐn níngjù le lǎo shǒuyìrén sìshí yú zǎi jīngdiāo-xìzhuó de jiàngxīn.",
+      "meaning": "Bộ tác phẩm phục chế đồ sơn mài này kết tinh tâm huyết tỉ mỉ tinh xảo suốt hơn bốn mươi năm của người nghệ nhân già."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-133)"
   },
   {
     "id": 886,
     "hanzi": "薪火相传",
-    "traditional": "薪火相传",
+    "traditional": "薪火相傳",
     "pinyin": "xīn huǒ xiāng chuán",
     "hanviet": "TÂN HỎA TƯƠNG TRUYỀN",
     "meaning": "Ngọn lửa truyền từ bó củi này sang bó củi khác (truyền thống kế tục bất tuyệt)",
@@ -960,16 +960,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Xuất xứ Trang Tử; giàu hình ảnh văn học về sự tiếp nối học thuật và tinh thần. Cụm từ thường gặp: 让优秀文化薪火相传 · 师生之间薪火相传 · 百年技艺薪火相传.",
     "example": {
-      "hanzi": "这句话精准地诠释了“薪火相传”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xīn huǒ xiāng chuán” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “薪火相传” (ngọn lửa truyền từ bó củi này sang bó củi khác (truyền thống kế tục bất tuyệt))."
+      "hanzi": "非遗工坊采取师徒带教模式，让百年手工技艺得以薪火相传。",
+      "pinyin": "Fēiyí gōngfāng cǎiqǔ shītú dàijiào móshì, ràng bǎinián shǒugōng jìyì déyǐ xīnhuǒ-xiāngchuán.",
+      "meaning": "Xưởng di sản phi vật thể áp dụng mô hình thầy truyền trò nối, giúp kỹ nghệ thủ công trăm năm tiếp tục được truyền thừa bất tuyệt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-133)"
   },
   {
     "id": 887,
     "hanzi": "鸿沟",
-    "traditional": "鸿沟",
+    "traditional": "鴻溝",
     "pinyin": "hóng gōu",
     "hanviet": "HỒNG CÂU",
     "meaning": "Hố sâu ngăn cách, khoảng cách lớn khó vượt qua",
@@ -983,9 +983,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Bắt nguồn từ điển cố Sở–Hán phân giới Hồng Câu; trang trọng hơn 差距 rất nhiều. Cụm từ thường gặp: 弥合数字鸿沟 · 难以逾越的鸿沟 · 缩小区域发展鸿沟.",
     "example": {
-      "hanzi": "本报告重点分析了“鸿沟”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “hóng gōu” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của hố sâu ngăn cách, khoảng cách lớn khó vượt qua (“鸿沟”)."
+      "hanzi": "必须通过适老化产品设计来弥合老年群体与智能服务之间的数字鸿沟。",
+      "pinyin": "Bìxū tōngguò shìlǎohuà chǎnpǐn shèjì lái míhé lǎonián qúntǐ yǔ zhìnéng fúwù zhījiān de shùzì hónggōu.",
+      "meaning": "Cần thông qua thiết kế sản phẩm thân thiện với người cao tuổi để thu hẹp hố sâu ngăn cách số giữa người già và dịch vụ thông minh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-134)"
   },
@@ -1006,9 +1006,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "莫衷一是 (MẠC TRUNG NHẤT THỊ) — mỗi người một ý, bàn cãi bất phân thắng bại không biết ai đúng · Bộ thủ: 衣 (Y). Cụm từ thường gặp: 莫衷一是的深入应用 · 围绕莫衷一是展开论述 · 精准运用莫衷一是.",
     "example": {
-      "hanzi": "这句话精准地诠释了“莫衷一是”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “mò zhōng yī shì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “莫衷一是” (mỗi người một ý, bàn cãi bất phân thắng bại không biết ai đúng)."
+      "hanzi": "关于这幅古画的真实断代问题，考古学界至今依然莫衷一是。",
+      "pinyin": "Guānyú zhè fú gǔhuà de zhēnshí duàndài wèntí, kǎogǔ xuéjiè zhìjīn yīrán mòzhōng-yīshì.",
+      "meaning": "Về vấn đề xác định niên đại thật của bức cổ họa này, giới khảo cổ đến nay vẫn mỗi người một ý chưa ngã ngũ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-134)"
   },
@@ -1029,16 +1029,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "切忌 (THIẾT KỴ) — tuyệt đối tránh, tối kỵ không được làm · Bộ thủ: 心 (Tâm). Cụm từ thường gặp: 切忌的深入应用 · 围绕切忌展开论述 · 精准运用切忌.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“切忌”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “qièjì”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tuyệt đối tránh, tối kỵ không được làm (“切忌”)."
+      "hanzi": "撰写严谨的实验报告时切忌臆测数据或隐瞒不利结果。",
+      "pinyin": "Zhuànxiě yánjǐn de shíyàn bàogào shí qièjì yìcè shùjù huò yǐnmán búlì jiéguǒ.",
+      "meaning": "Khi viết báo cáo thực nghiệm nghiêm túc, tối kỵ suy đoán số liệu hoặc che giấu kết quả bất lợi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-135)"
   },
   {
     "id": 890,
     "hanzi": "舆情",
-    "traditional": "舆情",
+    "traditional": "輿情",
     "pinyin": "yúqíng",
     "hanviet": "DƯ TÌNH",
     "meaning": "tình hình dư luận xã hội",
@@ -1052,16 +1052,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "舆情 (DƯ TÌNH) — tình hình dư luận xã hội · Bộ thủ: 车 (Xa). Cụm từ thường gặp: 舆情的深入应用 · 围绕舆情展开论述 · 精准运用舆情.",
     "example": {
-      "hanzi": "本报告重点分析了“舆情”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yúqíng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tình hình dư luận xã hội (“舆情”)."
+      "hanzi": "面对突发公共安全事件，及时透明发布权威信息才能有效疏导舆情。",
+      "pinyin": "Miànduì tūfā gōnggòng ānquán shìjiàn, jíshí tòumíng fābù quánwēi xìnxī cái néng yǒuxiào shūdǎo yúqíng.",
+      "meaning": "Trước sự cố an toàn công cộng bất ngờ, công bố thông tin chính thống kịp thời minh bạch mới có thể định hướng hiệu quả dư luận xã hội."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-135)"
   },
   {
     "id": 891,
     "hanzi": "断章取义",
-    "traditional": "断章取义",
+    "traditional": "斷章取義",
     "pinyin": "duàn zhāng qǔ yì",
     "hanviet": "ĐOẠN CHƯƠNG THỦ NGHĨA",
     "meaning": "cắt câu lấy nghĩa, trích dẫn tách khỏi ngữ cảnh gốc",
@@ -1075,16 +1075,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "断章取义 (ĐOẠN CHƯƠNG THỦ NGHĨA) — cắt câu lấy nghĩa, trích dẫn tách khỏi ngữ cảnh gốc · Bộ thủ: 斤 (Cân). Cụm từ thường gặp: 断章取义的深入应用 · 围绕断章取义展开论述 · 精准运用断章取义.",
     "example": {
-      "hanzi": "这句话精准地诠释了“断章取义”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “duàn zhāng qǔ yì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “断章取义” (cắt câu lấy nghĩa, trích dẫn tách khỏi ngữ cảnh gốc)."
+      "hanzi": "网络讨论中切勿断章取义地截取他人半句话来制造对立情绪。",
+      "pinyin": "Wǎngluò tǎolùn zhōng qièwù duànzhāng-qǔyì de jiéqǔ tārén bàn jù huà lái zhìzào duìlì qíngxù.",
+      "meaning": "Trong thảo luận trực tuyến tuyệt đối không được cắt câu lấy nghĩa nửa lời của người khác để kích động đối đầu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-135)"
   },
   {
     "id": 892,
     "hanzi": "捕风捉影",
-    "traditional": "捕风捉影",
+    "traditional": "捕風捉影",
     "pinyin": "bǔ fēng zhuō yǐng",
     "hanviet": "BỔ PHONG TRÓC ẢNH",
     "meaning": "bắt gió bắt bóng, suy diễn vô căn cứ",
@@ -1098,16 +1098,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "捕风捉影 (BỔ PHONG TRÓC ẢNH) — bắt gió bắt bóng, suy diễn vô căn cứ · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 捕风捉影的深入应用 · 围绕捕风捉影展开论述 · 精准运用捕风捉影.",
     "example": {
-      "hanzi": "这句话精准地诠释了“捕风捉影”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “bǔ fēng zhuō yǐng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “捕风捉影” (bắt gió bắt bóng, suy diễn vô căn cứ)."
+      "hanzi": "正规新闻报道必须经过多方交叉核实，绝不能捕风捉影。",
+      "pinyin": "Zhèngguī xīnwén bàodào bìxū jīngguò duōfāng jiāochā héshí, jué bù néng bǔfēng-zhuōyǐng.",
+      "meaning": "Tin tức báo chí chính thống bắt buộc phải kiểm chứng chéo từ nhiều nguồn, tuyệt đối không thể suy diễn vô căn cứ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-135)"
   },
   {
     "id": 893,
     "hanzi": "语序",
-    "traditional": "语序",
+    "traditional": "語序",
     "pinyin": "yǔxù",
     "hanviet": "NGỮ TỰ",
     "meaning": "trật tự từ trong câu",
@@ -1121,16 +1121,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "语序 (NGỮ TỰ) — trật tự từ trong câu · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 语序的深入应用 · 围绕语序展开论述 · 精准运用语序.",
     "example": {
-      "hanzi": "本报告重点分析了“语序”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yǔxù” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của trật tự từ trong câu (“语序”)."
+      "hanzi": "母语干扰常常导致学生在排列汉语多层定语时出现语序偏差。",
+      "pinyin": "Mǔyǔ gānrǎo chángcháng dǎozhì xuésheng zài páiliè Hànyǔ duōcéng dìngyǔ shí chūxiàn yǔxù piānchā.",
+      "meaning": "Ảnh hưởng từ tiếng mẹ đẻ thường khiến học viên mắc sai lệch trật tự từ khi sắp xếp định ngữ nhiều tầng trong tiếng Trung."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-136)"
   },
   {
     "id": 894,
     "hanzi": "修饰",
-    "traditional": "修饰",
+    "traditional": "修飾",
     "pinyin": "xiūshì",
     "hanviet": "TU SỨC",
     "meaning": "bổ nghĩa (ngữ pháp); trau chuốt câu chữ",
@@ -1144,16 +1144,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "修饰 (TU SỨC) — bổ nghĩa (ngữ pháp); trau chuốt câu chữ · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 修饰的深入应用 · 围绕修饰展开论述 · 精准运用修饰.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“修饰”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “xiūshì”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng bổ nghĩa (ngữ pháp); trau chuốt câu chữ (“修饰”)."
+      "hanzi": "删掉冗余的形容词修饰后，整篇评论显得更加凝练有力。",
+      "pinyin": "Shāndiào rǒngyú de xíngróngcí xiūshì hòu, zhěng piān pínglùn xiǎnde gèngjiā níngliàn yǒulì.",
+      "meaning": "Sau khi lược bỏ các tính từ bổ nghĩa rườm rà, toàn bộ bài bình luận trở nên cô đọng và sắc sảo hơn hẳn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-136)"
   },
   {
     "id": 895,
     "hanzi": "信达雅",
-    "traditional": "信达雅",
+    "traditional": "信達雅",
     "pinyin": "xìn dá yǎ",
     "hanviet": "TÍN ĐẠT NHÃ",
     "meaning": "Tam chuẩn dịch thuật kinh điển của Nghiêm Phục: Trung thực (Tín), Thông suốt (Đạt), Tao nhã (Nhã)",
@@ -1167,9 +1167,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "Tín là không sai ý gốc; Đạt là thuận tai tiếng đích; Nhã là giữ đúng phẩm chất mỹ học/ngữ vực. Cụm từ thường gặp: 达到信达雅的翻译境界 · 兼顾信达雅三大原则 · 在信的基础上求达与雅.",
     "example": {
-      "hanzi": "本报告重点分析了“信达雅”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “xìn dá yǎ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tam chuẩn dịch thuật kinh điển của Nghiêm Phục: Trung thực (Tín), Thông suốt (Đạt), Tao nhã (Nhã) (“信达雅”)."
+      "hanzi": "文学名著汉译不仅追求字面准确，更应兼顾严复提出的“信达雅”。",
+      "pinyin": "Wénxué míngzhù Hànyì bùjǐn zhuīqiú zìmiàn zhǔnquè, gèng yīng jiāngù Yán Fù tíchū de “xìn dá yǎ”.",
+      "meaning": "Dịch danh tác văn học sang tiếng Hán không chỉ cần chuẩn xác mặt chữ mà còn phải đáp ứng trọn vẹn ba chuẩn “Tín – Đạt – Nhã” của Nghiêm Phục."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-136)"
   },
@@ -1190,16 +1190,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "推敲 (THÔI XAO) — cân nhắc đắn đo từng chữ từng lời · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 推敲的深入应用 · 围绕推敲展开论述 · 精准运用推敲.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“推敲”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “tuīqiāo”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng cân nhắc đắn đo từng chữ từng lời (“推敲”)."
+      "hanzi": "起草外交照会或商贸合同时，每一个介词和数量词都需反复推敲。",
+      "pinyin": "Qǐcǎo wàijiāo zhàohuì huò shāngmào hétong shí, měi yí gè jiècí hé shùliàngcí dōu xū fǎnfù tuīqiāo.",
+      "meaning": "Khi soạn thảo công hàm ngoại giao hay hợp đồng thương mại, từng giới từ và lượng từ đều phải cân nhắc đắn đo kỹ lưỡng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-137)"
   },
   {
     "id": 897,
     "hanzi": "语境",
-    "traditional": "语境",
+    "traditional": "語境",
     "pinyin": "yǔjìng",
     "hanviet": "NGỮ CẢNH",
     "meaning": "ngữ cảnh giao tiếp/văn bản",
@@ -1213,16 +1213,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "语境 (NGỮ CẢNH) — ngữ cảnh giao tiếp/văn bản · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 语境的深入应用 · 围绕语境展开论述 · 精准运用语境.",
     "example": {
-      "hanzi": "本报告重点分析了“语境”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yǔjìng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của ngữ cảnh giao tiếp/văn bản (“语境”)."
+      "hanzi": "脱离具体历史语境去孤立解读古人诗句，极易曲解作者原意。",
+      "pinyin": "Tuōlí jùtǐ lìshǐ yǔjìng qù gūlì jiědú gǔrén shījù, jí yì qūjiě zuòzhě yuányì.",
+      "meaning": "Tách rời ngữ cảnh lịch sử cụ thể để diễn giải cô lập câu thơ cổ nhân rất dễ làm sai lệch ý đồ nguyên tác."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-137)"
   },
   {
     "id": 898,
     "hanzi": "一脉相承",
-    "traditional": "一脉相承",
+    "traditional": "一脈相承",
     "pinyin": "yī mài xiāng chéng",
     "hanviet": "NHẤT MẠCH TƯƠNG THỪA",
     "meaning": "cùng chung một mạch nguồn kế thừa xuyên suốt",
@@ -1236,16 +1236,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "一脉相承 (NHẤT MẠCH TƯƠNG THỪA) — cùng chung một mạch nguồn kế thừa xuyên suốt · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 一脉相承的深入应用 · 围绕一脉相承展开论述 · 精准运用一脉相承.",
     "example": {
-      "hanzi": "这句话精准地诠释了“一脉相承”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yī mài xiāng chéng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “一脉相承” (cùng chung một mạch nguồn kế thừa xuyên suốt)."
+      "hanzi": "近代东亚建筑美学与宋代追求自然简素的空间理念一脉相承。",
+      "pinyin": "Jìndài Dōngyà jiànzhù měixué yǔ Sòngdài zhuīqiú zìrán jiǎnsù de kōngjiān lǐniàn yímài-xiāngchéng.",
+      "meaning": "Mỹ học kiến trúc Đông Á cận đại và quan niệm không gian mộc mạc thuận tự nhiên thời Tống kế thừa xuyên suốt cùng một mạch nguồn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-137)"
   },
   {
     "id": 899,
     "hanzi": "飙升",
-    "traditional": "飙升",
+    "traditional": "飆升",
     "pinyin": "biāoshēng",
     "hanviet": "TIÊU THĂNG",
     "meaning": "tăng vọt, leo thang chóng mặt (giá cả, số liệu)",
@@ -1259,9 +1259,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "飙升 (TIÊU THĂNG) — tăng vọt, leo thang chóng mặt (giá cả, số liệu) · Bộ thủ: 风 (Phong). Cụm từ thường gặp: 飙升的深入应用 · 围绕飙升展开论述 · 精准运用飙升.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“飙升”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “biāoshēng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tăng vọt, leo thang chóng mặt (giá cả, số liệu) (“飙升”)."
+      "hanzi": "寒潮来袭叠加运力紧张，欧洲冬季天然气期货价格一度飙升。",
+      "pinyin": "Háncháo láixí diéjiā yùnlì jǐnzhāng, Ōuzhōu dōngjì tiānránqì qīhuò jiàgé yídù biāoshēng.",
+      "meaning": "Đợt rét đậm cộng hưởng với căng thẳng vận tải đã khiến giá khí đốt tương lai mùa đông tại châu Âu có lúc tăng vọt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-138)"
   },
@@ -1282,16 +1282,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Dạng cô đọng của 所占比例, cực kỳ phổ biến trong bài viết biểu đồ 图表作文. Cụm từ thường gặp: 可再生能源占比提升 · 市场份额占比 · 在GDP中占比超过五成.",
     "example": {
-      "hanzi": "本报告重点分析了“占比”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “zhàn bǐ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tỷ trọng chiếm giữ trong tổng thể (%) (“占比”)."
+      "hanzi": "统计显示，今年研发费用在企业总营收中的占比首次突破百分之八。",
+      "pinyin": "Tǒngjì xiǎnshì, jīnnián yánfā fèiyòng zài qǐyè zǒng yíngshōu zhōng de zhànbǐ shǒucì tūpò bǎifēnzhī bā.",
+      "meaning": "Thống kê cho thấy tỷ trọng chi phí R&D trong tổng doanh thu doanh nghiệp năm nay lần đầu vượt mốc 8%."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-138)"
   },
   {
     "id": 901,
     "hanzi": "稳步增长",
-    "traditional": "稳步增长",
+    "traditional": "穩步增長",
     "pinyin": "wěnbù zēngzhǎng",
     "hanviet": "ỔN BỘ TĂNG TRƯỞNG",
     "meaning": "tăng trưởng vững chắc từng bước",
@@ -1305,9 +1305,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "稳步增长 (ỔN BỘ TĂNG TRƯỞNG) — tăng trưởng vững chắc từng bước · Bộ thủ: 禾 (Hòa). Cụm từ thường gặp: 稳步增长的深入应用 · 围绕稳步增长展开论述 · 精准运用稳步增长.",
     "example": {
-      "hanzi": "在正式论述中，“稳步增长”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “wěnbù zēngzhǎng” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “稳步增长” (tăng trưởng vững chắc từng bước) giúp làm rõ mạch logic."
+      "hanzi": "受益于高附加值订单增多，该行业季度出口总额连续稳步增长。",
+      "pinyin": "Shòuyì yú gāo fùjiāzhí dìngdān zēngduō, gāi hángyè jìdù chūkǒu zǒng'é liánxù wěnbù zēngzhǎng.",
+      "meaning": "Nhờ đơn hàng giá trị gia tăng cao tăng lên, tổng kim ngạch xuất khẩu theo quý của ngành liên tục tăng trưởng vững chắc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-138)"
   },
@@ -1328,16 +1328,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Kết quả của việc phân tách Chủ–Vị–Tân chuẩn xác trong siêu dài câu. Cụm từ thường gặp: 抽出主干后句意一目了然 · 图表数据对比一目了然 · 逻辑架构一目了然.",
     "example": {
-      "hanzi": "这句话精准地诠释了“一目了然”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yī mù liǎo rán” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “一目了然” (nhìn thoáng một cái là thấy rõ rành mạch ngay lập tức)."
+      "hanzi": "将复杂调研数据改用对比柱状图呈现后，各组差异便一目了然。",
+      "pinyin": "Jiāng fùzá diàoyán shùjù gǎiyòng duìbǐ zhùzhuàngtú chéngxiàn hòu, gè zǔ chāyì biàn yímù-liǎorán.",
+      "meaning": "Sau khi chuyển dữ liệu khảo sát phức tạp sang biểu đồ cột đối chiếu, sự chênh lệch giữa các nhóm hiện lên rõ ràng ngay lập tức."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-138)"
   },
   {
     "id": 903,
     "hanzi": "论点",
-    "traditional": "论点",
+    "traditional": "論點",
     "pinyin": "lùndiǎn",
     "hanviet": "LUẬN ĐIỂM",
     "meaning": "luận điểm chính của bài nghị luận",
@@ -1351,16 +1351,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "论点 (LUẬN ĐIỂM) — luận điểm chính của bài nghị luận · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 论点的深入应用 · 围绕论点展开论述 · 精准运用论点.",
     "example": {
-      "hanzi": "本报告重点分析了“论点”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “lùndiǎn” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của luận điểm chính của bài nghị luận (“论点”)."
+      "hanzi": "议论文首段应当开门见山亮明核心论点，忌讳含糊绕圈。",
+      "pinyin": "Yìlùnwén shǒu duàn yīngdāng kāimén-jiànshān liàngmíng héxīn lùndiǎn, jìhuì hánhu ràoquān.",
+      "meaning": "Đoạn mở đầu bài nghị luận cần đi thẳng vào vấn đề nêu rõ luận điểm cốt lõi, tránh vòng vo mập mờ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-139)"
   },
   {
     "id": 904,
     "hanzi": "论据",
-    "traditional": "论据",
+    "traditional": "論據",
     "pinyin": "lùn jù",
     "hanviet": "LUẬN CỨ",
     "meaning": "Luận cứ, dẫn chứng dữ liệu dùng để chứng minh luận điểm",
@@ -1374,9 +1374,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Phân biệt bộ ba 论点 (luận điểm), 论据 (luận cứ), 论证 (lập luận chứng minh). Cụm từ thường gặp: 事实论据与道理论据 · 论据充实翔实 · 紧扣论点筛选论据.",
     "example": {
-      "hanzi": "本报告重点分析了“论据”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “lùn jù” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của luận cứ, dẫn chứng dữ liệu dùng để chứng minh luận điểm (“论据”)."
+      "hanzi": "引用官方白皮书的实证数据，使这段政策分析的论据无懈可击。",
+      "pinyin": "Yǐnyòng guānfāng báipíshū de shízhèng shùjù, shǐ zhè duàn zhèngcè fēnxī de lùnjù wúxiè-kějī.",
+      "meaning": "Việc trích dẫn số liệu thực chứng từ sách trắng chính thức khiến luận cứ của đoạn phân tích chính sách trở nên chặt chẽ không kẽ hở."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-139)"
   },
@@ -1397,16 +1397,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "有目共睹 (HỮU MỤC CỘNG ĐỔ) — ai có mắt cũng đều nhìn thấy rõ, hiển nhiên không thể chối cãi · Bộ thủ: 目 (Mục). Cụm từ thường gặp: 有目共睹的深入应用 · 围绕有目共睹展开论述 · 精准运用有目共睹.",
     "example": {
-      "hanzi": "这句话精准地诠释了“有目共睹”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yǒu mù gòng dǔ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “有目共睹” (ai có mắt cũng đều nhìn thấy rõ, hiển nhiên không thể chối cãi)."
+      "hanzi": "社区适老化改造十年来带来的便利提升，全区居民有目共睹。",
+      "pinyin": "Shèqū shìlǎohuà gǎizào shí nián lái dàilái de biànlì tíshēng, quán qū jūmín yǒumù-gòngdǔ.",
+      "meaning": "Sự cải thiện tiện ích từ chương trình chỉnh trang khu dân cư thân thiện với người cao tuổi suốt mười năm qua ai cũng đều thấy rõ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-139)"
   },
   {
     "id": 906,
     "hanzi": "不可否认",
-    "traditional": "不可否认",
+    "traditional": "不可否認",
     "pinyin": "bù kě fǒu rèn",
     "hanviet": "BẤT KHẢ PHỦ NHẬN",
     "meaning": "không thể phủ nhận rằng",
@@ -1420,16 +1420,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "不可否认 (BẤT KHẢ PHỦ NHẬN) — không thể phủ nhận rằng · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 不可否认的深入应用 · 围绕不可否认展开论述 · 精准运用不可否认.",
     "example": {
-      "hanzi": "在正式论述中，“不可否认”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “bù kě fǒu rèn” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “不可否认” (không thể phủ nhận rằng) giúp làm rõ mạch logic."
+      "hanzi": "不可否认，人工智能显著加速了药物筛选，但临床验证仍需严谨时间。",
+      "pinyin": "Bù kě fǒurèn, réngōng zhìnéng xiǎnzhù jiāsù le yàowù shāixuǎn, dàn línchuáng yànzhèng réng xū yánjǐn shíjiān.",
+      "meaning": "Không thể phủ nhận rằng AI đã đẩy nhanh rõ rệt việc sàng lọc dược chất, song kiểm chứng lâm sàng vẫn cần thời gian nghiêm ngặt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-139)"
   },
   {
     "id": 907,
     "hanzi": "达标",
-    "traditional": "达标",
+    "traditional": "達標",
     "pinyin": "dábiāo",
     "hanviet": "ĐẠT TIÊU",
     "meaning": "đạt tiêu chuẩn đề ra",
@@ -1443,16 +1443,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "达标 (ĐẠT TIÊU) — đạt tiêu chuẩn đề ra · Bộ thủ: 辶 (Sước). Cụm từ thường gặp: 达标的深入应用 · 围绕达标展开论述 · 精准运用达标.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“达标”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “dábiāo”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng đạt tiêu chuẩn đề ra (“达标”)."
+      "hanzi": "经环保部门连续抽检，改造后的污水处理厂各项排放指标全部达标。",
+      "pinyin": "Jīng huánbǎo bùmén liánxù chōujiǎn, gǎizào hòu de wūshuǐ chǔlǐchǎng gè xiàng páifàng zhǐbiāo quánbù dábiāo.",
+      "meaning": "Qua kiểm tra lấy mẫu liên tục của cơ quan môi trường, mọi chỉ tiêu xả thải của nhà máy xử lý nước thải sau cải tạo đều đạt chuẩn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-140)"
   },
   {
     "id": 908,
     "hanzi": "炉火纯青",
-    "traditional": "炉火纯青",
+    "traditional": "爐火純青",
     "pinyin": "lú huǒ chún qīng",
     "hanviet": "LÔ HỎA THUẦN THANH",
     "meaning": "Lửa lò xanh thuần khiết (trình độ kỹ năng đạt độ chín muồi thượng thừa)",
@@ -1466,16 +1466,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Xuất phát từ thuật luyện đan Đạo gia; chỉ tay nghề/văn phong đạt đỉnh cao tinh thông. Cụm từ thường gặp: 语言运用达到炉火纯青之境 · 笔译技艺炉火纯青 · 对虚词掌握炉火纯青.",
     "example": {
-      "hanzi": "这句话精准地诠释了“炉火纯青”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “lú huǒ chún qīng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “炉火纯青” (lửa lò xanh thuần khiết (trình độ kỹ năng đạt độ chín muồi thượng thừa))."
+      "hanzi": "经过十余年舞台磨砺，她在古筝演奏上的运指技巧已臻炉火纯青。",
+      "pinyin": "Jīngguò shí yú nián wǔtái mólì, tā zài gǔzhēng yǎnzòu shàng de yùnzhǐ jìqiǎo yǐ zhēn lúhuǒ-chúnqīng.",
+      "meaning": "Sau hơn mười năm tôi luyện trên sân khấu, kỹ thuật chạy ngón đàn cổ tranh của cô đã đạt đến trình độ chín muồi thượng thừa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-140)"
   },
   {
     "id": 909,
     "hanzi": "脱颖而出",
-    "traditional": "脱颖而出",
+    "traditional": "脫穎而出",
     "pinyin": "tuō yǐng ér chū",
     "hanviet": "THOÁT DĨNH NHI XUẤT",
     "meaning": "Nổi bật hẳn lên giữa đám đông nhờ tài năng thực chất",
@@ -1489,16 +1489,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Khác với 出名 (nổi tiếng chung, có thể do tai tiếng), 脱颖而出 nhấn mạnh năng lực tự thân vượt trội khi cạnh tranh. Cụm từ thường gặp: 在竞争中脱颖而出 · 众多企业中脱颖而出 · 让优秀人才脱颖而出.",
     "example": {
-      "hanzi": "这句话精准地诠释了“脱颖而出”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “tuō yǐng ér chū” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “脱颖而出” (nổi bật hẳn lên giữa đám đông nhờ tài năng thực chất)."
+      "hanzi": "在这场百余支高校队伍参加的算法竞赛中，我校代表队脱颖而出。",
+      "pinyin": "Zài zhè chǎng bǎi yú zhī gāoxiào duìwǔ cānjiā de suànfǎ jìngsài zhōng, wǒ xiào dàibiǎoduì tuōyǐng-érchū.",
+      "meaning": "Trong cuộc thi thuật toán quy tụ hơn một trăm đội tuyển đại học này, đội trường chúng tôi đã nổi bật vươn lên hàng đầu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-140)"
   },
   {
     "id": 910,
     "hanzi": "高并发",
-    "traditional": "高并发",
+    "traditional": "高併發",
     "pinyin": "gāobìngfā",
     "hanviet": "CAO TỊNH PHÁT",
     "meaning": "lượng truy cập đồng thời cực cao",
@@ -1512,16 +1512,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "高并发 (CAO TỊNH PHÁT) — lượng truy cập đồng thời cực cao · Bộ thủ: 广 (Nghiễm). Cụm từ thường gặp: 高并发的深入应用 · 围绕高并发展开论述 · 精准运用高并发.",
     "example": {
-      "hanzi": "本报告重点分析了“高并发”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “gāobìngfā” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của lượng truy cập đồng thời cực cao (“高并发”)."
+      "hanzi": "为应对电商促销期间的亿级高并发请求，架构团队扩容了分布式缓存。",
+      "pinyin": "Wèi yìngduì diànshāng cùxiāo qījiān de yìjí gāobìngfā qǐngqiú, jiàgòu tuánduì kuòróng le fēnbùshì huǎncún.",
+      "meaning": "Để ứng phó với hàng trăm triệu lượt truy cập đồng thời cực cao dịp khuyến mãi thương mại điện tử, nhóm kiến trúc đã mở rộng bộ nhớ đệm phân tán."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-141)"
   },
   {
     "id": 911,
     "hanzi": "微服务架构",
-    "traditional": "微服务架构",
+    "traditional": "微服務架構",
     "pinyin": "wēifúwù jiàgòu",
     "hanviet": "VI PHỤC VỤ GIÁ CẤU",
     "meaning": "kiến trúc vi dịch vụ",
@@ -1535,9 +1535,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 40,
     "mnemonic": "微服务架构 (VI PHỤC VỤ GIÁ CẤU) — kiến trúc vi dịch vụ · Bộ thủ: 彳 (Xích). Cụm từ thường gặp: 微服务架构的深入应用 · 围绕微服务架构展开论述 · 精准运用微服务架构.",
     "example": {
-      "hanzi": "本报告重点分析了“微服务架构”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “wēifúwù jiàgòu” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của kiến trúc vi dịch vụ (“微服务架构”)."
+      "hanzi": "将单体应用拆分为微服务架构后，各业务模块实现了独立发布与弹性扩缩。",
+      "pinyin": "Jiāng dāntǐ yìngyòng chāifēn wéi wēifúwù jiàgòu hòu, gè yèwù mókuài shíxiàn le dúlì fābù yǔ tánxìng kuòsuō.",
+      "meaning": "Sau khi tách ứng dụng nguyên khối sang kiến trúc vi dịch vụ, từng phân hệ nghiệp vụ có thể phát hành độc lập và co giãn linh hoạt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-141)"
   },
@@ -1558,16 +1558,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "吞吐量 (THÔN THỔ LƯỢNG) — băng thông, lưu lượng xử lý · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 吞吐量的深入应用 · 围绕吞吐量展开论述 · 精准运用吞吐量.",
     "example": {
-      "hanzi": "本报告重点分析了“吞吐量”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “tūntǔliàng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của băng thông, lưu lượng xử lý (“吞吐量”)."
+      "hanzi": "优化异步消息队列使后台网关在峰值流量下的吞吐量提升近两倍。",
+      "pinyin": "Yōuhuà yìbù xiāoxi duìliè shǐ hòutái wǎngguān zài fēngzhí liúliàng xià de tūntǔliàng tíshēng jìn liǎng bèi.",
+      "meaning": "Tối ưu hàng đợi thông điệp bất đồng bộ giúp lưu lượng xử lý của cổng backend ở lưu lượng đỉnh tăng gần gấp đôi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-141)"
   },
   {
     "id": 913,
     "hanzi": "容错",
-    "traditional": "容错",
+    "traditional": "容錯",
     "pinyin": "róngcuò",
     "hanviet": "DUNG THÁC",
     "meaning": "khả năng chịu lỗi của hệ thống",
@@ -1581,16 +1581,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "容错 (DUNG THÁC) — khả năng chịu lỗi của hệ thống · Bộ thủ: 宀 (Miên). Cụm từ thường gặp: 容错的深入应用 · 围绕容错展开论述 · 精准运用容错.",
     "example": {
-      "hanzi": "本报告重点分析了“容错”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “róngcuò” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của khả năng chịu lỗi của hệ thống (“容错”)."
+      "hanzi": "金融支付核心系统必须具备跨机房自动切换的高可用容错机制。",
+      "pinyin": "Jīnróng zhīfù héxīn xìtǒng bìxū jùbèi kuà jīfáng zìdòng qiēhuàn de gāo kěyòng róngcuò jīzhì.",
+      "meaning": "Hệ thống lõi thanh toán tài chính bắt buộc phải có cơ chế chịu lỗi độ sẵn sàng cao tự động chuyển đổi liên trung tâm dữ liệu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-141)"
   },
   {
     "id": 914,
     "hanzi": "大语言模型",
-    "traditional": "大语言模型",
+    "traditional": "大語言模型",
     "pinyin": "dàyǔyán móxíng",
     "hanviet": "ĐẠI NGỮ NGÔN MÔ HÌNH",
     "meaning": "mô hình ngôn ngữ lớn",
@@ -1604,16 +1604,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 40,
     "mnemonic": "大语言模型 (ĐẠI NGỮ NGÔN MÔ HÌNH) — mô hình ngôn ngữ lớn · Bộ thủ: 大 (Đại). Cụm từ thường gặp: 大语言模型的深入应用 · 围绕大语言模型展开论述 · 精准运用大语言模型.",
     "example": {
-      "hanzi": "本报告重点分析了“大语言模型”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “dàyǔyán móxíng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của mô hình ngôn ngữ lớn (“大语言模型”)."
+      "hanzi": "借助行业私有语料微调后，大语言模型在法律条文检索上更加精准。",
+      "pinyin": "Jièzhù hángyè sīyǒu yǔliào wēitiáo hòu, dàyǔyán móxíng zài fǎlǜ tiáowén jiǎnsuǒ shàng gèngjiā jīngzhǔn.",
+      "meaning": "Nhờ tinh chỉnh bằng ngữ liệu chuyên ngành, mô hình ngôn ngữ lớn truy xuất điều khoản pháp lý chính xác hơn hẳn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-142)"
   },
   {
     "id": 915,
     "hanzi": "向量数据库",
-    "traditional": "向量数据库",
+    "traditional": "向量資料庫",
     "pinyin": "xiàngliàng shùjùkù",
     "hanviet": "HƯỚNG LƯỢNG THỐ CỨ KHỐ",
     "meaning": "cơ sở dữ liệu vectơ",
@@ -1627,9 +1627,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 40,
     "mnemonic": "向量数据库 (HƯỚNG LƯỢNG THỐ CỨ KHỐ) — cơ sở dữ liệu vectơ · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 向量数据库的深入应用 · 围绕向量数据库展开论述 · 精准运用向量数据库.",
     "example": {
-      "hanzi": "本报告重点分析了“向量数据库”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “xiàngliàng shùjùkù” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của cơ sở dữ liệu vectơ (“向量数据库”)."
+      "hanzi": "检索增强生成方案将知识切片存入向量数据库，有效降低幻觉风险。",
+      "pinyin": "Jiǎnsuǒ zēngqiáng shēngchéng fāng'àn jiāng zhīshi qiēpiàn cúnrù xiàngliàng shùjùkù, yǒuxiào jiàngdī huànjué fēngxiǎn.",
+      "meaning": "Kiến trúc RAG lưu các mảnh tri thức vào cơ sở dữ liệu vectơ, giúp giảm hiệu quả nguy cơ AI suy diễn sai lệch."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-142)"
   },
@@ -1650,16 +1650,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "推理 (THÔI LÝ) — suy luận logic, suy diễn trong AI · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 推理的深入应用 · 围绕推理展开论述 · 精准运用推理.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“推理”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “tuīlǐ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng suy luận logic, suy diễn trong AI (“推理”)."
+      "hanzi": "通过引入多步思维链校验，模型在复杂数学推理题上的准确率大幅提高。",
+      "pinyin": "Tōngguò yǐnrù duōbù sīwéiliàn jiàoyàn, móxíng zài fùzá shùxué tuīlǐ tí shàng de zhǔnquèlǜ dàfú tígāo.",
+      "meaning": "Nhờ đưa vào kiểm tra chuỗi suy nghĩ nhiều bước, tỷ lệ chính xác của mô hình trong bài toán suy luận phức tạp tăng vọt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-142)"
   },
   {
     "id": 917,
     "hanzi": "语义",
-    "traditional": "语义",
+    "traditional": "語義",
     "pinyin": "yǔyì",
     "hanviet": "NGỮ NGHĨA",
     "meaning": "ngữ nghĩa học",
@@ -1673,9 +1673,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "语义 (NGỮ NGHĨA) — ngữ nghĩa học · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 语义的深入应用 · 围绕语义展开论述 · 精准运用语义.",
     "example": {
-      "hanzi": "本报告重点分析了“语义”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yǔyì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của ngữ nghĩa học (“语义”)."
+      "hanzi": "结合上下文语义匹配技术，搜索引擎能够识别用户的真实检索意图。",
+      "pinyin": "Jiéhé shàngxiàwén yǔyì pǐpèi jìshù, sōusuǒ yǐnqíng nénggòu shíbié yònghù de zhēnshí jiǎnsuǒ yìtú.",
+      "meaning": "Kết hợp công nghệ đối khớp ngữ nghĩa theo ngữ cảnh, công cụ tìm kiếm nhận diện được ý định tra cứu thực sự của người dùng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-142)"
   },
@@ -1696,9 +1696,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "加密 (GIA MẬT) — mã hóa bảo mật · Bộ thủ: 力 (Lực). Cụm từ thường gặp: 加密的深入应用 · 围绕加密展开论述 · 精准运用加密.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“加密”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “jiāmì”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng mã hóa bảo mật (“加密”)."
+      "hanzi": "所有用户敏感凭据在落盘存储前均须采用端到端高强度加密处理。",
+      "pinyin": "Suǒyǒu yònghù mǐngǎn píngjù zài luòpán cúnchǔ qián jūn xū cǎiyòng duāndàoduān gāoqiángdù jiāmì chǔlǐ.",
+      "meaning": "Mọi thông tin xác thực nhạy cảm của người dùng trước khi lưu xuống ổ đĩa đều phải mã hóa đầu cuối cường độ cao."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-143)"
   },
@@ -1719,16 +1719,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "漏洞 (LẬU ĐỘNG) — lỗ hổng bảo mật / kẽ hở pháp lý · Bộ thủ: 氵 (Thủy). Cụm từ thường gặp: 漏洞的深入应用 · 围绕漏洞展开论述 · 精准运用漏洞.",
     "example": {
-      "hanzi": "本报告重点分析了“漏洞”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “lòudòng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của lỗ hổng bảo mật / kẽ hở pháp lý (“漏洞”)."
+      "hanzi": "安全团队在上线前夕及时修补了鉴权接口中一处高危越权漏洞。",
+      "pinyin": "Ānquán tuánduì zài shàngxiàn qiánxī jíshí xiūbǔ le jiànquán jiēkǒu zhōng yí chù gāowēi yuèquán lòudòng.",
+      "meaning": "Nhóm bảo mật đã kịp thời vá một lỗ hổng vượt quyền mức cao trong API xác thực ngay trước giờ phát hành."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-143)"
   },
   {
     "id": 920,
     "hanzi": "合规",
-    "traditional": "合规",
+    "traditional": "合規",
     "pinyin": "hé guī",
     "hanviet": "HỢP QUY",
     "meaning": "Tuân thủ đúng quy định pháp luật và chuẩn mực ngành",
@@ -1742,9 +1742,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Rộng hơn 合法 (hợp pháp), 合法 là đúng luật, 合规 bao gồm cả quy chế nội bộ và chuẩn quốc tế. Cụm từ thường gặp: 企业合规管理 · 数据跨境合规审查 · 严守合规底线.",
     "example": {
-      "hanzi": "这种观点表达得十分“合规”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “hé guī”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất tuân thủ đúng quy định pháp luật và chuẩn mực ngành (“合规”), giàu sức thuyết phục."
+      "hanzi": "金融科技产品在海外上线运营，必须严格满足当地隐私与反洗钱合规要求。",
+      "pinyin": "Jīnróng kējì chǎnpǐn zài hǎiwài shàngxiàn yùnyíng, bìxū yángé mǎnzú dāngdì yǐnsī yǔ fǎnxǐqián héguī yāoqiú.",
+      "meaning": "Sản phẩm công nghệ tài chính khi vận hành ở nước ngoài phải đáp ứng nghiêm ngặt yêu cầu tuân thủ về quyền riêng tư và chống rửa tiền sở tại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-143)"
   },
@@ -1765,9 +1765,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Nhấn mạnh biện pháp phòng chống sự cố an toàn/dịch bệnh/rủi ro từ trước. Cụm từ thường gặp: 坚持防患未然 · 排查隐患做到防患未然 · 公共卫生重在防患未然.",
     "example": {
-      "hanzi": "这句话精准地诠释了“防患未然”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “fáng huàn wèi rán” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “防患未然” (phòng ngừa tai họa trước khi nó kịp xảy ra)."
+      "hanzi": "建立灾备演练与安全审计长效机制，才能真正做到防患未然。",
+      "pinyin": "Jiànlì zāibèi yǎnliàn yǔ ānquán shěnjì chángxiào jīzhì, cái néng zhēnzhèng zuòdào fánghuàn-wèirán.",
+      "meaning": "Xây dựng cơ chế diễn tập dự phòng thảm họa và kiểm toán an toàn dài hạn mới thực sự phòng ngừa rủi ro từ sớm."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-143)"
   },
@@ -1788,16 +1788,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "部署 (BỘ THỰ) — triển khai hệ thống; bố trí lực lượng · Bộ thủ: 阝 (Ấp). Cụm từ thường gặp: 部署的深入应用 · 围绕部署展开论述 · 精准运用部署.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“部署”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “bùshǔ”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng triển khai hệ thống; bố trí lực lượng (“部署”)."
+      "hanzi": "边缘节点静态资源完成自动化部署后，东南亚地区访问延迟显著下降。",
+      "pinyin": "Biānyuán jiédiǎn jìngtài zīyuán wánchéng zìdònghuà bùshǔ hòu, Dōngnányà dìqū fǎngwèn yánchí xiǎnzhù xiàjiàng.",
+      "meaning": "Sau khi hoàn tất triển khai tự động tài nguyên tĩnh lên nút biên, độ trễ truy cập tại khu vực Đông Nam Á giảm rõ rệt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-144)"
   },
   {
     "id": 923,
     "hanzi": "代码审查",
-    "traditional": "代码审查",
+    "traditional": "代碼審查",
     "pinyin": "dàimǎ shěnchá",
     "hanviet": "ĐẠI MÃ THẨM TRA",
     "meaning": "rà soát và đánh giá mã nguồn",
@@ -1811,16 +1811,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "代码审查 (ĐẠI MÃ THẨM TRA) — rà soát và đánh giá mã nguồn · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 代码审查的深入应用 · 围绕代码审查展开论述 · 精准运用代码审查.",
     "example": {
-      "hanzi": "本报告重点分析了“代码审查”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “dàimǎ shěnchá” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của rà soát và đánh giá mã nguồn (“代码审查”)."
+      "hanzi": "严格的代码审查制度既减少了线上故障，也促进了团队规范统一。",
+      "pinyin": "Yángé de dàimǎ shěnchá zhìdù jì jiǎnshǎo le xiànshàng gùzhàng, yě cùjìn le tuánduì guīfàn tǒngyī.",
+      "meaning": "Quy trình rà soát mã nguồn nghiêm ngặt vừa giảm thiểu sự cố production vừa thúc đẩy sự thống nhất chuẩn mực trong đội ngũ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-144)"
   },
   {
     "id": 924,
     "hanzi": "集思广益",
-    "traditional": "集思广益",
+    "traditional": "集思廣益",
     "pinyin": "jí sī guǎng yì",
     "hanviet": "TẬP TƯ QUẢNG ÍCH",
     "meaning": "tập hợp trí tuệ của tập thể để thu được lợi ích lớn nhất",
@@ -1834,9 +1834,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "集思广益 (TẬP TƯ QUẢNG ÍCH) — tập hợp trí tuệ của tập thể để thu được lợi ích lớn nhất · Bộ thủ: 隹 (Chuy). Cụm từ thường gặp: 集思广益的深入应用 · 围绕集思广益展开论述 · 精准运用集思广益.",
     "example": {
-      "hanzi": "这句话精准地诠释了“集思广益”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jí sī guǎng yì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “集思广益” (tập hợp trí tuệ của tập thể để thu được lợi ích lớn nhất)."
+      "hanzi": "架构评审会上大家集思广益，很快找出了兼顾性能与成本的最优折中方案。",
+      "pinyin": "Jiàgòu píngshěnhuì shàng dàjiā jísī-guǎngyì, hěn kuài zhǎochū le jiāngù xìngnéng yǔ chéngběn de zuìyōu zhézhōng fāng'àn.",
+      "meaning": "Tại cuộc họp thẩm định kiến trúc, mọi người tập hợp trí tuệ tập thể và nhanh chóng tìm ra phương án cân bằng tối ưu giữa hiệu năng và chi phí."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-144)"
   },
@@ -1857,16 +1857,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "算力 (TOÁN LỰC) — năng lực tính toán của phần cứng và siêu máy tính · Bộ thủ: 竹 (Trúc). Cụm từ thường gặp: 算力的深入应用 · 围绕算力展开论述 · 精准运用算力.",
     "example": {
-      "hanzi": "本报告重点分析了“算力”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “suànlì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của năng lực tính toán của phần cứng và siêu máy tính (“算力”)."
+      "hanzi": "大型气象预报集群依托万卡级算力，将灾害预警提前至七十二小时。",
+      "pinyin": "Dàxíng qìxiàng yùbào jíqún yītuō wànkǎjí suànlì, jiāng zāihài yùjǐng tíqián zhì qīshí-èr xiǎoshí.",
+      "meaning": "Cụm máy tính dự báo thời tiết cỡ lớn dựa vào năng lực tính toán hàng vạn GPU đã đưa cảnh báo thiên tai lên sớm tới 72 giờ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-145)"
   },
   {
     "id": 926,
     "hanzi": "自主研发",
-    "traditional": "自主研发",
+    "traditional": "自主研發",
     "pinyin": "zìzhǔ yánfā",
     "hanviet": "TỰ CHỦ NGHIÊN PHÁT",
     "meaning": "tự chủ nghiên cứu và phát triển",
@@ -1880,16 +1880,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "自主研发 (TỰ CHỦ NGHIÊN PHÁT) — tự chủ nghiên cứu và phát triển · Bộ thủ: 自 (Tự). Cụm từ thường gặp: 自主研发的深入应用 · 围绕自主研发展开论述 · 精准运用自主研发.",
     "example": {
-      "hanzi": "在正式论述中，“自主研发”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “zìzhǔ yánfā” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “自主研发” (tự chủ nghiên cứu và phát triển) giúp làm rõ mạch logic."
+      "hanzi": "持续十年的自主研发投入，使该医疗设备打破了长期进口垄断。",
+      "pinyin": "Chíxù shí nián de zìzhǔ yánfā tóurù, shǐ gāi yīliáo shèbèi dǎpò le chángqī jìnkǒu lǒngduàn.",
+      "meaning": "Đầu tư tự chủ nghiên cứu phát triển suốt mười năm liền đã giúp thiết bị y tế này phá vỡ thế độc quyền nhập khẩu kéo dài."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-145)"
   },
   {
     "id": 927,
     "hanzi": "攻关",
-    "traditional": "攻关",
+    "traditional": "攻關",
     "pinyin": "gōngguān",
     "hanviet": "CÔNG QUAN",
     "meaning": "tập trung đột phá giải quyết bài toán kỹ thuật khó",
@@ -1903,16 +1903,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "攻关 (CÔNG QUAN) — tập trung đột phá giải quyết bài toán kỹ thuật khó · Bộ thủ: 工 (Công). Cụm từ thường gặp: 攻关的深入应用 · 围绕攻关展开论述 · 精准运用攻关.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“攻关”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “gōngguān”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tập trung đột phá giải quyết bài toán kỹ thuật khó (“攻关”)."
+      "hanzi": "联合实验室集中骨干力量对固态电池低温衰减难题展开技术攻关。",
+      "pinyin": "Liánhé shíyànshì jízhōng gǔgàn lìliàng duì gùtài diànchí dīwēn shuāijiǎn nántí zhǎnkāi jìshù gōngguān.",
+      "meaning": "Phòng thí nghiệm liên hợp tập trung lực lượng nòng cốt đột phá bài toán suy giảm hiệu năng ở nhiệt độ thấp của pin thể rắn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-145)"
   },
   {
     "id": 928,
     "hanzi": "清关",
-    "traditional": "清关",
+    "traditional": "清關",
     "pinyin": "qīngguān",
     "hanviet": "THANH QUAN",
     "meaning": "thông quan hải quan",
@@ -1926,16 +1926,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "清关 (THANH QUAN) — thông quan hải quan · Bộ thủ: 氵 (Thủy). Cụm từ thường gặp: 清关的深入应用 · 围绕清关展开论述 · 精准运用清关.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“清关”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “qīngguān”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thông quan hải quan (“清关”)."
+      "hanzi": "单一窗口无纸化申报推广后，跨境电商包裹平均清关时间缩短一半。",
+      "pinyin": "Dānyī chuāngkǒu wúzhǐhuà shēnbào tuīguǎng hòu, kuàjìng diànshāng bāoguǒ píngjūn qīngguān shíjiān suōduǎn yíbàn.",
+      "meaning": "Sau khi nhân rộng khai báo phi giấy tờ một cửa, thời gian thông quan trung bình kiện hàng thương mại điện tử xuyên biên giới giảm một nửa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-146)"
   },
   {
     "id": 929,
     "hanzi": "壁垒",
-    "traditional": "壁垒",
+    "traditional": "壁壘",
     "pinyin": "bì lěi",
     "hanviet": "BÍCH LŨY",
     "meaning": "Rào cản (thương mại, kỹ thuật, gia nhập thị trường)",
@@ -1949,9 +1949,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Nhấn mạnh rào cản mang tính hệ thống hoặc quy chuẩn cạnh tranh, khác với 障碍 (chướng ngại vật chung). Cụm từ thường gặp: 打破贸易壁垒 · 筑起技术壁垒 · 消除市场准入壁垒.",
     "example": {
-      "hanzi": "本报告重点分析了“壁垒”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “bì lěi” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của rào cản (thương mại, kỹ thuật, gia nhập thị trường) (“壁垒”)."
+      "hanzi": "面对绿色碳关税等新型贸易壁垒，出口企业必须加快低碳技改。",
+      "pinyin": "Miànduì lǜsè tàn guānshuì děng xīnxíng màoyì bìlěi, chūkǒu qǐyè bìxū jiākuài dītàn jìgǎi.",
+      "meaning": "Trước các rào cản thương mại kiểu mới như thuế carbon xanh, doanh nghiệp xuất khẩu phải đẩy nhanh cải tiến công nghệ ít phát thải."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-146)"
   },
@@ -1972,16 +1972,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Chủ yếu đi với 物价, 利率, 失业率, 成本 (giá cả, lãi suất, tỷ lệ thất nghiệp), mang hàm ý lo ngại. Cụm từ thường gặp: 通胀率居高不下 · 运营成本居高不下 · 房价长期居高不下.",
     "example": {
-      "hanzi": "这句话精准地诠释了“居高不下”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jū gāo bù xià” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “居高不下” (duy trì ở mức cao kéo dài không giảm)."
+      "hanzi": "受核心零配件短缺与运费上涨影响，今年高端机型制造成本居高不下。",
+      "pinyin": "Shòu héxīn língpèijiàn duǎnquē yǔ yùnfèi shàngzhǎng yǐngxiǎng, jīnnián gāoduān jīxíng zhìzào chéngběn jūgāo-búxià.",
+      "meaning": "Do thiếu linh kiện lõi và giá cước vận tải tăng, chi phí sản xuất dòng máy cao cấp năm nay duy trì ở mức cao không giảm."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-146)"
   },
   {
     "id": 931,
     "hanzi": "顺应",
-    "traditional": "顺应",
+    "traditional": "順應",
     "pinyin": "shùn yìng",
     "hanviet": "THUẬN ỨNG",
     "meaning": "Thuận theo và thích ứng chủ động với quy luật/xu thế lớn",
@@ -1995,9 +1995,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Khác với 顺从 (phục tùng bị động), 顺应 mang trí tuệ nương theo xu thế tự nhiên để thành công. Cụm từ thường gặp: 顺应历史发展潮流 · 顺应客观经济规律 · 顺应数字时代变革.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“顺应”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “shùn yìng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thuận theo và thích ứng chủ động với quy luật/xu thế lớn (“顺应”)."
+      "hanzi": "老字号品牌积极顺应年轻消费审美变化，推出联名文创迅速走红。",
+      "pinyin": "Lǎozìhào pǐnpái jījí shùnyìng niánqīng xiāofèi shěnměi biànhuà, tuīchū liánmíng wénchuàng xùnsù zǒuhóng.",
+      "meaning": "Thương hiệu lâu đời chủ động thuận theo sự thay đổi thẩm mỹ của người trẻ, ra mắt sản phẩm văn hóa hợp tác và nhanh chóng gây sốt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-146)"
   },
@@ -2018,16 +2018,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "固然 (CỐ NHIÊN) — đành rằng, tuy biết rằng (nhượng bộ) · Bộ thủ: 囗 (Vi). Cụm từ thường gặp: 固然的深入应用 · 围绕固然展开论述 · 精准运用固然.",
     "example": {
-      "hanzi": "在正式论述中，“固然”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “gùrán” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “固然” (đành rằng, tuy biết rằng (nhượng bộ)) giúp làm rõ mạch logic."
+      "hanzi": "激进扩张固然能短期冲高市场份额，但忽视现金流安全终将隐患重重。",
+      "pinyin": "Jījìn kuòzhāng gùrán néng duǎnqī chōnggāo shìchǎng fèn'é, dàn hūshì xiànjīnliú ānquán zhōngjiāng yǐnhuàn chóngchóng.",
+      "meaning": "Mở rộng quyết liệt tuy có thể đẩy nhanh thị phần ngắn hạn, nhưng xem nhẹ an toàn dòng tiền ắt tiềm ẩn muôn vàn rủi ro."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-147)"
   },
   {
     "id": 933,
     "hanzi": "对冲",
-    "traditional": "对冲",
+    "traditional": "對沖",
     "pinyin": "duì chōng",
     "hanviet": "ĐỐI XUNG",
     "meaning": "Phòng ngừa rủi ro hai chiều / bù trừ tác động ngược",
@@ -2041,16 +2041,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Chiến lược dùng vị thế ngược lại để bảo vệ danh mục trước biến động giá/tỷ giá. Cụm từ thường gặp: 利用期权工具有效对冲风险 · 货币政策对冲经济下行 · 专业对冲基金.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“对冲”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “duì chōng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng phòng ngừa rủi ro hai chiều / bù trừ tác động ngược (“对冲”)."
+      "hanzi": "外贸集团通常利用远期外汇合约来对冲汇率剧烈波动带来的汇兑风险。",
+      "pinyin": "Wàimào jítuán tōngcháng lìyòng yuǎnqī wàihuì héyuē lái duìchōng huìlǜ jùliè bōdòng dàilái de huìduì fēngxiǎn.",
+      "meaning": "Tập đoàn ngoại thương thường sử dụng hợp đồng ngoại hối kỳ hạn để phòng ngừa rủi ro tỷ giá do biến động mạnh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-147)"
   },
   {
     "id": 934,
     "hanzi": "瞬息万变",
-    "traditional": "瞬息万变",
+    "traditional": "瞬息萬變",
     "pinyin": "shùn xī wàn biàn",
     "hanviet": "THUẤN TỨC VẠN BIẾN",
     "meaning": "biến đổi vạn trạng chỉ trong chớp mắt",
@@ -2064,16 +2064,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "瞬息万变 (THUẤN TỨC VẠN BIẾN) — biến đổi vạn trạng chỉ trong chớp mắt · Bộ thủ: 目 (Mục). Cụm từ thường gặp: 瞬息万变的深入应用 · 围绕瞬息万变展开论述 · 精准运用瞬息万变.",
     "example": {
-      "hanzi": "这句话精准地诠释了“瞬息万变”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “shùn xī wàn biàn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “瞬息万变” (biến đổi vạn trạng chỉ trong chớp mắt)."
+      "hanzi": "在瞬息万变的金融市场中，冷静执行纪律往往比预测短期涨跌更重要。",
+      "pinyin": "Zài shùnxī-wànbiàn de jīnróng shìchǎng zhōng, lěngjìng zhíxíng jìlǜ wǎngwǎng bǐ yùcè duǎnqī zhǎngdiē gèng zhòngyào.",
+      "meaning": "Trên thị trường tài chính biến đổi khôn lường từng khoảnh khắc, kỷ luật thực thi bình tĩnh thường quan trọng hơn dự đoán tăng giảm ngắn hạn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-147)"
   },
   {
     "id": 935,
     "hanzi": "审慎",
-    "traditional": "审慎",
+    "traditional": "審慎",
     "pinyin": "shěn shèn",
     "hanviet": "THẨM THẬN",
     "meaning": "Thận trọng kỹ lưỡng, cân nhắc suy xét thấu đáo từng chi tiết",
@@ -2087,16 +2087,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trang trọng và mang tính chuyên môn cao hơn 小心 hoặc 谨慎 (như 审慎监管). Cụm từ thường gặp: 保持高度审慎态度 · 科学审慎评估风险 · 金融审慎监管原则.",
     "example": {
-      "hanzi": "这种观点表达得十分“审慎”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “shěn shèn”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất thận trọng kỹ lưỡng, cân nhắc suy xét thấu đáo từng chi tiết (“审慎”), giàu sức thuyết phục."
+      "hanzi": "银行信贷部门对高杠杆行业的新增授信申请历来秉持审慎评估原则。",
+      "pinyin": "Yínháng xìndài bùmén duì gāo gànggǎn hángyè de xīnzēng shòuxìn shēnqǐng lìlái bǐngchí shěnshèn pínggū yuánzé.",
+      "meaning": "Bộ phận tín dụng ngân hàng vốn luôn giữ nguyên tắc thẩm định thận trọng đối với hồ sơ cấp hạn mức mới ở các ngành đòn bẩy cao."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-147)"
   },
   {
     "id": 936,
     "hanzi": "并购",
-    "traditional": "并购",
+    "traditional": "併購",
     "pinyin": "bìng gòu",
     "hanviet": "TÍNH CẤU",
     "meaning": "Mua bán và sáp nhập doanh nghiệp",
@@ -2110,9 +2110,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Bao gồm 兼并 (M) và 收购 (A); trọng tâm trong giao dịch vốn doanh nghiệp. Cụm từ thường gặp: 跨境并购交易尽职调查 · 行业横向并购整合 · 发起战略性要约并购.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“并购”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “bìng gòu”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng mua bán và sáp nhập doanh nghiệp (“并购”)."
+      "hanzi": "此次跨国并购不仅完善了产业链上游布局，也实现了核心专利共享。",
+      "pinyin": "Cǐ cì kuàguó bìnggòu bùjǐn wánshàn le chǎnyèliàn shàngyóu bùjú, yě shíxiàn le héxīn zhuānlì gòngxiǎng.",
+      "meaning": "Thương vụ mua bán sáp nhập xuyên quốc gia lần này không chỉ hoàn thiện chuỗi cung ứng thượng nguồn mà còn giúp chia sẻ bằng sáng chế lõi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-148)"
   },
@@ -2133,16 +2133,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Phân biệt với 价格 (giá bán lẻ hàng hóa); 估值 là ước tính giá trị hiện tại của dòng tiền tương lai. Cụm từ thường gặp: 合理测算标的公司估值 · 估值水平明显回调 · 溢价估值谈判分歧.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“估值”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “gū zhí”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng định giá doanh nghiệp và tài sản (“估值”)."
+      "hanzi": "受利率周期回升影响，资本市场对未盈利初创科技企业的估值趋于理性。",
+      "pinyin": "Shòu lìlǜ zhōuqī huíshēng yǐngxiǎng, zīběn shìchǎng duì wèi yínglì chūchuàng kējì qǐyè de gūzhí qūyú lǐxìng.",
+      "meaning": "Chịu tác động từ chu kỳ lãi suất tăng, thị trường vốn định giá các startup công nghệ chưa có lãi theo hướng lý trí hơn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-148)"
   },
   {
     "id": 938,
     "hanzi": "专利",
-    "traditional": "专利",
+    "traditional": "專利",
     "pinyin": "zhuān lì",
     "hanviet": "CHUYÊN LỢI",
     "meaning": "Bằng sáng chế độc quyền phát minh kỹ thuật",
@@ -2156,16 +2156,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Phân biệt bộ ba sở hữu trí tuệ: 专利 (sáng chế), 商标 (nhãn hiệu), 著作权/版权 (bản quyền tác giả). Cụm từ thường gặp: 申请发明专利 · 核心专利布局 · 专利侵权诉讼.",
     "example": {
-      "hanzi": "本报告重点分析了“专利”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “zhuān lì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của bằng sáng chế độc quyền phát minh kỹ thuật (“专利”)."
+      "hanzi": "截至年底，该研究院已在新能源储能领域累计获得百余项国际发明专利。",
+      "pinyin": "Jiézhì niándǐ, gāi yánjiūyuàn yǐ zài xīn néngyuán chǔnéng lǐngyù lěijì huòdé bǎi yú xiàng guójì fāmíng zhuānlì.",
+      "meaning": "Tính đến cuối năm, viện nghiên cứu này đã tích lũy hơn một trăm bằng sáng chế quốc tế trong lĩnh vực lưu trữ năng lượng mới."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-148)"
   },
   {
     "id": 939,
     "hanzi": "独占鳌头",
-    "traditional": "独占鳌头",
+    "traditional": "獨占鼇頭",
     "pinyin": "dú zhàn áo tóu",
     "hanviet": "ĐỘC CHIẾM NGAO ĐẦU",
     "meaning": "đứng đầu bảng, dẫn đầu toàn ngành",
@@ -2179,16 +2179,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "独占鳌头 (ĐỘC CHIẾM NGAO ĐẦU) — đứng đầu bảng, dẫn đầu toàn ngành · Bộ thủ: 犭 (Khuyển). Cụm từ thường gặp: 独占鳌头的深入应用 · 围绕独占鳌头展开论述 · 精准运用独占鳌头.",
     "example": {
-      "hanzi": "这句话精准地诠释了“独占鳌头”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “dú zhàn áo tóu” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “独占鳌头” (đứng đầu bảng, dẫn đầu toàn ngành)."
+      "hanzi": "这家光学镜头厂商凭借超精密镀膜工艺，连续五年在全球出货量上独占鳌头。",
+      "pinyin": "Zhè jiā guāngxué jìngtóu chǎngshāng píngjiè chāo jīngmì dùmó gōngyì, liánxù wǔ nián zài quánqiú chūhuòliàng shàng dúzhàn-áotóu.",
+      "meaning": "Nhờ công nghệ tráng phủ siêu chính xác, hãng ống kính quang học này năm năm liền dẫn đầu bảng sản lượng xuất xưởng toàn cầu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-148)"
   },
   {
     "id": 940,
     "hanzi": "结算",
-    "traditional": "结算",
+    "traditional": "結算",
     "pinyin": "jiésuàn",
     "hanviet": "KẾT TOÁN",
     "meaning": "thanh toán quyết toán tài chính",
@@ -2202,16 +2202,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "结算 (KẾT TOÁN) — thanh toán quyết toán tài chính · Bộ thủ: 纟 (Mịch). Cụm từ thường gặp: 结算的深入应用 · 围绕结算展开论述 · 精准运用结算.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“结算”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “jiésuàn”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thanh toán quyết toán tài chính (“结算”)."
+      "hanzi": "新型跨境贸易清算平台支持东盟与中资企业采用本币进行实时结算。",
+      "pinyin": "Xīnxíng kuàjìng màoyì qīngsuàn píngtái zhīchí Dōngméng yǔ Zhōngzī qǐyè cǎiyòng běnbì jìnxíng shíshí jiésuàn.",
+      "meaning": "Nền tảng thanh toán bù trừ thương mại xuyên biên giới mới hỗ trợ doanh nghiệp ASEAN và Trung Quốc quyết toán thời gian thực bằng đồng bản tệ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-149)"
   },
   {
     "id": 941,
     "hanzi": "挂钩",
-    "traditional": "挂钩",
+    "traditional": "掛鉤",
     "pinyin": "guàgōu",
     "hanviet": "QUÁI CÂU",
     "meaning": "gắn liền với, neo vào (chỉ số, hiệu quả)",
@@ -2225,16 +2225,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "挂钩 (QUÁI CÂU) — gắn liền với, neo vào (chỉ số, hiệu quả) · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 挂钩的深入应用 · 围绕挂钩展开论述 · 精准运用挂钩.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“挂钩”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “guàgōu”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng gắn liền với, neo vào (chỉ số, hiệu quả) (“挂钩”)."
+      "hanzi": "高管长期股权激励明确与企业碳减排目标完成率直接挂钩。",
+      "pinyin": "Gāoguǎn chángqī gǔquán jīlì míngquè yǔ qǐyè tàn jiǎnpái mùbiāo wánchénglǜ zhíjiē guàgōu.",
+      "meaning": "Chính sách thưởng cổ phần dài hạn cho lãnh đạo được gắn trực tiếp với tỷ lệ hoàn thành mục tiêu giảm phát thải carbon của doanh nghiệp."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-149)"
   },
   {
     "id": 942,
     "hanzi": "兼顾",
-    "traditional": "兼顾",
+    "traditional": "兼顧",
     "pinyin": "jiāngù",
     "hanviet": "KIÊM CỐ",
     "meaning": "chiếu cố đồng thời cả hai mặt, cân bằng cả đôi bên",
@@ -2248,9 +2248,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "兼顾 (KIÊM CỐ) — chiếu cố đồng thời cả hai mặt, cân bằng cả đôi bên · Bộ thủ: 八 (Bát). Cụm từ thường gặp: 兼顾的深入应用 · 围绕兼顾展开论述 · 精准运用兼顾.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“兼顾”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “jiāngù”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng chiếu cố đồng thời cả hai mặt, cân bằng cả đôi bên (“兼顾”)."
+      "hanzi": "城市更新规划应当兼顾历史建筑风貌保护与当代居民生活便利。",
+      "pinyin": "Chéngshì gēngxīn guīhuà yīngdāng jiāngù lìshǐ jiànzhù fēngmào bǎohù yǔ dāngdài jūmín shēnghuó biànlì.",
+      "meaning": "Quy hoạch chỉnh trang đô thị cần cân bằng hài hòa giữa bảo tồn kiến trúc lịch sử và tiện nghi sinh hoạt của cư dân đương đại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-150)"
   },
@@ -2271,9 +2271,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Phân biệt với 泄露 (rò rỉ trái phép); 披露 là công khai hợp pháp, có trách nhiệm trước cổ đông và công chúng. Cụm từ thường gặp: 上市公司信息披露 · 强制ESG信息披露准则 · 真实准确完整披露.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“披露”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “pī lù”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng công bố thông tin minh bạch theo quy định (ESG, tài chính) (“披露”)."
+      "hanzi": "上市公司必须按季度真实、完整、及时地披露重大关联交易财务信息。",
+      "pinyin": "Shàngshì gōngsī bìxū àn jìdù zhēnshí, wánzhěng, jíshí de pīlù zhòngdà guānlián jiāoyì cáiwù xìnxī.",
+      "meaning": "Công ty niêm yết bắt buộc phải công bố thông tin tài chính về các giao dịch liên kết trọng yếu một cách trung thực, đầy đủ và kịp thời theo quý."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-150)"
   },
@@ -2294,16 +2294,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Nghĩa đen là trong suốt, nghĩa bóng chỉ quy trình công khai dễ kiểm chứng. Cụm từ thường gặp: 公开透明的披露标准 · 提高算法推荐透明度 · 财务审计阳光透明.",
     "example": {
-      "hanzi": "这种观点表达得十分“透明”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “tòu míng”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất minh bạch, công khai rõ ràng không che giấu (“透明”), giàu sức thuyết phục."
+      "hanzi": "全程可追溯的电子招投标系统让公共工程采购流程更加阳光透明。",
+      "pinyin": "Quánchéng kě zhuīsù de diànzǐ zhāotóubiāo xìtǒng ràng gōnggòng gōngchéng cǎigòu liúchéng gèngjiā yángguāng tòumíng.",
+      "meaning": "Hệ thống đấu thầu điện tử truy xuất toàn trình giúp quy trình mua sắm công trình công cộng trở nên công khai minh bạch hơn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-150)"
   },
   {
     "id": 945,
     "hanzi": "行稳致远",
-    "traditional": "行稳致远",
+    "traditional": "行穩致遠",
     "pinyin": "xíng wěn zhì yuǎn",
     "hanviet": "HÀNH ỔN TRÍ VIỄN",
     "meaning": "Đi vững chắc để tiến được xa bền lâu",
@@ -2317,16 +2317,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Khẩu hiệu chiến lược hiện đại nhấn mạnh an toàn bền vững quan trọng hơn tốc độ mù quáng. Cụm từ thường gặp: 推动合作行稳致远 · 在规范轨道上行稳致远 · 行稳致远方能基业长青.",
     "example": {
-      "hanzi": "这句话精准地诠释了“行稳致远”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xíng wěn zhì yuǎn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “行稳致远” (đi vững chắc để tiến được xa bền lâu)."
+      "hanzi": "唯有坚守合规底线并深耕核心技术，科技企业方能在海外市场行稳致远。",
+      "pinyin": "Wéiyǒu jiānshǒu héguī dǐxiàn bìng shēngēng héxīn jìshù, kējì qǐyè fāng néng zài hǎiwài shìchǎng xíngwěn-zhìyuǎn.",
+      "meaning": "Chỉ khi giữ vững lằn ranh tuân thủ và đào sâu công nghệ lõi, doanh nghiệp công nghệ mới có thể tiến bước vững chắc lâu dài tại thị trường quốc tế."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-150)"
   },
   {
     "id": 946,
     "hanzi": "违约",
-    "traditional": "违约",
+    "traditional": "違約",
     "pinyin": "wéiyuē",
     "hanviet": "VI ƯỚC",
     "meaning": "vi phạm hợp đồng",
@@ -2340,16 +2340,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "违约 (VI ƯỚC) — vi phạm hợp đồng · Bộ thủ: 辶 (Sước). Cụm từ thường gặp: 违约的深入应用 · 围绕违约展开论述 · 精准运用违约.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“违约”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “wéiyuē”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng vi phạm hợp đồng (“违约”)."
+      "hanzi": "合同补充条款明确约定，任何一方无故延期交货均构成实质性违约。",
+      "pinyin": "Hétong bǔchōng tiáokuǎn míngquè yuēdìng, rènhé yì fāng wúgù yánqī jiāohuò jūn gòuchéng shízhìxìng wéiyuē.",
+      "meaning": "Phụ lục hợp đồng quy định rõ bất kỳ bên nào giao hàng trễ không lý do chính đáng đều cấu thành hành vi vi phạm hợp đồng thực chất."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-151)"
   },
   {
     "id": 947,
     "hanzi": "免责",
-    "traditional": "免责",
+    "traditional": "免責",
     "pinyin": "miǎn zé",
     "hanviet": "MIỄN TRÁCH",
     "meaning": "Miễn trừ trách nhiệm pháp lý hoặc bồi thường",
@@ -2363,16 +2363,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Khác với 免除 (miễn nói chung), 免责 chỉ riêng việc miễn trách nhiệm trong hợp đồng/luật định. Cụm từ thường gặp: 免责声明 · 法定免责事由 · 不得随意主张免责.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“免责”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “miǎn zé”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng miễn trừ trách nhiệm pháp lý hoặc bồi thường (“免责”)."
+      "hanzi": "遭遇百年一遇的台风封港时，承运方可根据不可抗力条款依法申请免责。",
+      "pinyin": "Zāoyù bǎinián-yíyù de táifēng fēnggǎng shí, chéngyùnfāng kě gēnjù bùkě-kànglì tiáokuǎn yīfǎ shēnqǐng miǎnzé.",
+      "meaning": "Khi gặp bão lớn trăm năm có một khiến cảng đóng cửa, bên vận chuyển có thể căn cứ điều khoản bất khả kháng để xin miễn trừ trách nhiệm hợp pháp."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-151)"
   },
   {
     "id": 948,
     "hanzi": "约束力",
-    "traditional": "约束力",
+    "traditional": "約束力",
     "pinyin": "yuēshùlì",
     "hanviet": "ƯỚC THÚC LỰC",
     "meaning": "hiệu lực ràng buộc pháp lý",
@@ -2386,16 +2386,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "约束力 (ƯỚC THÚC LỰC) — hiệu lực ràng buộc pháp lý · Bộ thủ: 纟 (Mịch). Cụm từ thường gặp: 约束力的深入应用 · 围绕约束力展开论述 · 精准运用约束力.",
     "example": {
-      "hanzi": "本报告重点分析了“约束力”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yuēshùlì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của hiệu lực ràng buộc pháp lý (“约束力”)."
+      "hanzi": "经双方正式签字盖章生效的调解协议书在法律上具有强制约束力。",
+      "pinyin": "Jīng shuāngfāng zhèngshì qiānzì gàizhāng shēngxiào de tiáojiě xiéyìshū zài fǎlǜ shàng jùyǒu qiángzhì yuēshùlì.",
+      "meaning": "Biên bản thỏa thuận hòa giải được hai bên ký đóng dấu chính thức có hiệu lực ràng buộc bắt buộc về mặt pháp lý."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-151)"
   },
   {
     "id": 949,
     "hanzi": "裁决",
-    "traditional": "裁决",
+    "traditional": "裁決",
     "pinyin": "cái jué",
     "hanviet": "TÀI QUYẾT",
     "meaning": "Phán quyết của trọng tài hoặc tòa án",
@@ -2409,16 +2409,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Phổ biến trong trọng tài (仲裁裁决); tòa án hay dùng 判决 (bản án). Cụm từ thường gặp: 作出终局裁决 · 执行国际仲裁裁决 · 裁决具有法律约束力.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“裁决”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “cái jué”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng phán quyết của trọng tài hoặc tòa án (“裁决”)."
+      "hanzi": "针对这起跨境知识产权纠纷，国际商事仲裁庭作出了终局裁决。",
+      "pinyin": "Zhēnduì zhè qǐ kuàjìng zhīshi chǎnquán jiūfēn, guójì shāngshì zhòngcáitíng zuòchū le zhōngjú cáijué.",
+      "meaning": "Đối với vụ tranh chấp sở hữu trí tuệ xuyên biên giới này, hội đồng trọng tài thương mại quốc tế đã đưa ra phán quyết chung thẩm."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-152)"
   },
   {
     "id": 950,
     "hanzi": "达成共识",
-    "traditional": "达成共识",
+    "traditional": "達成共識",
     "pinyin": "dáchéng gòngshí",
     "hanviet": "ĐẠT THÀNH CỘNG THỨC",
     "meaning": "đạt được sự đồng thuận chung",
@@ -2432,9 +2432,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "达成共识 (ĐẠT THÀNH CỘNG THỨC) — đạt được sự đồng thuận chung · Bộ thủ: 辶 (Sước). Cụm từ thường gặp: 达成共识的深入应用 · 围绕达成共识展开论述 · 精准运用达成共识.",
     "example": {
-      "hanzi": "在正式论述中，“达成共识”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “dáchéng gòngshí” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “达成共识” (đạt được sự đồng thuận chung) giúp làm rõ mạch logic."
+      "hanzi": "经过三轮坦诚务实的补充磋商，劳资双方最终就调薪方案达成共识。",
+      "pinyin": "Jīngguò sān lún tǎnchéng wùshí de bǔchōng cuōshāng, láozī shuāngfāng zuìzhōng jiù tiáoxīn fāng'àn dáchéng gòngshí.",
+      "meaning": "Sau ba vòng tham vấn bổ sung thẳng thắn thực chất, đại diện người lao động và doanh nghiệp cuối cùng đã đạt đồng thuận về phương án điều chỉnh lương."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-152)"
   },
@@ -2455,9 +2455,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trang trọng hơn 坚持 và 保持; chuyên xuất hiện trong tuyên bố ngoại giao và báo cáo chiến lược. Cụm từ thường gặp: 秉持共商共建共享原则 · 秉持互信精神 · 秉持公平正义立场.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“秉持”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “bǐng chí”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng kiên trì giữ vững (nguyên tắc, tinh thần, tôn chỉ) (“秉持”)."
+      "hanzi": "评审委员会在评选学术奖项时始终秉持宁缺毋滥、客观公正的原则。",
+      "pinyin": "Píngshěn wěiyuánhuì zài píngxuǎn xuéshù jiǎngxiàng shí shǐzhōng bǐngchí níngquē-wúlàn, kèguān gōngzhèng de yuánzé.",
+      "meaning": "Hội đồng thẩm định luôn kiên trì giữ vững nguyên tắc thà ít mà tinh, khách quan công tâm khi xét chọn giải thưởng học thuật."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-152)"
   },
@@ -2478,16 +2478,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "特此 (ĐẶC THỬ) — nay trân trọng (dùng mở đầu câu chốt trong công văn) · Bộ thủ: 牛 (Ngưu). Cụm từ thường gặp: 特此的深入应用 · 围绕特此展开论述 · 精准运用特此.",
     "example": {
-      "hanzi": "这种观点表达得十分“特此”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “tècǐ”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất nay trân trọng (dùng mở đầu câu chốt trong công văn) (“特此”), giàu sức thuyết phục."
+      "hanzi": "新修订的实验室安全操作规程定于下月一日起施行，特此通知。",
+      "pinyin": "Xīn xiūdìng de shíyànshì ānquán cāozuò guīchéng dìng yú xià yuè yī rì qǐ shīxíng, tècǐ tōngzhī.",
+      "meaning": "Quy trình vận hành an toàn phòng thí nghiệm bản sửa đổi sẽ thi hành từ ngày mùng một tháng tới, nay trân trọng thông báo."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-153)"
   },
   {
     "id": 953,
     "hanzi": "谨",
-    "traditional": "谨",
+    "traditional": "謹",
     "pinyin": "jǐn",
     "hanviet": "CẨN",
     "meaning": "kính cẩn, trân trọng (hư từ kính ngữ bậc cao)",
@@ -2501,16 +2501,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 8,
     "mnemonic": "谨 (CẨN) — kính cẩn, trân trọng (hư từ kính ngữ bậc cao) · Bộ thủ: 讠 (Ngôn). Cụm từ thường gặp: 谨的深入应用 · 围绕谨展开论述 · 精准运用谨.",
     "example": {
-      "hanzi": "这种观点表达得十分“谨”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “jǐn”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất kính cẩn, trân trọng (hư từ kính ngữ bậc cao) (“谨”), giàu sức thuyết phục."
+      "hanzi": "值此学术年会开幕之际，我谨代表主办方对各位嘉宾致以诚挚欢迎。",
+      "pinyin": "Zhí cǐ xuéshù niánhuì kāimù zhī jì, wǒ jǐn dàibiǎo zhǔbànfāng duì gèwèi jiābīn zhìyǐ chéngzhì huānyíng.",
+      "meaning": "Nhân dịp khai mạc hội nghị học thuật thường niên, tôi xin trân trọng thay mặt ban tổ chức gửi lời chào mừng chân thành tới quý vị khách mời."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-153)"
   },
   {
     "id": 954,
     "hanzi": "伦理",
-    "traditional": "伦理",
+    "traditional": "倫理",
     "pinyin": "lún lǐ",
     "hanviet": "LUÂN LÝ",
     "meaning": "Đạo đức học, luân lý nghề nghiệp và xã hội",
@@ -2524,16 +2524,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Nặng tính quy phạm học thuật/nghề nghiệp hơn 道德 (đạo đức cá nhân chung). Cụm từ thường gặp: 人工智能科技伦理 · 生命科学伦理准则 · 坚守商业伦理底线.",
     "example": {
-      "hanzi": "本报告重点分析了“伦理”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “lún lǐ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của đạo đức học, luân lý nghề nghiệp và xã hội (“伦理”)."
+      "hanzi": "生物医学实验在追求基因编辑突破的同时，绝不能突破人类生命伦理红线。",
+      "pinyin": "Shēngwù yīxué shíyàn zài zhuīqiú jīyīn biānjí tūpò de tóngshí, jué bù néng tūpò rénlèi shēngmìng lúnlǐ hóngxiàn.",
+      "meaning": "Thử nghiệm y sinh khi theo đuổi đột phá chỉnh sửa gen tuyệt đối không được vượt qua ranh giới đạo đức sinh học nhân loại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-154)"
   },
   {
     "id": 955,
     "hanzi": "临床",
-    "traditional": "临床",
+    "traditional": "臨床",
     "pinyin": "línchuáng",
     "hanviet": "LÂM SÀNG",
     "meaning": "lâm sàng (y học)",
@@ -2547,9 +2547,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "临床 (LÂM SÀNG) — lâm sàng (y học) · Bộ thủ: 丨 (Cổn). Cụm từ thường gặp: 临床的深入应用 · 围绕临床展开论述 · 精准运用临床.",
     "example": {
-      "hanzi": "这种观点表达得十分“临床”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “línchuáng”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất lâm sàng (y học) (“临床”), giàu sức thuyết phục."
+      "hanzi": "这款新型靶向抗癌药物已完成三期随机双盲临床试验并获准上市。",
+      "pinyin": "Zhè kuǎn xīnxíng bǎxiàng kàng'ái yàowù yǐ wánchéng sānqī suíjī shuāngmáng línchuáng shìyàn bìng huòzhǔn shàngshì.",
+      "meaning": "Loại thuốc điều trị đích chống ung thư mới này đã hoàn tất thử nghiệm lâm sàng giai đoạn ba ngẫu nhiên mù đôi và được cấp phép lưu hành."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-154)"
   },
@@ -2570,16 +2570,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "攻克 (CÔNG KHẮC) — chinh phục, giải quyết triệt để (căn bệnh, bài toán khó) · Bộ thủ: 工 (Công). Cụm từ thường gặp: 攻克的深入应用 · 围绕攻克展开论述 · 精准运用攻克.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“攻克”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “gōngkè”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng chinh phục, giải quyết triệt để (căn bệnh, bài toán khó) (“攻克”)."
+      "hanzi": "科研团队经过八年联合攻关，终于攻克了海水淡化膜易结垢的国际难题。",
+      "pinyin": "Kēyán tuánduì jīngguò bā nián liánhé gōngguān, zhōngyú gōngkè le hǎishuǐ dànhuà mó yì jiégòu de guójì nántí.",
+      "meaning": "Sau tám năm hợp lực nghiên cứu đột phá, nhóm khoa học cuối cùng đã giải quyết triệt để bài toán quốc tế về màng lọc khử mặn nước biển dễ đóng cặn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-154)"
   },
   {
     "id": 957,
     "hanzi": "传译",
-    "traditional": "传译",
+    "traditional": "傳譯",
     "pinyin": "chuányì",
     "hanviet": "TRUYỀN DỊCH",
     "meaning": "phiên dịch (bao gồm dịch đuổi và dịch cabin)",
@@ -2593,16 +2593,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "传译 (TRUYỀN DỊCH) — phiên dịch (bao gồm dịch đuổi và dịch cabin) · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 传译的深入应用 · 围绕传译展开论述 · 精准运用传译.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“传译”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “chuányì”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng phiên dịch (bao gồm dịch đuổi và dịch cabin) (“传译”)."
+      "hanzi": "高水平会议传译不仅要求反应敏捷，还依赖译员对背景知识的前期储备。",
+      "pinyin": "Gāo shuǐpíng huìyì chuányì bùjǐn yāoqiú fǎnyìng mǐnjié, hái yīlài yìyuán duì bèijǐng zhīshi de qiánqī chǔbèi.",
+      "meaning": "Phiên dịch hội nghị trình độ cao không chỉ đòi hỏi phản xạ nhanh nhạy mà còn phụ thuộc vào sự chuẩn bị kiến thức nền từ trước của dịch giả."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-155)"
   },
   {
     "id": 958,
     "hanzi": "提纲挈领",
-    "traditional": "提纲挈领",
+    "traditional": "提綱挈領",
     "pinyin": "tí gāng qiè lǐng",
     "hanviet": "ĐỀ CƯƠNG KHIẾT LĨNH",
     "meaning": "Nắm giềng lưới, cầm cổ áo (nắm ngay điểm mấu chốt chi phối toàn văn bản)",
@@ -2616,16 +2616,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Kỹ năng đọc lướt siêu tốc trong đề thi Đọc HSK 9 (210 phút / 98 câu). Cụm từ thường gặp: 阅读长文献须提纲挈领 · 提纲挈领抓住核心主旨 · 总结汇报提纲挈领.",
     "example": {
-      "hanzi": "这句话精准地诠释了“提纲挈领”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “tí gāng qiè lǐng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “提纲挈领” (nắm giềng lưới, cầm cổ áo (nắm ngay điểm mấu chốt chi phối toàn văn bản))."
+      "hanzi": "主讲人开篇用三句话提纲挈领地勾勒出整场报告的核心逻辑架构。",
+      "pinyin": "Zhǔjiǎngrén kāipiān yòng sān jù huà tígāng-qièlǐng de gōulè chū zhěng chǎng bàogào de héxīn luójí jiàgòu.",
+      "meaning": "Diễn giả mở bài chỉ với ba câu đã nắm gọn điểm then chốt phác họa toàn bộ khung logic cốt lõi của buổi báo cáo."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-155)"
   },
   {
     "id": 959,
     "hanzi": "言简意赅",
-    "traditional": "言简意赅",
+    "traditional": "言簡意賅",
     "pinyin": "yán jiǎn yì gāi",
     "hanviet": "NGÔN GIẢN Ý CAI",
     "meaning": "Lời lẽ ngắn gọn mà hàm chứa ý nghĩa súc tích, trọn vẹn",
@@ -2639,16 +2639,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Khác với 啰唆 (dài dòng), 言简意赅 là tiêu chuẩn vàng trong văn phong HSK 8–9. Cụm từ thường gặp: 表述言简意赅 · 行文言简意赅 · 批注言简意赅、直指核心.",
     "example": {
-      "hanzi": "这句话精准地诠释了“言简意赅”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yán jiǎn yì gāi” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “言简意赅” (lời lẽ ngắn gọn mà hàm chứa ý nghĩa súc tích, trọn vẹn)."
+      "hanzi": "这份仅一页纸的高管摘要言简意赅，直击项目风险敞口与回报预测。",
+      "pinyin": "Zhè fèn jǐn yí yè zhǐ de gāoguǎn zhāiyào yánjiǎn-yìgāi, zhíjī xiàngmù fēngxiǎn chǎngkǒu yǔ huíbào yùcè.",
+      "meaning": "Bản tóm tắt điều hành chỉ gói gọn một trang giấy này súc tích hàm súc, đi thẳng vào mức độ phơi nhiễm rủi ro và dự báo lợi suất của dự án."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-155)"
   },
   {
     "id": 960,
     "hanzi": "随机应变",
-    "traditional": "随机应变",
+    "traditional": "隨機應變",
     "pinyin": "suí jī yìng biàn",
     "hanviet": "TÙY CƠ ỨNG BIẾN",
     "meaning": "Tùy theo diễn biến tình huống thực tế mà ứng phó linh hoạt kịp thời",
@@ -2662,16 +2662,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Năng lực bắt buộc khi diễn giả đổi tốc độ, nói sai hoặc cắt lời giữa chừng. Cụm từ thường gặp: 同传译员须善于随机应变 · 立足现场实际随机应变 · 处变不惊、随机应变.",
     "example": {
-      "hanzi": "这句话精准地诠释了“随机应变”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “suí jī yìng biàn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “随机应变” (tùy theo diễn biến tình huống thực tế mà ứng phó linh hoạt kịp thời)."
+      "hanzi": "外交现场突发设备故障时，主持人依靠幽默与镇定随机应变化解尴尬。",
+      "pinyin": "Wàijiāo xiànchǎng tūfā shèbèi gùzhàng shí, zhǔchírén yīkào yōumò yǔ zhèndìng suíjī-yìngbiàn huàjiě gāngà.",
+      "meaning": "Khi thiết bị sự kiện ngoại giao bất ngờ trục trặc, người dẫn chương trình đã nhờ sự hóm hỉnh và bình tĩnh để ứng biến linh hoạt hóa giải lúng túng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-155)"
   },
   {
     "id": 961,
     "hanzi": "呈现",
-    "traditional": "呈现",
+    "traditional": "呈現",
     "pinyin": "chéngxiàn",
     "hanviet": "TRÌNH HIỆN",
     "meaning": "thể hiện ra, bộc lộ ra (xu hướng trên biểu đồ)",
@@ -2685,16 +2685,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "呈现 (TRÌNH HIỆN) — thể hiện ra, bộc lộ ra (xu hướng trên biểu đồ) · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 呈现的深入应用 · 围绕呈现展开论述 · 精准运用呈现.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“呈现”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “chéngxiàn”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thể hiện ra, bộc lộ ra (xu hướng trên biểu đồ) (“呈现”)."
+      "hanzi": "近五年人口普查数据显示，沿海城市群的青年净流入呈现出持续集中趋势。",
+      "pinyin": "Jìn wǔ nián rénkǒu pǔchá shùjù xiǎnshì, yánhǎi chéngshìqún de qīngnián jìngliúrù chéngxiàn chū chíxù jízhōng qūshì.",
+      "meaning": "Số liệu tổng điều tra dân số năm năm gần đây cho thấy dòng lao động trẻ ròng đổ về các cụm đô thị ven biển bộc lộ xu hướng tập trung liên tục."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-156)"
   },
   {
     "id": 962,
     "hanzi": "态势",
-    "traditional": "态势",
+    "traditional": "態勢",
     "pinyin": "tài shì",
     "hanviet": "THÁI THẾ",
     "meaning": "Cục diện, xu thế vận động tổng thể của sự việc",
@@ -2708,16 +2708,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trang trọng hơn 趋势 hoặc 情况, nhấn mạnh trạng thái và đà chuyển biến. Cụm từ thường gặp: 呈稳步增长态势 · 保持良好发展态势 · 剖析国际竞争新态势.",
     "example": {
-      "hanzi": "本报告重点分析了“态势”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “tài shì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của cục diện, xu thế vận động tổng thể của sự việc (“态势”)."
+      "hanzi": "本季度全球半导体设备采购需求已显现出触底回暖的积极态势。",
+      "pinyin": "Běn jìdù quánqiú bàndǎotǐ shèbèi cǎigòu xūqiú yǐ xiǎnxiàn chū chùdǐ huínuǎn de jījí tàishì.",
+      "meaning": "Quý này nhu cầu thu mua thiết bị bán dẫn toàn cầu đã lộ rõ cục diện chạm đáy phục hồi tích cực."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-156)"
   },
   {
     "id": 963,
     "hanzi": "归因于",
-    "traditional": "归因于",
+    "traditional": "歸因於",
     "pinyin": "guīyīnyú",
     "hanviet": "QUY NHÂN Ư",
     "meaning": "quy nguyên nhân về cho, bắt nguồn từ",
@@ -2731,16 +2731,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "归因于 (QUY NHÂN Ư) — quy nguyên nhân về cho, bắt nguồn từ · Bộ thủ: 彐 (Kệ). Cụm từ thường gặp: 归因于的深入应用 · 围绕归因于展开论述 · 精准运用归因于.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“归因于”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “guīyīnyú”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng quy nguyên nhân về cho, bắt nguồn từ (“归因于”)."
+      "hanzi": "学者将这波服务业效率跃升主要归因于远程办公工具的深度普及。",
+      "pinyin": "Xuézhě jiāng zhè bō fúwùyè xiàolǜ yuèshēng zhǔyào guīyīn-yú yuǎnchéng bàngōng gōngjù de shēndù pǔjí.",
+      "meaning": "Giới học giả quy nguyên nhân chính của làn sóng tăng vọt hiệu suất ngành dịch vụ này cho sự phổ cập sâu rộng của công cụ làm việc từ xa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-156)"
   },
   {
     "id": 964,
     "hanzi": "对称",
-    "traditional": "对称",
+    "traditional": "對稱",
     "pinyin": "duìchèn",
     "hanviet": "ĐỐI XỨNG",
     "meaning": "đối xứng, cân xứng nhịp nhàng",
@@ -2754,9 +2754,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "对称 (ĐỐI XỨNG) — đối xứng, cân xứng nhịp nhàng · Bộ thủ: 寸 (Thốn). Cụm từ thường gặp: 对称的深入应用 · 围绕对称展开论述 · 精准运用对称.",
     "example": {
-      "hanzi": "这种观点表达得十分“对称”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “duìchèn”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất đối xứng, cân xứng nhịp nhàng (“对称”), giàu sức thuyết phục."
+      "hanzi": "信息不对称往往是二手车交易与医疗服务市场失灵的重要根源。",
+      "pinyin": "Xìnxī bú duìchèn wǎngwǎng shì èrshǒuchē jiāoyì yǔ yīliáo fúwù shìchǎng shīlíng de zhòngyào gēnyuán.",
+      "meaning": "Bất đối xứng thông tin thường là gốc rễ quan trọng gây ra thất bại thị trường trong giao dịch xe cũ và dịch vụ y tế."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-157)"
   },
@@ -2777,9 +2777,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Phẩm chất bắt buộc khi dịch điều ước quốc tế, thông cáo và viết luận HSK 8-9. Cụm từ thường gặp: 对核心译稿字斟句酌 · 写作时做到字斟句酌 · 字斟句酌推敲措辞.",
     "example": {
-      "hanzi": "这句话精准地诠释了“字斟句酌”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zì zhēn jù zhuó” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “字斟句酌” (cân nhắc chắt lọc cẩn trọng từng chữ từng câu)."
+      "hanzi": "译文经资深编审字斟句酌地润色后，专业术语与汉语表达更显贴切自然。",
+      "pinyin": "Yìwén jīng zīshēn biānshěn zìzhēn-jùzhuó de rùnsè hòu, zhuānyè shùyǔ yǔ Hànyǔ biǎodá gèng xiǎn tiēqiè zìrán.",
+      "meaning": "Sau khi được biên tập viên kỳ cựu chắt lọc cân nhắc từng chữ từng câu, bản dịch đạt độ chuẩn xác về thuật ngữ và tự nhiên trong diễn đạt tiếng Hán."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-157)"
   },
@@ -2800,16 +2800,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "摘要 (TRÍCH YẾU) — phần tóm tắt luận văn khoa học · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 摘要的深入应用 · 围绕摘要展开论述 · 精准运用摘要.",
     "example": {
-      "hanzi": "本报告重点分析了“摘要”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “zhāiyào” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của phần tóm tắt luận văn khoa học (“摘要”)."
+      "hanzi": "期刊投稿须同时附上三百字以内的中英文结构化论文摘要。",
+      "pinyin": "Qīkān tóugǎo xū tóngshí fùshàng sānbǎi zì yǐnèi de Zhōng-Yīngwén jiégòuhuà lùnwén zhāiyào.",
+      "meaning": "Gửi bài tạp chí khoa học bắt buộc kèm theo phần tóm tắt cấu trúc song ngữ Trung – Anh dưới 300 chữ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-158)"
   },
   {
     "id": 967,
     "hanzi": "论证",
-    "traditional": "论证",
+    "traditional": "論證",
     "pinyin": "lùn zhèng",
     "hanviet": "LUẬN CHỨNG",
     "meaning": "Chứng minh tính đúng đắn của luận điểm bằng lý lẽ và bằng chứng khoa học",
@@ -2823,16 +2823,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Rộng và chặt hơn 证明 thông thường khi nói đến cấu trúc lập luận đa tầng. Cụm từ thường gặp: 充分论证可行性 · 正反对比论证方法 · 逻辑论证严密.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“论证”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “lùn zhèng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng chứng minh tính đúng đắn của luận điểm bằng lý lẽ và bằng chứng khoa học (“论证”)."
+      "hanzi": "这篇博士学位论文结合档案文献与田野访谈，充分论证了核心假设。",
+      "pinyin": "Zhè piān bóshì xuéwèi lùnwén jiéhé dàng'àn wénxiàn yǔ tiányě fǎngtán, chōngfèn lùnzhèng le héxīn jiǎshè.",
+      "meaning": "Luận án tiến sĩ này kết hợp tư liệu lưu trữ với phỏng vấn điền dã để chứng minh thuyết phục giả thuyết cốt lõi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-158)"
   },
   {
     "id": 968,
     "hanzi": "实证",
-    "traditional": "实证",
+    "traditional": "實證",
     "pinyin": "shízhèng",
     "hanviet": "THỰC CHỨNG",
     "meaning": "thực chứng, kiểm chứng bằng dữ liệu thực tế",
@@ -2846,16 +2846,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "实证 (THỰC CHỨNG) — thực chứng, kiểm chứng bằng dữ liệu thực tế · Bộ thủ: 宀 (Miên). Cụm từ thường gặp: 实证的深入应用 · 围绕实证展开论述 · 精准运用实证.",
     "example": {
-      "hanzi": "本报告重点分析了“实证”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “shízhèng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của thực chứng, kiểm chứng bằng dữ liệu thực tế (“实证”)."
+      "hanzi": "经过连续十二个月的对照组实证追踪，该教学法确实提升了口语流利度。",
+      "pinyin": "Jīngguò liánxù shí'èr gè yuè de duìzhàozǔ shízhèng zhuīzōng, gāi jiàoxuéfǎ quèshí tíshēng le kǒuyǔ liúlìdù.",
+      "meaning": "Qua mười hai tháng theo dõi thực chứng có nhóm đối chứng, phương pháp giảng dạy này thực sự nâng cao độ trôi chảy khi nói."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-158)"
   },
   {
     "id": 969,
     "hanzi": "综上所述",
-    "traditional": "综上所述",
+    "traditional": "綜上所述",
     "pinyin": "zōng shàng suǒ shù",
     "hanviet": "TỔNG THƯỢNG SỞ THUẬT",
     "meaning": "Tổng hợp những phân tích nêu trên có thể rút ra rằng",
@@ -2869,16 +2869,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Trang trọng hơn 总而言之 hoặc 总之, dùng ở đầu đoạn kết luận bài thi viết HSK 7-9. Cụm từ thường gặp: 综上所述，唯有……方能…… · 综上所述，本文认为…… · 综上所述不难看出.",
     "example": {
-      "hanzi": "这句话精准地诠释了“综上所述”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zōng shàng suǒ shù” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “综上所述” (tổng hợp những phân tích nêu trên có thể rút ra rằng)."
+      "hanzi": "综上所述，推进绿色交通转型的核心在于基础设施先行与政策激励配套。",
+      "pinyin": "Zōngshàng-suǒshù, tuījìn lǜsè jiāotōng zhuǎnxíng de héxīn zàiyú jīchǔ shèshī xiānxíng yǔ zhèngcè jīlì pèitào.",
+      "meaning": "Tổng hợp những phân tích nêu trên, trọng tâm của chuyển đổi giao thông xanh nằm ở hạ tầng đi trước gắn với chính sách khuyến khích đồng bộ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-158)"
   },
   {
     "id": 970,
     "hanzi": "辩证",
-    "traditional": "辩证",
+    "traditional": "辯證",
     "pinyin": "biàn zhèng",
     "hanviet": "BIỆN CHỨNG",
     "meaning": "Biện chứng (nhìn sự vật trong mối liên hệ hai mặt vận động và chuyển hóa)",
@@ -2892,9 +2892,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trái với 片面/孤立 (phiến diện cô lập); phân biệt mặt chữ với 辨证 (chẩn đoán chứng bệnh Đông y). Cụm từ thường gặp: 坚持唯物辩证思维 · 辩证看待危机与机遇的转化 · 一分为二的辩证观点.",
     "example": {
-      "hanzi": "这种观点表达得十分“辩证”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “biàn zhèng”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất biện chứng (nhìn sự vật trong mối liên hệ hai mặt vận động và chuyển hóa) (“辩证”), giàu sức thuyết phục."
+      "hanzi": "我们应当以辩证眼光看待生成式技术：既看重效率红利，也警惕算法偏见。",
+      "pinyin": "Wǒmen yīngdāng yǐ biànzhèng yǎnguāng kàndài shēngchéngshì jìshù: jì kànzhòng xiàolǜ hónglì, yě jǐngtì suànfǎ piānjiàn.",
+      "meaning": "Chúng ta cần nhìn nhận công nghệ tạo sinh bằng con mắt biện chứng: vừa coi trọng lợi ích hiệu suất vừa cảnh giác thiên kiến thuật toán."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-159)"
   },
@@ -2915,16 +2915,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "利弊 (LỢI TỆ) — mặt lợi và mặt hại, ưu điểm và nhược điểm · Bộ thủ: 刂 (Đao). Cụm từ thường gặp: 利弊的深入应用 · 围绕利弊展开论述 · 精准运用利弊.",
     "example": {
-      "hanzi": "本报告重点分析了“利弊”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “lìbì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của mặt lợi và mặt hại, ưu điểm và nhược điểm (“利弊”)."
+      "hanzi": "决策层在全面对比各省试点方案的利弊后，最终选定了渐进推广路线。",
+      "pinyin": "Juécècéng zài quánmiàn duìbǐ gè shěng shìdiǎn fāng'àn de lìbì hòu, zuìzhōng xuǎndìng le jiànjìn tuīguǎng lùxiàn.",
+      "meaning": "Sau khi đối chiếu toàn diện mặt lợi và hại của phương án thí điểm ở các tỉnh, ban lãnh đạo đã chọn lộ trình nhân rộng từng bước."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-159)"
   },
   {
     "id": 972,
     "hanzi": "一分为二",
-    "traditional": "一分为二",
+    "traditional": "一分為二",
     "pinyin": "yī fēn wéi èr",
     "hanviet": "NHẤT PHÂN VI NHỊ",
     "meaning": "nhìn nhận sự việc một cách toàn diện cả hai mặt tốt và xấu",
@@ -2938,16 +2938,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "一分为二 (NHẤT PHÂN VI NHỊ) — nhìn nhận sự việc một cách toàn diện cả hai mặt tốt và xấu · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 一分为二的深入应用 · 围绕一分为二展开论述 · 精准运用一分为二.",
     "example": {
-      "hanzi": "这句话精准地诠释了“一分为二”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yī fēn wéi èr” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “一分为二” (nhìn nhận sự việc một cách toàn diện cả hai mặt tốt và xấu)."
+      "hanzi": "评估历史人物与重大改革举措时，应当坚持客观史料与一分为二的尺度。",
+      "pinyin": "Pínggū lìshǐ rénwù yǔ zhòngdà gǎigé jǔcuò shí, yīngdāng jiānchí kèguān shǐliào yǔ yìfēn-wéi-èr de chǐdù.",
+      "meaning": "Khi đánh giá nhân vật lịch sử và quyết sách cải cách lớn, cần kiên trì cứ liệu khách quan cùng thước đo nhìn nhận hai mặt toàn diện."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-159)"
   },
   {
     "id": 973,
     "hanzi": "权衡",
-    "traditional": "权衡",
+    "traditional": "權衡",
     "pinyin": "quánhéng",
     "hanviet": "QUYỀN HÀNH",
     "meaning": "cân nhắc đong đếm thiệt hơn",
@@ -2961,16 +2961,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "权衡 (QUYỀN HÀNH) — cân nhắc đong đếm thiệt hơn · Bộ thủ: 木 (Mộc). Cụm từ thường gặp: 权衡的深入应用 · 围绕权衡展开论述 · 精准运用权衡.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“权衡”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “quánhéng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng cân nhắc đong đếm thiệt hơn (“权衡”)."
+      "hanzi": "项目经理必须在交付周期、研发预算与产品稳定性之间作出审慎权衡。",
+      "pinyin": "Xiàngmù jīnglǐ bìxū zài jiāofù zhōuqī, yánfā yùsuàn yǔ chǎnpǐn wěndìngxìng zhījiān zuòchū shěnshèn quánhéng.",
+      "meaning": "Quản lý dự án bắt buộc phải cân nhắc thận trọng giữa thời hạn bàn giao, ngân sách R&D và độ ổn định sản phẩm."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-159)"
   },
   {
     "id": 974,
     "hanzi": "娴熟",
-    "traditional": "娴熟",
+    "traditional": "嫻熟",
     "pinyin": "xiánshú",
     "hanviet": "NHÀN THỤC",
     "meaning": "điêu luyện, thuần thục, nhuần nhuyễn",
@@ -2984,16 +2984,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "娴熟 (NHÀN THỤC) — điêu luyện, thuần thục, nhuần nhuyễn · Bộ thủ: 女 (Nữ). Cụm từ thường gặp: 娴熟的深入应用 · 围绕娴熟展开论述 · 精准运用娴熟.",
     "example": {
-      "hanzi": "这种观点表达得十分“娴熟”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “xiánshú”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất điêu luyện, thuần thục, nhuần nhuyễn (“娴熟”), giàu sức thuyết phục."
+      "hanzi": "这位资深译员驾驭政治与法律双语长难句的能力已达到极为娴熟的境界。",
+      "pinyin": "Zhè wèi zīshēn yìyuán jiàyù zhèngzhì yǔ fǎlǜ shuāngyǔ chángnánjù de nénglì yǐ dádào jíwéi xiánshú de jìngjiè.",
+      "meaning": "Khả năng làm chủ câu dài phức tạp song ngữ chính trị và pháp luật của dịch giả kỳ cựu này đã đạt độ vô cùng điêu luyện."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-160)"
   },
   {
     "id": 975,
     "hanzi": "游刃有余",
-    "traditional": "游刃有余",
+    "traditional": "游刃有餘",
     "pinyin": "yóu rèn yǒu yú",
     "hanviet": "DU NHẬN HỮU DƯ",
     "meaning": "Lưỡi dao lướt nhẹ thảnh thơi dư dả (giải quyết việc phức tạp hết sức nhẹ nhàng)",
@@ -3007,16 +3007,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Xuất xứ Trang Tử (bào Đinh giải ngưu); thể hiện sự làm chủ tình huống áp lực cao. Cụm từ thường gặp: 应对高难度考题游刃有余 · 多语种切换游刃有余 · 复杂谈判中依然游刃有余.",
     "example": {
-      "hanzi": "这句话精准地诠释了“游刃有余”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yóu rèn yǒu yú” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “游刃有余” (lưỡi dao lướt nhẹ thảnh thơi dư dả (giải quyết việc phức tạp hết sức nhẹ nhàng))."
+      "hanzi": "有了深厚的跨文化素养支撑，他在多边商业谈判桌上总能应对得游刃有余。",
+      "pinyin": "Yǒu le shēnhòu de kuàwénhuà sùyǎng zhīchēng, tā zài duōbiān shāngyè tánpàn zhuō shàng zǒng néng yìngduì de yóurèn-yǒuyú.",
+      "meaning": "Nhờ nền tảng hiểu biết liên văn hóa sâu dày, anh luôn xử lý mọi tình huống trên bàn đàm phán thương mại đa phương một cách nhẹ nhàng thảnh thơi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-160)"
   },
   {
     "id": 976,
     "hanzi": "总而言之",
-    "traditional": "总而言之",
+    "traditional": "總而言之",
     "pinyin": "zǒng ér yán zhī",
     "hanviet": "TỔNG NHI NGÔN CHI",
     "meaning": "nói tóm lại một lời là",
@@ -3030,16 +3030,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "总而言之 (TỔNG NHI NGÔN CHI) — nói tóm lại một lời là · Bộ thủ: 心 (Tâm). Cụm từ thường gặp: 总而言之的深入应用 · 围绕总而言之展开论述 · 精准运用总而言之.",
     "example": {
-      "hanzi": "在正式论述中，“总而言之”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “zǒng ér yán zhī” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “总而言之” (nói tóm lại một lời là) giúp làm rõ mạch logic."
+      "hanzi": "总而言之，构建可持续竞争力的关键在于持续创新与高素质人才储备。",
+      "pinyin": "Zǒng'éryánzhī, gòujiàn kě chíxù jìngzhēnglì de guānjiàn zàiyú chíxù chuàngxīn yǔ gāo sùzhì réncái chǔbèi.",
+      "meaning": "Nói tóm lại, mấu chốt xây dựng năng lực cạnh tranh bền vững nằm ở đổi mới liên tục và đội ngũ nhân lực chất lượng cao."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-161)"
   },
   {
     "id": 977,
     "hanzi": "竭尽所能",
-    "traditional": "竭尽所能",
+    "traditional": "竭盡所能",
     "pinyin": "jié jìn suǒ néng",
     "hanviet": "KIỆT TẬN SỞ NĂNG",
     "meaning": "dốc hết toàn bộ khả năng của mình",
@@ -3053,16 +3053,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "竭尽所能 (KIỆT TẬN SỞ NĂNG) — dốc hết toàn bộ khả năng của mình · Bộ thủ: 立 (Lập). Cụm từ thường gặp: 竭尽所能的深入应用 · 围绕竭尽所能展开论述 · 精准运用竭尽所能.",
     "example": {
-      "hanzi": "这句话精准地诠释了“竭尽所能”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jié jìn suǒ néng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “竭尽所能” (dốc hết toàn bộ khả năng của mình)."
+      "hanzi": "全体急救医护人员竭尽所能开展多学科联合抢救，最终使患者转危为安。",
+      "pinyin": "Quántǐ jíjiù yīhù rényuán jiéjìn-suǒnéng kāizhǎn duō xuékē liánhé qiǎngjiù, zuìzhōng shǐ huànzhě zhuǎnwēi-wéi'ān.",
+      "meaning": "Toàn bộ đội ngũ y bác sĩ cấp cứu đã dốc hết khả năng phối hợp liên chuyên khoa giành giật sự sống, giúp bệnh nhân qua cơn nguy kịch."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-161)"
   },
   {
     "id": 978,
     "hanzi": "一以贯之",
-    "traditional": "一以贯之",
+    "traditional": "一以貫之",
     "pinyin": "yī yǐ guàn zhī",
     "hanviet": "NHẤT DĨ QUÁN CHI",
     "meaning": "dùng một nguyên lý xuyên suốt từ đầu đến cuối",
@@ -3076,16 +3076,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "一以贯之 (NHẤT DĨ QUÁN CHI) — dùng một nguyên lý xuyên suốt từ đầu đến cuối · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 一以贯之的深入应用 · 围绕一以贯之展开论述 · 精准运用一以贯之.",
     "example": {
-      "hanzi": "这句话精准地诠释了“一以贯之”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yī yǐ guàn zhī” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “一以贯之” (dùng một nguyên lý xuyên suốt từ đầu đến cuối)."
+      "hanzi": "这种以实证数据为基准的治学态度，始终一以贯之地体现在他的每部著作中。",
+      "pinyin": "Zhè zhǒng yǐ shízhèng shùjù wéi jīzhǔn de zhìxué tàidù, shǐzhōng yìyǐ-guànzhī de tǐxiàn zài tā de měi bù zhùzuò zhōng.",
+      "meaning": "Thái độ nghiên cứu lấy dữ liệu thực chứng làm chuẩn mực ấy luôn được thể hiện nhất quán xuyên suốt trong từng tác phẩm của ông."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-161)"
   },
   {
     "id": 979,
     "hanzi": "见贤思齐",
-    "traditional": "见贤思齐",
+    "traditional": "見賢思齊",
     "pinyin": "jiàn xián sī qí",
     "hanviet": "KIẾN HIỀN TƯ TỀ",
     "meaning": "thấy người tài đức thì suy ngẫm học tập để sánh bằng họ",
@@ -3099,9 +3099,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "见贤思齐 (KIẾN HIỀN TƯ TỀ) — thấy người tài đức thì suy ngẫm học tập để sánh bằng họ · Bộ thủ: 见 (Kiến). Cụm từ thường gặp: 见贤思齐的深入应用 · 围绕见贤思齐展开论述 · 精准运用见贤思齐.",
     "example": {
-      "hanzi": "这句话精准地诠释了“见贤思齐”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jiàn xián sī qí” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “见贤思齐” (thấy người tài đức thì suy ngẫm học tập để sánh bằng họ)."
+      "hanzi": "阅读杰出科学家的治学传记，能够激励青年学子见贤思齐、潜心钻研。",
+      "pinyin": "Yuèdú jiéchū kēxuéjiā de zhìxué zhuànjì, nénggòu jīlì qīngnián xuézǐ jiànxián-sīqí, qiánxīn zuānyán.",
+      "meaning": "Đọc tiểu sử học thuật của các nhà khoa học kiệt xuất khích lệ sinh viên trẻ noi gương người tài đức mà dốc lòng nghiên cứu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-162)"
   },
@@ -3122,9 +3122,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Bước khởi đầu trong bát mục 《大学》: 修身、齐家、治国、平天下. Cụm từ thường gặp: 修身立德以正己 · 修身齐家治国平天下 · 注重自我修身内省.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“修身”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “xiū shēn”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tu dưỡng đạo đức và rèn luyện nhân cách bản thân (Nho gia) (“修身”)."
+      "hanzi": "先秦儒家经典历来强调“修身齐家”乃是个人安身立命与服务社会的根基。",
+      "pinyin": "Xiān-Qín Rújiā jīngdiǎn lìlái qiángdiào “xiūshēn qíjiā” nǎishì gèrén ānshēn-lìmìng yǔ fúwù shèhuì de gēnjī.",
+      "meaning": "Kinh điển Nho gia Tiên Tần vốn luôn nhấn mạnh “tu thân tề gia” là gốc rễ để mỗi cá nhân lập thân và phụng sự xã hội."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-162)"
   },
@@ -3145,9 +3145,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "知己知彼 (TRI KỶ TRI BỈ) — biết người biết ta (trăm trận trăm thắng) · Bộ thủ: 矢 (Thỉ). Cụm từ thường gặp: 知己知彼的深入应用 · 围绕知己知彼展开论述 · 精准运用知己知彼.",
     "example": {
-      "hanzi": "这句话精准地诠释了“知己知彼”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zhī jǐ zhī bǐ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “知己知彼” (biết người biết ta (trăm trận trăm thắng))."
+      "hanzi": "在进入陌生的东盟医疗市场前做好竞品调研，才能做到知己知彼、精准布局。",
+      "pinyin": "Zài jìnrù mòshēng de Dōngméng yīliáo shìchǎng qián zuòhǎo jìngpǐn diàoyán, cái néng zuòdào zhījǐ-zhībǐ, jīngzhǔn bùjú.",
+      "meaning": "Nghiên cứu kỹ đối thủ trước khi thâm nhập thị trường y tế ASEAN mới mẻ sẽ giúp doanh nghiệp biết mình biết ta để bố trí chiến lược chuẩn xác."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-163)"
   },
@@ -3168,16 +3168,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "上善若水 (THƯỢNG THIỆN NHƯỢC THỦY) — đức thiện cao nhất giống như nước (mềm mại, nuôi dưỡng vạn vật) · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 上善若水的深入应用 · 围绕上善若水展开论述 · 精准运用上善若水.",
     "example": {
-      "hanzi": "这句话精准地诠释了“上善若水”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “shàng shàn ruò shuǐ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “上善若水” (đức thiện cao nhất giống như nước (mềm mại, nuôi dưỡng vạn vật))."
+      "hanzi": "《道德经》所言“上善若水”，启示现代管理者以柔性包容凝聚多元团队。",
+      "pinyin": "“Dàodéjīng” suǒ yán “shàngshàn-ruòshuǐ”, qǐshì xiàndài guǎnlǐzhě yǐ róuxìng bāoróng níngjù duōyuán tuánduì.",
+      "meaning": "Câu “thượng thiện nhược thủy” trong Đạo Đức Kinh gợi mở cho nhà quản lý hiện đại cách dùng sự mềm dẻo bao dung để gắn kết tập thể đa dạng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-163)"
   },
   {
     "id": 983,
     "hanzi": "审时度势",
-    "traditional": "审时度势",
+    "traditional": "審時度勢",
     "pinyin": "shěn shí duó shì",
     "hanviet": "THẨM THỜI ĐOẠC THẾ",
     "meaning": "quan sát kỹ thời cuộc và đánh giá đúng tình thế",
@@ -3191,18 +3191,18 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "审时度势 (THẨM THỜI ĐOẠC THẾ) — quan sát kỹ thời cuộc và đánh giá đúng tình thế · Bộ thủ: 宀 (Miên). Cụm từ thường gặp: 审时度势的深入应用 · 围绕审时度势展开论述 · 精准运用审时度势.",
     "example": {
-      "hanzi": "这句话精准地诠释了“审时度势”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “shěn shí duó shì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “审时度势” (quan sát kỹ thời cuộc và đánh giá đúng tình thế)."
+      "hanzi": "面对国际航运周期剧变，船运公司领导层审时度势果断调整了长约比例。",
+      "pinyin": "Miànduì guójì hángyùn zhōuqī jùbiàn, chuányùn gōngsī lǐngdǎocéng shěnshí-duóshì guǒduàn tiáozhěng le chángyuē bǐlì.",
+      "meaning": "Trước biến động mạnh của chu kỳ hàng hải quốc tế, ban lãnh đạo hãng tàu đã quan sát thời cuộc đánh giá tình thế để dứt khoát điều chỉnh tỷ lệ hợp đồng dài hạn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-163)"
   },
   {
     "id": 984,
     "hanzi": "不亦乐乎",
-    "traditional": "不亦乐乎",
+    "traditional": "不亦樂乎",
     "pinyin": "bù yì lè hū",
-    "hanviet": "BẤT DỊCH LẠC HỒ",
+    "hanviet": "BẤT DIỆC LẠC HỒ",
     "meaning": "chẳng phải rất đáng vui mừng sao; vô cùng bận rộn/hào hứng",
     "pos": "idiom",
     "en": "",
@@ -3212,11 +3212,11 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "topic": "Học thuật & Thành ngữ",
     "radical": "一 (Nhất)",
     "strokes": 32,
-    "mnemonic": "不亦乐乎 (BẤT DỊCH LẠC HỒ) — chẳng phải rất đáng vui mừng sao; vô cùng bận rộn/hào hứng · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 不亦乐乎的深入应用 · 围绕不亦乐乎展开论述 · 精准运用不亦乐乎.",
+    "mnemonic": "不亦乐乎 (BẤT DIỆC LẠC HỒ) — chẳng phải rất đáng vui mừng sao; vô cùng bận rộn/hào hứng · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 不亦乐乎的深入应用 · 围绕不亦乐乎展开论述 · 精准运用不亦乐乎.",
     "example": {
-      "hanzi": "这句话精准地诠释了“不亦乐乎”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “bù yì lè hū” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “不亦乐乎” (chẳng phải rất đáng vui mừng sao; vô cùng bận rộn/hào hứng)."
+      "hanzi": "校园文化节上各国留学生同台展示茶道与书法，交流得不亦乐乎。",
+      "pinyin": "Xiàoyuán wénhuàjié shàng gèguó liúxuéshēng tóngtái zhǎnshì chádào yǔ shūfǎ, jiāoliú de búyì-lèhū.",
+      "meaning": "Tại ngày hội văn hóa trường đại học, lưu học sinh các nước cùng biểu diễn trà đạo và thư pháp, giao lưu vô cùng hào hứng phấn khởi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-164)"
   },
@@ -3237,16 +3237,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "何罪之有 (HÀ TỘI CHI HỮU) — có tội tình gì đâu chứ? (cấu trúc đảo tân ngữ cổ văn) · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 何罪之有的深入应用 · 围绕何罪之有展开论述 · 精准运用何罪之有.",
     "example": {
-      "hanzi": "这句话精准地诠释了“何罪之有”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “hé zuì zhī yǒu” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “何罪之有” (có tội tình gì đâu chứ? (cấu trúc đảo tân ngữ cổ văn))."
+      "hanzi": "她不过依据事实公开质疑预算漏洞，在程序与法理上究竟何罪之有？",
+      "pinyin": "Tā búguò yījù shìshí gōngkāi zhìyí yùsuàn lòudòng, zài chéngxù yǔ fǎlǐ shàng jiūjìng hézuì-zhīyǒu?",
+      "meaning": "Cô ấy chỉ căn cứ sự thật để công khai chất vấn lỗ hổng ngân sách, xét về quy trình lẫn pháp lý thì có tội tình gì đâu?"
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-164)"
   },
   {
     "id": 986,
     "hanzi": "岂有此理",
-    "traditional": "岂有此理",
+    "traditional": "豈有此理",
     "pinyin": "qǐ yǒu cǐ lǐ",
     "hanviet": "KHỞI HỮU THỬ LÝ",
     "meaning": "lẽ nào lại có chuyện vô lý như thế!",
@@ -3260,9 +3260,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "岂有此理 (KHỞI HỮU THỬ LÝ) — lẽ nào lại có chuyện vô lý như thế! · Bộ thủ: 山 (Sơn). Cụm từ thường gặp: 岂有此理的深入应用 · 围绕岂有此理展开论述 · 精准运用岂有此理.",
     "example": {
-      "hanzi": "这句话精准地诠释了“岂有此理”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “qǐ yǒu cǐ lǐ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “岂有此理” (lẽ nào lại có chuyện vô lý như thế!)."
+      "hanzi": "未履行合同约定便擅自扣留对方货款，世上岂有此理！",
+      "pinyin": "Wèi lǚxíng hétong yuēdìng biàn shànzì kòuliú duìfāng huòkuǎn, shìshàng qǐyǒu-cǐlǐ!",
+      "meaning": "Chưa thực hiện nghĩa vụ hợp đồng mà tự ý giữ lại tiền hàng của đối tác, trên đời lẽ nào lại có chuyện vô lý như thế!"
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-164)"
   },
@@ -3283,9 +3283,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "古今中外 (CỔ KIM TRUNG NGOẠI) — từ xưa đến nay, từ trong nước ra thế giới · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 古今中外的深入应用 · 围绕古今中外展开论述 · 精准运用古今中外.",
     "example": {
-      "hanzi": "这句话精准地诠释了“古今中外”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “gǔ jīn zhōng wài” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “古今中外” (từ xưa đến nay, từ trong nước ra thế giới)."
+      "hanzi": "通读古今中外优秀历史文献，有助于培育跨越时空的宏观批判视野。",
+      "pinyin": "Tōngdú gǔjīn-zhōngwài yōuxiù lìshǐ wénxiàn, yǒuzhùyú péiyù kuàyuè shíkōng de hóngguān pīpàn shìyě.",
+      "meaning": "Đọc thông suốt các tư liệu lịch sử xuất sắc xưa nay đông tây giúp bồi dưỡng tầm nhìn phê phán vĩ mô vượt thời đại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-164)"
   },
@@ -3306,9 +3306,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Khái niệm trung tâm của thi ca và hội họa cổ điển Á Đông. Cụm từ thường gặp: 古典诗词的审美意境 · 营造空灵深远的意境 · 意境优美隽永.",
     "example": {
-      "hanzi": "本报告重点分析了“意境”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yì jìng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của ý cảnh nghệ thuật (sự hòa quyện giữa cảnh vật bên ngoài và tâm tình bên trong) (“意境”)."
+      "hanzi": "王维山水诗仅用寥寥数笔，便勾勒出“空山不见人”的幽远意境。",
+      "pinyin": "Wáng Wéi shānshuǐshī jǐn yòng liáoliáo shù bǐ, biàn gōulè chū “kōngshān bú jiàn rén” de yōuyuǎn yìjìng.",
+      "meaning": "Thơ sơn thủy của Vương Duy chỉ bằng vài nét chấm phá đã phác họa nên ý cảnh u tịch sâu lắng “núi vắng không thấy người”."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-165)"
   },
@@ -3329,16 +3329,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "格律 (CÁCH LUẬT) — niêm luật bằng trắc trong thơ Đường, từ Tống · Bộ thủ: 木 (Mộc). Cụm từ thường gặp: 格律的深入应用 · 围绕格律展开论述 · 精准运用格律.",
     "example": {
-      "hanzi": "本报告重点分析了“格律”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “gélǜ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của niêm luật bằng trắc trong thơ Đường, từ Tống (“格律”)."
+      "hanzi": "研习唐代七言律诗不仅要关注字面典故，更需体会其严格的平仄格律。",
+      "pinyin": "Yánxí Tángdài qīyán lǜshī bùjǐn yào guānzhù zìmiàn diǎngù, gèng xū tǐhuì qí yángé de píngzè gélǜ.",
+      "meaning": "Tìm hiểu thơ thất ngôn bát cú đời Đường không chỉ chú ý điển cố mặt chữ mà còn phải cảm nhận niêm luật bằng trắc nghiêm ngặt."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-165)"
   },
   {
     "id": 990,
     "hanzi": "千古绝唱",
-    "traditional": "千古绝唱",
+    "traditional": "千古絕唱",
     "pinyin": "qiān gǔ jué chàng",
     "hanviet": "THIÊN CỔ TUYỆT XƯỚNG",
     "meaning": "kiệt tác văn chương/thơ ca lưu truyền muôn đời",
@@ -3352,16 +3352,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "千古绝唱 (THIÊN CỔ TUYỆT XƯỚNG) — kiệt tác văn chương/thơ ca lưu truyền muôn đời · Bộ thủ: 十 (Thập). Cụm từ thường gặp: 千古绝唱的深入应用 · 围绕千古绝唱展开论述 · 精准运用千古绝唱.",
     "example": {
-      "hanzi": "这句话精准地诠释了“千古绝唱”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “qiān gǔ jué chàng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “千古绝唱” (kiệt tác văn chương/thơ ca lưu truyền muôn đời)."
+      "hanzi": "苏轼《水调歌头》将思乡哲思融于明月，堪称中秋词作中的千古绝唱。",
+      "pinyin": "Sū Shì “Shuǐdiào Gētóu” jiāng sīxiāng zhésī róng yú míngyuè, kānchēng Zhōngqiū cízuò zhōng de qiāngǔ-juéchàng.",
+      "meaning": "Bài từ “Thủy Điệu Ca Đầu” của Tô Thức hòa quyện nỗi nhớ quê và triết lý vào ánh trăng sáng, xứng danh kiệt tác muôn đời về Trung thu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-165)"
   },
   {
     "id": 991,
     "hanzi": "脍炙人口",
-    "traditional": "脍炙人口",
+    "traditional": "膾炙人口",
     "pinyin": "kuài zhì rén kǒu",
     "hanviet": "KHOÁI CHÍ NHÂN KHẨU",
     "meaning": "tác phẩm hay được mọi người truyền tụng và yêu thích",
@@ -3375,16 +3375,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "脍炙人口 (KHOÁI CHÍ NHÂN KHẨU) — tác phẩm hay được mọi người truyền tụng và yêu thích · Bộ thủ: 月 (Nhục). Cụm từ thường gặp: 脍炙人口的深入应用 · 围绕脍炙人口展开论述 · 精准运用脍炙人口.",
     "example": {
-      "hanzi": "这句话精准地诠释了“脍炙人口”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “kuài zhì rén kǒu” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “脍炙人口” (tác phẩm hay được mọi người truyền tụng và yêu thích)."
+      "hanzi": "这段出自经典古装剧的对白因契合当代职场共鸣而变得脍炙人口。",
+      "pinyin": "Zhè duàn chūzì jīngdiǎn gǔzhuāngjù de duìbái yīn qìhé dāngdài zhíchǎng gòngmíng ér biànde kuàizhì-rénkǒu.",
+      "meaning": "Đoạn thoại trích từ bộ phim cổ trang kinh điển này trở nên phổ biến được truyền tụng rộng rãi nhờ chạm đúng tâm tư dân công sở hiện đại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-165)"
   },
   {
     "id": 992,
     "hanzi": "范式",
-    "traditional": "范式",
+    "traditional": "範式",
     "pinyin": "fànshì",
     "hanviet": "PHẠM THỨC",
     "meaning": "hệ hình, mô thức tư duy khoa học",
@@ -3398,9 +3398,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "范式 (PHẠM THỨC) — hệ hình, mô thức tư duy khoa học · Bộ thủ: 艹 (Thảo). Cụm từ thường gặp: 范式的深入应用 · 围绕范式展开论述 · 精准运用范式.",
     "example": {
-      "hanzi": "本报告重点分析了“范式”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “fànshì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của hệ hình, mô thức tư duy khoa học (“范式”)."
+      "hanzi": "深度学习架构的突破正在推动传统材料科学从“试错”转向计算预测新范式。",
+      "pinyin": "Shēndù xuéxí jiàgòu de tūpò zhèngzài tuīdòng chuántǒng cáiliào kēxué cóng “shìcuò” zhuǎnxiàng jìsuàn yùcè xīn fànshì.",
+      "meaning": "Đột phá kiến trúc học sâu đang thúc đẩy khoa học vật liệu truyền thống chuyển từ mô thức “thử và sai” sang dự báo tính toán."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-166)"
   },
@@ -3421,16 +3421,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "天人合一 (THIÊN NHÂN HỢP NHẤT) — con người và vũ trụ thiên nhiên hòa làm một thể thống nhất · Bộ thủ: 大 (Đại). Cụm từ thường gặp: 天人合一的深入应用 · 围绕天人合一展开论述 · 精准运用天人合一.",
     "example": {
-      "hanzi": "这句话精准地诠释了“天人合一”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “tiān rén hé yī” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “天人合一” (con người và vũ trụ thiên nhiên hòa làm một thể thống nhất)."
+      "hanzi": "传统东方园林巧借山势水流，充分诠释了顺应自然的“天人合一”哲理。",
+      "pinyin": "Chuántǒng Dōngfāng yuánlín qiǎo jiè shānshì shuǐliú, chōngfèn quánshì le shùnyìng zìrán de “tiānrén-héyī” zhélǐ.",
+      "meaning": "Nghệ thuật hoa viên phương Đông truyền thống khéo mượn thế núi dòng nước, lột tả trọn vẹn triết lý “thiên nhân hợp nhất” thuận tự nhiên."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-166)"
   },
   {
     "id": 994,
     "hanzi": "兼容并蓄",
-    "traditional": "兼容并蓄",
+    "traditional": "兼容並蓄",
     "pinyin": "jiān róng bìng xù",
     "hanviet": "KIÊM DUNG TỊNH SÚC",
     "meaning": "tiếp thu và dung nạp mọi luồng tư tưởng/văn hóa khác nhau",
@@ -3444,16 +3444,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "兼容并蓄 (KIÊM DUNG TỊNH SÚC) — tiếp thu và dung nạp mọi luồng tư tưởng/văn hóa khác nhau · Bộ thủ: 八 (Bát). Cụm từ thường gặp: 兼容并蓄的深入应用 · 围绕兼容并蓄展开论述 · 精准运用兼容并蓄.",
     "example": {
-      "hanzi": "这句话精准地诠释了“兼容并蓄”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “jiān róng bìng xù” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “兼容并蓄” (tiếp thu và dung nạp mọi luồng tư tưởng/văn hóa khác nhau)."
+      "hanzi": "这座沿海商埠在百年发展中呈现出兼容并蓄的多元建筑与饮食文化。",
+      "pinyin": "Zhè zuò yánhǎi shāngbù zài bǎinián fāzhǎn zhōng chéngxiàn chū jiānróng-bìngxù de duōyuán jiànzhù yǔ yǐnshí wénhuà.",
+      "meaning": "Đô thị thương cảng ven biển này qua trăm năm phát triển đã hội tụ nền văn hóa kiến trúc và ẩm thực đa dạng, dung nạp nhiều luồng tinh hoa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-166)"
   },
   {
     "id": 995,
     "hanzi": "隐喻",
-    "traditional": "隐喻",
+    "traditional": "隱喻",
     "pinyin": "yǐnyù",
     "hanviet": "ẨN DỤ",
     "meaning": "ẩn dụ",
@@ -3467,9 +3467,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "隐喻 (ẨN DỤ) — ẩn dụ · Bộ thủ: 阝 (Phụ). Cụm từ thường gặp: 隐喻的深入应用 · 围绕隐喻展开论述 · 精准运用隐喻.",
     "example": {
-      "hanzi": "本报告重点分析了“隐喻”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “yǐnyù” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của ẩn dụ (“隐喻”)."
+      "hanzi": "作者在小说里多次以“生锈的铁钟”隐喻旧秩序停滞不前的困境。",
+      "pinyin": "Zuòzhě zài xiǎoshuō lǐ duōcì yǐ “shēngxiù de tiězhōng” yǐnyù jiù zhìxù tíngzhì-bùqián de kùnjìng.",
+      "meaning": "Trong tiểu thuyết, tác giả nhiều lần dùng hình ảnh “chiếc chuông sắt gỉ” để ẩn dụ cho tình thế trì trệ của trật tự cũ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-167)"
   },
@@ -3490,9 +3490,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "勾勒 (CÂU LẶC) — phác họa bằng vài nét cô đọng · Bộ thủ: 勹 (Bao). Cụm từ thường gặp: 勾勒的深入应用 · 围绕勾勒展开论述 · 精准运用勾勒.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“勾勒”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “gōulè”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng phác họa bằng vài nét cô đọng (“勾勒”)."
+      "hanzi": "调研报告仅以三千余字，便清晰勾勒出未来五年数字经济的发展蓝图。",
+      "pinyin": "Diàoyán bàogào jǐn yǐ sānqiān yú zì, biàn qīngxī gōulè chū wèilái wǔ nián shùzì jīngjì de fāzhǎn lántú.",
+      "meaning": "Báo cáo khảo sát chỉ gói gọn hơn ba nghìn chữ đã phác họa rõ nét bức tranh tổng thể phát triển kinh tế số năm năm tới."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-167)"
   },
@@ -3513,16 +3513,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "入木三分 (NHẬP MỘC TAM PHÂN) — nét bút mạnh mẽ; phân tích/miêu tả cực kỳ sắc sảo sâu sắc · Bộ thủ: 入 (Nhập). Cụm từ thường gặp: 入木三分的深入应用 · 围绕入木三分展开论述 · 精准运用入木三分.",
     "example": {
-      "hanzi": "这句话精准地诠释了“入木三分”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “rù mù sān fēn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “入木三分” (nét bút mạnh mẽ; phân tích/miêu tả cực kỳ sắc sảo sâu sắc)."
+      "hanzi": "这篇杂文对社会盲目跟风心理的剖析可谓入木三分、发人深省。",
+      "pinyin": "Zhè piān záwén duì shèhuì mángmù gēnfēng xīnlǐ de pōuxī kěwèi rùmù-sānfēn, fārén-shēnxǐng.",
+      "meaning": "Bài tạp văn này phân tích tâm lý chạy theo đám đông một cách cực kỳ sắc sảo sâu sắc, gợi nhiều suy ngẫm."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-167)"
   },
   {
     "id": 998,
     "hanzi": "耐人寻味",
-    "traditional": "耐人寻味",
+    "traditional": "耐人尋味",
     "pinyin": "nài rén xún wèi",
     "hanviet": "NẠI NHÂN TẦM VỊ",
     "meaning": "giàu ý nghĩa sâu xa khiến người ta phải suy ngẫm mãi",
@@ -3536,9 +3536,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "耐人寻味 (NẠI NHÂN TẦM VỊ) — giàu ý nghĩa sâu xa khiến người ta phải suy ngẫm mãi · Bộ thủ: 而 (Nhi). Cụm từ thường gặp: 耐人寻味的深入应用 · 围绕耐人寻味展开论述 · 精准运用耐人寻味.",
     "example": {
-      "hanzi": "这句话精准地诠释了“耐人寻味”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “nài rén xún wèi” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “耐人寻味” (giàu ý nghĩa sâu xa khiến người ta phải suy ngẫm mãi)."
+      "hanzi": "电影结尾长达两分钟的无声留白比直白独白更加含蓄且耐人寻味。",
+      "pinyin": "Diànyǐng jiéwěi chángdá liǎng fēnzhōng de wúshēng liúbái bǐ zhíbái dúbái gèngjiā hánxù qiě nàirén-xúnwèi.",
+      "meaning": "Khoảng lặng kéo dài hai phút cuối phim còn hàm súc và khiến người xem suy ngẫm mãi hơn cả lời độc thoại trực diện."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-167)"
   },
@@ -3559,9 +3559,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Nhấn mạnh sự kiên định không đổi trước sau như một (khác 重复 chỉ nói lặp lại đơn thuần). Cụm từ thường gặp: 在联合声明中重申 · 特此重申双方共识 · 反复重申一贯原则立场.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“重申”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “chóng shēn”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tái khẳng định một lần nữa lập trường/nguyên tắc nhất quán (“重申”)."
+      "hanzi": "外交部发言人在记者会上重申尊重各国主权与领土完整的一贯立场。",
+      "pinyin": "Wàijiāobù fāyánrén zài jìzhěhuì shàng chóngshēn zūnzhòng gèguó zhǔquán yǔ lǐngtǔ wánzhěng de yíguàn lìchǎng.",
+      "meaning": "Người phát ngôn Bộ Ngoại giao tái khẳng định lập trường nhất quán tôn trọng chủ quyền và toàn vẹn lãnh thổ của các quốc gia tại cuộc họp báo."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-168)"
   },
@@ -3582,16 +3582,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "磋商 (THA THƯƠNG) — hội đàm, bàn bạc tham vấn cấp cao giữa các bên · Bộ thủ: 石 (Thạch). Cụm từ thường gặp: 磋商的深入应用 · 围绕磋商展开论述 · 精准运用磋商.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“磋商”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “cuōshāng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng hội đàm, bàn bạc tham vấn cấp cao giữa các bên (“磋商”)."
+      "hanzi": "两国代表团将于下周举行第四轮气候融资与技术转让高级别磋商。",
+      "pinyin": "Liǎng guó dàibiǎotuán jiāng yú xià zhōu jǔxíng dì-sì lún qìhòu róngzī yǔ jìshù zhuǎnràng gāojíbié cuōshāng.",
+      "meaning": "Đoàn đại biểu hai nước sẽ tiến hành vòng tham vấn cấp cao thứ tư về tài chính khí hậu và chuyển giao công nghệ vào tuần tới."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-168)"
   },
   {
     "id": 1001,
     "hanzi": "高瞻远瞩",
-    "traditional": "高瞻远瞩",
+    "traditional": "高瞻遠矚",
     "pinyin": "gāo zhān yuǎn zhǔ",
     "hanviet": "CAO CHIÊM VIỄN CHÚC",
     "meaning": "nhìn xa trông rộng, có tầm nhìn chiến lược vĩ mô",
@@ -3605,9 +3605,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "高瞻远瞩 (CAO CHIÊM VIỄN CHÚC) — nhìn xa trông rộng, có tầm nhìn chiến lược vĩ mô · Bộ thủ: 高 (Cao). Cụm từ thường gặp: 高瞻远瞩的深入应用 · 围绕高瞻远瞩展开论述 · 精准运用高瞻远瞩.",
     "example": {
-      "hanzi": "这句话精准地诠释了“高瞻远瞩”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “gāo zhān yuǎn zhǔ” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “高瞻远瞩” (nhìn xa trông rộng, có tầm nhìn chiến lược vĩ mô)."
+      "hanzi": "这份着眼三十年的港口群规划充分体现了决策层高瞻远瞩的战略眼光。",
+      "pinyin": "Zhè fèn zhuóyǎn sānshí nián de gǎngkǒuqún guīhuà chōngfèn tǐxiàn le juécècéng gāozhān-yuǎnzhǔ de zhànlüè yǎnguāng.",
+      "meaning": "Bản quy hoạch cụm cảng hướng tới tầm nhìn ba mươi năm thể hiện rõ nhãn quan chiến lược nhìn xa trông rộng của cấp hoạch định chính sách."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-168)"
   },
@@ -3628,16 +3628,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Gần với 显而易见 nhưng nhấn mạnh sự thấu hiểu đương nhiên từ logic bối cảnh. Cụm từ thường gặp: 其重要性不言而喻 · 个中道理不言而喻 · 优势之大不言而喻.",
     "example": {
-      "hanzi": "这句话精准地诠释了“不言而喻”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “bù yán ér yù” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “不言而喻” (không cần nói ra cũng tự hiểu rõ ràng)."
+      "hanzi": "稳定的法治环境对于吸引长期跨国研发投资的重要性不言而喻。",
+      "pinyin": "Wěndìng de fǎzhì huánjìng duìyú xīyǐn chángqī kuàguó yánfā tóuzī de zhòngyàoxìng bùyán-éryù.",
+      "meaning": "Tầm quan trọng của môi trường pháp quyền ổn định đối với việc thu hút đầu tư R&D xuyên quốc gia dài hạn là điều hiển nhiên không cần bàn cãi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-168)"
   },
   {
     "id": 1003,
     "hanzi": "抽样",
-    "traditional": "抽样",
+    "traditional": "抽樣",
     "pinyin": "chōuyàng",
     "hanviet": "TRỪU DẠNG",
     "meaning": "lấy mẫu thống kê",
@@ -3651,9 +3651,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "抽样 (TRỪU DẠNG) — lấy mẫu thống kê · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 抽样的深入应用 · 围绕抽样展开论述 · 精准运用抽样.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“抽样”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “chōuyàng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng lấy mẫu thống kê (“抽样”)."
+      "hanzi": "为了保证民意测验真实可靠，研究机构采用了分层随机抽样方法。",
+      "pinyin": "Wèile bǎozhèng mínyì cèyàn zhēnshí kěkào, yánjiū jīgòu cǎiyòng le fēncéng suíjī chōuyàng fāngfǎ.",
+      "meaning": "Để bảo đảm kết quả thăm dò dư luận xác thực đáng tin cậy, viện nghiên cứu đã áp dụng phương pháp lấy mẫu ngẫu nhiên phân tầng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-169)"
   },
@@ -3674,9 +3674,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "偏差 (THIÊN SAI) — độ lệch, sai số, sự thiên lệch · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 偏差的深入应用 · 围绕偏差展开论述 · 精准运用偏差.",
     "example": {
-      "hanzi": "本报告重点分析了“偏差”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “piānchā” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của độ lệch, sai số, sự thiên lệch (“偏差”)."
+      "hanzi": "校准传感器后，实验仪器的测量偏差被严格控制在千分之一以内。",
+      "pinyin": "Jiàozhǔn chuángǎnqì hòu, shíyàn yíqì de cèliáng piānchā bèi yángé kòngzhì zài qiānfēnzhī yī yǐnèi.",
+      "meaning": "Sau khi hiệu chuẩn cảm biến, sai số đo lường của thiết bị thí nghiệm được kiểm soát chặt trong phạm vi một phần nghìn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-169)"
   },
@@ -3697,9 +3697,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "以偏概全 (DĨ THIÊN KHÁI TOÀN) — lấy một phần phiến diện để quy chụp cho toàn bộ · Bộ thủ: 人 (Nhân). Cụm từ thường gặp: 以偏概全的深入应用 · 围绕以偏概全展开论述 · 精准运用以偏概全.",
     "example": {
-      "hanzi": "这句话精准地诠释了“以偏概全”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yǐ piān gài quán” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “以偏概全” (lấy một phần phiến diện để quy chụp cho toàn bộ)."
+      "hanzi": "仅凭几条负面网评就否定整款产品的质量，显然是以偏概全的谬误。",
+      "pinyin": "Jǐn píng jǐ tiáo fùmiàn wǎngpíng jiù fǒudìng zhěng kuǎn chǎnpǐn de zhìliàng, xiǎnrán shì yǐpiān-gàiquán de miùwù.",
+      "meaning": "Chỉ dựa vào vài bình luận tiêu cực trên mạng mà phủ nhận chất lượng cả dòng sản phẩm rõ ràng là ngụy biện lấy bộ phận quy chụp toàn thể."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-169)"
   },
@@ -3720,16 +3720,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "因果倒置 (NHÂN QUẢ ĐẢO TRÍ) — đảo lộn giữa nguyên nhân và kết quả (ngụy biện logic) · Bộ thủ: 囗 (Vi). Cụm từ thường gặp: 因果倒置的深入应用 · 围绕因果倒置展开论述 · 精准运用因果倒置.",
     "example": {
-      "hanzi": "这句话精准地诠释了“因果倒置”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yīn guǒ dào zhì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “因果倒置” (đảo lộn giữa nguyên nhân và kết quả (ngụy biện logic))."
+      "hanzi": "把高学历人群购买保险比例高说成是买保险促成高学历，属于因果倒置。",
+      "pinyin": "Bǎ gāo xuélì rénqún gòumǎi bǎoxiǎn bǐlì gāo shuōchéng shì mǎi bǎoxiǎn cùchéng gāo xuélì, shǔyú yīnguǒ-dàozhì.",
+      "meaning": "Cho rằng nhóm học vấn cao mua bảo hiểm nhiều nghĩa là mua bảo hiểm giúp nâng cao học vấn là lỗi đảo lộn nhân quả."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-169)"
   },
   {
     "id": 1007,
     "hanzi": "歧义",
-    "traditional": "歧义",
+    "traditional": "歧義",
     "pinyin": "qí yì",
     "hanviet": "KỲ NGHĨA",
     "meaning": "Tính đa nghĩa gây hiểu nhầm hai cách khác nhau trong cùng một câu",
@@ -3743,16 +3743,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Ví dụ kinh điển: \"几个学校领导\" (vài vị lãnh đạo của một trường hay lãnh đạo của vài trường?). Cụm từ thường gặp: 消除合条款措辞歧义 · 表意不明引发歧义 · 精准断句化解结构歧义.",
     "example": {
-      "hanzi": "本报告重点分析了“歧义”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “qí yì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tính đa nghĩa gây hiểu nhầm hai cách khác nhau trong cùng một câu (“歧义”)."
+      "hanzi": "法律条文措辞必须精准严密，任何一处标点歧义都可能引发诉讼争议。",
+      "pinyin": "Fǎlǜ tiáowén cuòcí bìxū jīngzhǔn yánmì, rènhé yí chù biāodiǎn qíyì dōu kěnéng yǐnfā sùsòng zhēngyì.",
+      "meaning": "Câu chữ điều luật bắt buộc phải chuẩn xác chặt chẽ, bất kỳ sự đa nghĩa nào về dấu câu cũng có thể làm phát sinh tranh chấp kiện tụng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-170)"
   },
   {
     "id": 1008,
     "hanzi": "偷换概念",
-    "traditional": "偷换概念",
+    "traditional": "偷換概念",
     "pinyin": "tōu huàn gài niàn",
     "hanviet": "THÂU HOÁN KHÁI NIỆM",
     "meaning": "đánh tráo khái niệm trong tranh biện",
@@ -3766,9 +3766,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "偷换概念 (THÂU HOÁN KHÁI NIỆM) — đánh tráo khái niệm trong tranh biện · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 偷换概念的深入应用 · 围绕偷换概念展开论述 · 精准运用偷换概念.",
     "example": {
-      "hanzi": "在正式论述中，“偷换概念”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “tōu huàn gài niàn” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “偷换概念” (đánh tráo khái niệm trong tranh biện) giúp làm rõ mạch logic."
+      "hanzi": "辩论中对方将“成本可控”悄悄曲解为“削减研发经费”，显然是在偷换概念。",
+      "pinyin": "Biànlùn zhōng duìfāng jiāng “chéngběn kěkòng” qiāoqiāo qūjiě wéi “xuējiǎn yánfā jīngfèi”, xiǎnrán shì zài tōuhuàn gàiniàn.",
+      "meaning": "Trong cuộc tranh biện, đối phương lặng lẽ đánh tráo khái niệm “kiểm soát chi phí” thành “cắt giảm ngân sách R&D”."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-170)"
   },
@@ -3789,16 +3789,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "自相矛盾 (TỰ TƯƠNG MÂU THUẪN) — tự mâu thuẫn với chính lời nói/hành động của mình · Bộ thủ: 自 (Tự). Cụm từ thường gặp: 自相矛盾的深入应用 · 围绕自相矛盾展开论述 · 精准运用自相矛盾.",
     "example": {
-      "hanzi": "这句话精准地诠释了“自相矛盾”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zì xiāng máo dùn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “自相矛盾” (tự mâu thuẫn với chính lời nói/hành động của mình)."
+      "hanzi": "这份报告前文强调产能过剩，后文却呼吁盲目扩建新厂，明显自相矛盾。",
+      "pinyin": "Zhè fèn bàogào qiánwén qiángdiào chǎnnéng guòshèng, hòuwén què hūyù mángmù kuòjiàn xīn chǎng, míngxiǎn zìxiāng-máodùn.",
+      "meaning": "Phần đầu báo cáo nhấn mạnh dư thừa công suất, phần sau lại kêu gọi xây mới nhà máy ồ ạt, rõ ràng tự mâu thuẫn với chính mình."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-170)"
   },
   {
     "id": 1010,
     "hanzi": "无懈可击",
-    "traditional": "无懈可击",
+    "traditional": "無懈可擊",
     "pinyin": "wú xiè kě jī",
     "hanviet": "VÔ GIẢI KHẢ KÍCH",
     "meaning": "hoàn hảo chặt chẽ không có bất kỳ sơ hở nào để bắt bẻ",
@@ -3812,16 +3812,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "无懈可击 (VÔ GIẢI KHẢ KÍCH) — hoàn hảo chặt chẽ không có bất kỳ sơ hở nào để bắt bẻ · Bộ thủ: 无 (Vô). Cụm từ thường gặp: 无懈可击的深入应用 · 围绕无懈可击展开论述 · 精准运用无懈可击.",
     "example": {
-      "hanzi": "这句话精准地诠释了“无懈可击”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “wú xiè kě jī” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “无懈可击” (hoàn hảo chặt chẽ không có bất kỳ sơ hở nào để bắt bẻ)."
+      "hanzi": "由于论证链条严谨且附带原始实验档案，他的结题答辩表现可谓无懈可击。",
+      "pinyin": "Yóuyú lùnzhèng liàntiáo yánjǐn qiě fùdài yuánshǐ shíyàn dàng'àn, tā de jiétí dábiàn biǎoxiàn kěwèi wúxiè-kějī.",
+      "meaning": "Nhờ chuỗi lập luận chặt chẽ kèm hồ sơ thực nghiệm gốc, phần bảo vệ nghiệm thu đề tài của anh ấy hoàn hảo không có sơ hở nào."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-170)"
   },
   {
     "id": 1011,
     "hanzi": "传神",
-    "traditional": "传神",
+    "traditional": "傳神",
     "pinyin": "chuánshén",
     "hanviet": "TRUYỀN THẦN",
     "meaning": "truyền thần, lột tả sống động cái hồn của nguyên tác",
@@ -3835,9 +3835,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "传神 (TRUYỀN THẦN) — truyền thần, lột tả sống động cái hồn của nguyên tác · Bộ thủ: 亻 (Nhân). Cụm từ thường gặp: 传神的深入应用 · 围绕传神展开论述 · 精准运用传神.",
     "example": {
-      "hanzi": "这种观点表达得十分“传神”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “chuánshén”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất truyền thần, lột tả sống động cái hồn của nguyên tác (“传神”), giàu sức thuyết phục."
+      "hanzi": "这部翻译版话剧最难得之处在于把原著俚语的幽默神韵还原得极为传神。",
+      "pinyin": "Zhè bù fānyìbǎn huàjù zuì nándé zhī chù zàiyú bǎ yuánzhù lǐyǔ de yōumò shényùn huányuán de jíwéi chuánshén.",
+      "meaning": "Điểm đắt giá nhất của vở kịch chuyển ngữ này nằm ở việc tái hiện vô cùng sống động cái hồn hóm hỉnh của tiếng lóng nguyên tác."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-171)"
   },
@@ -3858,16 +3858,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "相得益彰 (TƯƠNG ĐẮC ÍCH CHƯƠNG) — kết hợp với nhau càng làm tôn thêm vẻ đẹp/giá trị của cả hai · Bộ thủ: 木 (Mộc). Cụm từ thường gặp: 相得益彰的深入应用 · 围绕相得益彰展开论述 · 精准运用相得益彰.",
     "example": {
-      "hanzi": "这句话精准地诠释了“相得益彰”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xiāng dé yì zhāng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “相得益彰” (kết hợp với nhau càng làm tôn thêm vẻ đẹp/giá trị của cả hai)."
+      "hanzi": "现代极简玻璃幕墙与百年青砖院落相得益彰，赋予老街区全新的生命力。",
+      "pinyin": "Xiàndài jíjiǎn bōli mùqiáng yǔ bǎinián qīngzhuān yuànluò xiāngdé-yìzhāng, fùyǔ lǎo jiēqū quánxīn de shēngmìnglì.",
+      "meaning": "Mảng kính tối giản hiện đại và khuôn viên gạch xanh trăm tuổi tôn thêm vẻ đẹp cho nhau, thổi sức sống mới vào khu phố cổ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-171)"
   },
   {
     "id": 1013,
     "hanzi": "归化",
-    "traditional": "归化",
+    "traditional": "歸化",
     "pinyin": "guīhuà",
     "hanviet": "QUY HÓA",
     "meaning": "bản địa hóa cách diễn đạt trong dịch thuật",
@@ -3881,16 +3881,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "归化 (QUY HÓA) — bản địa hóa cách diễn đạt trong dịch thuật · Bộ thủ: 彐 (Kệ). Cụm từ thường gặp: 归化的深入应用 · 围绕归化展开论述 · 精准运用归化.",
     "example": {
-      "hanzi": "本报告重点分析了“归化”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “guīhuà” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của bản địa hóa cách diễn đạt trong dịch thuật (“归化”)."
+      "hanzi": "儿童绘本翻译通常偏向采取归化策略，以便小读者迅速理解文化意象。",
+      "pinyin": "Értóng huìběn fānyì tōngcháng piānxiàng cǎiqǔ guīhuà cèlüè, yǐbiàn xiǎo dúzhě xùnsù lǐjiě wénhuà yìxiàng.",
+      "meaning": "Dịch sách tranh thiếu nhi thường thiên về chiến lược bản địa hóa để độc giả nhỏ tuổi nhanh chóng hiểu được hình tượng văn hóa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-172)"
   },
   {
     "id": 1014,
     "hanzi": "异化",
-    "traditional": "异化",
+    "traditional": "異化",
     "pinyin": "yì huà",
     "hanviet": "DỊ HÓA",
     "meaning": "Sự tha hóa (triết học: sản phẩm công nghệ quay lại chi phối con người) / Dịch theo chiến lược ngoại hóa (dịch thuật)",
@@ -3904,16 +3904,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Trong triết học: 人的异化 (con người bị tha hóa); trong dịch thuật: 异化 (Dị hóa / Ngoại hóa) đối lập với 归化 (Quy hóa / Bản địa hóa). Cụm từ thường gặp: 警惕数字技术造成的人性异化 · 劳动异化与精神焦虑 · 翻译中的归化与异化策略.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“异化”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “yì huà”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng sự tha hóa (triết học: sản phẩm công nghệ quay lại chi phối con người) / Dịch theo chiến lược ngoại hóa (dịch thuật) (“异化”)."
+      "hanzi": "翻译民俗典籍时适度保留异化表达，有助于读者领略原汁原味的异域文化。",
+      "pinyin": "Fānyì mínsú diǎnjí shí shìdù bǎoliú yìhuà biǎodá, yǒuzhùyú dúzhě lǐnglüè yuánzhī-yuánwèi de yìyù wénhuà.",
+      "meaning": "Khi dịch thư tịch dân gian, giữ lại vừa phải cách diễn đạt ngoại hóa giúp độc giả cảm nhận trọn vẹn hương vị nguyên bản của văn hóa bản địa."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-172)"
   },
   {
     "id": 1015,
     "hanzi": "异曲同工",
-    "traditional": "异曲同工",
+    "traditional": "異曲同工",
     "pinyin": "yì qǔ tóng gōng",
     "hanviet": "DỊ KHÚC ĐỒNG CÔNG",
     "meaning": "cách làm khác nhau nhưng đạt hiệu quả tuyệt diệu như nhau",
@@ -3927,16 +3927,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "异曲同工 (DỊ KHÚC ĐỒNG CÔNG) — cách làm khác nhau nhưng đạt hiệu quả tuyệt diệu như nhau · Bộ thủ: 廾 (Củng). Cụm từ thường gặp: 异曲同工的深入应用 · 围绕异曲同工展开论述 · 精准运用异曲同工.",
     "example": {
-      "hanzi": "这句话精准地诠释了“异曲同工”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yì qǔ tóng gōng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “异曲同工” (cách làm khác nhau nhưng đạt hiệu quả tuyệt diệu như nhau)."
+      "hanzi": "中式茶席与日本茶道形式虽异，在追求心境澄明这一点上却有异曲同工之妙。",
+      "pinyin": "Zhōngshì cháxí yǔ Rìběn chádào xíngshì suī yì, zài zhuīqiú xīnjìng chéngmíng zhè yì diǎn shàng què yǒu yìqǔ-tónggōng zhī miào.",
+      "meaning": "Bàn trà Trung Hoa và trà đạo Nhật Bản tuy khác hình thức nhưng lại gặp nhau ở cái hay cùng hướng tới tâm cảnh thanh tĩnh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-172)"
   },
   {
     "id": 1016,
     "hanzi": "招标",
-    "traditional": "招标",
+    "traditional": "招標",
     "pinyin": "zhāobiāo",
     "hanviet": "CHIÊU TIÊU",
     "meaning": "mời thầu, gọi thầu dự án",
@@ -3950,9 +3950,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "招标 (CHIÊU TIÊU) — mời thầu, gọi thầu dự án · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 招标的深入应用 · 围绕招标展开论述 · 精准运用招标.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“招标”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhāobiāo”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng mời thầu, gọi thầu dự án (“招标”)."
+      "hanzi": "市交通局今日公开发布地铁三号线延长线信号系统国际招标公告。",
+      "pinyin": "Shì Jiāotōngjú jīnrì gōngkāi fābù dìtiě sān hào xiàn yánchángxiàn xìnhào xìtǒng guójì zhāobiāo gōnggào.",
+      "meaning": "Sở Giao thông thành phố hôm nay công bố thông báo mời thầu quốc tế hệ thống tín hiệu tuyến kéo dài metro số 3."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-173)"
   },
@@ -3973,9 +3973,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 48,
     "mnemonic": "具有法律效力 (CỤ HỮU PHÁP LUẬT HIỆU LỰC) — có đầy đủ hiệu lực pháp lý · Bộ thủ: 八 (Bát). Cụm từ thường gặp: 具有法律效力的深入应用 · 围绕具有法律效力展开论述 · 精准运用具有法律效力.",
     "example": {
-      "hanzi": "在正式论述中，“具有法律效力”有助于理清逻辑关系。",
-      "pinyin": "Zài zhèngshì lùnshù zhōng, “jùyǒu fǎlǜ xiàolì” yǒuzhùyú lǐqīng luójí guānxì.",
-      "meaning": "Trong lập luận trang trọng, “具有法律效力” (có đầy đủ hiệu lực pháp lý) giúp làm rõ mạch logic."
+      "hanzi": "电子签章平台核发的电子劳动合同与纸质签署文本同样具有法律效力。",
+      "pinyin": "Diànzǐ qiānzhāng píngtái héfā de diànzǐ láodòng hétong yǔ zhǐzhì qiānshǔ wénběn tóngyàng jùyǒu fǎlǜ xiàolì.",
+      "meaning": "Hợp đồng lao động điện tử cấp qua nền tảng chữ ký số có hiệu lực pháp lý tương đương bản ký giấy truyền thống."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-173)"
   },
@@ -3996,9 +3996,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "滴水不漏 (ĐÍCH THỦY BẤT LẬU) — kín kẽ chặt chẽ không sót một kẽ hở nhỏ nào · Bộ thủ: 氵 (Thủy). Cụm từ thường gặp: 滴水不漏的深入应用 · 围绕滴水不漏展开论述 · 精准运用滴水不漏.",
     "example": {
-      "hanzi": "这句话精准地诠释了“滴水不漏”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “dī shuǐ bù lòu” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “滴水不漏” (kín kẽ chặt chẽ không sót một kẽ hở nhỏ nào)."
+      "hanzi": "这名辩护律师在质证环节盘问得滴水不漏，令关键证词漏洞立刻显形。",
+      "pinyin": "Zhè míng biànhù lǜshī zài zhìzhèng huánjié pánwèn de dīshuǐ-búlòu, lìng guānjiàn zhèngcí lòudòng lìkè xiǎnxíng.",
+      "meaning": "Vị luật sư bào chữa này đặt câu hỏi thẩm vấn trong phiên đối chứng kín kẽ không kẽ hở, khiến sơ hở lời khai lập tức lộ rõ."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-173)"
   },
@@ -4019,16 +4019,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "主旨 (CHỦ CHỈ) — tư tưởng chủ đạo, thông điệp cốt lõi (bài phát biểu) · Bộ thủ: 丶 (Chủ). Cụm từ thường gặp: 主旨的深入应用 · 围绕主旨展开论述 · 精准运用主旨.",
     "example": {
-      "hanzi": "本报告重点分析了“主旨”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “zhǔzhǐ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tư tưởng chủ đạo, thông điệp cốt lõi (bài phát biểu) (“主旨”)."
+      "hanzi": "整篇开幕致辞围绕“包容性绿色增长”这一主旨展开，号召多边协同行动。",
+      "pinyin": "Zhěng piān kāimù zhìcí wéirào “bāoróngxìng lǜsè zēngzhǎng” zhè yī zhǔzhǐ zhǎnkāi, hàozhào duōbiān xiétóng xíngdòng.",
+      "meaning": "Toàn bài diễn văn khai mạc xoay quanh chủ đề cốt lõi “tăng trưởng xanh bao trùm”, kêu gọi hành động phối hợp đa phương."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-174)"
   },
   {
     "id": 1021,
     "hanzi": "同声传译",
-    "traditional": "同声传译",
+    "traditional": "同聲傳譯",
     "pinyin": "tóngshēng chuányì",
     "hanviet": "ĐỒNG THANH TRUYỀN DỊCH",
     "meaning": "phiên dịch song song, dịch ca-bin",
@@ -4042,16 +4042,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "同声传译 (ĐỒNG THANH TRUYỀN DỊCH) — phiên dịch song song, dịch ca-bin · Bộ thủ: 口 (Khẩu). Cụm từ thường gặp: 同声传译的深入应用 · 围绕同声传译展开论述 · 精准运用同声传译.",
     "example": {
-      "hanzi": "本报告重点分析了“同声传译”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “tóngshēng chuányì” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của phiên dịch song song, dịch ca-bin (“同声传译”)."
+      "hanzi": "国际气候大会现场设有六种联合国官方语言的同声传译频道。",
+      "pinyin": "Guójì qìhòu dàhuì xiànchǎng shèyǒu liù zhǒng Liánhéguó guānfāng yǔyán de tóngshēng chuányì píndào.",
+      "meaning": "Hội nghị khí hậu quốc tế bố trí sẵn sáu kênh phiên dịch song song cho sáu ngôn ngữ chính thức của Liên Hợp Quốc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-174)"
   },
   {
     "id": 1022,
     "hanzi": "一气呵成",
-    "traditional": "一气呵成",
+    "traditional": "一氣呵成",
     "pinyin": "yī qì hē chéng",
     "hanviet": "NHẤT KHÍ HA THÀNH",
     "meaning": "mạch văn/lời nói liền một hơi trôi chảy không ngắt quãng",
@@ -4065,9 +4065,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "一气呵成 (NHẤT KHÍ HA THÀNH) — mạch văn/lời nói liền một hơi trôi chảy không ngắt quãng · Bộ thủ: 一 (Nhất). Cụm từ thường gặp: 一气呵成的深入应用 · 围绕一气呵成展开论述 · 精准运用一气呵成.",
     "example": {
-      "hanzi": "这句话精准地诠释了“一气呵成”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yī qì hē chéng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “一气呵成” (mạch văn/lời nói liền một hơi trôi chảy không ngắt quãng)."
+      "hanzi": "这篇长篇述评从历史溯源写到未来展望，全文结构严谨、一气呵成。",
+      "pinyin": "Zhè piān chángpiān shùpíng cóng lìshǐ sùyuán xiědào wèilái zhǎnwàng, quánwén jiégòu yánjǐn, yíqì-hēchéng.",
+      "meaning": "Bài bình luận chuyên sâu này viết từ truy nguyên lịch sử tới triển vọng tương lai với cấu trúc chặt chẽ, mạch văn liền một hơi trôi chảy."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-174)"
   },
@@ -4088,9 +4088,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "出口成章 (XUẤT KHẨU THÀNH CHƯƠNG) — mở lời là thành văn chương bóng bẩy · Bộ thủ: 凵 (Khảm). Cụm từ thường gặp: 出口成章的深入应用 · 围绕出口成章展开论述 · 精准运用出口成章.",
     "example": {
-      "hanzi": "这句话精准地诠释了“出口成章”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “chū kǒu chéng zhāng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “出口成章” (mở lời là thành văn chương bóng bẩy)."
+      "hanzi": "老教授长期浸润古典文学，即席发言往往援引自然、出口成章。",
+      "pinyin": "Lǎo jiàoshòu chángqī jìnrùn gǔdiǎn wénxué, jíxí fāyán wǎngwǎng yuányǐn zìrán, chūkǒu-chéngzhāng.",
+      "meaning": "Vị giáo sư già gắn bó lâu năm với văn học cổ điển, phát biểu ứng khẩu luôn dẫn chứng tự nhiên và mở lời thành văn chương mượt mà."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-174)"
   },
@@ -4111,16 +4111,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "排比 (BÀI TỶ) — phép điệp cấu trúc câu trong tu từ học · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 排比的深入应用 · 围绕排比展开论述 · 精准运用排比.",
     "example": {
-      "hanzi": "本报告重点分析了“排比”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “páibǐ” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của phép điệp cấu trúc câu trong tu từ học (“排比”)."
+      "hanzi": "演说者在结尾连用三个结构齐整的排比句，极大增强了倡议的感染力。",
+      "pinyin": "Yǎnshuōzhě zài jiéwěi liányòng sān gè jiégòu qízhěng de páibǐjù, jídà zēngqiáng le chàngyì de gǎnrǎnlì.",
+      "meaning": "Ở phần kết, diễn giả dùng liên tiếp ba câu điệp cấu trúc cân xứng, làm tăng mạnh sức lay động của lời kêu gọi."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-175)"
   },
   {
     "id": 1025,
     "hanzi": "对仗",
-    "traditional": "对仗",
+    "traditional": "對仗",
     "pinyin": "duìzhàng",
     "hanviet": "ĐỐI TRƯỢNG",
     "meaning": "phép đối ngẫu cân xứng thanh điệu và từ loại",
@@ -4134,16 +4134,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "对仗 (ĐỐI TRƯỢNG) — phép đối ngẫu cân xứng thanh điệu và từ loại · Bộ thủ: 寸 (Thốn). Cụm từ thường gặp: 对仗的深入应用 · 围绕对仗展开论述 · 精准运用对仗.",
     "example": {
-      "hanzi": "本报告重点分析了“对仗”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “duìzhàng” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của phép đối ngẫu cân xứng thanh điệu và từ loại (“对仗”)."
+      "hanzi": "王勃“落霞与孤鹜齐飞，秋水共长天一色”历来被誉为对仗工整的典范。",
+      "pinyin": "Wáng Bó “Luòxiá yǔ gūwù qí fēi, qiūshuǐ gòng chángtiān yí sè” lìlái bèi yùwéi duìzhàng gōngzhěng de diǎnfàn.",
+      "meaning": "Hai câu của Vương Bột từ xưa đến nay vẫn được ca ngợi là mẫu mực của phép đối ngẫu chuẩn chỉnh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-175)"
   },
   {
     "id": 1026,
     "hanzi": "润色",
-    "traditional": "润色",
+    "traditional": "潤色",
     "pinyin": "rùnsè",
     "hanviet": "NHUẬN SẮC",
     "meaning": "nhuận sắc, trau chuốt câu chữ cho mượt mà sang trọng",
@@ -4157,16 +4157,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "润色 (NHUẬN SẮC) — nhuận sắc, trau chuốt câu chữ cho mượt mà sang trọng · Bộ thủ: 氵 (Thủy). Cụm từ thường gặp: 润色的深入应用 · 围绕润色展开论述 · 精准运用润色.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“润色”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “rùnsè”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng nhuận sắc, trau chuốt câu chữ cho mượt mà sang trọng (“润色”)."
+      "hanzi": "提交外文期刊前，最好请母语学者协助润色学术表达与行文衔接。",
+      "pinyin": "Tíjiāo wàiwén qīkān qián, zuìhǎo qǐng mǔyǔ xuézhě xiézhù rùnsè xuéshù biǎodá yǔ xíngwén xiánjiē.",
+      "meaning": "Trước khi nộp bài cho tạp chí quốc tế, tốt nhất nên nhờ học giả bản ngữ nhuận sắc giúp diễn đạt học thuật và độ mượt mà liên kết câu."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-175)"
   },
   {
     "id": 1027,
     "hanzi": "妙笔生花",
-    "traditional": "妙笔生花",
+    "traditional": "妙筆生花",
     "pinyin": "miào bǐ shēng huā",
     "hanviet": "DIỆU BÚT SINH HOA",
     "meaning": "ngòi bút tài hoa viết nên những áng văn tuyệt đẹp",
@@ -4180,9 +4180,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "妙笔生花 (DIỆU BÚT SINH HOA) — ngòi bút tài hoa viết nên những áng văn tuyệt đẹp · Bộ thủ: 女 (Nữ). Cụm từ thường gặp: 妙笔生花的深入应用 · 围绕妙笔生花展开论述 · 精准运用妙笔生花.",
     "example": {
-      "hanzi": "这句话精准地诠释了“妙笔生花”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “miào bǐ shēng huā” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “妙笔生花” (ngòi bút tài hoa viết nên những áng văn tuyệt đẹp)."
+      "hanzi": "即便描写极其枯燥的工业考古题材，作家也能以细腻细节做到妙笔生花。",
+      "pinyin": "Jíbiàn miáoxiě jíqí kūzào de gōngyè kǎogǔ tícái, zuòjiā yě néng yǐ xìnì xìjié zuòdào miàobǐ-shēnghuā.",
+      "meaning": "Ngay cả khi khắc họa đề tài khảo cổ công nghiệp vốn khô khan, nhà văn vẫn có thể dùng chi tiết tinh tế viết nên những trang văn đầy sức sống."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-175)"
   },
@@ -4203,9 +4203,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "立意 (LẬP Ý) — xác lập tư tưởng chủ đề cốt lõi cho bài luận · Bộ thủ: 立 (Lập). Cụm từ thường gặp: 立意的深入应用 · 围绕立意展开论述 · 精准运用立意.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“立意”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “lìyì”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng xác lập tư tưởng chủ đề cốt lõi cho bài luận (“立意”)."
+      "hanzi": "写好高分议论文的首要前提在于立意高远而不落俗套。",
+      "pinyin": "Xiěhǎo gāofēn yìlùnwén de shǒuyào qiántí zàiyú lìyì gāoyuǎn ér bú luò sútào.",
+      "meaning": "Tiền đề hàng đầu để viết bài nghị luận điểm cao nằm ở việc xác lập tư tưởng chủ đạo sâu sắc, không rơi vào lối mòn."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-176)"
   },
@@ -4226,9 +4226,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "Tiêu chí phân biệt bài viết HSK 9 (sâu sắc đa chiều) với bài HSK 5-6 (kể lể một chiều). Cụm từ thường gặp: 培养高阶哲学思辨能力 · 议论文贵在思辨深刻 · 理性批判性思辨.",
     "example": {
-      "hanzi": "本报告重点分析了“思辨”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “sī biàn” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của tư duy phản biện triết học, suy xét biện luận thấu đáo đa chiều (“思辨”)."
+      "hanzi": "高阶人文教育的核心目标之一是培养学生独立质疑与深度思辨能力。",
+      "pinyin": "Gāojiē rénwén jiàoyù de héxīn mùbiāo zhī yī shì péiyǎng xuésheng dúlì zhìyí yǔ shēndù sībiàn nénglì.",
+      "meaning": "Một trong những mục tiêu cốt lõi của giáo dục nhân văn bậc cao là bồi dưỡng cho sinh viên năng lực độc lập đặt câu hỏi và tư duy phản biện sâu sắc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-176)"
   },
@@ -4249,16 +4249,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Dùng khen bài phân tích có tầm vóc chiến lược đứng cao nhìn rộng. Cụm từ thường gặp: 站在全局高度高屋建瓴 · 高屋建瓴的战略研判 · 开篇立论高屋建瓴.",
     "example": {
-      "hanzi": "这句话精准地诠释了“高屋建瓴”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “gāo wū jiàn líng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “高屋建瓴” (từ nóc nhà cao đổ nước xuống (tầm nhìn vĩ mô bao quát thế áp đảo))."
+      "hanzi": "经济学家站在全球产业变迁的高度，高屋建瓴地剖析了东亚供应链重构。",
+      "pinyin": "Jīngjì xuéjiā zhàn zài quánqiú chǎnyè biànqiān de gāodù, gāowū-jiànlíng de pōuxī le Dōngyà gōngyìngliàn chónggòu.",
+      "meaning": "Nhà kinh tế học đứng từ tầm cao chuyển dịch công nghiệp toàn cầu để phân tích bao quát quá trình tái cấu trúc chuỗi cung ứng Đông Á."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-176)"
   },
   {
     "id": 1031,
     "hanzi": "发人深省",
-    "traditional": "发人深省",
+    "traditional": "發人深省",
     "pinyin": "fā rén shēn xǐng",
     "hanviet": "PHÁT NHÂN THÂM TỈNH",
     "meaning": "gợi cho người ta phải suy ngẫm và thức tỉnh sâu sắc",
@@ -4272,16 +4272,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "发人深省 (PHÁT NHÂN THÂM TỈNH) — gợi cho người ta phải suy ngẫm và thức tỉnh sâu sắc · Bộ thủ: 目 (Mục). Cụm từ thường gặp: 发人深省的深入应用 · 围绕发人深省展开论述 · 精准运用发人深省.",
     "example": {
-      "hanzi": "这句话精准地诠释了“发人深省”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “fā rén shēn xǐng” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “发人深省” (gợi cho người ta phải suy ngẫm và thức tỉnh sâu sắc)."
+      "hanzi": "这部关注技术伦理的纪录片结尾留白，所揭示的社会代价实在发人深省。",
+      "pinyin": "Zhè bù guānzhù jìshù lúnlǐ de jìlùpiàn jiéwěi liúbái, suǒ jiēshì de shèhuì dàijià shízài fārén-shēnxǐng.",
+      "meaning": "Đoạn kết bỏ ngỏ của bộ phim tài liệu về đạo đức công nghệ phơi bày cái giá xã hội khiến người xem phải thức tỉnh và suy ngẫm sâu sắc."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-176)"
   },
   {
     "id": 1032,
     "hanzi": "答辩",
-    "traditional": "答辩",
+    "traditional": "答辯",
     "pinyin": "dábiàn",
     "hanviet": "ĐÁP BIỆN",
     "meaning": "bảo vệ luận văn/dự án trước hội đồng phản biện",
@@ -4295,16 +4295,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "答辩 (ĐÁP BIỆN) — bảo vệ luận văn/dự án trước hội đồng phản biện · Bộ thủ: 竹 (Trúc). Cụm từ thường gặp: 答辩的深入应用 · 围绕答辩展开论述 · 精准运用答辩.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“答辩”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “dábiàn”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng bảo vệ luận văn/dự án trước hội đồng phản biện (“答辩”)."
+      "hanzi": "面对五位盲审专家的尖锐提问，他在毕业论文答辩现场沉着引据作答。",
+      "pinyin": "Miànduì wǔ wèi mángshěn zhuānjiā de jiānruì tíwèn, tā zài bìyè lùnwén dábiàn xiànchǎng chénzhuó yǐnjù zuòdá.",
+      "meaning": "Trước những câu hỏi sắc bén của năm chuyên gia phản biện kín, anh bình tĩnh dẫn chứng trả lời tại buổi bảo vệ luận văn tốt nghiệp."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-177)"
   },
   {
     "id": 1033,
     "hanzi": "针锋相对",
-    "traditional": "针锋相对",
+    "traditional": "針鋒相對",
     "pinyin": "zhēn fēng xiāng duì",
     "hanviet": "CHÂM PHONG TƯƠNG ĐỐI",
     "meaning": "đối đáp sắc bén, tranh luận gay gắt từng luận điểm",
@@ -4318,16 +4318,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "针锋相对 (CHÂM PHONG TƯƠNG ĐỐI) — đối đáp sắc bén, tranh luận gay gắt từng luận điểm · Bộ thủ: 钅 (Kim). Cụm từ thường gặp: 针锋相对的深入应用 · 围绕针锋相对展开论述 · 精准运用针锋相对.",
     "example": {
-      "hanzi": "这句话精准地诠释了“针锋相对”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zhēn fēng xiāng duì” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “针锋相对” (đối đáp sắc bén, tranh luận gay gắt từng luận điểm)."
+      "hanzi": "公开听证会上，环保代表与矿业顾问围绕流域生态补偿展开了针锋相对的辩论。",
+      "pinyin": "Gōngkāi tīngzhènghuì shàng, huánbǎo dàibiǎo yǔ kuàngyè gùwèn wéirào liúyù shēngtài bǔcháng zhǎnkāi le zhēnfēng-xiāngduì de biànlùn.",
+      "meaning": "Tại phiên điều trần công khai, đại diện môi trường và cố vấn khai khoáng đã tranh luận gay gắt từng luận điểm quanh vấn đề bồi hoàn sinh thái lưu vực."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-177)"
   },
   {
     "id": 1034,
     "hanzi": "有理有据",
-    "traditional": "有理有据",
+    "traditional": "有理有據",
     "pinyin": "yǒu lǐ yǒu jù",
     "hanviet": "HỮU LÝ HỮU CỨ",
     "meaning": "Vừa có lý lẽ thuyết phục vừa có bằng chứng xác đáng",
@@ -4341,9 +4341,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "Trái với 空口无凭 (nói suông không bằng chứng). Cụm từ thường gặp: 做到有理有据地反驳 · 答辩发言有理有据 · 陈述观点有理有据、有节有序.",
     "example": {
-      "hanzi": "这句话精准地诠释了“有理有据”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “yǒu lǐ yǒu jù” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “有理有据” (vừa có lý lẽ thuyết phục vừa có bằng chứng xác đáng)."
+      "hanzi": "她在驳斥反方论点时始终坚持用一手统计数据说话，显得有理有据。",
+      "pinyin": "Tā zài bóchì fǎnfāng lùndiǎn shí shǐzhōng jiānchí yòng yìshǒu tǒngjì shùjù shuōhuà, xiǎnde yǒulǐ-yǒujù.",
+      "meaning": "Khi bác bỏ luận điểm của phía đối lập, cô luôn kiên trì nói bằng số liệu thống kê gốc, tạo lập luận vừa có lý vừa có chứng cứ xác đáng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-177)"
   },
@@ -4364,9 +4364,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "折服 (CHIẾT PHỤC) — thuyết phục hoàn toàn, làm cho tâm phục khẩu phục · Bộ thủ: 扌 (Thủ). Cụm từ thường gặp: 折服的深入应用 · 围绕折服展开论述 · 精准运用折服.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“折服”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “zhéfú”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thuyết phục hoàn toàn, làm cho tâm phục khẩu phục (“折服”)."
+      "hanzi": "资深法官渊博的法理素养与抽丝剥茧的说理能力令在场旁听者无不折服。",
+      "pinyin": "Zīshēn fǎguān yuānbó de fǎlǐ sùyǎng yǔ chōusī-bōjiǎn de shuōlǐ nénglì lìng zàichǎng pángtīngzhě wú bù zhéfú.",
+      "meaning": "Trình độ pháp lý uyên bác cùng khả năng lập luận bóc tách lớp lang của vị thẩm phán kỳ cựu khiến những người dự khán đều tâm phục khẩu phục."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-177)"
   },
@@ -4387,16 +4387,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "洞察 (ĐỘNG SÁT) — thấu hiểu sâu sắc bản chất ẩn giấu bên trong · Bộ thủ: 氵 (Thủy). Cụm từ thường gặp: 洞察的深入应用 · 围绕洞察展开论述 · 精准运用洞察.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“洞察”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “dòngchá”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng thấu hiểu sâu sắc bản chất ẩn giấu bên trong (“洞察”)."
+      "hanzi": "真正优秀的战略家往往能在细微消费数据变动中洞察未来十年行业走向。",
+      "pinyin": "Zhēnzhèng yōuxiù de zhànlüèjiā wǎngwǎng néng zài xìwēi xiāofèi shùjù biàndòng zhōng dòngchá wèilái shí nián hángyè zǒuxiàng.",
+      "meaning": "Nhà chiến lược thực sự xuất sắc thường nhìn thấu xu hướng ngành mười năm tới ngay từ những biến động nhỏ của dữ liệu tiêu dùng."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-178)"
   },
   {
     "id": 1037,
     "hanzi": "雄辩",
-    "traditional": "雄辩",
+    "traditional": "雄辯",
     "pinyin": "xióngbiàn",
     "hanviet": "HÙNG BIỆN",
     "meaning": "hùng biện, có sức thuyết phục mạnh mẽ",
@@ -4410,9 +4410,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "雄辩 (HÙNG BIỆN) — hùng biện, có sức thuyết phục mạnh mẽ · Bộ thủ: 隹 (Chuy). Cụm từ thường gặp: 雄辩的深入应用 · 围绕雄辩展开论述 · 精准运用雄辩.",
     "example": {
-      "hanzi": "本报告重点分析了“雄辩”的核心作用。",
-      "pinyin": "Běn bàogào zhòngdiǎn fēnxī le “xióngbiàn” de héxīn zuòyòng.",
-      "meaning": "Báo cáo này tập trung phân tích vai trò cốt lõi của hùng biện, có sức thuyết phục mạnh mẽ (“雄辩”)."
+      "hanzi": "大量无可辩驳的事实本身，比任何情绪化的空洞辞藻都更具雄辩力。",
+      "pinyin": "Dàliàng wú kě biànbó de shìshí běnshēn, bǐ rènhé qíngxùhuà de kōngdòng cízǎo dōu gèng jù xióngbiàn lì.",
+      "meaning": "Hàng loạt sự thật không thể chối cãi tự thân đã mang sức thuyết phục hùng hồn hơn bất kỳ ngôn từ sáo rỗng cảm tính nào."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-179)"
   },
@@ -4433,9 +4433,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 16,
     "mnemonic": "卓越 (TRÁC VIỆT) — xuất sắc vượt trội, lỗi lạc bậc nhất · Bộ thủ: 十 (Thập). Cụm từ thường gặp: 卓越的深入应用 · 围绕卓越展开论述 · 精准运用卓越.",
     "example": {
-      "hanzi": "这种观点表达得十分“卓越”，很有说服力。",
-      "pinyin": "Zhè zhǒng guāndiǎn biǎodá de shífēn “zhuóyuè”, hěn yǒu shuōfúlì.",
-      "meaning": "Quan điểm này được diễn đạt rất xuất sắc vượt trội, lỗi lạc bậc nhất (“卓越”), giàu sức thuyết phục."
+      "hanzi": "因在热带病防治领域取得卓越突破，该研究团队荣获年度国际科学奖。",
+      "pinyin": "Yīn zài rèdàibìng fángzhì lǐngyù qǔdé zhuóyuè tūpò, gāi yánjiū tuánduì rónghuò niándù guójì kēxué jiǎng.",
+      "meaning": "Nhờ đạt được bước đột phá xuất sắc vượt trội trong phòng trị bệnh nhiệt đới, nhóm nghiên cứu đã vinh dự nhận giải thưởng khoa học quốc tế thường niên."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-179)"
   },
@@ -4456,16 +4456,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 24,
     "mnemonic": "集大成 (TẬP ĐẠI THÀNH) — tổng hợp và kết tinh mọi tinh hoa đỉnh cao · Bộ thủ: 隹 (Chuy). Cụm từ thường gặp: 集大成的深入应用 · 围绕集大成展开论述 · 精准运用集大成.",
     "example": {
-      "hanzi": "在专业实践中，我们需要不断“集大成”。",
-      "pinyin": "Zài zhuānyè shíjiàn zhōng, wǒmen xūyào búduàn “jí dà chéng”.",
-      "meaning": "Trong thực tiễn chuyên môn, chúng ta cần không ngừng tổng hợp và kết tinh mọi tinh hoa đỉnh cao (“集大成”)."
+      "hanzi": "这部历时二十年编纂的大型汉语方言词典，堪称当代方言学研究的集大成之作。",
+      "pinyin": "Zhè bù lìshí èrshí nián biānzuǎn de dàxíng Hànyǔ fāngyán cídiǎn, kānchēng dāngdài fāngyánxué yánjiū de jídàchéng zhī zuò.",
+      "meaning": "Bộ đại từ điển phương ngôn tiếng Hán biên soạn suốt hai mươi năm này xứng đáng là công trình kết tinh đỉnh cao của phương ngôn học đương đại."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-180)"
   },
   {
     "id": 1040,
     "hanzi": "学贯中西",
-    "traditional": "学贯中西",
+    "traditional": "學貫中西",
     "pinyin": "xué guàn zhōng xī",
     "hanviet": "HỌC QUÁN TRUNG TÂY",
     "meaning": "uyên bác thông suốt cả học thuật phương Đông lẫn phương Tây",
@@ -4479,16 +4479,16 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "学贯中西 (HỌC QUÁN TRUNG TÂY) — uyên bác thông suốt cả học thuật phương Đông lẫn phương Tây · Bộ thủ: 子 (Tử). Cụm từ thường gặp: 学贯中西的深入应用 · 围绕学贯中西展开论述 · 精准运用学贯中西.",
     "example": {
-      "hanzi": "这句话精准地诠释了“学贯中西”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “xué guàn zhōng xī” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “学贯中西” (uyên bác thông suốt cả học thuật phương Đông lẫn phương Tây)."
+      "hanzi": "钱锺书先生学贯中西，其《管锥编》在比较诗学领域独树一帜。",
+      "pinyin": "Qián Zhōngshū xiānsheng xuéguàn-zhōngxī, qí “Guǎnzhuībiān” zài bǐjiào shīxué lǐngyù dúshù-yízhì.",
+      "meaning": "Tiên sinh Tiền Chung Thư học rộng thông suốt Đông Tây, bộ “Quản Trùy Biên” của ông giữ một vị thế độc đáo trong thi học so sánh."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-180)"
   },
   {
     "id": 1041,
     "hanzi": "止于至善",
-    "traditional": "止于至善",
+    "traditional": "止於至善",
     "pinyin": "zhǐ yú zhì shàn",
     "hanviet": "CHỈ Ư TRÍ THIỆN",
     "meaning": "vươn tới cảnh giới hoàn thiện tối cao nhất",
@@ -4502,9 +4502,9 @@ export const HSK79_VOCABULARY_ENTRIES = [
     "strokes": 32,
     "mnemonic": "止于至善 (CHỈ Ư TRÍ THIỆN) — vươn tới cảnh giới hoàn thiện tối cao nhất · Bộ thủ: 止 (Chỉ). Cụm từ thường gặp: 止于至善的深入应用 · 围绕止于至善展开论述 · 精准运用止于至善.",
     "example": {
-      "hanzi": "这句话精准地诠释了“止于至善”的深刻内涵。",
-      "pinyin": "Zhè jù huà jīngzhǔn de quánshì le “zhǐ yú zhì shàn” de shēnkè nèihán.",
-      "meaning": "Câu nói này lột tả chuẩn xác nội hàm sâu sắc của “止于至善” (vươn tới cảnh giới hoàn thiện tối cao nhất)."
+      "hanzi": "精益制造团队每日持续优化零点一毫米公差，践行着“止于至善”的追求。",
+      "pinyin": "Jīngyì zhìzào tuánduì měirì chíxù yōuhuà líng diǎn yī háomǐ gōngchā, jiànxíng zhe “zhǐyú-zhìshàn” de zhuīqiú.",
+      "meaning": "Đội ngũ sản xuất tinh gọn mỗi ngày liên tục tối ưu từng dung sai 0,1 mm, thực hành khát vọng vươn tới sự hoàn thiện tối cao “chỉ ư chí thiện”."
     },
     "source": "HSK 3.0 GF 0025-2021 (hsk79-180)"
   }

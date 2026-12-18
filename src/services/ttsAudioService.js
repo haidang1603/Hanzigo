@@ -34,13 +34,17 @@ export const TTS_VOICE_ALIASES = {
 const AUDIO_SPEED_KEY = 'audio_speed';
 const AUDIO_VOICE_KEY = 'ui_tts_voice';
 const MAX_MEMORY_CACHE_ENTRIES = 50;
+const MAX_BLOB_CACHE_ENTRIES = 80;
 const MAX_CLIENT_TTS_TEXT_LENGTH = 1200;
 const TTS_L2_CACHE_NAME = 'hanzigo-tts-v1';
 
 // L1 LRU cache: Map<signature, { audioBuffer, arrayBuffer, audioUrl, cacheKey, provider }>
 const memoryTtsCache = new Map();
-// In-flight request deduplication: Map<signature, Promise>
+// Session LRU Blob URL cache: Map<url, blobUrl> (max 80 entries)
+const audioBlobCache = new Map();
+// In-flight request deduplication: Map<signature, Promise> & Map<url, Promise<string | null>>
 const inFlightMap = new Map();
+const inFlightBlobRequests = new Map();
 
 let sharedAudioContext = null;
 let audioContextUnlocked = false;
@@ -48,6 +52,11 @@ let activeBufferSource = null;
 let sharedAudioElement = null;
 let activeObjectUrl = null;
 let activeSequenceId = 0;
+let activeFetchAbortController = null;
+let cachedChineseVoice = null;
+let cachedVoiceSynthRef = null;
+let speechVoicesListenerAttached = false;
+let pendingSpeechFallbackTimer = null;
 
 function hasWindow() {
   return typeof window !== 'undefined';
@@ -182,16 +191,220 @@ function getSharedAudioElement() {
   return sharedAudioElement;
 }
 
-function revokeActiveObjectUrl() {
-  if (!activeObjectUrl) return;
+function revokeObjectUrlSafely(url) {
+  if (!url || typeof url !== 'string' || !url.startsWith('blob:')) return;
   try {
     if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
-      URL.revokeObjectURL(activeObjectUrl);
+      URL.revokeObjectURL(url);
     }
   } catch {
     // Ignore revoke errors
   }
+}
+
+function revokeActiveObjectUrl() {
+  if (!activeObjectUrl) return;
+  revokeObjectUrlSafely(activeObjectUrl);
   activeObjectUrl = null;
+}
+
+// ---------------------------------------------------------------------------
+// Session LRU Blob URL Cache (max 80 entries) + In-Flight Deduplication
+// ---------------------------------------------------------------------------
+export function getCachedBlobUrl(url) {
+  if (!url || !audioBlobCache.has(url)) return null;
+  const cached = audioBlobCache.get(url);
+  audioBlobCache.delete(url);
+  audioBlobCache.set(url, cached);
+  return cached;
+}
+
+function setCachedBlobUrl(url, blobUrl) {
+  if (!url || !blobUrl) return blobUrl;
+  if (audioBlobCache.has(url)) {
+    const prev = audioBlobCache.get(url);
+    if (prev && prev !== blobUrl) {
+      revokeObjectUrlSafely(prev);
+    }
+    audioBlobCache.delete(url);
+  }
+  while (audioBlobCache.size >= MAX_BLOB_CACHE_ENTRIES) {
+    const oldestKey = audioBlobCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    const oldestUrl = audioBlobCache.get(oldestKey);
+    audioBlobCache.delete(oldestKey);
+    if (oldestUrl && oldestUrl !== blobUrl) {
+      revokeObjectUrlSafely(oldestUrl);
+    }
+  }
+  audioBlobCache.set(url, blobUrl);
+  return blobUrl;
+}
+
+export function clearAudioBlobCache() {
+  for (const blobUrl of audioBlobCache.values()) {
+    revokeObjectUrlSafely(blobUrl);
+  }
+  audioBlobCache.clear();
+  inFlightBlobRequests.clear();
+}
+
+export function getAudioBlobCacheStats() {
+  return {
+    size: audioBlobCache.size,
+    max: MAX_BLOB_CACHE_ENTRIES,
+    inFlightCount: inFlightBlobRequests.size,
+  };
+}
+
+function isPreloadableAudioUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (trimmed.includes('/api/audio/tts')) return false;
+  return /^https?:\/\//i.test(trimmed);
+}
+
+/**
+ * Safely preload an audio URL (never `/api/audio/tts`) into the LRU Blob URL cache
+ * with in-flight deduplication across simultaneous preload + play requests.
+ */
+export async function preloadAudioUrl(url, { fetchImpl, timeoutMs = 4000, signal } = {}) {
+  const cleanUrl = typeof url === 'string' ? url.trim() : '';
+  if (!isPreloadableAudioUrl(cleanUrl)) return null;
+
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if (isOffline) return null;
+
+  const cached = getCachedBlobUrl(cleanUrl);
+  if (cached) return cached;
+
+  if (inFlightBlobRequests.has(cleanUrl)) {
+    return inFlightBlobRequests.get(cleanUrl);
+  }
+
+  const fetchFn = fetchImpl || (typeof fetch === 'function' ? fetch : null);
+  if (!fetchFn) return null;
+
+  const task = (async () => {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller && timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const onAbort = () => controller?.abort();
+    if (signal && controller) {
+      if (signal.aborted) controller.abort();
+      else signal.addEventListener?.('abort', onAbort, { once: true });
+    }
+
+    try {
+      const response = await fetchFn(cleanUrl, {
+        method: 'GET',
+        signal: controller?.signal,
+      });
+      if (!response?.ok) return null;
+
+      let blob = null;
+      if (typeof response.blob === 'function') {
+        blob = await response.blob();
+      } else if (typeof response.arrayBuffer === 'function' && typeof Blob !== 'undefined') {
+        const buf = await response.arrayBuffer();
+        blob = new Blob([buf], { type: 'audio/mpeg' });
+      }
+
+      if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        const objectUrl = URL.createObjectURL(blob);
+        return setCachedBlobUrl(cleanUrl, objectUrl);
+      }
+
+      return setCachedBlobUrl(cleanUrl, cleanUrl);
+    } catch {
+      return null;
+    } finally {
+      if (timer !== null) clearTimeout(timer);
+      if (signal && controller) {
+        signal.removeEventListener?.('abort', onAbort);
+      }
+    }
+  })().finally(() => {
+    inFlightBlobRequests.delete(cleanUrl);
+  });
+
+  inFlightBlobRequests.set(cleanUrl, task);
+  return task;
+}
+
+// ---------------------------------------------------------------------------
+// Web Speech API Voice Warm-up & Cache
+// ---------------------------------------------------------------------------
+function pickBestChineseVoice(voices = []) {
+  if (!Array.isArray(voices) || voices.length === 0) return null;
+  return (
+    voices.find((v) => v?.lang?.toLowerCase() === 'zh-cn') ||
+    voices.find((v) => {
+      const l = v?.lang?.toLowerCase() || '';
+      return l === 'zh-sg' || l === 'cmn-hans-cn';
+    }) ||
+    voices.find((v) => v?.lang?.toLowerCase().startsWith('zh')) ||
+    voices.find((v) => {
+      const name = String(v?.name || '');
+      return name.includes('Chinese') || name.includes('Mandarin') || name.includes('Putonghua');
+    }) ||
+    null
+  );
+}
+
+export function warmUpSpeechVoices(synthArg = null) {
+  const synth = synthArg || (hasWindow() ? window.speechSynthesis : globalThis?.speechSynthesis);
+  if (!synth || typeof synth.getVoices !== 'function') return null;
+
+  if (cachedVoiceSynthRef !== synth) {
+    cachedVoiceSynthRef = synth;
+    cachedChineseVoice = null;
+    speechVoicesListenerAttached = false;
+  }
+
+  try {
+    const picked = pickBestChineseVoice(synth.getVoices() || []);
+    if (picked) {
+      cachedChineseVoice = picked;
+    }
+  } catch {
+    // Ignore getVoices failures on locked mobile contexts
+  }
+
+  if (!speechVoicesListenerAttached) {
+    speechVoicesListenerAttached = true;
+    const refreshVoice = () => {
+      try {
+        const updated = pickBestChineseVoice(synth.getVoices?.() || []);
+        if (updated) cachedChineseVoice = updated;
+      } catch {
+        // Ignore voiceschanged refresh errors
+      }
+    };
+    try {
+      if (typeof synth.addEventListener === 'function') {
+        synth.addEventListener('voiceschanged', refreshVoice);
+      } else if ('onvoiceschanged' in synth || typeof synth === 'object') {
+        synth.onvoiceschanged = refreshVoice;
+      }
+    } catch {
+      // Ignore listener attachment errors
+    }
+  }
+
+  return cachedChineseVoice;
+}
+
+export function getCachedChineseVoice(synthArg = null) {
+  const synth = synthArg || (hasWindow() ? window.speechSynthesis : globalThis?.speechSynthesis);
+  if (cachedVoiceSynthRef === synth && cachedChineseVoice) {
+    return cachedChineseVoice;
+  }
+  return warmUpSpeechVoices(synth);
+}
+
+if (hasWindow() && window.speechSynthesis) {
+  warmUpSpeechVoices(window.speechSynthesis);
 }
 
 /**
@@ -282,6 +495,7 @@ export function getTtsCacheStats() {
 export function clearTtsMemoryCache() {
   memoryTtsCache.clear();
   inFlightMap.clear();
+  clearAudioBlobCache();
   revokeActiveObjectUrl();
 }
 
@@ -291,10 +505,27 @@ export function resetAudioEngineForTesting() {
   sharedAudioContext = null;
   audioContextUnlocked = false;
   sharedAudioElement = null;
+  cachedChineseVoice = null;
+  cachedVoiceSynthRef = null;
+  speechVoicesListenerAttached = false;
 }
 
 export function stopCurrentAudio() {
   activeSequenceId += 1;
+
+  if (activeFetchAbortController) {
+    try {
+      activeFetchAbortController.abort();
+    } catch {
+      // Ignore abort errors
+    }
+    activeFetchAbortController = null;
+  }
+
+  if (pendingSpeechFallbackTimer !== null) {
+    clearTimeout(pendingSpeechFallbackTimer);
+    pendingSpeechFallbackTimer = null;
+  }
 
   if (activeBufferSource) {
     try {
@@ -324,10 +555,15 @@ export function stopCurrentAudio() {
 
   const synth = hasWindow() ? window.speechSynthesis : globalThis?.speechSynthesis;
   if (synth && typeof synth.cancel === 'function') {
-    try {
-      synth.cancel();
-    } catch {
-      // Ignore speechSynthesis cancel errors
+    const shouldCancel =
+      Boolean(synth.speaking || synth.pending) ||
+      (synth.speaking === undefined && synth.pending === undefined);
+    if (shouldCancel) {
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore speechSynthesis cancel errors
+      }
     }
   }
 }
@@ -442,18 +678,18 @@ function speakWithWebSpeechFallback(text, { rate = 0.90, onStart, onEnd, onError
     }
 
     try {
-      if (typeof synth.cancel === 'function') {
+      const isMockWithoutState = synth.speaking === undefined && synth.pending === undefined;
+      const wasActive = Boolean(synth.speaking || synth.pending);
+      if ((wasActive || isMockWithoutState) && typeof synth.cancel === 'function') {
         synth.cancel();
       }
+
       const utterance = new UtteranceCtor(text);
       utterance.lang = 'zh-CN';
       utterance.rate = Math.max(0.5, Math.min(2.0, Number(rate) || 0.90));
 
       try {
-        const voices = typeof synth.getVoices === 'function' ? synth.getVoices() || [] : [];
-        const zhVoice =
-          voices.find((v) => v?.lang?.toLowerCase() === 'zh-cn') ||
-          voices.find((v) => v?.lang?.toLowerCase().startsWith('zh'));
+        const zhVoice = getCachedChineseVoice(synth);
         if (zhVoice) {
           utterance.voice = zhVoice;
         }
@@ -474,7 +710,23 @@ function speakWithWebSpeechFallback(text, { rate = 0.90, onStart, onEnd, onError
         resolve({ ok: false, mode: 'web_speech_error', text });
       };
 
-      synth.speak(utterance);
+      const startSpeaking = () => {
+        pendingSpeechFallbackTimer = null;
+        try {
+          synth.speak(utterance);
+        } catch (err) {
+          if (onError) onError(err);
+          if (onEnd) onEnd();
+          resolve({ ok: false, mode: 'web_speech_error', text });
+        }
+      };
+
+      if (wasActive && !isMockWithoutState) {
+        if (pendingSpeechFallbackTimer !== null) clearTimeout(pendingSpeechFallbackTimer);
+        pendingSpeechFallbackTimer = setTimeout(startSpeaking, 35);
+      } else {
+        startSpeaking();
+      }
     } catch (err) {
       if (onError) onError(err);
       if (onEnd) onEnd();
@@ -605,11 +857,11 @@ function playUrlOnSharedElement(audioUrl, { rate = 1.0, onStart, onEnd } = {}) {
 }
 
 async function playCachedOrResolvedEntry(entry, options = {}) {
-  const isRemoteCdnUrl = Boolean(entry?.audioUrl && /^https?:\/\//i.test(entry.audioUrl));
+  const isDirectElementUrl = Boolean(entry?.audioUrl && /^(https?:|blob:)/i.test(entry.audioUrl));
   const rate = options.rate !== undefined ? options.rate : 1.0;
 
-  // Prefer native HTMLAudioElement for remote CDN URLs (supports preservesPitch + streaming)
-  if (isRemoteCdnUrl && getSharedAudioElement()) {
+  // Prefer native HTMLAudioElement for CDN/Blob URLs (supports preservesPitch + <10ms cached play)
+  if (isDirectElementUrl && getSharedAudioElement()) {
     try {
       await playUrlOnSharedElement(entry.audioUrl, { ...options, rate });
       return { ok: true, transport: 'html_audio' };
@@ -693,23 +945,9 @@ export async function computeClientCdnAudioUrl(cleanText, voiceProfile) {
   }
 }
 
-async function probeDirectCdnUrl(url, fetchFn) {
-  if (!url || typeof fetchFn !== 'function') return false;
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 1500) : null;
-  try {
-    const res = await fetchFn(url, { method: 'HEAD', signal: controller?.signal });
-    return Boolean(res && res.ok);
-  } catch {
-    return false;
-  } finally {
-    if (timer !== null) clearTimeout(timer);
-  }
-}
-
 /**
- * Resolve & cache a TTS entry via L2 Cache API + direct CDN probe + `/api/audio/tts`, deduplicating
- * concurrent requests sharing the same signature in `inFlightMap`.
+ * Resolve & cache a TTS entry via L2 Cache API + direct 1-RTT CDN Blob preload + `/api/audio/tts`,
+ * deduplicating concurrent requests sharing the same signature in `inFlightMap`.
  */
 async function resolveTtsAsset(signature, { cleanText, resolvedVoice, normalizedRate, fetchFn, hasCustomFetch = false, preferWebAudio = true }) {
   if (inFlightMap.has(signature)) {
@@ -732,15 +970,19 @@ async function resolveTtsAsset(signature, { cleanText, resolvedVoice, normalized
       return { ok: true, mode: 'cache_api', entry };
     }
 
-    // Tier 2.5: Direct Public Supabase Storage CDN probe (zero serverless cost)
+    // Tier 2.5: Direct Public Supabase Storage CDN single-RTT fetch -> Blob cache (zero serverless cost)
     const activeFetch = fetchFn || fetch;
     if (!hasCustomFetch && isSupabaseConfigured) {
       const directCdnUrl = await computeClientCdnAudioUrl(cleanText, resolvedVoice);
-      if (directCdnUrl && (await probeDirectCdnUrl(directCdnUrl, activeFetch))) {
+      const blobOrCdnUrl = directCdnUrl
+        ? await preloadAudioUrl(directCdnUrl, { fetchImpl: activeFetch, timeoutMs: 1800 })
+        : null;
+      if (blobOrCdnUrl) {
         const entry = {
           audioBuffer: null,
           arrayBuffer: null,
-          audioUrl: directCdnUrl,
+          audioUrl: blobOrCdnUrl,
+          cdnUrl: directCdnUrl,
           cacheKey: null,
           provider: 'supabase_cdn',
         };
@@ -1075,4 +1317,127 @@ export async function playDialogueSequence(turns = [], options = {}) {
   }
 
   return { ok: true, playedTurns };
+}
+
+/**
+ * Play a known CDN audio URL through the singleton HTMLAudioElement and LRU Blob cache.
+ * Falls back cleanly to caller onError handler if playback or preload fails.
+ */
+export async function playCdnAudioUrl(url, { rate = 1.0, onStart, onEnd, onError, fetchImpl } = {}) {
+  unlockMobileAudio();
+  stopCurrentAudio();
+
+  const cleanUrl = typeof url === 'string' ? url.trim() : '';
+  if (!cleanUrl) {
+    const err = new Error('Empty audio URL');
+    onError?.(err);
+    return { ok: false, mode: 'empty_url' };
+  }
+
+  const mySequenceId = activeSequenceId;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  activeFetchAbortController = controller;
+
+  let playableUrl = getCachedBlobUrl(cleanUrl);
+  if (!playableUrl) {
+    playableUrl = await preloadAudioUrl(cleanUrl, {
+      fetchImpl,
+      signal: controller?.signal,
+    });
+  }
+
+  if (activeFetchAbortController === controller) {
+    activeFetchAbortController = null;
+  }
+
+  if (activeSequenceId !== mySequenceId) {
+    return { ok: false, cancelled: true };
+  }
+
+  if (!playableUrl) {
+    const err = new Error('CDN audio preload failed');
+    onError?.(err);
+    return { ok: false, mode: 'cdn_error' };
+  }
+
+  try {
+    await playUrlOnSharedElement(playableUrl, { rate, onStart, onEnd });
+    return { ok: true, mode: 'cdn_blob', audioUrl: playableUrl };
+  } catch (err) {
+    onError?.(err);
+    return { ok: false, mode: 'cdn_error' };
+  }
+}
+
+/**
+ * Safely preload a single phrase from the static `hsk-audio` CDN only (0 calls to `/api/audio/tts`).
+ */
+export async function preloadCdnForText(text, { voice, fetchImpl } = {}) {
+  const cleanText = normalizeClientTtsText(text);
+  if (!cleanText || !/[\u4e00-\u9fa5]/.test(cleanText) || cleanText.length > MAX_CLIENT_TTS_TEXT_LENGTH) {
+    return null;
+  }
+
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if (isOffline) return null;
+
+  const functionalSettings = getTtsFunctionalSettings();
+  const resolvedVoice = resolveClientTtsVoice(voice || functionalSettings.voice, cleanText);
+  const signature = buildClientTtsSignature(cleanText, resolvedVoice, 1.0);
+  if (memoryTtsCache.has(signature)) {
+    return memoryTtsCache.get(signature)?.audioUrl || null;
+  }
+
+  const directCdnUrl = await computeClientCdnAudioUrl(cleanText, resolvedVoice);
+  if (!directCdnUrl) return null;
+
+  const blobOrCdnUrl = await preloadAudioUrl(directCdnUrl, { fetchImpl, timeoutMs: 2500 });
+  if (blobOrCdnUrl) {
+    setL1Entry(signature, {
+      audioBuffer: null,
+      arrayBuffer: null,
+      audioUrl: blobOrCdnUrl,
+      cdnUrl: directCdnUrl,
+      cacheKey: null,
+      provider: 'supabase_cdn',
+    });
+  }
+  return blobOrCdnUrl;
+}
+
+/**
+ * Lookahead CDN-only preload for a small list (e.g. N and N+1) with concurrency cap 2.
+ */
+export async function preloadCdnForTexts(texts = [], { voice, concurrency = 2, fetchImpl } = {}) {
+  if (!Array.isArray(texts) || texts.length === 0) {
+    return { prefetched: 0, skipped: 0 };
+  }
+
+  const uniqueTexts = Array.from(
+    new Set(
+      texts
+        .map((t) => normalizeClientTtsText(typeof t === 'string' ? t : t?.text))
+        .filter((t) => Boolean(t && /[\u4e00-\u9fa5]/.test(t) && t.length <= MAX_CLIENT_TTS_TEXT_LENGTH))
+    )
+  );
+
+  if (uniqueTexts.length === 0) {
+    return { prefetched: 0, skipped: texts.length };
+  }
+
+  const limit = Math.max(1, Math.min(2, Number(concurrency) || 2));
+  let cursor = 0;
+  let prefetched = 0;
+
+  async function worker() {
+    while (cursor < uniqueTexts.length) {
+      const idx = cursor;
+      cursor += 1;
+      const res = await preloadCdnForText(uniqueTexts[idx], { voice, fetchImpl });
+      if (res) prefetched += 1;
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(limit, uniqueTexts.length) }, () => worker()));
+  return { prefetched, skipped: uniqueTexts.length - prefetched };
 }

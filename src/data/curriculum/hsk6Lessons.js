@@ -254,12 +254,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ nào mang ý nghĩa tiêu cực chỉ hành động bỏ cuộc giữa chừng khi gặp khó khăn?",
         "options": [
-          "坚持不懈",
           "半途而废",
           "废寝忘食",
-          "聚精会神"
+          "聚精会神",
+          "坚持不懈"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "半途而废 (bàntú'érfèi) là bỏ dở giữa chừng."
       },
       {
@@ -267,12 +267,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____长期坚持不懈的训练，____能培养出顶尖的运动员。'",
         "options": [
+          "虽然...但是...",
           "只有...才...",
           "只要...就...",
-          "因为...所以...",
-          "虽然...但是..."
+          "因为...所以..."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Điều kiện duy nhất dùng 只有……才……."
       }
     ],
@@ -531,12 +531,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ bốn chữ nào ca ngợi người có phong thái lịch thiệp, lễ độ, tao nhã?",
         "options": [
-          "彬彬有礼",
-          "半途而废",
           "隐隐作痛",
-          "七天退货"
+          "七天退货",
+          "彬彬有礼",
+          "半途而废"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "彬彬有礼 (bīnbīn-yǒulǐ) là nhã nhặn, lịch thiệp."
       },
       {
@@ -544,12 +544,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '邻里之间应该相互宽容，____。'",
         "options": [
-          "和睦相处",
           "言行一致",
           "聚精会神",
-          "废寝忘食"
+          "废寝忘食",
+          "和睦相处"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Hàng xóm láng giềng hòa thuận dùng 和睦相处."
       }
     ],
@@ -823,12 +823,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '抢救重症病人的工作____，每一秒都关系着生死。'",
         "options": [
+          "不见不散",
           "刻不容缓",
           "赞不绝口",
-          "显而易见",
-          "不见不散"
+          "显而易见"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Cực kỳ khẩn cấp dùng 刻不容缓."
       }
     ],
@@ -1087,12 +1087,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điển tích về Hạng Vũ dìm thuyền đập nồi thể hiện quyết tâm đánh thắng không đường lùi có tên là gì?",
         "options": [
-          "破釜沉舟",
-          "卧薪尝胆",
           "塞翁失马",
-          "纸上谈兵"
+          "纸上谈兵",
+          "破釜沉舟",
+          "卧薪尝胆"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "破釜沉舟 (pòfǔ-chénzhōu) là đập nồi dìm thuyền quyết tử."
       },
       {
@@ -1100,12 +1100,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '面对挫折要豁达，俗话说得好：____。'",
         "options": [
-          "塞翁失马，焉知非福",
           "不见不散",
           "七天退货",
-          "言行一致"
+          "言行一致",
+          "塞翁失马，焉知非福"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Khuyên răn lạc quan trong nghịch cảnh dùng 塞翁失马，焉知非福."
       }
     ],
@@ -1377,12 +1377,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '他的报告深入浅出，论述得十分____。'",
         "options": [
+          "固然",
           "恰如其分",
           "甚至",
-          "究竟",
-          "固然"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Thỏa đáng, vừa vặn chuẩn xác dùng 恰如其分."
       }
     ],
@@ -1643,12 +1643,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm từ chỉ bản sơ yếu lý lịch tóm tắt quá trình học tập và làm việc trong tiếng Trung là gì?",
         "options": [
-          "个人简历 (CV)",
-          "合同条款",
           "化验单",
-          "登机牌"
+          "登机牌",
+          "个人简历 (CV)",
+          "合同条款"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "个人简历 (gèrén jiǎnlì) là CV cá nhân."
       },
       {
@@ -1656,12 +1656,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '他的资历和经验完全足以____项目总监的重任。'",
         "options": [
-          "胜任",
           "甚至",
           "取消",
-          "退房"
+          "退房",
+          "胜任"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Đảm đương trọng trách dùng 胜任."
       }
     ],
@@ -1933,12 +1933,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '善于跨部门____是高级管理者的核心素养。'",
         "options": [
+          "与其",
           "协调",
           "甚至",
-          "究竟",
-          "与其"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Điều phối liên phòng ban là 跨部门协调."
       }
     ],
@@ -2197,12 +2197,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ bốn chữ nào miêu tả sự ứng biến linh hoạt, trả lời trôi chảy tự tin trong mọi tình huống?",
         "options": [
-          "应对自如",
-          "纸上谈兵",
           "半途而废",
-          "隐隐作痛"
+          "隐隐作痛",
+          "应对自如",
+          "纸上谈兵"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "应对自如 (yìngduì-zìrú) là ứng phó trôi chảy, làm chủ cuộc phỏng vấn."
       },
       {
@@ -2210,12 +2210,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '清晰的____有助于我们在工作中始终保持正确方向。'",
         "options": [
-          "职业规划",
           "化验单",
           "门票",
-          "优惠券"
+          "优惠券",
+          "职业规划"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Kế hoạch phát triển nghề nghiệp là 职业规划."
       }
     ],
@@ -2489,12 +2489,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '除了固定底薪，公司还会根据业绩发放丰厚的____。'",
         "options": [
+          "押金",
           "年终奖",
           "门票",
-          "收据",
-          "押金"
+          "收据"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Thưởng thành tích cuối năm là 年终奖."
       }
     ],
@@ -2753,12 +2753,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ bốn chữ nào mang nghĩa 'dốc hết 100% sức lực và trí tuệ để làm việc'?",
         "options": [
-          "竭尽全力",
-          "半途而废",
           "隐隐作痛",
-          "七天退货"
+          "七天退货",
+          "竭尽全力",
+          "半途而废"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "竭尽全力 (jiéjìn-quánlì) là dốc cạn toàn lực."
       },
       {
@@ -2766,12 +2766,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '他的举止得体，____十分从容文雅。'",
         "options": [
-          "谈吐",
           "处方",
           "挂号",
-          "单号"
+          "单号",
+          "谈吐"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Phong thái nói năng là 谈吐."
       }
     ],
@@ -3043,12 +3043,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____当前运输成本大幅攀升，运费条款需重新协商。'",
         "options": [
+          "甚至",
           "鉴于",
           "究竟",
-          "反而",
-          "甚至"
+          "反而"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Đưa ra bối cảnh pháp lý dùng 鉴于."
       }
     ],
@@ -3307,12 +3307,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào chỉ hành động người mua phản hồi trả lại mức giá thấp hơn sau khi nhận được báo giá của người bán?",
         "options": [
-          "还价 (Counter-offer)",
-          "买单",
           "退房",
-          "挂号"
+          "挂号",
+          "还价 (Counter-offer)",
+          "买单"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "还价 (huánjià) là trả giá / đối ứng giá."
       },
       {
@@ -3320,12 +3320,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '谈判过程中，双方都要学会适度____才能达成双赢。'",
         "options": [
-          "让步",
           "甚至",
           "究竟",
-          "恶心"
+          "恶心",
+          "让步"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Biết nhượng bộ để đạt win-win là 适度让步."
       }
     ],
@@ -3601,12 +3601,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '货物到港后，买方____在48小时内完成清关手续。'",
         "options": [
+          "不免",
           "务必",
           "究竟",
-          "反而",
-          "不免"
+          "反而"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Nghĩa vụ pháp lý bắt buộc dùng 务必."
       }
     ],
@@ -3865,12 +3865,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Sự kiện thiên tai bão lũ, động đất khiến hợp đồng không thể thực hiện thuộc trường hợp pháp lý nào?",
         "options": [
-          "不可抗力 (Force Majeure)",
-          "故意违约",
           "提前解约",
-          "延期交货"
+          "延期交货",
+          "不可抗力 (Force Majeure)",
+          "故意违约"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "不可抗力 (bùkě-kànglì) là trường hợp bất khả kháng."
       },
       {
@@ -3878,12 +3878,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '双方一致同意通过设立____机构解决贸易纠纷。'",
         "options": [
-          "仲裁",
           "门诊",
           "挂号",
-          "扫码"
+          "扫码",
+          "仲裁"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Giải quyết tranh chấp thương mại qua 仲裁 (Trọng tài)."
       }
     ],
@@ -4157,12 +4157,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '企业应当积极履行社会责任，____环境保护事业。'",
         "options": [
+          "反而",
           "致力于",
           "甚至",
-          "究竟",
-          "反而"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Dốc sức cống hiến cho sứ mệnh dùng 致力于."
       }
     ],
@@ -4421,12 +4421,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thuật ngữ '国内生产总值' viết tắt là GDP trong tiếng Anh là gì?",
         "options": [
-          "Tổng sản phẩm quốc nội",
-          "Thu nhập bình quân",
           "Chỉ số giá tiêu dùng",
-          "Thâm hụt thương mại"
+          "Thâm hụt thương mại",
+          "Tổng sản phẩm quốc nội",
+          "Thu nhập bình quân"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "国内生产总值 là GDP."
       },
       {
@@ -4434,12 +4434,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '为了防范金融风险，政府采取了积极的宏观____措施。'",
         "options": [
-          "调控",
           "退房",
           "挂号",
-          "扫码"
+          "扫码",
+          "调控"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Biện pháp điều tiết vĩ mô là 宏观调控."
       }
     ],
@@ -4711,12 +4711,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '前沿科学技术往往具有强大的____创新能力。'",
         "options": [
+          "迟到",
           "颠覆性",
           "稍等",
-          "退房",
-          "迟到"
+          "退房"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Đột phá đảo lộn trật tự cũ là 颠覆性."
       }
     ],
@@ -4975,12 +4975,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong các câu sau, câu nào là CÂU ĐÚNG NGỮ PHÁP (không mắc bệnh cú)?",
         "options": [
+          "我们必须发扬和克服成绩与缺点 (Ghép cọc cạch)",
           "通过学习，使我提高了认识 (Thiếu chủ ngữ)",
           "他的写作水平有了显著提高 (Chuẩn xác)",
-          "我们要养成讲卫生的习惯 (Chuẩn xác)",
-          "我们必须发扬和克服成绩与缺点 (Ghép cọc cạch)"
+          "我们要养成讲卫生的习惯 (Chuẩn xác)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Câu '他的写作水平有了显著提高' ngữ pháp chuẩn xác tuyệt đối."
       },
       {
@@ -4988,12 +4988,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '词语搭配必须符合语言习惯，切忌____。'",
         "options": [
-          "搭配不当",
           "甚至",
           "究竟",
-          "固然"
+          "固然",
+          "搭配不当"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Lỗi kết hợp cọc cạch là 搭配不当."
       }
     ],
@@ -5252,12 +5252,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thời gian đọc văn bản 1000 chữ của bài thi Viết HSK 6 (không được phép dùng bút ghi chép) là bao nhiêu phút?",
         "options": [
-          "5 phút",
           "10 phút",
           "20 phút",
-          "30 phút"
+          "30 phút",
+          "5 phút"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Thí sinh có đúng 10 phút đọc văn bản trước khi bị thu hồi đề."
       },
       {
@@ -5265,12 +5265,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '语言要高度____，才能把千字长文压缩到四百字。'",
         "options": [
+          "由于",
           "精炼",
           "甚至",
-          "究竟",
-          "由于"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Ngôn ngữ súc tích cô đọng là 精炼."
       }
     ],
@@ -5529,12 +5529,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ bốn chữ nào ca ngợi quá trình tích lũy lâu dài, chuẩn bị kỹ lưỡng để rồi bùng nổ thành tựu rực rỡ?",
         "options": [
-          "厚积薄发",
-          "半途而废",
           "隐隐作痛",
-          "七天退货"
+          "七天退货",
+          "厚积薄发",
+          "半途而废"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "厚积薄发 (hòujī-bófā) là tích lũy sâu dày, phát tiết rực rỡ."
       },
       {
@@ -5542,12 +5542,12 @@ export const HSK_6_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '经过长期的文化熏陶，他对古典诗词的鉴赏达到了____的境地。'",
         "options": [
-          "登峰造极",
           "稍等",
           "退房",
-          "挂号"
+          "挂号",
+          "登峰造极"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Cảnh giới tột bực đỉnh cao là 登峰造极."
       }
     ],

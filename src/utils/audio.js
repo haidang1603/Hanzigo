@@ -4,6 +4,12 @@ import {
   playChineseTts,
   stopChineseAudio,
   prefetchTtsItems,
+  preloadAudioUrl,
+  playCdnAudioUrl,
+  preloadCdnForText,
+  preloadCdnForTexts,
+  warmUpSpeechVoices,
+  getCachedChineseVoice,
   setActiveAudioPlaybackRate,
   getTtsFunctionalSettings,
   setTtsFunctionalSettings,
@@ -11,7 +17,14 @@ import {
 
 export {
   unlockMobileAudio,
+  stopChineseAudio,
   prefetchTtsItems,
+  preloadAudioUrl,
+  playCdnAudioUrl,
+  preloadCdnForText,
+  preloadCdnForTexts,
+  warmUpSpeechVoices,
+  getCachedChineseVoice,
   setActiveAudioPlaybackRate,
   getTtsFunctionalSettings,
   setTtsFunctionalSettings,
@@ -42,16 +55,7 @@ export const checkChineseVoiceSupport = () => {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     return false;
   }
-  const voices = window.speechSynthesis.getVoices() || [];
-  return voices.some(v =>
-    v.lang === 'zh-CN' ||
-    v.lang === 'zh-SG' ||
-    v.lang === 'cmn-Hans-CN' ||
-    v.lang.startsWith('zh') ||
-    v.name.includes('Chinese') ||
-    v.name.includes('Mandarin') ||
-    v.name.includes('Putonghua')
-  );
+  return Boolean(getCachedChineseVoice(window.speechSynthesis));
 };
 
 /**
@@ -60,10 +64,16 @@ export const checkChineseVoiceSupport = () => {
 export const stopChineseSpeech = () => {
   stopChineseAudio();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // Ignore Web Speech cancel errors
+    const synth = window.speechSynthesis;
+    const shouldCancel =
+      Boolean(synth.speaking || synth.pending) ||
+      (synth.speaking === undefined && synth.pending === undefined);
+    if (shouldCancel) {
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore Web Speech cancel errors
+      }
     }
   }
   if (activeAudioElement) {
@@ -91,6 +101,10 @@ export const speakWithWebSpeech = (text, options = {}) => {
   const { onStart, onEnd, onError } = options;
 
   try {
+    const synth = window.speechSynthesis;
+    const isMockWithoutState = synth.speaking === undefined && synth.pending === undefined;
+    const wasActive = Boolean(synth.speaking || synth.pending);
+
     stopChineseSpeech();
 
     const utterance = new SpeechSynthesisUtterance(text);
@@ -100,16 +114,7 @@ export const speakWithWebSpeech = (text, options = {}) => {
 
     let chineseVoice = null;
     try {
-      const voices = window.speechSynthesis.getVoices?.() || [];
-      chineseVoice = voices.find(v =>
-        v.lang === 'zh-CN' ||
-        v.lang === 'zh-SG' ||
-        v.lang === 'cmn-Hans-CN' ||
-        v.lang?.startsWith('zh') ||
-        v.name?.includes('Chinese') ||
-        v.name?.includes('Mandarin') ||
-        v.name?.includes('Putonghua')
-      );
+      chineseVoice = getCachedChineseVoice(synth);
     } catch {
       // Fail-open when iOS voices list is not loaded yet
     }
@@ -140,7 +145,17 @@ export const speakWithWebSpeech = (text, options = {}) => {
       }
     };
 
-    window.speechSynthesis.speak(utterance);
+    if (wasActive && !isMockWithoutState) {
+      setTimeout(() => {
+        try {
+          synth.speak(utterance);
+        } catch (err) {
+          if (onError) onError(err);
+        }
+      }, 35);
+    } else {
+      synth.speak(utterance);
+    }
     return { success: true, mode: 'web-speech', voice: chineseVoice?.name || null };
   } catch (err) {
     console.error('[HanziGo Audio] Speech synthesis failure:', err);

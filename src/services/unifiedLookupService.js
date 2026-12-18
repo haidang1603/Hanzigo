@@ -35,6 +35,11 @@ const PLACEHOLDER_PATTERNS = [
 ];
 
 let cachedIndexes = null;
+let runtimeLexiconLookupFn = null;
+
+export function registerRuntimeLexiconLookup(fn) {
+  runtimeLexiconLookupFn = typeof fn === 'function' ? fn : null;
+}
 
 function buildIndexes() {
   if (cachedIndexes) return cachedIndexes;
@@ -354,7 +359,10 @@ export function lookupUnifiedChineseWord(rawWord = '') {
   }
 
   const { vocabMap } = buildIndexes();
-  const directVocab = vocabMap.get(clean) || lookupLoadedExpansionWord(clean);
+  const directVocab =
+    vocabMap.get(clean) ||
+    lookupLoadedExpansionWord(clean) ||
+    runtimeLexiconLookupFn?.(clean);
   const relatedCompounds = getRelatedHskCompounds(clean, 4);
 
   const directMeaning = directVocab?.meaning || directVocab?.meaningVi || '';
@@ -399,6 +407,7 @@ export function lookupUnifiedChineseWord(rawWord = '') {
         meaningVi: p.meaning || '',
       })),
       found: true,
+      isExactMatch: true,
     };
   }
 
@@ -431,6 +440,7 @@ export function lookupUnifiedChineseWord(rawWord = '') {
         },
       ],
       found: valid,
+      isExactMatch: valid,
     };
   }
 
@@ -464,6 +474,7 @@ export function lookupUnifiedChineseWord(rawWord = '') {
       meaningVi: isValidVietnameseMeaning(p.meaning) ? p.meaning : '',
     })),
     found: Boolean(isValidVietnameseMeaning(combinedMeaning)),
+    isExactMatch: false,
   };
 }
 

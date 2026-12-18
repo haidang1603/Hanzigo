@@ -198,6 +198,7 @@ export default function HskExamTakingView({
           audioFallbackActive={audio.audioFallbackActive}
           audioNotice={audio.audioNotice}
           handlePlayAudio={audio.handlePlayAudio}
+          handlePrefetchQuestionAudio={audio.handlePrefetchQuestionAudio}
           handleChangeListeningVoice={audio.handleChangeListeningVoice}
           handleChangeListeningRate={audio.handleChangeListeningRate}
           showPracticeScript={showPracticeScript}

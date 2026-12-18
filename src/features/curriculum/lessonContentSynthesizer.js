@@ -37,6 +37,7 @@ import {
   getLoadedExpansionVocab,
   getVocabCatalogStats,
 } from '../../data/vocab/vocabPackLoader.js';
+import { getGrammarCatalogStats } from '../../data/grammar/grammarPackLoader.js';
 
 export { ALL_9_STAGE_CONFIGS, ALL_180_LESSONS, HSK_7_TO_9_LESSONS, HSK_79_60_LESSONS, HSK_120_LESSONS };
 
@@ -115,6 +116,8 @@ function parseNumericVocabLevel(rawLevel) {
 export function computeStageHskComparison(level, vocabularyList = []) {
   const numLevel = Math.max(1, Math.min(9, Number(level) || 1));
   const safeList = Array.isArray(vocabularyList) ? vocabularyList : [];
+  const grammarStats = getGrammarCatalogStats();
+  const grammarCum = grammarStats.cumulativeByLevel?.[numLevel >= 7 ? 7 : numLevel];
 
   if (numLevel >= 7) {
     const bp79 = HSK_3_0_BLUEPRINTS['HSK 7-9'];
@@ -129,7 +132,10 @@ export function computeStageHskComparison(level, vocabularyList = []) {
       ),
       hsk20Duration: null,
       hsk30Duration: bp79?.durationMinutes || 200,
-      summaryLabel: `Chuẩn HSK 3.0 Cao cấp · 5 kỹ năng (${bp79?.durationMinutes || 200} phút)`,
+      grammarCurrent: grammarCum?.current ?? 330,
+      grammarTarget: grammarCum?.target ?? 572,
+      grammarPct: grammarCum?.pct ?? 57.7,
+      summaryLabel: `Chuẩn HSK 3.0 Cao cấp · 5 kỹ năng (${bp79?.durationMinutes || 200} phút) · Ngữ pháp: ${grammarCum?.current ?? 330}/${grammarCum?.target ?? 572} (${grammarCum?.pct ?? 57.7}%)`,
     };
   }
 
@@ -147,6 +153,9 @@ export function computeStageHskComparison(level, vocabularyList = []) {
     hsk20Pct >= 100
       ? `Đủ chuẩn HSK ${numLevel} (2.0: ${hsk20Target.toLocaleString()} từ)`
       : `Phủ ${hsk20Pct}% HSK ${numLevel} (2.0: ${hsk20Target.toLocaleString()} từ)`;
+  const grammarStatus = grammarCum
+    ? ` · Ngữ pháp 3.0: ${grammarCum.current}/${grammarCum.target} (${grammarCum.pct}%)`
+    : '';
 
   return {
     level: numLevel,
@@ -157,7 +166,10 @@ export function computeStageHskComparison(level, vocabularyList = []) {
     hsk30Pct,
     hsk20Duration: bp20?.durationMinutes || null,
     hsk30Duration: bp30?.durationMinutes || null,
-    summaryLabel: `${hsk20Status} · Phủ ${hsk30Pct}% HSK ${numLevel} (3.0: ${hsk30Target.toLocaleString()} từ)`,
+    grammarCurrent: grammarCum?.current || 0,
+    grammarTarget: grammarCum?.target || 0,
+    grammarPct: grammarCum?.pct || 0,
+    summaryLabel: `${hsk20Status} · Phủ ${hsk30Pct}% HSK ${numLevel} (3.0: ${hsk30Target.toLocaleString()} từ)${grammarStatus}`,
   };
 }
 
@@ -362,8 +374,8 @@ function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, cura
       {
         speaker: '小明',
         role: 'Học viên',
-        zh: `会一点儿！“${v1.simplified}”怎么说句子？`,
-        pinyin: `Huì yìdiǎnr! “${v1.pinyin}” zěnme shuō jùzi?`,
+        zh: `会一点儿！“${v1.simplified}”怎么造句？`,
+        pinyin: `Huì yìdiǎnr! “${v1.pinyin}” zěnme zàojù?`,
         vi: `Biết một chút ạ! Đặt câu với “${v1.simplified}” thế nào ạ?`,
       },
       { speaker: '林老师', role: `Giáo viên HSK ${level}`, zh: line3Zh, pinyin: line3Py, vi: line3Vi },
@@ -379,7 +391,20 @@ function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, cura
 
   // Bậc 2: Trung cấp HSK 3–4 (tình huống đời sống/công sở/du lịch thực tế, lồng ghép ngữ pháp bài)
   if (level <= 4) {
-    const patternHint = grammarDetail.patternDisplay || grammarDetail.code;
+    const rawPatternHint = grammarDetail.patternDisplay || grammarDetail.title || '';
+    const safePatternHintVi = /^G-L-\d+|^HSK\d-/i.test(String(rawPatternHint).trim())
+      ? 'cấu trúc trọng tâm của bài'
+      : rawPatternHint;
+    const pureChineseSegments = String(rawPatternHint || '').match(/[\u4e00-\u9fff]+/g) || [];
+    const pureChinesePattern =
+      pureChineseSegments.length > 0 && !/G-L-|HSK\d/i.test(String(rawPatternHint))
+        ? pureChineseSegments.join('……')
+        : '';
+    const grammarRefZh =
+      pureChinesePattern.length >= 2 && pureChinesePattern.length <= 14
+        ? `“${pureChinesePattern}”这个句式`
+        : '今天学的这个句式';
+
     return [
       {
         speaker: '王老师',
@@ -391,9 +416,9 @@ function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, cura
       {
         speaker: '小兰',
         role: 'Học viên',
-        zh: `老师，“${v3.simplified}”跟今天学的语法点（${patternHint}）一起用，应该怎么说才自然？`,
-        pinyin: `Lǎoshī, “${v3.pinyin}” gēn jīntiān xué de yǔfǎdiǎn yìqǐ yòng, yīnggāi zěnme shuō cái zìrán?`,
-        vi: `Cô ơi, dùng từ “${v3.simplified}” (${shortMeaningText(v3)}) cùng mẫu ngữ pháp hôm nay (${patternHint}) thế nào cho tự nhiên ạ?`,
+        zh: `老师，“${v3.simplified}”跟${grammarRefZh}一起用，应该怎么说才自然？`,
+        pinyin: `Lǎoshī, “${v3.pinyin}” gēn jīntiān xué de zhège jùshì yìqǐ yòng, yīnggāi zěnme shuō cái zìrán?`,
+        vi: `Cô ơi, dùng từ “${v3.simplified}” (${shortMeaningText(v3)}) cùng mẫu ngữ pháp hôm nay (${safePatternHintVi}) thế nào cho tự nhiên ạ?`,
       },
       {
         speaker: '王老师',
@@ -414,20 +439,24 @@ function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, cura
 
   // Bậc 3: Trung-Cao cấp HSK 5–6 (thảo luận xã hội/công việc, phân biệt sắc thái & văn viết)
   if (level <= 6) {
+    const rawGrammarLabel = grammarDetail.patternDisplay || grammarDetail.title || '';
+    const safeGrammarLabelVi = /^G-L-\d+|^HSK\d-/i.test(String(rawGrammarLabel).trim()) || !rawGrammarLabel
+      ? 'cấu trúc trọng tâm của bài'
+      : rawGrammarLabel;
     return [
       {
         speaker: '张老师',
         role: `Giảng viên HSK ${level}`,
-        zh: `在《${lessonMeta.zh}》这个话题中，“${v1.simplified}” và “${v2.simplified}”的书面语色彩非常典型。`.replace(' và ', '和'),
+        zh: `在《${lessonMeta.zh}》这个话题中，“${v1.simplified}”和“${v2.simplified}”的书面语色彩非常典型。`,
         pinyin: `Zài “${lessonMeta.pinyin}” zhège huàtí zhōng, “${v1.pinyin}” hé “${v2.pinyin}” de shūmiànyǔ sècǎi fēicháng diǎnxíng.`,
         vi: `Trong chủ đề “${lessonMeta.vi}”, sắc thái văn viết của “${v1.simplified}” (${shortMeaningText(v1)}) và “${v2.simplified}” (${shortMeaningText(v2)}) rất tiêu biểu.`,
       },
       {
         speaker: '海登',
         role: 'Học viên',
-        zh: `把“${v3.simplified}”融入复合句或表达（${grammarDetail.code}）时，有哪些常见误区需要注意？`,
-        pinyin: `Bǎ “${v3.pinyin}” róngrù fùhéjù huò biǎodá shí, yǒu nǎxiē chángjiàn wùqū xūyào zhùyì?`,
-        vi: `Khi đưa “${v3.simplified}” vào câu phức hoặc mẫu ${grammarDetail.code}, cần tránh những lỗi sai phổ biến nào ạ?`,
+        zh: `把“${v3.simplified}”融入本课重点复合句时，有哪些常见误区需要注意？`,
+        pinyin: `Bǎ “${v3.pinyin}” róngrù běn kè zhòngdiǎn fùhéjù shí, yǒu nǎxiē chángjiàn wùqū xūyào zhùyì?`,
+        vi: `Khi đưa “${v3.simplified}” vào câu phức với ${safeGrammarLabelVi}, cần tránh những lỗi sai phổ biến nào ạ?`,
       },
       {
         speaker: '张老师',
@@ -465,9 +494,9 @@ function buildContextualDialogue(lessonMeta, vocabularyList, grammarDetail, cura
     {
       speaker: '海登',
       role: 'Nghiên cứu sinh',
-      zh: `请问在论证中，如何将“${v3.simplified}”与句式 ${grammarDetail.code} 自然衔接，避免生硬？`,
-      pinyin: `Qǐngwèn zài lùnzhèng zhōng, rúhé jiāng “${v3.pinyin}” yǔ jùshì ${grammarDetail.code} zìrán xiánjiē?`,
-      vi: `Xin hỏi khi lập luận, làm sao kết nối tự nhiên từ “${v3.simplified}” (${shortMeaningText(v3)}) với cấu trúc ${grammarDetail.code} mà không bị gượng ạ?`,
+      zh: `请问在论证中，如何将“${v3.simplified}”与本课核心句式自然衔接，避免生硬？`,
+      pinyin: `Qǐngwèn zài lùnzhèng zhōng, rúhé jiāng “${v3.pinyin}” yǔ běn kè héxīn jùshì zìrán xiánjiē, bìmiǎn shēngyìng?`,
+      vi: `Xin hỏi khi lập luận, làm sao kết nối tự nhiên từ “${v3.simplified}” (${shortMeaningText(v3)}) với cấu trúc trọng tâm của bài mà không bị gượng ạ?`,
     },
     {
       speaker: '陈教授',

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2 } from 'lucide-react';
-import { speakChinese, playClickSound } from '../utils/audio';
+import { speakChinese, playClickSound, preloadCdnForText } from '../utils/audio';
 
 export default function AudioButton({ 
   text, 
@@ -68,6 +68,8 @@ export default function AudioButton({
   return (
     <button
       type="button"
+      onPointerDown={() => void preloadCdnForText(text)}
+      onMouseEnter={() => void preloadCdnForText(text)}
       onClick={handlePlay}
       aria-label={isPlaying ? `Đang phát âm: ${text}` : `Nghe phát âm: ${text}`}
       aria-pressed={isPlaying}

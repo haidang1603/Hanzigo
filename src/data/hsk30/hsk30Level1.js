@@ -42,7 +42,7 @@ export const HSK30_LEVEL1_QUESTIONS = [
       'C. 学生在商店买水果',
     ],
     correctIndex: 1,
-    explanationVi: 'Audio nói "Wǒ shì Hànyǔ lǎoshī, wǒ xìng Lǐ." (Tôi là giáo viên tiếng Trung, tôi họ Lý). Tình huống khớp với đáp án A (theo chuẩn HSK 3.0 mới bỏ dạng Đúng/Sai ở HSK 1).',
+    explanationVi: 'Audio nói "Wǒ shì Hànyǔ lǎoshī, wǒ xìng Lǐ." (Tôi là giáo viên tiếng Trung, tôi họ Lý). Tình huống khớp với đáp án B (theo chuẩn HSK 3.0 mới bỏ dạng Đúng/Sai ở HSK 1).',
   },
   {
     id: 'hsk30-l1-lis-p1-02',

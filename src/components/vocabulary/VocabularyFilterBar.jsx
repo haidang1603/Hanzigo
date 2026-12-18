@@ -160,6 +160,7 @@ export default function VocabularyFilterBar({
               { id: 'flashcard', label: 'Thẻ lật', icon: CreditCard, title: 'Xem dạng thẻ lật Spaced Repetition', activeCls: 'bg-[#E85D3F] text-white shadow-sm' },
               { id: 'grid', label: 'Danh sách', icon: LayoutGrid, title: 'Xem dạng lưới danh sách đầy đủ', activeCls: 'bg-[#E85D3F] text-white shadow-sm' },
               { id: 'quiz', label: 'Trắc nghiệm', icon: Zap, title: 'Luyện phản xạ trắc nghiệm nhanh', activeCls: 'bg-[#E85D3F] text-white shadow-sm' },
+              { id: 'lexicon', label: 'Kho HSK 2.0 / 3.0', icon: Layers, title: 'Kho từ vựng Database-First chuẩn HSK 2.0 & 3.0', activeCls: 'bg-[#E85D3F] text-white shadow-sm' },
               { id: 'dictionary', label: 'Từ điển CC-CEDICT', icon: BookOpen, title: 'Tra cứu kho từ điển CC-CEDICT', activeCls: 'bg-[#E85D3F] text-white shadow-sm' },
               { id: 'workspace', label: 'Workspace SRS', icon: Sparkles, title: 'Vocabulary Workspace: Quản lý Decks & Ẩn từ đã thuộc', activeCls: 'bg-emerald-600 text-white shadow-sm' },
               { id: 'chengyu', label: 'Thành ngữ & Collocations', icon: Layers, title: 'Khám phá Thành ngữ 4 chữ & Kết hợp từ cố định', activeCls: 'bg-amber-600 text-white shadow-sm' },
@@ -199,7 +200,7 @@ export default function VocabularyFilterBar({
           </button>
         </div>
 
-        {viewMode !== 'workspace' && viewMode !== 'chengyu' && viewMode !== 'dictionary' && (
+        {viewMode !== 'workspace' && viewMode !== 'chengyu' && viewMode !== 'dictionary' && viewMode !== 'lexicon' && (
         <>
         {/* Mobile Filter Toggle Button (One-handed UX) */}
         <div className="flex lg:hidden items-center justify-between gap-2">

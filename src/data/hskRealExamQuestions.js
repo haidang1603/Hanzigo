@@ -6267,23 +6267,23 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "为了防止这类恶性交通事故不再发生，交管部门进一步升级了全路段的智能测速预警系统。",
-        "pinyin": "Wèile fángzhǐ bù zài fāshēng... (Lỗi phủ định kép ngược nghĩa: 防止 + 不)",
-        "translation": "为了防止这类恶性交通事故不再发生，交管部门进一步升级了全路段的智能测速预警系统。"
+        "pinyin": "Wèile fángzhǐ zhè lèi èxìng jiāotōng shìgù bú zài fāshēng, jiāoguǎn bùmén jìnyíbù shēngjí le quán lùduàn de zhìnéng cèsù yùjǐng xìtǒng.",
+        "translation": "Để ngăn ngừa loại tai nạn giao thông nghiêm trọng này tái diễn, cơ quan quản lý giao thông đã nâng cấp toàn diện hệ thống cảnh báo đo tốc độ thông minh."
       },
       {
         "text": "通过这次防灾减灾宣传周活动，使广大市民的自救互救能力得到了显著的增强。",
-        "pinyin": "Tōngguò zhè cì huódòng, shǐ shìmín néng lì... (Lỗi thiếu chủ ngữ do lạm dụng 通过...使...)",
-        "translation": "通过这次防灾减灾宣传周活动，使广大市民的自救互救能力得到了显著的增强。"
+        "pinyin": "Tōngguò zhè cì fángzāi jiǎnzāi xuānchuánzhōu huódòng, shǐ guǎngdà shìmín de zìjiù hùjiù nénglì dédào le xiǎnzhù de zēngqiáng.",
+        "translation": "Thông qua hoạt động tuần lễ tuyên truyền phòng chống giảm nhẹ thiên tai lần này, khiến năng lực tự cứu và hỗ trợ lẫn nhau của đông đảo người dân được nâng cao rõ rệt."
       },
       {
         "text": "经过专家组深入现场的周密调研，这份关于运河流域生态修复的长远规划终于顺利通过了评审。",
-        "pinyin": "Jīngguò zhuānjiāzǔ shēnrù xiànchǎng de zhōumì diàoyán, zhè fèn guīhuà tōngguò le píngshěn.",
-        "translation": "经过专家组深入现场的周密调研，这份关于运河流域生态修复的长远规划终于顺利通过了评审。"
+        "pinyin": "Jīngguò zhuānjiāzǔ shēnrù xiànchǎng de zhōumì diàoyán, zhè fèn guānyú yùnhé liúyù shēngtài xiūfù de chángyuǎn guīhuà zhōngyú shùnlì tōngguò le píngshěn.",
+        "translation": "Sau quá trình khảo sát thực địa chu đáo của tổ chuyên gia, bản quy hoạch dài hạn về phục hồi sinh thái lưu vực kênh đào này cuối cùng đã thuận lợi vượt qua thẩm định."
       },
       {
         "text": "他的革命先烈事迹不仅感染了在场的每一位听众，也深深地教育了我们大家。",
-        "pinyin": "Tā de gémìng xiānliè shìjì... (Lỗi kết hợp từ lủng củng)",
-        "translation": "他的革命先烈事迹不仅感染了在场的每一位听众，也深深地教育了我们大家。"
+        "pinyin": "Tā de gémìng xiānliè shìjì bùjǐn gǎnrǎn le zàichǎng de měi yí wèi tīngzhòng, yě shēnshēn de jiàoyù le wǒmen dàjiā.",
+        "translation": "Những câu chuyện anh hùng liệt sĩ cách mạng của anh ấy không chỉ lay động từng thính giả có mặt mà còn giáo dục sâu sắc tất cả chúng ta."
       }
     ],
     "correct_option_index": 2,
@@ -6305,23 +6305,23 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "这部纪录片以生动质朴的镜头语言，客观记录了塞罕坝林场建设者半个世纪的绿色奉献历程。",
-        "pinyin": "Zhè bù jìlùpiàn... (Chuẩn)",
-        "translation": "这部纪录片以生动质朴的镜头语言，客观记录了塞罕坝林场建设者半个世纪的绿色奉献历程。"
+        "pinyin": "Zhè bù jìlùpiàn yǐ shēngdòng zhìpǔ de jìngtóu yǔyán, kèguān jìlù le Sàihǎnbà línchǎng jiànshèzhě bàn gè shìjì de lǜsè fèngxiàn lìchéng.",
+        "translation": "Bộ phim tài liệu này bằng ngôn ngữ ống kính sinh động mộc mạc đã ghi lại khách quan chặng đường cống hiến xanh suốt nửa thế kỷ của những người xây dựng lâm trường Tắc Hãn Bá."
       },
       {
         "text": "人工智能在赋能传统制造业的同时，也对劳动者的数字素养和再培训机制提出了全新的命题。",
-        "pinyin": "Réngōng zhìnéng... (Chuẩn)",
-        "translation": "人工智能在赋能传统制造业的同时，也对劳动者的数字素养和再培训机制提出了全新的命题。"
+        "pinyin": "Réngōng zhìnéng zài fùnéng chuántǒng zhìzàoyè de tóngshí, yě duì láodòngzhě de shùzì sùyǎng hé zài péixùn jīzhì tíchū le quánxīn de mìngtí.",
+        "translation": "Trí tuệ nhân tạo trong khi tiếp sức cho ngành sản xuất truyền thống cũng đặt ra bài toán hoàn toàn mới về năng lực số của người lao động và cơ chế đào tạo lại."
       },
       {
         "text": "文化交流的真谛在于增进理解与互信，而不是单向的价值输出或文化优越感的宣示。",
-        "pinyin": "Wénhuà jiāoliú... (Chuẩn)",
-        "translation": "文化交流的真谛在于增进理解与互信，而不是单向的价值输出或文化优越感的宣示。"
+        "pinyin": "Wénhuà jiāoliú de zhēndì zàiyú zēngjìn lǐjiě yǔ hùxìn, ér búshì dānxiàng de jiàzhí shūchū huò wénhuà yōuyuègǎn de xuānshì.",
+        "translation": "Chân giá trị của giao lưu văn hóa nằm ở việc tăng cường thấu hiểu và tin cậy lẫn nhau, chứ không phải xuất khẩu giá trị một chiều hay phô trương cảm giác ưu việt."
       },
       {
         "text": "能否持之以恒地加强自主核心技术研发，是决定这家制造企业在激烈市场博弈中立于不败之地的关键因素。",
-        "pinyin": "Néngfǒu chízhīyǐhéng... shì juédìng... de guānjiàn yīnsù. (Lỗi hai mặt đối chiếu một mặt: 能否 đối với 立于不败之地)",
-        "translation": "能否持之以恒地加强自主核心技术研发，是决定这家制造企业在激烈市场博弈中立于不败之地的关键因素。"
+        "pinyin": "Néng fǒu chízhī-yǐhéng de jiāqiáng zìzhǔ héxīn jìshù yánfā, shì juédìng zhè jiā zhìzào qǐyè zài jīliè shìchǎng bóyì zhōng lìyú-búbài-zhīdì de guānjiàn yīnsù.",
+        "translation": "Có kiên trì tăng cường tự chủ nghiên cứu công nghệ lõi hay không là yếu tố then chốt quyết định doanh nghiệp sản xuất này đứng vững bất bại trong cạnh tranh thị trường khốc liệt."
       }
     ],
     "correct_option_index": 3,
@@ -6512,13 +6512,13 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "在现代化转型中不仅在于静态典藏非物质文化遗产的保护更在于实现创造性转化。",
-        "pinyin": "Zài xiàndàihuà zhuǎnxíng zhōng...",
-        "translation": "Trật tự các vế câu lộn xộn"
+        "pinyin": "Zài xiàndàihuà zhuǎnxíng zhōng bùjǐn zàiyú jìngtài diǎncáng fēiwùzhì wénhuà yíchǎn de bǎohù gèng zàiyú shíxiàn chuàngzàoxìng zhuǎnhuà.",
+        "translation": "Trong chuyển đổi hiện đại hóa không chỉ ở lưu trữ tĩnh việc bảo tồn di sản văn hóa phi vật thể mà còn ở thực hiện chuyển hóa sáng tạo."
       },
       {
         "text": "更在于实现创造性转化非物质文化遗产的保护不仅在于静态典藏。",
-        "pinyin": "Gèng zàiyú...",
-        "translation": "Đảo ngược thứ tự liên từ"
+        "pinyin": "Gèng zàiyú shíxiàn chuàngzàoxìng zhuǎnhuà fēiwùzhì wénhuà yíchǎn de bǎohù bùjǐn zàiyú jìngtài diǎncáng.",
+        "translation": "Càng ở chỗ thực hiện chuyển hóa sáng tạo việc bảo tồn di sản văn hóa phi vật thể không chỉ ở lưu trữ tĩnh."
       },
       {
         "text": "非物质文化遗产的保护不仅在于静态典藏，更在于在现代化转型中实现创造性转化。",
@@ -6568,8 +6568,8 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "推动全球繁荣促进贸易和投资自由化只有构建开放型世界经济才能有效抵御逆全球化思潮。",
-        "pinyin": "Tuīdòng...",
-        "translation": "Đảo ngữ sai liên từ 只有...才能"
+        "pinyin": "Tuīdòng quánqiú fánróng cùjìn màoyì hé tóuzī zìyóuhuà zhǐyǒu gòujiàn kāifàngxíng shìjiè jīngjì cáinéng yǒuxiào dǐyù nìquánqiúhuà sīcháo.",
+        "translation": "Thúc đẩy thịnh vượng toàn cầu thúc đẩy tự do hóa thương mại và đầu tư chỉ có xây dựng kinh tế thế giới mở mới chống lại làn sóng chống toàn cầu hóa."
       },
       {
         "text": "只有构建开放型世界经济，促进贸易和投资自由化，才能有效抵御逆全球化思潮，推动全球繁荣。",
@@ -6578,8 +6578,8 @@ export const REAL_SIMULATION_QUESTIONS = [
       },
       {
         "text": "才能有效抵御逆全球化思潮只有构建开放型世界经济促进贸易和投资自由化推动全球繁荣。",
-        "pinyin": "Cáinéng yǒuxiào...",
-        "translation": "Lộn vế điều kiện và kết quả"
+        "pinyin": "Cáinéng yǒuxiào dǐyù nìquánqiúhuà sīcháo zhǐyǒu gòujiàn kāifàngxíng shìjiè jīngjì cùjìn màoyì hé tóuzī zìyóuhuà tuīdòng quánqiú fánróng.",
+        "translation": "Mới có thể chống lại làn sóng chống toàn cầu hóa chỉ có xây dựng kinh tế thế giới mở thúc đẩy tự do hóa thương mại đầu tư thịnh vượng toàn cầu."
       }
     ],
     "correct_option_index": 1,
@@ -7596,15 +7596,18 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "能否切实减轻中小学生的课业负担，关键在于各级教育部门彻底转变唯升学率论的观念。",
-        "pinyin": "Néngfǒu... guānjiàn zàiyú... (Lỗi hai mặt đối chiếu một mặt)"
+        "pinyin": "Néng fǒu qièshí jiǎnqīng zhōngxiǎoxuéshēng de kèyè fùdān, guānjiàn zàiyú gè jí jiàoyù bùmén chèdǐ zhuǎnbiàn wéi shēngxuélǜ lùn de guānniàn.",
+        "translation": "Có giảm tải thực chất áp lực bài vở cho học sinh phổ thông hay không, mấu chốt nằm ở việc các cấp ngành giáo dục chuyển đổi triệt để quan niệm chạy theo tỷ lệ đỗ đạt."
       },
       {
         "text": "在深化经济体制改革的过程中，我们必须破除一切阻碍高质量发展的体制机制弊端。",
-        "pinyin": "Zài shēnhuà jīngjì tǐzhì gǎigé de guòchéng zhōng..."
+        "pinyin": "Zài shēnhuà jīngjì tǐzhì gǎigé de guòchéng zhōng, wǒmen bìxū pòchú yíqiè zǔ'ài gāozhìliàng fāzhǎn de tǐzhì jīzhì bìduān.",
+        "translation": "Trong quá trình đi sâu cải cách thể chế kinh tế, chúng ta phải xóa bỏ mọi bất cập cơ chế cản trở phát triển chất lượng cao."
       },
       {
         "text": "由于缺乏科学合理的规划，使这座历史文化古城的原有风貌遭到了难以逆转的破坏。",
-        "pinyin": "Yóuyú... shǐ... (Lỗi khuyết chủ ngữ do dùng 由于...使...)"
+        "pinyin": "Yóuyú quēfá kēxué hélǐ de guīhuà, shǐ zhè zuò lìshǐ wénhuà gǔchéng de yuányǒu fēngmào zāodào le nányǐ nìzhuǎn de pòhuài.",
+        "translation": "Do thiếu quy hoạch khoa học hợp lý, khiến diện mạo nguyên bản của cổ thành lịch sử văn hóa này bị phá hủy khó đảo ngược."
       }
     ],
     "correct_option_index": 1,
@@ -7650,8 +7653,8 @@ export const REAL_SIMULATION_QUESTIONS = [
       },
       {
         "text": "而是内在统一的有机整体绝非相互对立的矛盾体生态环境保护和经济发展。",
-        "pinyin": "Ér shì...",
-        "translation": "Lộn vế câu"
+        "pinyin": "Érshì nèizài tǒngyī de yǒujī zhěngtǐ juéfēi xiānghù duìlì de máodùntǐ shēngtài huánjìng bǎohù hé jīngjì fāzhǎn.",
+        "translation": "Mà là chỉnh thể hữu cơ thống nhất nội tại tuyệt nhiên không phải mâu thuẫn đối lập bảo vệ môi trường sinh thái và phát triển kinh tế."
       }
     ],
     "correct_option_index": 0,
@@ -7707,15 +7710,18 @@ export const REAL_SIMULATION_QUESTIONS = [
     "options": [
       {
         "text": "能否切实减轻中小学生的课业负担，关键在于各级教育部门彻底转变唯升学率论的观念。",
-        "pinyin": "Néngfǒu... guānjiàn zàiyú... (Lỗi hai mặt đối chiếu một mặt)"
+        "pinyin": "Néng fǒu qièshí jiǎnqīng zhōngxiǎoxuéshēng de kèyè fùdān, guānjiàn zàiyú gè jí jiàoyù bùmén chèdǐ zhuǎnbiàn wéi shēngxuélǜ lùn de guānniàn.",
+        "translation": "Có giảm tải thực chất áp lực bài vở cho học sinh phổ thông hay không, mấu chốt nằm ở việc các cấp ngành giáo dục chuyển đổi triệt để quan niệm chạy theo tỷ lệ đỗ đạt."
       },
       {
         "text": "由于缺乏科学合理的规划，使这座历史文化古城的原有风貌遭到了难以逆转的破坏。",
-        "pinyin": "Yóuyú... shǐ... (Lỗi khuyết chủ ngữ do dùng 由于...使...)"
+        "pinyin": "Yóuyú quēfá kēxué hélǐ de guīhuà, shǐ zhè zuò lìshǐ wénhuà gǔchéng de yuányǒu fēngmào zāodào le nányǐ nìzhuǎn de pòhuài.",
+        "translation": "Do thiếu quy hoạch khoa học hợp lý, khiến diện mạo nguyên bản của cổ thành lịch sử văn hóa này bị phá hủy khó đảo ngược."
       },
       {
         "text": "在深化经济体制改革的过程中，我们必须破除一切阻碍高质量发展的体制机制弊端。",
-        "pinyin": "Zài shēnhuà jīngjì tǐzhì gǎigé de guòchéng zhōng..."
+        "pinyin": "Zài shēnhuà jīngjì tǐzhì gǎigé de guòchéng zhōng, wǒmen bìxū pòchú yíqiè zǔ'ài gāozhìliàng fāzhǎn de tǐzhì jīzhì bìduān.",
+        "translation": "Trong quá trình đi sâu cải cách thể chế kinh tế, chúng ta phải xóa bỏ mọi bất cập cơ chế cản trở phát triển chất lượng cao."
       }
     ],
     "correct_option_index": 2,
@@ -7761,8 +7767,8 @@ export const REAL_SIMULATION_QUESTIONS = [
       },
       {
         "text": "而是内在统一的有机整体绝非相互对立的矛盾体生态环境保护和经济发展。",
-        "pinyin": "Ér shì...",
-        "translation": "Lộn vế câu"
+        "pinyin": "Érshì nèizài tǒngyī de yǒujī zhěngtǐ juéfēi xiānghù duìlì de máodùntǐ shēngtài huánjìng bǎohù hé jīngjì fāzhǎn.",
+        "translation": "Mà là chỉnh thể hữu cơ thống nhất nội tại tuyệt nhiên không phải mâu thuẫn đối lập bảo vệ môi trường sinh thái và phát triển kinh tế."
       }
     ],
     "correct_option_index": 0,

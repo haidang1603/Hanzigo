@@ -1764,10 +1764,10 @@ export const OFFICIAL_PUBLIC_QUESTIONS = [
     pinyin: 'Bìngjù biànxī: Xuǎn chū yǒu yǔbìng de yī xiàng:',
     translation: 'Phân tích câu sai ngữ pháp (病句): Chọn câu bị sai ngữ pháp:',
     options: [
-      { text: '面对纷繁复杂的市场变局，唯有保持战略定力方能行稳致远。', pinyin: 'Miànduì fēnfán fùzá de shìchǎng biànjú...', translation: 'Câu đúng chuẩn văn nghị luận' },
-      { text: '通过这次深入调研，使我们更加明确了未来几年的产业发展方向。', pinyin: 'Tōngguò zhè cì shēnrù diàoyán, shǐ wǒmen gèngjiā míngquè le chǎnyè fāzhǎn fāngxiàng.', translation: 'Lỗi thiếu chủ ngữ kinh điển do dùng cặp \"通过...使...\"' },
-      { text: '阅读经典名著不仅能够涵养心性，更能开拓读者的思想境界。', pinyin: 'Yuèdú jīngdiǎn míngzhù bùjǐn nénggòu...', translation: 'Câu đúng ngữ pháp chuẩn' },
-      { text: '持续的科技创新为企业高质量发展注入了澎湃的动能。', pinyin: 'Chíxù de kēxué chuàngxīn wèi qǐyè gāozhìliàng fāzhǎn zhùrù le pēngpài de dòngnéng.', translation: 'Câu hoàn toàn đúng ngữ pháp' }
+      { text: '面对纷繁复杂的市场变局，唯有保持战略定力方能行稳致远。', pinyin: 'Miànduì fēnfán fùzá de shìchǎng biànjú, wéiyǒu bǎochí zhànlüè dìnglì fāng néng xíngwěn zhìyuǎn.', translation: 'Trước biến cục thị trường phức tạp, chỉ khi giữ vững định lực chiến lược mới có thể tiến bước vững chắc.' },
+      { text: '通过这次深入调研，使我们更加明确了未来几年的产业发展方向。', pinyin: 'Tōngguò zhè cì shēnrù diàoyán, shǐ wǒmen gèngjiā míngquè le wèilái jǐ nián de chǎnyè fāzhǎn fāngxiàng.', translation: 'Thông qua đợt khảo sát sâu này, khiến chúng tôi xác định rõ hơn phương hướng phát triển ngành vài năm tới.' },
+      { text: '阅读经典名著不仅能够涵养心性，更能开拓读者的思想境界。', pinyin: 'Yuèdú jīngdiǎn míngzhù bùjǐn nénggòu hányǎng xīnxìng, gèng néng kāituò dúzhě de sīxiǎng jìngjiè.', translation: 'Đọc danh tác kinh điển không chỉ tu dưỡng tâm tính mà còn mở rộng tầm tư tưởng của độc giả.' },
+      { text: '持续的科技创新为企业高质量发展注入了澎湃的动能。', pinyin: 'Chíxù de kēxué chuàngxīn wèi qǐyè gāozhìliàng fāzhǎn zhùrù le pēngpài de dòngnéng.', translation: 'Đổi mới khoa học công nghệ liên tục đã tiếp thêm động lực mạnh mẽ cho sự phát triển chất lượng cao của doanh nghiệp.' }
     ],
     correct_option_index: 1,
     explanation: "Câu B phạm lỗi ngữ pháp kinh điển HSK 6: '缺主语' (Thiếu chủ ngữ). Khi đồng thời đặt giới từ '通过...' ở đầu câu và '使...' ở vế sau, toàn bộ câu bị triệt tiêu chủ ngữ. Sửa đúng: bỏ '通过' hoặc bỏ '使'.",
@@ -2175,13 +2175,13 @@ export const OFFICIAL_PUBLIC_QUESTIONS = [
     pinyin: 'Bìngjù biànxī: Xuǎn chū méiyǒu yǔbìng de yī xiàng:',
     translation: 'Chọn câu HOÀN TOÀN ĐÚNG NGỮ PHÁP (không có bệnh cú):',
     options: [
-      { text: '这次学术研讨会云集了国内数十位顶尖专家，会上他们就人工智能伦理问题交换了广泛的意见。', pinyin: 'Lỗi sai vị trí định ngữ: 广泛的意见 -> 广泛地交换了意见', translation: 'Lỗi định ngữ sai vị trí' },
-      { text: '为了防止森林火灾不再发生，有关部门进一步加强了全天候卫星遥感监测力度。', pinyin: 'Lỗi phủ định kép biến thành khẳng định (防止...不再发生)', translation: 'Lỗi logic phủ định kép' },
-      { text: '随着大数据与云计算技术的日趋成熟，数字化转型已成为推动传统产业升级的核心引擎。', pinyin: 'Suízhe dàshùjù yǔ yúnjiùsuàn jìshù de rìqū chéngshú, shùzìhuà zhuǎnxíng yǐ chéngwéi...', translation: 'Cấu trúc câu hoàn chỉnh, mạch lạc, kết hợp từ chính xác' },
-      { text: '能否有效激发青年科研人员的创新活力，是决定这项重大前沿课题攻坚成败的关键。', pinyin: 'Lỗi hai mặt đối ứng một mặt (能否 vs 成败) - nếu dùng không cẩn thận sẽ khập khiễng', translation: 'Dễ phạm lỗi song đối' }
+      { text: '这次学术研讨会云集了国内数十位顶尖专家，会上他们就人工智能伦理问题交换了广泛的意见。', pinyin: 'Zhè cì xuéshù yántǎohuì yúnjí le guónèi shùshí wèi dǐngjiān zhuānjiā, huìshàng tāmen jiù réngōng zhìnéng lúnlǐ wèntí jiāohuàn le guǎngfàn de yìjiàn.', translation: 'Hội thảo học thuật lần này quy tụ hàng chục chuyên gia đầu ngành trong nước, tại hội nghị họ đã trao đổi nhiều ý kiến về vấn đề đạo đức AI.' },
+      { text: '为了防止森林火灾不再发生，有关部门进一步加强了全天候卫星遥感监测力度。', pinyin: 'Wèile fángzhǐ sēnlín huǒzāi bú zài fāshēng, yǒuguān bùmén jìnyíbù jiāqiáng le quán tiānhòu wèixīng yáogǎn jiāncè lìdù.', translation: 'Để ngăn ngừa cháy rừng xảy ra, cơ quan hữu quan đã tăng cường giám sát viễn thám vệ tinh 24/7.' },
+      { text: '随着大数据与云计算技术的日趋成熟，数字化转型已成为推动传统产业升级的核心引擎。', pinyin: 'Suízhe dàshùjù yǔ yúnjìsuàn jìshù de rìqū chéngshú, shùzìhuà zhuǎnxíng yǐ chéngwéi tuīdòng chuántǒng chǎnyè shēngjí de héxīn yǐnqíng.', translation: 'Cùng với sự trưởng thành của công nghệ dữ liệu lớn và điện toán đám mây, chuyển đổi số đã trở thành động cơ cốt lõi thúc đẩy nâng cấp ngành truyền thống.' },
+      { text: '能否有效激发青年科研人员的创新活力，是决定这项重大前沿课题取得成功的关键。', pinyin: 'Néng fǒu yǒuxiào jīfā qīngnián kēyán rényuán de chuàngxīn huólì, shì juédìng zhè xiàng zhòngdà qiányán kètí qǔdé chénggōng de guānjiàn.', translation: 'Việc có khơi dậy hiệu quả sức sáng tạo của cán bộ nghiên cứu trẻ hay không là chìa khóa quyết định thành công của đề tài trọng điểm này.' }
     ],
     correct_option_index: 2,
-    explanation: "Câu C hoàn hảo về ngữ pháp. Câu A sai vị trí phó từ ('广泛地交换了意见', không nói '交换了广泛的意见'). Câu B sai logic phủ định ('防止...不再发生' nghĩa là muốn cháy rừng tiếp diễn).",
+    explanation: "Câu C hoàn hảo về ngữ pháp. Câu A sai vị trí phó từ ('广泛地交换了意见', không nói '交换了广泛的意见'). Câu B sai logic phủ định ('防止...不再发生' nghĩa là muốn cháy rừng tiếp diễn). Câu D mắc lỗi hai mặt đối ứng một mặt ('能否' đi với '取得成功').",
     points: 20,
     topic: 'tech'
   },
@@ -2196,10 +2196,10 @@ export const OFFICIAL_PUBLIC_QUESTIONS = [
     pinyin: 'Bìngjù biànxī: Xuǎn chū yǒu yǔbìng de yī xiàng:',
     translation: 'Chọn câu BỊ LỖI NGỮ PHÁP (có bệnh cú):',
     options: [
-      { text: '博物馆展出了数千年前新出土的大量珍贵丝织品文物。', pinyin: 'Lỗi trật tự nhiều tầng định ngữ: 大量新出土的 vs 新出土的大量', translation: 'Sai trật tự định ngữ số lượng' },
-      { text: '深海探测技术的突破极大拓展了人类对地球奥秘的认知边界。', pinyin: 'Shēnhǎi tàncè...', translation: 'Câu chuẩn xác' },
-      { text: '文化自信是一个国家、一个民族发展中最基本、最深沉、最持久的力量。', pinyin: 'Wénhuà zìxìn...', translation: 'Câu chuẩn xác' },
-      { text: '良好的生态环境是最普惠的民生福祉。', pinyin: 'Liánghǎo de shēngtài...', translation: 'Câu chuẩn xác' }
+      { text: '博物馆展出了数千年前新出土的大量珍贵丝织品文物。', pinyin: 'Bówùguǎn zhǎnchū le shù qiān nián qián xīn chūtǔ de dàliàng zhēnguì sīzhīpǐn wénwù.', translation: 'Bảo tàng đã trưng bày lượng lớn cổ vật lụa quý giá vừa khai quật từ hàng nghìn năm trước.' },
+      { text: '深海探测技术的突破极大拓展了人类对地球奥秘的认知边界。', pinyin: 'Shēnhǎi tàncè jìshù de tūpò jídà tuòzhǎn le rénlèi duì dìqiú àomì de rènzhī biānjiè.', translation: 'Đột phá công nghệ thăm dò biển sâu đã mở rộng đáng kể biên giới nhận thức của nhân loại về bí ẩn Trái Đất.' },
+      { text: '文化自信是一个国家、一个民族发展中最基本、最深沉、最持久的力量。', pinyin: 'Wénhuà zìxìn shì yí gè guójiā, yí gè mínzú fāzhǎn zhōng zuì jīběn, zuì shēnchén, zuì chíjiǔ de lìliàng.', translation: 'Tự tin văn hóa là sức mạnh cơ bản, sâu sắc và bền bỉ nhất trong sự phát triển của một quốc gia, dân tộc.' },
+      { text: '良好的生态环境是最普惠的民生福祉。', pinyin: 'Liánghǎo de shēngtài huánjìng shì zuì pǔhuì de mínshēng fúzhǐ.', translation: 'Môi trường sinh thái tốt đẹp là phúc lợi dân sinh thiết thực rộng khắp nhất.' }
     ],
     correct_option_index: 0,
     explanation: "Câu A phạm lỗi trật tự cụm định ngữ: Lượng từ chỉ phạm vi/số lượng '大量' phải đứng trước định ngữ miêu tả thời gian '数千年前新出土的'.",
@@ -2322,10 +2322,10 @@ export const OFFICIAL_PUBLIC_QUESTIONS = [
     pinyin: 'Bìngjù zònghé zhěnduàn:',
     translation: 'Chọn câu không có lỗi ngữ pháp, hành văn đắc thể:',
     options: [
-      { text: '通过阅读这部文学巨著，使我的心灵受到强烈的震撼。', pinyin: 'Lỗi thiếu chủ ngữ 通过...使...', translation: 'Lỗi triệt tiêu chủ ngữ' },
-      { text: '他那崇高的革命品质经常浮现在我的脑海之中。', pinyin: 'Lỗi kết hợp: \"品质\" (phẩm chất) không thể \"浮现\" (hiện lên trước mắt)', translation: 'Lỗi kết hợp vị tân không tương thích' },
-      { text: '经过专家组长达半年的反复论证，终于制定出了更加科学完备的实施方案。', pinyin: 'Lỗi thiếu chủ ngữ: 经过……，终于制定出了…… (không có chủ thể đứng trước 制定)', translation: 'Lỗi khuyết chủ ngữ' },
-      { text: '构建人与自然和谐共生的现代化，是人类社会通往可持续发展未来的必由之路。', pinyin: 'Gòujiàn rén yǔ zìrán héxié gòngshēng de xiàndàihuà, shì rénlèi shèhuì tōngwǎng kě chíxù fāzhǎn wèilái de bìyóuzhīlù.', translation: 'Văn phong trang trọng, kết cấu chủ vị chuẩn mực' }
+      { text: '通过阅读这部文学巨著，使我的心灵受到强烈的震撼。', pinyin: 'Tōngguò yuèdú zhè bù wénxué jùzhù, shǐ wǒ de xīnlíng shòudào qiángliè de zhènhàn.', translation: 'Thông qua việc đọc kiệt tác văn học này, khiến tâm hồn tôi chịu sự rung động mãnh liệt.' },
+      { text: '他那崇高的革命品质经常浮现在我的脑海之中。', pinyin: 'Tā nà chónggāo de gémìng pǐnzhì jīngcháng fúxiàn zài wǒ de nǎohǎi zhīzhōng.', translation: 'Phẩm chất cách mạng cao đẹp của ông ấy thường hiện lên trong tâm trí tôi.' },
+      { text: '经过专家组长达半年的反复论证，终于制定出了更加科学完备的实施方案。', pinyin: 'Jīngguò zhuānjiāzǔ chángdá bànnián de fǎnfù lùnzhèng, zhōngyú zhìdìng chū le gèngjiā kēxué wánbèi de shíshī fāng\'àn.', translation: 'Qua nửa năm thẩm định lặp đi lặp lại của tổ chuyên gia, cuối cùng đã xây dựng được phương án triển khai khoa học và hoàn thiện hơn.' },
+      { text: '构建人与自然和谐共生的现代化，是人类社会通往可持续发展未来的必由之路。', pinyin: 'Gòujiàn rén yǔ zìrán héxié gòngshēng de xiàndàihuà, shì rénlèi shèhuì tōngwǎng kě chíxù fāzhǎn wèilái de bìyóuzhīlù.', translation: 'Xây dựng nền hiện đại hóa hài hòa giữa con người và thiên nhiên là con đường tất yếu đưa xã hội loài người tới tương lai phát triển bền vững.' }
     ],
     correct_option_index: 3,
     explanation: "Câu D chuẩn xác. Câu C lỗi khuyết chủ ngữ ('经过专家组……，终于制定出了……'). Câu A lỗi thiếu chủ ngữ ('通过...使...'). Câu B lỗi kết hợp động tân ('品质' trừu tượng không thể '浮现' hữu hình).",

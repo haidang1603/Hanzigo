@@ -214,3 +214,26 @@ test('6. CBT exam lock & Mobile Drawer usability: respects isActiveExamSession, 
   assert.ok(mobileSrc.includes('min-h-11'));
   assert.ok(mobileSrc.includes('onClose();'));
 });
+
+test('7. LessonPage back-to-roadmap guard: no stale routeInfo.sub bounce-back or /lesson pathname lock', () => {
+  const appSrc = readRel('src/App.jsx');
+  const lessonSrc = readRel('src/pages/LessonPage.jsx');
+
+  assert.ok(
+    appSrc.includes("routeInfo.tab === 'roadmap' ? routeInfo.sub : null"),
+    'App.jsx must guard RoadmapPage initialLessonId so stale lesson routeInfo.sub does not bounce back'
+  );
+  assert.ok(
+    appSrc.includes("path === 'lesson' && !hasExplicitHashRoute"),
+    'App.jsx parseCurrentRoute must allow explicit hash navigation to override /lesson pathname'
+  );
+  assert.equal(
+    appSrc.includes("!(activeTab === 'roadmap' && parsed.tab === 'lesson')"),
+    false,
+    'App.jsx must not block hash sync when transitioning from lesson back to roadmap'
+  );
+  assert.ok(
+    lessonSrc.includes('if (onClearInitialLesson) onClearInitialLesson();'),
+    'LessonPage.jsx goBackToRoadmap must clear initialLessonId state before leaving'
+  );
+});

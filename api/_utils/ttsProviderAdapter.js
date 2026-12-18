@@ -21,7 +21,7 @@ export const VOICE_ALIAS_MAP = {
 export const ALLOWED_RATES = [0.75, 0.90, 1.00, 1.25];
 export const DEFAULT_VOICE = 'zh-CN-XiaoxiaoNeural';
 export const DEFAULT_RATE = 1.00;
-const TTS_TIMEOUT_MS = 12000;
+const TTS_TIMEOUT_MS = 6000;
 
 /**
  * Resolve friendly voice alias or direct Azure voice ID to whitelisted voice ID.

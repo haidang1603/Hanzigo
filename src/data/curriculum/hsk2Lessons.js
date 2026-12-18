@@ -542,12 +542,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Động từ phù hợp đi cùng '自行车' (xe đạp) là:",
         "options": [
+          "走 (zǒu)",
           "坐 (zuò)",
           "骑 (qí)",
-          "开 (kāi)",
-          "走 (zǒu)"
+          "开 (kāi)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Đi xe đạp dùng động từ 骑 (qí zìxíngchē)."
       },
       {
@@ -555,12 +555,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là 'Tàu điện ngầm'?",
         "options": [
+          "飞机",
           "出租车",
           "公共汽车",
-          "地铁 (dìtiě)",
-          "飞机"
+          "地铁 (dìtiě)"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "地铁 (Địa thiết) là tàu điện ngầm."
       }
     ],
@@ -824,12 +824,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ thích hợp vào chỗ trống: 我家 ___ 学校很近。",
         "options": [
-          "在",
-          "从",
           "离 (lí)",
-          "往"
+          "往",
+          "在",
+          "从"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "Biểu thị khoảng cách cách bao xa dùng 离."
       },
       {
@@ -1105,12 +1105,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cách nói 'Rẽ phải' chuẩn xác trong tiếng Trung là:",
         "options": [
+          "拐在右",
           "拐右",
           "往右拐 (wǎng yòu guǎi)",
-          "右走",
-          "拐在右"
+          "右走"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Cấu trúc chỉ hướng: 往右拐."
       },
       {
@@ -1118,12 +1118,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '红绿灯' (hónglǜdēng) mang nghĩa là gì?",
         "options": [
-          "Đèn lồng đỏ",
-          "Đèn giao thông (đèn xanh đèn đỏ)",
           "Biển báo tốc độ",
-          "Đường cao tốc"
+          "Đường cao tốc",
+          "Đèn lồng đỏ",
+          "Đèn giao thông (đèn xanh đèn đỏ)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Hồng lục đăng là đèn tín hiệu giao thông."
       }
     ],
@@ -1341,12 +1341,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cách xưng hô tự nhiên và lịch sự nhất với bác tài xế taxi là:",
         "options": [
-          "老师 (Lǎoshī)",
           "师傅 (Shīfu)",
           "服务员 (Fúwùyuán)",
-          "老板 (Lǎobǎn)"
+          "老板 (Lǎobǎn)",
+          "老师 (Lǎoshī)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Xưng hô với tài xế là 师傅 (Shīfu)."
       },
       {
@@ -1629,12 +1629,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi muốn gọi tính tiền tại quán ăn, người Trung Quốc thường nói:",
         "options": [
-          "买单 (mǎidān)",
-          "点菜 (diǎncài)",
           "看菜单 (kàn càidān)",
-          "吃饭 (chīfàn)"
+          "吃饭 (chīfàn)",
+          "买单 (mǎidān)",
+          "点菜 (diǎncài)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Thanh toán tính tiền gọi là 买单 (mǎidān)."
       },
       {
@@ -1642,12 +1642,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '饺子' (jiǎozi) là món ăn nổi tiếng nào của Trung Hoa?",
         "options": [
-          "Bánh bao",
-          "Sủi cảo / Bánh chẻo",
           "Mì xào",
-          "Đậu phụ thối"
+          "Đậu phụ thối",
+          "Bánh bao",
+          "Sủi cảo / Bánh chẻo"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Sủi cảo là món ăn truyền thống đặc sắc của Trung Quốc."
       }
     ],
@@ -1911,12 +1911,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là vị 'Ngọt'?",
         "options": [
-          "辣 (là)",
-          "酸 (suān)",
           "甜 (tián)",
-          "苦 (kǔ)"
+          "苦 (kǔ)",
+          "辣 (là)",
+          "酸 (suān)"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "甜 (tián) là ngọt."
       },
       {
@@ -2192,12 +2192,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Lượng từ dùng cho quần áo (áo, váy, áo khoác) là:",
         "options": [
+          "张 (zhāng)",
           "个 (gè)",
           "件 (jiàn)",
-          "本 (běn)",
-          "张 (zhāng)"
+          "本 (běn)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Lượng từ quần áo là 件 (jiàn yīfu)."
       },
       {
@@ -2205,12 +2205,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Màu '黑色' (hēisè) trong tiếng Trung là màu gì?",
         "options": [
-          "Màu trắng",
-          "Màu đen",
           "Màu đỏ",
-          "Màu xanh"
+          "Màu xanh",
+          "Màu trắng",
+          "Màu đen"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Hắc sắc là màu đen."
       }
     ],
@@ -2481,12 +2481,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cửa hàng treo biển '打七折' (dǎ qī zhé) nghĩa là khách được:",
         "options": [
-          "Giảm 70%",
           "Giảm 30% (bán giá 70% giá gốc)",
           "Mua 7 tặng 1",
-          "Miễn phí"
+          "Miễn phí",
+          "Giảm 70%"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Đả thất chiết là bán 70% giá, tức giảm 30%."
       },
       {
@@ -2718,12 +2718,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '一共' (yígòng) mang nghĩa là gì?",
         "options": [
+          "Rẻ nhất",
           "Từng cái một",
           "Tổng cộng",
-          "Đắt nhất",
-          "Rẻ nhất"
+          "Đắt nhất"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "一共 là tổng cộng."
       },
       {
@@ -2731,12 +2731,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Muốn nói 'Tôi quét mã trả tiền', bạn nói:",
         "options": [
-          "我付现金",
-          "我扫码付钱",
           "我不给钱",
-          "你扫我"
+          "你扫我",
+          "我付现金",
+          "我扫码付钱"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "我扫码付钱 = Tôi quét mã trả tiền."
       }
     ],
@@ -3000,12 +3000,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào sau đây mang nghĩa là 'Tuyết rơi'?",
         "options": [
-          "下雨 (xià yǔ)",
           "下雪 (xià xuě)",
           "刮风 (guā fēng)",
-          "阴天 (yīntiān)"
+          "阴天 (yīntiān)",
+          "下雨 (xià yǔ)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "下雪 là tuyết rơi."
       },
       {
@@ -3013,12 +3013,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Mùa xuân trong tiếng Trung là gì?",
         "options": [
+          "冬天 (dōngtiān)",
           "春天 (chūntiān)",
           "夏天 (xiàtiān)",
-          "秋天 (qiūtiān)",
-          "冬天 (dōngtiān)"
+          "秋天 (qiūtiān)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Mùa xuân là 春天."
       }
     ],
@@ -3269,12 +3269,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Câu so sánh nào sau đây đúng ngữ pháp?",
         "options": [
+          "他我比高",
           "他比我很高",
           "他比我高",
-          "高他比我",
-          "他我比高"
+          "高他比我"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Không dùng 很 trong câu chữ 比: 他比我高."
       },
       {
@@ -3282,12 +3282,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Dạng phủ định của 'Hôm nay lạnh hơn hôm qua' là:",
         "options": [
-          "今天不比昨天冷",
-          "今天没有昨天冷",
           "今天比昨天没冷",
-          "今天冷没有昨天"
+          "今天冷没有昨天",
+          "今天不比昨天冷",
+          "今天没有昨天冷"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Phủ định so sánh dùng 没有: 今天没有昨天冷 (Hôm nay không lạnh bằng hôm qua)."
       }
     ],
@@ -3521,12 +3521,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cách nói 'Người bạn tốt nhất' trong tiếng Trung là:",
         "options": [
-          "朋友最好",
           "最好的朋友 (zuì hǎo de péngyou)",
           "最好朋友",
-          "更朋友好"
+          "更朋友好",
+          "朋友最好"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Định ngữ đứng trước: 最好的朋友."
       },
       {
@@ -3810,12 +3810,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ tiếng Trung chuẩn xác để nói 'uống thuốc' là:",
         "options": [
+          "看药",
           "喝药",
           "吃药 (chī yào)",
-          "买药",
-          "看药"
+          "买药"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Tiếng Trung dùng động từ 吃 cho thuốc: 吃药."
       },
       {
@@ -3823,12 +3823,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm '不舒服' (bù shūfu) dùng để biểu thị:",
         "options": [
-          "Rất khỏe mạnh",
-          "Không thoải mái / Trong người không khỏe",
           "Rất vui vẻ",
-          "Rất đói bụng"
+          "Rất đói bụng",
+          "Rất khỏe mạnh",
+          "Không thoải mái / Trong người không khỏe"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Không khỏe trong người là 不舒服."
       }
     ],
@@ -4064,12 +4064,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ mang nghĩa 'Xin nghỉ phép' trong tiếng Trung là:",
         "options": [
-          "放假 (fàngjià)",
           "请假 (qǐngjià)",
           "休息 (xiūxi)",
-          "睡觉 (shuìjiào)"
+          "睡觉 (shuìjiào)",
+          "放假 (fàngjià)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Xin nghỉ phép là 请假 (qǐngjià)."
       },
       {
@@ -4329,12 +4329,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Trợ từ '着' trong câu '门开着呢' biểu thị điều gì?",
         "options": [
+          "So sánh",
           "Hành động đã qua",
           "Trạng thái đang được duy trì",
-          "Nguyện vọng tương lai",
-          "So sánh"
+          "Nguyện vọng tương lai"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "着 biểu thị trạng thái kết quả đang duy trì."
       },
       {
@@ -4342,12 +4342,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Phủ định đúng của '他穿着红衣服' là:",
         "options": [
-          "他不穿着红衣服",
-          "他没穿着红衣服",
           "他穿没着红衣服",
-          "他红衣服不穿"
+          "他红衣服不穿",
+          "他不穿着红衣服",
+          "他没穿着红衣服"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Phủ định của V+着 là 没 + V + 着."
       }
     ],
@@ -4588,12 +4588,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Để nói 'Tôi chưa từng đi Trung Quốc', câu đúng là:",
         "options": [
-          "我不去过中国",
           "我没去过中国",
           "我去不中国",
-          "中国我没去"
+          "中国我没去",
+          "我不去过中国"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Phủ định kinh nghiệm bắt buộc dùng 没: 我没去过中国."
       },
       {
@@ -4854,12 +4854,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Cặp liên từ nào sau đây biểu thị mối quan hệ nguyên nhân - kết quả?",
         "options": [
+          "如果...就...",
           "虽然...但是...",
           "因为...所以... (yīnwèi...suǒyǐ...)",
-          "不但...而且...",
-          "如果...就..."
+          "不但...而且..."
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "因为...所以... là Bởi vì...cho nên..."
       },
       {
@@ -4867,12 +4867,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Trong câu hỏi lựa chọn 'Bạn uống trà hay cà phê', từ 'hay là' chuẩn là:",
         "options": [
-          "还是 (háishi)",
           "或者 (huòzhě)",
           "因为",
-          "所以"
+          "所以",
+          "还是 (háishi)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Câu hỏi lựa chọn dùng 还是 (háishi)."
       }
     ],
@@ -5105,12 +5105,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ thích hợp vào chỗ trống: 他手里拿 ___ 一本书。",
         "options": [
-          "了",
           "着 (zhe)",
           "过",
-          "在"
+          "在",
+          "了"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Trạng thái cầm trên tay duy trì dùng 着: 拿着."
       },
       {
@@ -5356,12 +5356,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Câu nào sau đây kết hợp hoàn hảo các cấu trúc trọng điểm của Level 2?",
         "options": [
-          "今天比昨天冷，虽然刮风，但是门关着呢",
-          "今天比昨天很冷，虽然刮风所以门关着",
           "比今天昨天冷虽然但是",
-          "今天昨天比冷门关"
+          "今天昨天比冷门关",
+          "今天比昨天冷，虽然刮风，但是门关着呢",
+          "今天比昨天很冷，虽然刮风所以门关着"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Câu chuẩn kết hợp câu chữ 比 (比昨天冷), liên từ đối lập (虽然...但是...) và trạng thái (门关着呢)."
       },
       {
@@ -5369,12 +5369,12 @@ export const HSK_2_LESSONS = [
         "type": "multiple-choice",
         "question": "Chúc mừng bạn đã hoàn thành Level 2! Năng lực giao tiếp của bạn đạt mức:",
         "options": [
-          "Chỉ biết chào hỏi cơ bản",
-          "Xử lý trôi chảy các tình huống sinh hoạt đời thường (mua sắm, gọi món, đi lại, khám bệnh)",
           "Dịch cabin hội nghị quốc tế",
-          "Đọc tiểu thuyết cổ đại"
+          "Đọc tiểu thuyết cổ đại",
+          "Chỉ biết chào hỏi cơ bản",
+          "Xử lý trôi chảy các tình huống sinh hoạt đời thường (mua sắm, gọi món, đi lại, khám bệnh)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Level 2 (HSK 2) khẳng định năng lực tự chủ xử lý trôi chảy mọi tình huống sinh hoạt quen thuộc."
       }
     ],

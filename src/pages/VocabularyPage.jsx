@@ -8,7 +8,7 @@ import React, {
   lazy,
 } from 'react';
 import { Search, Plus, Sparkles, X, CheckCircle2 } from 'lucide-react';
-import { playClickSound } from '../utils/audio';
+import { playClickSound, preloadCdnForTexts } from '../utils/audio';
 import { TOPIC_FILTERS } from '../data/chineseData';
 import { supabase, isSupabaseConfigured } from '../supabase/config';
 import { SRS_QUALITY } from '../utils/srsEngine';
@@ -49,6 +49,9 @@ const ChengyuCollocationExplorer = lazy(() =>
   import('../features/chengyu-explorer/ChengyuCollocationExplorer.tsx').then((m) => ({
     default: m.ChengyuCollocationExplorer || m.default,
   }))
+);
+const LexiconDatabaseExplorer = lazy(() =>
+  import('../components/vocabulary/LexiconDatabaseExplorer.jsx')
 );
 
 const SRS_RATING_BTN_BASE =
@@ -309,6 +312,16 @@ export default function VocabularyPage({
     () => buildQuizOptions(currentCard, allVocabList, corpusCards),
     [currentCard, allVocabList, corpusCards]
   );
+
+  // Layer A Lookahead: Preload CDN audio for current (N) & next (N+1) flashcard
+  useEffect(() => {
+    if (viewMode !== 'flashcard' || !currentCard) return;
+    const nextCard = filteredVocab[currentIndex + 1];
+    const candidates = [currentCard?.hanzi, nextCard?.hanzi].filter(Boolean);
+    if (candidates.length > 0) {
+      void preloadCdnForTexts(candidates, { concurrency: 2 });
+    }
+  }, [viewMode, currentCard, filteredVocab, currentIndex]);
 
   // Keyboard navigation for Flashcards
   useEffect(() => {
@@ -582,6 +595,23 @@ export default function VocabularyPage({
           }
         >
           <ChengyuCollocationExplorer user={user} onOpenWriting={onSelectWriting} />
+        </Suspense>
+      ) : lib.viewMode === 'lexicon' ? (
+        <Suspense
+          fallback={
+            <div className="py-16 text-center bg-white dark:bg-[#1E293B] rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F]">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#E85D3F] border-t-transparent mb-2" />
+              <p className="text-xs font-bold text-[#748092]">
+                Đang tải Kho HSK 2.0 &amp; HSK 3.0...
+              </p>
+            </div>
+          }
+        >
+          <LexiconDatabaseExplorer
+            user={user}
+            savedDictWords={lib.savedDictWords}
+            onSaveToSrs={lib.handleSaveDictToSrs}
+          />
         </Suspense>
       ) : lib.viewMode === 'dictionary' ? (
         <VocabularyDictionaryView

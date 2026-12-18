@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TranscriptSegment } from '../../services/listeningStudioService.ts';
-import { speakChinese } from '../../utils/audio.js';
+import {
+  speakChinese,
+  preloadAudioUrl,
+  stopChineseAudio,
+  unlockMobileAudio,
+} from '../../utils/audio.js';
 
 export type PlaybackSpeed = 0.6 | 0.75 | 0.8 | 1.0 | 1.25 | 1.5;
 export type LoopMode = 'none' | 'single' | 'ab';
@@ -67,9 +72,7 @@ export function usePrecisionAudioPlayer({
       : durationSeconds * 1000;
 
   const stopSpeech = useCallback(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopChineseAudio();
   }, []);
 
   const speakSegment = useCallback(
@@ -113,6 +116,7 @@ export function usePrecisionAudioPlayer({
   );
 
   const play = useCallback(() => {
+    unlockMobileAudio();
     if (hasExternalAudio && audioRef.current) {
       applyPreservesPitch(audioRef.current);
       audioRef.current.playbackRate = playbackRate;
@@ -175,6 +179,7 @@ export function usePrecisionAudioPlayer({
   }, [jumpToSegment, activeSegmentIndex]);
 
   const replayCurrentSegment = useCallback(() => {
+    unlockMobileAudio();
     if (segments.length === 0) return;
     const seg = segments[activeSegmentIndex];
     if (!seg) return;
@@ -309,6 +314,12 @@ export function usePrecisionAudioPlayer({
     stopSpeech,
     speakSegment,
   ]);
+
+  useEffect(() => {
+    if (hasExternalAudio) {
+      void preloadAudioUrl(audioUrl);
+    }
+  }, [hasExternalAudio, audioUrl]);
 
   // Cleanup on unmount
   useEffect(() => {

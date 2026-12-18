@@ -12,6 +12,12 @@
  * 4. Translation Practice (Dịch câu Việt - Trung kèm phân tích ngữ pháp)
  */
 
+import { matchLoadedGrammarForText } from '../data/grammar/grammarPackLoader.js';
+
+export function findCachedExpansionGrammar(text = '') {
+  return matchLoadedGrammarForText(text);
+}
+
 export const GRAMMAR_LESSONS = [
   {
     id: 'gram-1',

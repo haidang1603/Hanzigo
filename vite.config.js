@@ -593,6 +593,9 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('/src/data/hskMockExamsExpanded')) {
     return 'data-hsk-mock-exams';
   }
+  if (normalizedId.includes('/src/data/hskRealExamQuestions')) {
+    return 'data-hsk-real-exams';
+  }
   if (
     normalizedId.includes('/src/data/hskResourcesData') ||
     normalizedId.includes('/src/data/hsk6IdiomsData')
@@ -637,6 +640,15 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('vocab/hsk4ExpansionPartB')) {
     return 'vocab-pack-hsk4-b';
   }
+  if (normalizedId.includes('grammar/hsk1GrammarExpansion')) {
+    return 'hsk1GrammarExpansion';
+  }
+  if (normalizedId.includes('grammar/hsk2GrammarExpansion')) {
+    return 'hsk2GrammarExpansion';
+  }
+  if (normalizedId.includes('grammar/hsk3GrammarExpansion')) {
+    return 'hsk3GrammarExpansion';
+  }
   if (normalizedId.includes('curriculum/drills/hsk34Drills')) {
     return 'skill-drills-hsk34';
   }
@@ -649,7 +661,10 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('components/lesson/LessonSkillDrillPanel')) {
     return 'lesson-skill-drill-panel';
   }
-  if (normalizedId.includes('chineseData') || normalizedId.includes('hsk79VocabularyEntries')) {
+  if (normalizedId.includes('hsk79VocabularyEntries')) {
+    return 'data-hsk79-vocab';
+  }
+  if (normalizedId.includes('chineseData')) {
     return 'data-chinese';
   }
   if (normalizedId.includes('learningPathData')) {
@@ -657,11 +672,31 @@ function resolveManualChunk(id) {
   }
 }
 
+function supabasePreconnectHtmlPlugin() {
+  return {
+    name: 'hanzigo-supabase-preconnect-html',
+    transformIndexHtml(html) {
+      const rawUrl = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '').trim();
+      if (!rawUrl) return html;
+      try {
+        const origin = new URL(rawUrl).origin;
+        if (origin.startsWith('https://')) {
+          return html.replace(/https:\/\/woszblniatdvijwdkmpm\.supabase\.co/g, origin);
+        }
+      } catch {
+        // Ignore malformed URL
+      }
+      return html;
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
+    supabasePreconnectHtmlPlugin(),
     localAiTutorDevPlugin()
   ],
   resolve: {
@@ -723,6 +758,18 @@ export default defineConfig({
             {
               name: 'data-common-chars',
               test: /\/src\/data\/commonCharactersDict/,
+              priority: 20,
+            },
+            {
+              name: 'data-hsk-real-exams',
+              test: /\/src\/data\/hskRealExamQuestions/,
+              includeDependenciesRecursively: false,
+              priority: 20,
+            },
+            {
+              name: 'data-hsk79-vocab',
+              test: /\/src\/data\/hsk79VocabularyEntries/,
+              includeDependenciesRecursively: false,
               priority: 20,
             },
             {

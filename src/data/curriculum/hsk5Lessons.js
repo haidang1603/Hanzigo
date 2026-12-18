@@ -251,12 +251,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '这道菜具有浓郁的四川本地____。'",
         "options": [
+          "房卡",
           "风味",
           "附件",
-          "押金",
-          "房卡"
+          "押金"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Hương vị vùng miền là 风味."
       }
     ],
@@ -501,12 +501,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ nào chỉ hương vị đặc trưng của ớt kết hợp với hoa tiêu trong món Tứ Xuyên?",
         "options": [
-          "麻辣 (Cay tê)",
-          "酸甜 (Chua ngọt)",
           "苦涩 (Đắng chát)",
-          "清淡 (Thanh đạm)"
+          "清淡 (Thanh đạm)",
+          "麻辣 (Cay tê)",
+          "酸甜 (Chua ngọt)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "麻辣 (málà) là hương vị cay tê trứ danh."
       },
       {
@@ -514,12 +514,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '与其坐着等待机会，____主动出击争取。'",
         "options": [
-          "不如",
           "甚至",
           "既然",
-          "虽然"
+          "虽然",
+          "不如"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Cặp từ lựa chọn: 与其……不如……"
       }
     ],
@@ -764,12 +764,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Loại trà xanh trứ danh xuất xứ từ Hàng Châu có tên là gì?",
         "options": [
-          "铁观音 (Thiết Quan Âm)",
           "龙井茶 (Trà Long Tỉnh)",
           "大红袍 (Đại Hồng Bào)",
-          "茉莉花茶 (Trà hoa nhài)"
+          "茉莉花茶 (Trà hoa nhài)",
+          "铁观音 (Thiết Quan Âm)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "西湖龙井 (Long Tỉnh Tây Hồ) là đệ nhất danh trà."
       },
       {
@@ -777,12 +777,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '这家茶馆的装修风格非常____。'",
         "options": [
+          "大略",
           "讲究",
           "甚至",
-          "难免",
-          "大略"
+          "难免"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Trang trí tinh tế, cầu kỳ dùng 讲究."
       }
     ],
@@ -1027,12 +1027,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Khi cụng ly chúc rượu bậc tiền bối trong văn hóa Trung Hoa, hành động nào thể hiện sự khiêm nhường?",
         "options": [
+          "Quay lưng đi",
           "Đưa chén thật cao",
           "Để vành ly của mình thấp hơn đối phương",
-          "Chỉ dùng một tay",
-          "Quay lưng đi"
+          "Chỉ dùng một tay"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Hạ thấp vành ly thể hiện sự tôn kính và khiêm tốn."
       },
       {
@@ -1040,12 +1040,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '分别多年再次重逢，老同学心中____感慨万千。'",
         "options": [
-          "不免",
           "所谓",
           "究竟",
-          "与其"
+          "与其",
+          "不免"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Cảm xúc khó tránh khỏi trào dâng dùng 不免."
       }
     ],
@@ -1302,12 +1302,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____，只要我们共同努力，就一定能克服难关。'",
         "options": [
+          "哪怕",
           "总之",
           "不免",
-          "与其",
-          "哪怕"
+          "与其"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Đầu câu tổng luận dùng 总之."
       }
     ],
@@ -1552,12 +1552,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Trên mạng xã hội Trung Quốc, cụm từ '一键三连' (1 chạm 3 hành động) gồm những gì?",
         "options": [
-          "点赞、投币、收藏 (Like, Coin, Bookmark)",
-          "吃饭、睡觉、打豆豆",
           "打电话、发微信、加好友",
-          "退货、换货、差评"
+          "退货、换货、差评",
+          "点赞、投币、收藏 (Like, Coin, Bookmark)",
+          "吃饭、睡觉、打豆豆"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Văn hóa video Bilibili/Douyin: 点赞、投币、收藏."
       },
       {
@@ -1565,12 +1565,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '这个问题太深奥了，____专家都无法解答。'",
         "options": [
-          "甚至",
           "所谓",
           "究竟",
-          "与其"
+          "与其",
+          "甚至"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Tăng tiến vượt mức thông thường dùng 甚至."
       }
     ],
@@ -1813,12 +1813,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Thuật ngữ mạng chỉ trạng thái từ chối bon chen, sống an nhiên tối giản là gì?",
         "options": [
-          "内卷",
           "躺平",
           "种草",
-          "刷屏"
+          "刷屏",
+          "内卷"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "躺平 (tǎngpíng) là trào lưu nằm phẳng."
       },
       {
@@ -1826,12 +1826,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '面对压力，我们应该积极面对，而不是一味地陷入____。'",
         "options": [
+          "座次",
           "焦虑",
           "风味",
-          "菜系",
-          "座次"
+          "菜系"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Rơi vào lo âu bất an là 陷入焦虑."
       }
     ],
@@ -2074,12 +2074,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ lóng mạng '踩雷' (cǎiléi) trong mua sắm có nghĩa là gì?",
         "options": [
+          "Được tặng quà",
           "Mua được hàng rẻ đẹp",
           "Mua phải hàng dởm, trải nghiệm tệ",
-          "Trúng thưởng lớn",
-          "Được tặng quà"
+          "Trúng thưởng lớn"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "踩雷 là dẫm phải bẫy hàng kém chất lượng."
       },
       {
@@ -2087,12 +2087,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '听了他的解释，大家不仅没释怀，心中____更加疑惑了。'",
         "options": [
-          "反而",
           "甚至",
           "究竟",
-          "固然"
+          "固然",
+          "反而"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Kết quả trái ngược dự tính dùng 反而."
       }
     ],
@@ -2335,12 +2335,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Từ '粉丝' (fěnsī) trong ngữ cảnh Internet có nghĩa là gì?",
         "options": [
-          "Sợi bún miến ăn liền",
           "Người hâm mộ, followers",
           "Quạt máy",
-          "Tiền bạc"
+          "Tiền bạc",
+          "Sợi bún miến ăn liền"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "粉丝 là từ mượn âm của từ Fans (người theo dõi)."
       },
       {
@@ -2348,12 +2348,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '提高生产效率，____降低了产品的最终售价。'",
         "options": [
+          "不免",
           "从而",
           "与其",
-          "究竟",
-          "不免"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Kết quả logic tất yếu dùng 从而."
       }
     ],
@@ -2596,12 +2596,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ nào mang ý nghĩa 'sự thật vô cùng rõ ràng, dễ nhìn thấy mà không cần chứng minh'?",
         "options": [
-          "显而易见",
-          "赞不绝口",
           "不见不散",
-          "半途而废"
+          "半途而废",
+          "显而易见",
+          "赞不绝口"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "显而易见 (xiǎn'éryìjiàn) là hiển nhiên, rõ như ban ngày."
       },
       {
@@ -2609,12 +2609,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '现代汉语在漫长的历史中不断____。'",
         "options": [
-          "演变",
           "扫码",
           "挂号",
-          "退房"
+          "退房",
+          "演变"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Biến đổi dần qua năm tháng dùng 演变."
       }
     ],
@@ -2869,12 +2869,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '春风吹绿了柳树，____寒冷的冬天已经结束。'",
         "options": [
+          "固然",
           "意味着",
           "所谓",
-          "究竟",
-          "固然"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Báo hiệu điều gì dùng 意味着."
       }
     ],
@@ -3117,12 +3117,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Tết Trung Thu rơi vào ngày nào trong lịch âm lịch?",
         "options": [
+          "Tết Nguyên Tiêu rằm tháng Giêng",
           "Tám tháng Tư",
           "Mười lăm tháng Tám (八月十五)",
-          "Mùng năm tháng Năm",
-          "Tết Nguyên Tiêu rằm tháng Giêng"
+          "Mùng năm tháng Năm"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Rằm tháng Tám: 农历八月十五."
       },
       {
@@ -3130,12 +3130,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '中秋月饼____了人们对美好团圆的向往。'",
         "options": [
-          "寄托",
           "甚至",
           "究竟",
-          "与其"
+          "与其",
+          "寄托"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Gửi gắm ước vọng dùng 寄托."
       }
     ],
@@ -3379,12 +3379,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Món ăn biểu tượng của Tết Đoan Ngọ mùng 5 tháng 5 là gì?",
         "options": [
-          "月饼",
           "粽子",
           "饺子",
-          "年糕"
+          "年糕",
+          "月饼"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "粽子 (zòngzi) là bánh ú Đoan Ngọ."
       },
       {
@@ -3392,12 +3392,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '很多现代医学理论实际上____古老的中医经验。'",
         "options": [
+          "与其",
           "源于",
           "所谓",
-          "究竟",
-          "与其"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Bắt nguồn từ dùng 源于."
       }
     ],
@@ -3640,12 +3640,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Màu sắc được xem là may mắn, cát tường nhất trong ngày Tết Trung Hoa là màu gì?",
         "options": [
-          "红色 (Màu đỏ)",
-          "黑色 (Màu đen)",
           "白色 (Màu trắng)",
-          "蓝色 (Màu xanh lam)"
+          "蓝色 (Màu xanh lam)",
+          "红色 (Màu đỏ)",
+          "黑色 (Màu đen)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "红色 là màu sắc biểu tượng của hỷ sự."
       },
       {
@@ -3653,12 +3653,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '十二____文化反映了中国人对时间与生命的哲学思考。'",
         "options": [
-          "生肖",
           "菜系",
           "座次",
-          "单号"
+          "单号",
+          "生肖"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "12 con giáp là 十二生肖."
       }
     ],
@@ -3916,12 +3916,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '两国人民的友谊拥有____的历史根基。'",
         "options": [
+          "差不多",
           "悠久",
           "甚至",
-          "究竟",
-          "差不多"
+          "究竟"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Lịch sử lâu đời dùng 悠久."
       }
     ],
@@ -4164,12 +4164,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Khoa khám và cấp cứu 24/24 trong bệnh viện gọi là gì?",
         "options": [
+          "收费处",
           "门诊",
           "急诊",
-          "挂号处",
-          "收费处"
+          "挂号处"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "急诊 (jízhěn) là khoa cấp cứu."
       },
       {
@@ -4177,12 +4177,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '请大家____票有序入场参观。'",
         "options": [
-          "凭",
           "由于",
           "既然",
-          "甚至"
+          "甚至",
+          "凭"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Căn cứ theo vé vào cửa dùng 凭."
       }
     ],
@@ -4438,12 +4438,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '伤口虽然缝合了，但依然感到____。'",
         "options": [
+          "不见不散",
           "隐隐作痛",
           "赞不绝口",
-          "显而易见",
-          "不见不散"
+          "显而易见"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Đau âm ỉ là 隐隐作痛."
       }
     ],
@@ -4685,12 +4685,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Yêu cầu quan trọng nhất trước khi đi lấy máu xét nghiệm sinh hóa vào buổi sáng là gì?",
         "options": [
+          "Chạy bộ 5km",
           "Ăn thật no",
           "Giữ bụng đói không ăn sáng (空腹)",
-          "Uống nước ngọt",
-          "Chạy bộ 5km"
+          "Uống nước ngọt"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Lấy máu xét nghiệm cần 空腹 (nhịn ăn)."
       },
       {
@@ -4698,12 +4698,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '____系了安全带，发生车祸时才没有受重伤。'",
         "options": [
-          "幸亏",
           "由于",
           "究竟",
-          "固然"
+          "固然",
+          "幸亏"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "May mắn thoát nạn dùng 幸亏."
       }
     ],
@@ -4946,12 +4946,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Cụm từ chỉ thời điểm uống thuốc sau bữa ăn trong tiếng Trung là gì?",
         "options": [
-          "饭前 (Trước ăn)",
           "饭后 (Sau ăn)",
           "空腹 (Bụng đói)",
-          "睡前 (Trước ngủ)"
+          "睡前 (Trước ngủ)",
+          "饭前 (Trước ăn)"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "饭后 (fànhòu) là sau bữa ăn."
       },
       {
@@ -4959,12 +4959,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '服药期间请____医嘱，戒烟戒酒。'",
         "options": [
+          "甚至",
           "遵照",
           "究竟",
-          "反而",
-          "甚至"
+          "反而"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Tuân thủ lời bác sĩ dặn dùng 遵照."
       }
     ],
@@ -5207,12 +5207,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Thành ngữ bốn chữ nào khuyên chúng ta học tập cần có trình tự từ dễ đến khó, không đốt cháy giai đoạn?",
         "options": [
-          "循序渐进",
-          "半途而废",
           "显而易见",
-          "不见不散"
+          "不见不散",
+          "循序渐进",
+          "半途而废"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "循序渐进 (xúnxù-jiànjìn) là đi từng bước vững chắc."
       },
       {
@@ -5220,12 +5220,12 @@ export const HSK_5_LESSONS = [
         "type": "multiple-choice",
         "question": "Điền từ: '经过考前____训练，他的答题速度明显提升了。'",
         "options": [
-          "冲刺",
           "所谓",
           "挂号",
-          "退房"
+          "退房",
+          "冲刺"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Luyện thi nước rút dùng 冲刺."
       }
     ],

@@ -1611,10 +1611,10 @@ const BASE_HSK_QUESTIONS = [
     audio_url: '',
     audio_script: '',
     options: [
-      { text: '经过几代科研工作者的艰苦攻关，使该型号超导量子芯片终于突破了关键技术瓶颈。', pinyin: 'Jīngguò jǐ dài kēyán gōngzuòzhě de jiānkǔ gōngguān, shǐ gāi xínghào...', translation: 'Mắc bệnh lạm dụng "经过...使..." làm triệt tiêu chủ ngữ thực của câu' },
-      { text: '在数字经济迅猛发展的今天，数据要素对实体产业的赋能效应日益凸显。', pinyin: 'Zài shùzì jīngjì xùnměng fāzhǎn de jīntiān, shùjù yàosù duì shítǐ chǎnyè...', translation: 'Câu chuẩn xác cấu trúc và sắc thái nghĩa' },
-      { text: '博大精深的中华传统文化，正以崭新的姿态融入当代青年群体的日常生活。', pinyin: 'Bódà jīngshēn de zhōnghuá chuántǒng wénhuà, zhèng yǐ zhǎnxīn de zītài...', translation: 'Câu chuẩn ngữ pháp' },
-      { text: '能否健全生态补偿长效机制，是守护绿水青山、实现区域协同发展的制度基石。', pinyin: 'Néng fǒu jiànquán shēngtài bǔcháng chángxiào jīzhì...', translation: 'Cấu trúc đối ứng hai mặt chuẩn xác' }
+      { text: '经过几代科研工作者的艰苦攻关，使该型号超导量子芯片终于突破了关键技术瓶颈。', pinyin: 'Jīngguò jǐ dài kēyán gōngzuòzhě de jiānkǔ gōngguān, shǐ gāi xínghào chāodǎo liàngzǐ xīnpiàn zhōngyú tūpò le guānjiàn jìshù píngjǐng.', translation: 'Trải qua nhiều thế hệ cán bộ nghiên cứu khoa học miệt mài đột phá, khiến chip lượng tử siêu dẫn mẫu này cuối cùng đã vượt qua nút thắt kỹ thuật then chốt.' },
+      { text: '在数字经济迅猛发展的今天，数据要素对实体产业的赋能效应日益凸显。', pinyin: 'Zài shùzì jīngjì xùnměng fāzhǎn de jīntiān, shùjù yàosù duì shítǐ chǎnyè de fùnéng xiàoyìng rìyì tūxiǎn.', translation: 'Trong bối cảnh kinh tế số phát triển vũ bão hiện nay, hiệu ứng tiếp sức của yếu tố dữ liệu đối với sản xuất thực ngày càng nổi bật.' },
+      { text: '博大精深的中华传统文化，正以崭新的姿态融入当代青年群体的日常生活。', pinyin: 'Bódà-jīngshēn de Zhōnghuá chuántǒng wénhuà, zhèng yǐ zhǎnxīn de zītài róngrù dāngdài qīngnián qúntǐ de rìcháng shēnghuó.', translation: 'Văn hóa truyền thống Trung Hoa sâu rộng uyên bác đang hòa nhập vào đời sống thường nhật của giới trẻ đương đại với diện mạo mới mẻ.' },
+      { text: '能否健全生态补偿长效机制，是守护绿水青山、实现区域协同发展的制度基石。', pinyin: 'Néng fǒu jiànquán shēngtài bǔcháng chángxiào jīzhì, shì shǒuhù lǜshuǐ-qīngshān, shíxiàn qūyù xiétóng fāzhǎn de zhìdù jīshí.', translation: 'Có hoàn thiện được cơ chế bồi hoàn sinh thái dài hạn hay không là nền tảng thể chế để bảo vệ non xanh nước biếc và phát triển hài hòa liên vùng.' }
     ],
     correct_option_index: 0,
     explanation: 'Câu A là dạng bệnh cú kinh điển nhất HSK 6: "Lạm dụng giới từ dẫn đến khuyết chủ ngữ" (介词滥用导致主语残缺). Dùng "经过...使...", cả hai vế đều biến thành trạng ngữ, khiến câu không còn chủ ngữ. Sửa đúng: Bỏ "使" để "该型号超导量子芯片" làm chủ ngữ chính của câu.',

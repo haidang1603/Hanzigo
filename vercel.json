@@ -1,4 +1,5 @@
 {
+  "regions": ["sin1"],
   "headers": [
     {
       "source": "/(.*)",
@@ -63,6 +64,19 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/data/(.*)\\.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -103,7 +117,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|assets/|images/|icons/|manifest\\.webmanifest$|sw\\.js$|robots\\.txt$|sitemap\\.xml$|.*\\.(?:html|json|xml|txt|js|css|svg|png|jpg|jpeg|webp|ico)$).*)",
+      "source": "/((?!api/|assets/|data/|images/|icons/|manifest\\.webmanifest$|sw\\.js$|robots\\.txt$|sitemap\\.xml$|.*\\.(?:html|json|xml|txt|js|css|svg|png|jpg|jpeg|webp|ico)$).*)",
       "destination": "/index.html"
     }
   ]
