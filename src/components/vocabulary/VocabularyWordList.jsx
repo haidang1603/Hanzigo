@@ -19,6 +19,10 @@ import {
 import AudioButton from '../AudioButton';
 import { playClickSound } from '../../utils/audio';
 import { DICT_HSK_LEVELS, GRID_PAGE_SIZE } from './vocabularyConstants';
+import {
+  buildWritingPracticeHash,
+  extractHanziQueue,
+} from '../../utils/hanziWritingEngine.ts';
 
 export function VocabularyDictionaryView({
   dictQuery,
@@ -212,21 +216,47 @@ export function VocabularyDictionaryView({
                   </div>
 
                   {/* Card Action Buttons */}
-                  <div className="pt-2 border-t border-[#F1E5D8] dark:border-[#2B3A4F] flex items-center justify-between gap-2">
-                    <button
-                      onClick={() => {
-                        playClickSound();
-                        setSelectedDictWord(item);
-                      }}
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-[#243447] dark:text-white transition-colors flex items-center gap-1 cursor-pointer"
-                    >
-                      <Info size={13} />
-                      <span>Chi tiết</span>
-                    </button>
+                  <div className="pt-2 border-t border-[#F1E5D8] dark:border-[#2B3A4F] flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playClickSound();
+                          setSelectedDictWord(item);
+                        }}
+                        className="min-h-11 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-[#243447] dark:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Info size={13} />
+                        <span>Chi tiết</span>
+                      </button>
+
+                      {extractHanziQueue(item.hanzi || item.simplified || '', 1).length > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            playClickSound();
+                            if (typeof window !== 'undefined') {
+                              window.location.hash = buildWritingPracticeHash({
+                                chars: item.hanzi || item.simplified,
+                                source: 'vocabulary',
+                                returnTo: '#vocabulary',
+                              });
+                            }
+                          }}
+                          aria-label={`Tập viết từ ${item.hanzi || item.simplified}`}
+                          className="min-h-11 px-2.5 py-1.5 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-xs font-bold text-[#E85D3F] transition-colors inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <PenTool size={13} />
+                          <span>Tập viết</span>
+                        </button>
+                      )}
+                    </div>
 
                     <button
+                      type="button"
                       onClick={(e) => handleSaveDictToSrs(e, item)}
-                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                      className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer ${
                         isSaved
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                           : 'bg-[#E85D3F] hover:bg-[#CB4529] text-white shadow-xs active:scale-95'
@@ -502,27 +532,44 @@ export default function VocabularyWordList({
 
               {/* Quick Cross Practice */}
               {(onSelectWriting || onSelectPronounce || setActiveTab) && (
-                <div className="flex items-center gap-1.5 pt-2 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F1E5D8]/70 dark:border-[#2B3A4F]/70">
+                  {extractHanziQueue(item.hanzi || '', 1).length > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        playClickSound();
+                        if (typeof window !== 'undefined') {
+                          window.location.hash = buildWritingPracticeHash({
+                            chars: item.hanzi,
+                            source: 'vocabulary',
+                            returnTo: '#vocabulary',
+                          });
+                        } else if (onSelectWriting) {
+                          onSelectWriting(item);
+                        } else if (setActiveTab) {
+                          setActiveTab('writing');
+                        }
+                      }}
+                      aria-label={`Tập viết từ ${item.hanzi}`}
+                      title="Chuyển sang trang Luyện viết chữ này"
+                      className="flex-1 min-h-11 py-1.5 px-2 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] hover:bg-orange-50 dark:hover:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-[#F1E5D8] dark:border-[#2B3A4F] text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
+                    >
+                      <PenTool size={12} />
+                      <span>Tập viết</span>
+                    </button>
+                  )}
                   <button
-                    onClick={() => {
-                      if (onSelectWriting) onSelectWriting(item);
-                      else if (setActiveTab) setActiveTab('writing');
-                    }}
-                    title="Chuyển sang trang Luyện viết chữ này"
-                    className="flex-1 py-1.5 px-2 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] hover:bg-orange-50 dark:hover:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-[#F1E5D8] dark:border-[#2B3A4F] text-[10px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
-                  >
-                    <PenTool size={11} />
-                    <span>Viết chữ</span>
-                  </button>
-                  <button
-                    onClick={() => {
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
                       if (onSelectPronounce) onSelectPronounce(item);
                       else if (setActiveTab) setActiveTab('pronunciation');
                     }}
                     title="Chuyển sang trang Luyện phát âm từ này"
-                    className="flex-1 py-1.5 px-2 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-[#F1E5D8] dark:border-[#2B3A4F] text-[10px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
+                    className="flex-1 min-h-11 py-1.5 px-2 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-[#F1E5D8] dark:border-[#2B3A4F] text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
                   >
-                    <Mic size={11} />
+                    <Mic size={12} />
                     <span>Phát âm</span>
                   </button>
                 </div>

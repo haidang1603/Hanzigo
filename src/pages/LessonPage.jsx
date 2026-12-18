@@ -883,6 +883,8 @@ export default function LessonPage({
               savedWordsSet={savedWordsSet}
               showPinyin={showPinyin}
               lessonLevel={lessonMeta.level}
+              lessonId={lessonMeta?.canonicalId || lessonMeta?.stringId || String(currentLessonId)}
+              returnTo={`#lesson?id=${lessonMeta?.canonicalId || lessonMeta?.stringId || String(currentLessonId)}`}
               onSpeakChinese={speakChinese}
               onSaveWord={handleSaveWordToWorkspace}
             />

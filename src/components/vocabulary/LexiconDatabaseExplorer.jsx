@@ -4,12 +4,17 @@ import {
   BookmarkPlus,
   Database,
   Layers,
+  PenTool,
   Search,
   Sparkles,
   X,
 } from 'lucide-react';
 import AudioButton from '../AudioButton';
 import { playClickSound } from '../../utils/audio';
+import {
+  buildWritingPracticeHash,
+  extractHanziQueue,
+} from '../../utils/hanziWritingEngine.ts';
 import {
   DEFAULT_PAGE_LIMIT,
   fetchLexiconCounts,
@@ -351,23 +356,46 @@ export default function LexiconDatabaseExplorer({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <span className="text-xs text-[#748092] flex items-center gap-1">
                     <Layers size={12} />
                     <span>{item.pos || 'Từ vựng'}</span>
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => handleSaveItem(e, item)}
-                    className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                      isSaved
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-[#E85D3F]'
-                    }`}
-                  >
-                    {isSaved ? <BookmarkCheck size={14} /> : <BookmarkPlus size={14} />}
-                    <span>{isSaved ? 'Đã lưu SRS' : 'Lưu SRS'}</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {extractHanziQueue(item.hanzi || '', 1).length > 0 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          playClickSound();
+                          if (typeof window !== 'undefined') {
+                            window.location.hash = buildWritingPracticeHash({
+                              chars: item.hanzi,
+                              source: 'vocabulary',
+                              returnTo: '#vocabulary',
+                            });
+                          }
+                        }}
+                        aria-label={`Tập viết từ ${item.hanzi}`}
+                        className="min-h-11 px-3 py-2 rounded-xl text-xs font-bold bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-[#E85D3F] inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        <PenTool size={14} />
+                        <span>Tập viết</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => handleSaveItem(e, item)}
+                      className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                        isSaved
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-[#E85D3F]'
+                      }`}
+                    >
+                      {isSaved ? <BookmarkCheck size={14} /> : <BookmarkPlus size={14} />}
+                      <span>{isSaved ? 'Đã lưu SRS' : 'Lưu SRS'}</span>
+                    </button>
+                  </div>
                 </div>
               </article>
             );

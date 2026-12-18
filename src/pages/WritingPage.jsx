@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useMemo } from 'react';
 import { 
   Search, 
   Sparkles, 
@@ -9,7 +9,8 @@ import {
   Grid, 
   Check, 
   Repeat, 
-  Printer
+  Printer,
+  PenTool
 } from 'lucide-react';
 import StrokeOrderPlayer from '../components/dictionary/StrokeOrderPlayer';
 import InteractiveWritingPad from '../components/dictionary/InteractiveWritingPad';
@@ -20,6 +21,16 @@ import WorksheetGeneratorModal from '../components/dictionary/WorksheetGenerator
 import HskWritingEvaluator from '../features/writing/HskWritingEvaluator.tsx';
 import AudioButton from '../components/AudioButton';
 import SectionSubNavTabs from '../components/common/SectionSubNavTabs.jsx';
+import { parseWritingPracticeHash } from '../utils/hanziWritingEngine.ts';
+
+const HanziWritingStudio = React.lazy(() =>
+  import('../features/writing-studio/HanziWritingStudio.tsx')
+);
+
+function hasStudioDeepLink(rawHash = '') {
+  const parsed = parseWritingPracticeHash(rawHash);
+  return parsed.charList.length > 0 || Boolean(parsed.lessonId);
+}
 import { 
   searchCharacters, 
   getCharacterDetail, 
@@ -65,6 +76,11 @@ export default function WritingPage({
     ? (Array.from(targetVocab.hanzi).find(c => /[\u4e00-\u9fa5]/.test(c)) || '你')
     : (getUrlInitialChar() || '你');
 
+  const [writingView, setWritingView] = useState(() =>
+    typeof window !== 'undefined' && hasStudioDeepLink(window.location.hash)
+      ? 'studio'
+      : 'dictionary'
+  );
   const [selectedChar, setSelectedChar] = useState(initialTargetChar);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -106,19 +122,24 @@ export default function WritingPage({
 
   // Synchronize URL hash when selected character changes for shareable link
   useEffect(() => {
-    if (!selectedChar) return;
+    if (!selectedChar || writingView === 'studio') return;
     try {
+      if (hasStudioDeepLink(window.location.hash)) return;
       const currentTab = window.location.hash.startsWith('#dictionary') ? 'dictionary' : 'writing';
       const expectedHash = `#${currentTab}?char=${encodeURIComponent(selectedChar)}`;
       if (window.location.hash !== expectedHash && !window.location.hash.includes('access_token')) {
         window.history.replaceState(null, '', expectedHash);
       }
     } catch {}
-  }, [selectedChar]);
+  }, [selectedChar, writingView]);
 
   // Listen to external hash changes (e.g. browser back/forward or navigation)
   useEffect(() => {
     const handleHashChange = () => {
+      if (hasStudioDeepLink(window.location.hash)) {
+        setWritingView('studio');
+        return;
+      }
       const urlChar = getUrlInitialChar();
       if (urlChar && urlChar !== selectedChar) {
         setSelectedChar(urlChar);
@@ -297,6 +318,51 @@ export default function WritingPage({
   return (
     <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
       <SectionSubNavTabs group="vocab_grammar" activeId="writing" setActiveTab={setActiveTab} />
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setWritingView('dictionary');
+            if (typeof window !== 'undefined' && hasStudioDeepLink(window.location.hash)) {
+              window.history.replaceState(null, '', '#writing');
+            }
+          }}
+          className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+            writingView === 'dictionary'
+              ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-xs'
+              : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-slate-200 hover:border-[#E85D3F]'
+          }`}
+        >
+          <BookOpen className="w-4 h-4" />
+          <span>Từ điển &amp; Bút thuận</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setWritingView('studio')}
+          className={`min-h-11 px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1.5 ${
+            writingView === 'studio'
+              ? 'bg-[#E85D3F] text-white border-[#E85D3F] shadow-xs'
+              : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-slate-200 hover:border-[#E85D3F]'
+          }`}
+        >
+          <PenTool className="w-4 h-4" />
+          <span>Phòng Tập viết 3 bậc</span>
+        </button>
+      </div>
+
+      {writingView === 'studio' ? (
+        <Suspense
+          fallback={
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-center text-xs font-bold text-[#748092]">
+              Đang tải Phòng Tập viết chữ Hán...
+            </div>
+          }
+        >
+          <HanziWritingStudio user={user} />
+        </Suspense>
+      ) : (
+        <>
       
       {/* 1. Compact Page Header & Search Bar */}
       <div className="bg-gradient-to-br from-[#FFF9F2] via-white to-[#FCEEE2] dark:from-[#131B24] dark:via-[#1E293B] dark:to-[#0F172A] rounded-2xl p-4 sm:p-6 border border-[#F1E5D8] dark:border-[#334155] shadow-sm relative overflow-hidden">
@@ -737,6 +803,8 @@ export default function WritingPage({
           <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
+      )}
+        </>
       )}
     </div>
   );

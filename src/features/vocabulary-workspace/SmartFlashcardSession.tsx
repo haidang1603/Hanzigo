@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Volume2, RotateCw, ArrowLeft, CheckCircle2, Sparkles } from 'lucide-react';
+import { Volume2, RotateCw, ArrowLeft, CheckCircle2, Sparkles, PenTool } from 'lucide-react';
+import {
+  buildWritingPracticeHash,
+  extractHanziQueue,
+} from '../../utils/hanziWritingEngine.ts';
 import {
   scheduleNextReview,
   saveVocabItemReview,
@@ -381,7 +385,27 @@ export const SmartFlashcardSession: React.FC<SmartFlashcardSessionProps> = ({
                 ))}
               </div>
 
-              <div className="flex justify-end">
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {extractHanziQueue(item.simplified || '', 1).length > 0 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (typeof window !== 'undefined') {
+                        window.location.hash = buildWritingPracticeHash({
+                          chars: item.simplified,
+                          source: 'srs',
+                          returnTo: '#vocabulary',
+                        });
+                      }
+                    }}
+                    aria-label={`Tập viết từ ${item.simplified}`}
+                    className="min-h-11 inline-flex items-center gap-1.5 rounded-xl border border-[#F1E5D8] bg-[#FFF9F2] hover:border-[#E85D3F] px-3 py-1.5 text-xs font-bold text-[#E85D3F] transition cursor-pointer"
+                  >
+                    <PenTool className="w-3.5 h-3.5" />
+                    <span>Tập viết</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleMarkMasteredDirect}

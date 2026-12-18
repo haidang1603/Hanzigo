@@ -16,6 +16,10 @@ import {
 import AudioButton from '../AudioButton';
 import AiContextBadge from '../personalization/AiContextBadge.jsx';
 import { SRS_QUALITY } from '../../utils/srsEngine';
+import {
+  buildWritingPracticeHash,
+  extractHanziQueue,
+} from '../../utils/hanziWritingEngine.ts';
 
 export function VocabularyQuizView({
   currentCard,
@@ -367,19 +371,31 @@ export default function SrsReviewSessionView({
 
         {/* Cross-practice Quick Access */}
         {(onSelectWriting || onSelectPronounce || setActiveTab) && (
-          <div className="flex items-center gap-2 pt-2 border-t border-[#F1E5D8] dark:border-[#2B3A4F]">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onSelectWriting) onSelectWriting(currentCard);
-                else if (setActiveTab) setActiveTab('writing');
-              }}
-              className="flex-1 min-h-11 py-1.5 px-2.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/50 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
-            >
-              <PenTool size={13} />
-              <span>✍️ Luyện viết chữ</span>
-            </button>
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F1E5D8] dark:border-[#2B3A4F]">
+            {extractHanziQueue(currentCard.hanzi || '', 1).length > 0 && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (typeof window !== 'undefined') {
+                    window.location.hash = buildWritingPracticeHash({
+                      chars: currentCard.hanzi,
+                      source: 'srs',
+                      returnTo: '#vocabulary',
+                    });
+                  } else if (onSelectWriting) {
+                    onSelectWriting(currentCard);
+                  } else if (setActiveTab) {
+                    setActiveTab('writing');
+                  }
+                }}
+                aria-label={`Tập viết từ ${currentCard.hanzi}`}
+                className="flex-1 min-h-11 py-1.5 px-2.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/50 text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+              >
+                <PenTool size={13} />
+                <span>Tập viết</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={(e) => {
@@ -387,10 +403,10 @@ export default function SrsReviewSessionView({
                 if (onSelectPronounce) onSelectPronounce(currentCard);
                 else if (setActiveTab) setActiveTab('pronunciation');
               }}
-              className="flex-1 min-h-11 py-1.5 px-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+              className="flex-1 min-h-11 py-1.5 px-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
             >
               <Mic size={13} />
-              <span>🎙️ Luyện phát âm</span>
+              <span>Luyện phát âm</span>
             </button>
           </div>
         )}
