@@ -62,18 +62,18 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
       <div
         role="dialog"
         aria-label="Thông báo chấp thuận Cookie và Lưu trữ"
-        className="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto rounded-2xl bg-[#0a0a1f]/95 border border-[#00D4FF]/30 backdrop-blur-xl text-slate-100 shadow-[0_16px_50px_rgba(0,212,255,0.18)] p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-4 duration-200"
+        className="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto rounded-2xl bg-white/95 dark:bg-[#1E293B]/95 border border-[#F1E5D8] dark:border-[#2B3A4F] backdrop-blur-xl text-[#243447] dark:text-white shadow-2xl p-4 sm:p-5 animate-in fade-in slide-in-from-bottom-4 duration-200"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#00D4FF] uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#E85D3F] uppercase tracking-wider">
               <Cookie className="w-4 h-4 shrink-0" />
               <span>Quyền riêng tư &amp; Tùy chọn lưu trữ HanziGo</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5B6B7F] dark:text-slate-300 leading-relaxed">
               HanziGo sử dụng bộ nhớ trình duyệt để duy trì đăng nhập an toàn, lưu tiến độ học tập
               khi ngoại tuyến và tùy chọn giao diện. Cookie phân tích mặc định{' '}
-              <strong className="text-white">tắt</strong> cho đến khi bạn đồng ý.{' '}
+              <strong className="text-[#243447] dark:text-white">tắt</strong> cho đến khi bạn đồng ý.{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -83,7 +83,7 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                     window.location.hash = '#cookies';
                   }
                 }}
-                className="text-[#00D4FF] underline hover:text-cyan-300 cursor-pointer font-semibold"
+                className="text-[#E85D3F] underline hover:opacity-80 cursor-pointer font-semibold"
               >
                 Xem Chính sách Cookie
               </button>
@@ -94,7 +94,7 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
             <button
               type="button"
               onClick={handleEssentialOnly}
-              className="min-h-11 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] hover:border-[#E85D3F] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
             >
               Chỉ dùng thiết yếu
             </button>
@@ -105,7 +105,7 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                 setDraftPrefs(getStoragePreferences());
                 setShowQuickModal(true);
               }}
-              className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-[#00D4FF]/40 text-[#00D4FF] text-xs font-semibold transition cursor-pointer"
+              className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-[#E85D3F]/30 text-[#E85D3F] dark:text-orange-300 hover:border-[#E85D3F] text-xs font-semibold transition cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Tùy chỉnh lưu trữ</span>
@@ -114,7 +114,7 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="min-h-11 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00D4FF] hover:brightness-110 text-[#0a0a1f] text-xs font-bold shadow-md transition cursor-pointer"
+              className="min-h-11 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] text-white text-xs font-bold shadow-md transition cursor-pointer"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Chấp nhận tất cả</span>
@@ -125,42 +125,42 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
 
       {/* Modal Tùy chỉnh nhanh */}
       {showQuickModal && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="w-full max-w-lg rounded-2xl bg-[#0a0a1f] border border-[#00D4FF]/35 text-slate-100 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#243447] dark:text-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#F1E5D8] dark:border-[#2B3A4F]">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#00D4FF]" />
-                <h3 className="text-sm font-bold text-white">Tùy chỉnh Lưu trữ &amp; Cookie</h3>
+                <ShieldCheck className="w-5 h-5 text-[#E85D3F]" />
+                <h3 className="text-sm font-bold text-[#243447] dark:text-white">Tùy chỉnh Lưu trữ &amp; Cookie</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowQuickModal(false)}
-                className="p-1.5 rounded-lg bg-slate-800/80 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#FFF9F2] dark:bg-[#131B24] text-[#748092] hover:text-[#243447] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-5 space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F]">
                 <div>
-                  <div className="font-bold text-white flex items-center gap-1.5">
-                    <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="font-bold text-[#243447] dark:text-white flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Lưu trữ Thiết yếu</span>
                   </div>
-                  <p className="text-slate-400 mt-0.5">
+                  <p className="text-[#748092] dark:text-slate-400 mt-0.5">
                     Phiên đăng nhập Supabase Auth, bảo mật RBAC &amp; CSRF (luôn bật).
                   </p>
                 </div>
-                <span className="px-2 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">
+                <span className="px-2 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
                   BẮT BUỘC
                 </span>
               </div>
 
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer">
+              <label className="flex items-center justify-between p-3 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] cursor-pointer">
                 <div className="pr-3">
-                  <div className="font-bold text-white">Tùy chọn giao diện (Functional)</div>
-                  <p className="text-slate-400 mt-0.5">
+                  <div className="font-bold text-[#243447] dark:text-white">Tùy chọn giao diện (Functional)</div>
+                  <p className="text-[#748092] dark:text-slate-400 mt-0.5">
                     Giao diện sáng/tối, cỡ chữ, chế độ Pinyin/Phồn thể &amp; tốc độ Audio.
                   </p>
                 </div>
@@ -170,14 +170,14 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                   onChange={(e) =>
                     setDraftPrefs((prev) => ({ ...prev, functional: e.target.checked }))
                   }
-                  className="w-4 h-4 accent-[#00D4FF]"
+                  className="w-4 h-4 accent-[#E85D3F]"
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer">
+              <label className="flex items-center justify-between p-3 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] cursor-pointer">
                 <div className="pr-3">
-                  <div className="font-bold text-white">Dữ liệu học tập cục bộ (Offline)</div>
-                  <p className="text-slate-400 mt-0.5">
+                  <div className="font-bold text-[#243447] dark:text-white">Dữ liệu học tập cục bộ (Offline)</div>
+                  <p className="text-[#748092] dark:text-slate-400 mt-0.5">
                     Lưu nháp bài thi HSK, từ vựng tạm thời và hàng đợi đồng bộ khi mất mạng.
                   </p>
                 </div>
@@ -187,14 +187,14 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                   onChange={(e) =>
                     setDraftPrefs((prev) => ({ ...prev, local_learning: e.target.checked }))
                   }
-                  className="w-4 h-4 accent-[#00D4FF]"
+                  className="w-4 h-4 accent-[#E85D3F]"
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer">
+              <label className="flex items-center justify-between p-3 rounded-xl bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] cursor-pointer">
                 <div className="pr-3">
-                  <div className="font-bold text-white">Phân tích trải nghiệm (Analytics)</div>
-                  <p className="text-slate-400 mt-0.5">
+                  <div className="font-bold text-[#243447] dark:text-white">Phân tích trải nghiệm (Analytics)</div>
+                  <p className="text-[#748092] dark:text-slate-400 mt-0.5">
                     Thống kê hiệu năng ẩn danh giúp cải thiện chất lượng bài học.
                   </p>
                 </div>
@@ -204,16 +204,16 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                   onChange={(e) =>
                     setDraftPrefs((prev) => ({ ...prev, analytics: e.target.checked }))
                   }
-                  className="w-4 h-4 accent-[#00D4FF]"
+                  className="w-4 h-4 accent-[#E85D3F]"
                 />
               </label>
             </div>
 
-            <div className="px-5 py-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-950/70">
+            <div className="px-5 py-4 border-t border-[#F1E5D8] dark:border-[#2B3A4F] flex flex-wrap items-center justify-between gap-2 bg-[#FAF6F0] dark:bg-[#0F172A]">
               <button
                 type="button"
                 onClick={openFullStoragePage}
-                className="text-xs text-[#00D4FF] hover:underline font-semibold cursor-pointer"
+                className="text-xs text-[#E85D3F] hover:underline font-semibold cursor-pointer"
               >
                 Mở trang Tùy chọn lưu trữ đầy đủ →
               </button>
@@ -221,14 +221,14 @@ export default function CookieStorageConsentBanner({ setActiveTab }) {
                 <button
                   type="button"
                   onClick={() => setShowQuickModal(false)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer"
+                  className="min-h-11 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] text-[#5B6B7F] dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
                   Hủy
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveQuickCustomize}
-                  className="px-4 py-1.5 rounded-xl bg-[#00D4FF] text-[#0a0a1f] text-xs font-bold cursor-pointer"
+                  className="min-h-11 px-4 py-1.5 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] text-white text-xs font-bold cursor-pointer"
                 >
                   Lưu tùy chọn
                 </button>
