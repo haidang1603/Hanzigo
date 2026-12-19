@@ -1595,4 +1595,394 @@ export const HSK3_GRAMMAR_EXPANSION = [
     ],
     relatedLessonId: 'l-319',
   },
+  {
+    id: 'gf-h3-082',
+    code: 'GF-3-082',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu đặc biệt',
+    title: 'Câu chữ 被 với bổ ngữ kết quả và tân ngữ giữ lại',
+    pattern: 'Đối tượng chịu tác động + 被 + Tác nhân + Động từ + Bổ ngữ kết quả / xu hướng + Tân ngữ giữ lại',
+    explanationVi:
+      'Trong câu bị động nâng cao ở bậc HSK 3, phía sau động từ kèm bổ ngữ kết quả hoặc xu hướng vẫn có thể giữ lại một tân ngữ thuộc quyền sở hữu hoặc một phần của chủ ngữ (như số lượng, bộ phận, vật bị lấy mất).',
+    vietnamesePitfallVi:
+      'Người Việt hay dịch máy móc thành câu không có tác nhân hoặc đặt tân ngữ giữ lại lên trước 被; nhớ đặt phần còn sót/bị tác động cụ thể ở cuối sau động từ và bổ ngữ.',
+    examples: [
+      {
+        hanzi: '昨天我被同学借走了一把雨伞，今天还没还。',
+        pinyin: 'Zuótiān wǒ bèi tóngxué jièzǒu le yì bǎ yǔsǎn, jīntiān hái méi huán.',
+        vi: 'Hôm qua tôi bị bạn học mượn mất một chiếc ô, hôm nay vẫn chưa trả.',
+      },
+      {
+        hanzi: '桌子上的苹果被弟弟吃掉了两个。',
+        pinyin: 'Zhuōzi shang de píngguǒ bèi dìdi chīdiào le liǎng ge.',
+        vi: 'Số táo trên bàn đã bị em trai ăn mất hai quả rồi.',
+      },
+    ],
+    relatedLessonId: 'l-310',
+  },
+  {
+    id: 'gf-h3-083',
+    code: 'GF-3-083',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu đặc biệt',
+    title: 'So sánh phủ định với 不比 (không hơn / bằng hoặc kém)',
+    pattern: 'Chủ thể A + 不比 + Chủ thể B + Tính từ',
+    explanationVi:
+      'Cấu trúc 不比 dùng để phủ nhận một nhận định so sánh hơn, mang nghĩa "A không hơn B" (có thể ngang bằng hoặc kém hơn B). Thường dùng khi phản bác lại lời nhận xét hay lo lắng quá mức của người nghe.',
+    vietnamesePitfallVi:
+      'Đừng đánh đồng 不比 với 没有: 没有 khẳng định rõ A kém hơn B (A < B), còn 不比 chỉ bác bỏ ý A vượt trội hơn B (A ≤ B).',
+    examples: [
+      {
+        hanzi: '今天的天气不比昨天冷，你不用穿太多衣服。',
+        pinyin: 'Jīntiān de tiānqì bù bǐ zuótiān lěng, nǐ bú yòng chuān tài duō yīfu.',
+        vi: 'Thời tiết hôm nay không lạnh hơn hôm qua đâu, bạn không cần mặc quá nhiều áo.',
+      },
+      {
+        hanzi: '坐地铁去机场不比打车慢，而且还省钱。',
+        pinyin: 'Zuò dìtiě qù jīchǎng bù bǐ dǎchē màn, érqiě hái shěngqián.',
+        vi: 'Đi tàu điện ngầm ra sân bay không chậm hơn đi taxi, mà lại còn tiết kiệm tiền.',
+      },
+    ],
+    relatedLessonId: 'l-319',
+  },
+  {
+    id: 'gf-h3-084',
+    code: 'GF-3-084',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu đặc biệt',
+    title: 'So sánh bằng với 跟 / 和……(不)一样',
+    pattern: 'Chủ thể A + 跟 / 和 + Chủ thể B + (不)一样 + (Tính từ)',
+    explanationVi:
+      'Dùng để đối chiếu sự giống nhau hoặc khác biệt giữa hai đối tượng A và B. Sau 一样 có thể thêm tính từ để nêu rõ phương diện so sánh (一样高, 一样便宜), không chèn 很 hay 非常 vào trước tính từ đó.',
+    vietnamesePitfallVi:
+      'Không được thêm phó từ mức độ vào trước tính từ sau 一样 (sai: 跟他一样很高); nếu muốn nhấn mạnh giống hoàn toàn có thể thêm 完全 trước 一样.',
+    examples: [
+      {
+        hanzi: '这件外套的颜色跟我昨天买的那件一样。',
+        pinyin: 'Zhè jiàn wàitào de yánsè gēn wǒ zuótiān mǎi de nà jiàn yíyàng.',
+        vi: 'Màu sắc của chiếc áo khoác này giống hệt chiếc tôi mua hôm qua.',
+      },
+      {
+        hanzi: '南方的冬天和北方的冬天不一样，没有那么冷。',
+        pinyin: 'Nánfāng de dōngtiān hé běifāng de dōngtiān bù yíyàng, méiyǒu nàme lěng.',
+        vi: 'Mùa đông miền Nam không giống mùa đông miền Bắc, không lạnh đến thế.',
+      },
+    ],
+    relatedLessonId: 'l-319',
+  },
+  {
+    id: 'gf-h3-085',
+    code: 'GF-3-085',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Bổ ngữ mức độ cao với 得很 và 极了',
+    pattern: 'Chủ ngữ + Tính từ / Động từ tâm lý + 得很 / 极了',
+    explanationVi:
+      'Cả 得很 và 极了 đều đặt ngay sau tính từ hoặc động từ chỉ tâm lý để biểu đạt mức độ rất cao, tự nhiên trong khẩu ngữ tiếng Trung. 极了 mang sắc thái cảm thán mạnh hơn ("vô cùng", "hết sức"), còn 得很 gần với "rất / lắm".',
+    vietnamesePitfallVi:
+      'Tuyệt đối không dùng đồng thời 很 phía trước và 得很 / 极了 phía sau (sai: 很高兴极了 hoặc 很热得很); chỉ giữ lại bổ ngữ mức độ ở cuối.',
+    examples: [
+      {
+        hanzi: '听说明天不用加班，同事们都高兴极了。',
+        pinyin: 'Tīngshuō míngtiān bú yòng jiābān, tóngshìmen dōu gāoxìng jíle.',
+        vi: 'Nghe nói ngày mai không phải tăng ca, các đồng nghiệp đều vui hết sức.',
+      },
+      {
+        hanzi: '今天外面的太阳太大了，街上热得很。',
+        pinyin: 'Jīntiān wàimiàn de tàiyáng tài dà le, jiē shang rè de hěn.',
+        vi: 'Hôm nay nắng bên ngoài gắt quá, ngoài phố nóng lắm.',
+      },
+    ],
+    relatedLessonId: 'l-315',
+  },
+  {
+    id: 'gf-h3-086',
+    code: 'GF-3-086',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Bổ ngữ số lượng biểu thị mức chênh lệch trong câu so sánh',
+    pattern: 'Chủ thể A + 比 + Chủ thể B + Tính từ + Số lượng cụ thể / 一点儿 / 得多',
+    explanationVi:
+      'Trong câu so sánh chữ 比, để nói rõ hơn kém bao nhiêu, ta đặt số lượng cụ thể (五厘米, 两岁) hoặc cụm ước lượng (一点儿, 一些, 得多, 多了) ngay phía sau tính từ.',
+    vietnamesePitfallVi:
+      'Không được đặt phó từ mức độ như 很, 非常 trước tính từ trong câu 比; thay vào đó hãy dùng 得多 hoặc 多了 ở cuối câu để biểu thị chênh lệch lớn.',
+    examples: [
+      {
+        hanzi: '我哥哥比我高五厘米，也比我瘦一点儿。',
+        pinyin: 'Wǒ gēge bǐ wǒ gāo wǔ límǐ, yě bǐ wǒ shòu yìdiǎnr.',
+        vi: 'Anh trai tôi cao hơn tôi năm xăng-ti-mét, và cũng gầy hơn tôi một chút.',
+      },
+      {
+        hanzi: '坐高铁比坐普通火车快得多，只要两个小时。',
+        pinyin: 'Zuò gāotiě bǐ zuò pǔtōng huǒchē kuài de duō, zhǐ yào liǎng ge xiǎoshí.',
+        vi: 'Đi tàu cao tốc nhanh hơn đi tàu hỏa thường nhiều, chỉ mất có hai tiếng.',
+      },
+    ],
+    relatedLessonId: 'l-319',
+  },
+  {
+    id: 'gf-h3-087',
+    code: 'GF-3-087',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Động từ ly hợp tách đôi chèn trợ từ, thời lượng hoặc số lần',
+    pattern: 'Động từ thành phần 1 + 了 / 过 + Thời lượng / Số lượng + Danh từ thành phần 2',
+    explanationVi:
+      'Động từ ly hợp hai âm tiết (như 见面, 洗澡, 睡觉, 唱歌, 帮忙) thực chất có cấu tạo động–tân bên trong. Khi cần thêm 了, 过, lượng thời gian hay số lần, ta phải tách đôi và chèn thành phần đó vào giữa.',
+    vietnamesePitfallVi:
+      'Không gắn tân ngữ trực tiếp sau động từ ly hợp (sai: 见面他, 帮忙你); phải đưa đối tượng lên trước bằng giới từ 跟 / 给 (跟他见面, 给你帮忙).',
+    examples: [
+      {
+        hanzi: '我们好久没联系了，上周才见了一次面。',
+        pinyin: 'Wǒmen hǎojiǔ méi liánxì le, shàng zhōu cái jiàn le yí cì miàn.',
+        vi: 'Chúng tôi lâu lắm không liên lạc rồi, tuần trước mới gặp nhau một lần.',
+      },
+      {
+        hanzi: '他打完球回来很累，洗了个澡就去睡觉了。',
+        pinyin: 'Tā dǎwán qiú huílai hěn lèi, xǐ le ge zǎo jiù qù shuìjiào le.',
+        vi: 'Cậu ấy đánh bóng về rất mệt, tắm một cái rồi đi ngủ ngay.',
+      },
+    ],
+    relatedLessonId: 'l-306',
+  },
+  {
+    id: 'gf-h3-088',
+    code: 'GF-3-088',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Lặp lại tính từ song âm tiết dạng AABB làm định ngữ hoặc trạng ngữ',
+    pattern: 'Tính từ lặp (AABB) + (的 + Danh từ)  |  Tính từ lặp (AABB) + 地 + Động từ',
+    explanationVi:
+      'Tính từ song âm tiết khi lặp theo khuôn AABB (như 干干净净, 高高兴兴, 认认真真) giúp tăng tính miêu tả sinh động và mức độ rõ rệt của trạng thái, thường làm định ngữ, trạng ngữ hoặc bổ ngữ trạng thái.',
+    vietnamesePitfallVi:
+      'Không lặp thành ABAB với tính từ miêu tả (sai: 干净干净 -> đúng: 干干净净), và không thêm 很 hay 非常 phía trước dạng AABB.',
+    examples: [
+      {
+        hanzi: '妈妈把整个房间都收拾得干干净净的。',
+        pinyin: 'Māma bǎ zhěnggè fángjiān dōu shōushi de gāngānjìngjìng de.',
+        vi: 'Mẹ dọn dẹp cả căn phòng sạch sẽ tinh tươm.',
+      },
+      {
+        hanzi: '孩子们高高兴兴地背着书包走进了教室。',
+        pinyin: 'Háizimen gāogāoxìngxìng de bēi zhe shūbāo zǒujìn le jiàoshì.',
+        vi: 'Lũ trẻ vui vẻ đeo cặp sách bước vào trong lớp học.',
+      },
+    ],
+    relatedLessonId: 'l-315',
+  },
+  {
+    id: 'gf-h3-089',
+    code: 'GF-3-089',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu phức',
+    title: 'Cấu trúc chuyển biến tự nhiên: Động từ + 着 + Động từ + 着 + 就……',
+    pattern: 'Chủ ngữ + Động từ 1 + 着 + Động từ 1 + 着 + 就 + Động từ 2',
+    explanationVi:
+      'Lặp lại cụm động từ kèm 着 ở đầu câu để diễn tả khi đang duy trì hành động thứ nhất một cách liên tục thì hành động hoặc trạng thái thứ hai tự nhiên diễn ra mà không chủ ý.',
+    vietnamesePitfallVi:
+      'Hai động từ được lặp trước chữ 就 phải là cùng một động từ đơn âm tiết hoặc song âm tiết mang tính kéo dài; không dùng với động từ tức thời như 死, 忘.',
+    examples: [
+      {
+        hanzi: '她坐在沙发上看书，看着看着就睡着了。',
+        pinyin: 'Tā zuò zài shāfā shang kànshū, kànzhe kànzhe jiù shuìzháo le.',
+        vi: 'Cô ấy ngồi trên ghế xô-pha đọc sách, đang đọc thì ngủ thiếp đi mất.',
+      },
+      {
+        hanzi: '大家一起聊天，说着说着就忘了时间。',
+        pinyin: 'Dàjiā yìqǐ liáotiān, shuōzhe shuōzhe jiù wàng le shíjiān.',
+        vi: 'Mọi người trò chuyện cùng nhau, đang nói chuyện thì quên mất cả thời gian.',
+      },
+    ],
+    relatedLessonId: 'l-317',
+  },
+  {
+    id: 'gf-h3-090',
+    code: 'GF-3-090',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phó từ biểu thị suýt xảy ra: 差点儿 (没) + Động từ',
+    pattern: 'Chủ ngữ + 差点儿 (没) + Sự việc không mong muốn  |  Chủ ngữ + 差点儿没 + Sự việc mong muốn',
+    explanationVi:
+      'Với sự việc KHÔNG mong muốn (摔倒, 迟到, 忘了), cả 差点儿 + Động từ và 差点儿没 + Động từ đều cùng nghĩa "suýt nữa thì xảy ra (nhưng thực tế không xảy ra)". Với sự việc mong muốn (赶上, 买到), 差点儿没 mới nghĩa là "suýt nữa không làm được (may mà kịp)".',
+    vietnamesePitfallVi:
+      'Đây là bẫy đọc hiểu kinh điển ở HSK 3: thấy 我差点儿没迟到 không được dịch máy móc thành "tôi đến muộn", mà nghĩa đúng là "tôi suýt nữa đã đi muộn (cuối cùng vẫn kịp giờ)".',
+    examples: [
+      {
+        hanzi: '路上太滑了，我早上差点儿摔倒。',
+        pinyin: 'Lù shang tài huá le, wǒ zǎoshang chàdiǎnr shuāidǎo.',
+        vi: 'Đường trơn quá, sáng nay tôi suýt nữa thì bị ngã.',
+      },
+      {
+        hanzi: '幸好跑得快，我差点儿没赶上最后一班地铁。',
+        pinyin: 'Xìnghǎo pǎo de kuài, wǒ chàdiǎnr méi gǎnshàng zuìhòu yì bān dìtiě.',
+        vi: 'May mà chạy nhanh, tôi suýt nữa thì không kịp chuyến tàu điện ngầm cuối cùng.',
+      },
+    ],
+    relatedLessonId: 'l-305',
+  },
+  {
+    id: 'gf-h3-091',
+    code: 'GF-3-091',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Cách dùng 原来 (hóa ra / trước đây)',
+    pattern: '原来 + Sự thật vừa nhận ra  |  Chủ ngữ + 原来 + Tình huống cũ trước đây',
+    explanationVi:
+      '原来 có hai nghĩa cốt lõi: làm phó từ bộc lộ sự vỡ lẽ khi vừa phát hiện ra sự thật trước đó chưa biết ("hóa ra là..."), và làm tính từ/phó từ chỉ trạng thái ban đầu trước khi đổi khác ("trước đây / lúc đầu").',
+    vietnamesePitfallVi:
+      'Phân biệt với 本来: 原来 nhấn mạnh cảm giác bất ngờ vừa nhận ra nguyên do hay sự thật, còn 本来 nhấn mạnh dự định hay bản chất vốn có từ ban đầu.',
+    examples: [
+      {
+        hanzi: '怪不得你汉语这么好，原来你在北京住过三年。',
+        pinyin: 'Guàibude nǐ Hànyǔ zhème hǎo, yuánlái nǐ zài Běijīng zhùguo sān nián.',
+        vi: 'Thảo nào tiếng Trung của bạn giỏi thế, hóa ra bạn từng sống ở Bắc Kinh ba năm.',
+      },
+      {
+        hanzi: '这里原来是一所小学，现在改成了社区图书馆。',
+        pinyin: 'Zhèlǐ yuánlái shì yì suǒ xiǎoxué, xiànzài gǎichéng le shèqū túshūguǎn.',
+        vi: 'Nơi này trước đây là một trường tiểu học, giờ đã sửa thành thư viện khu dân cư.',
+      },
+    ],
+    relatedLessonId: 'l-318',
+  },
+  {
+    id: 'gf-h3-092',
+    code: 'GF-3-092',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Bổ ngữ kết quả mở rộng: Động từ + 成 và Động từ + 错',
+    pattern: 'Động từ + 成 + Kết quả mới  |  Động từ + 错 + (Tân ngữ)',
+    explanationVi:
+      'Bổ ngữ kết quả 成 đứng sau động từ biểu thị việc chuyển hóa sang trạng thái mới, hình thức mới hoặc hoàn tất thành công (变成, 改成, 办成). Bổ ngữ 错 biểu thị làm nhầm hoặc sai lệch so với đúng thực tế (听错, 看错, 写错).',
+    vietnamesePitfallVi:
+      'Khi phủ định kết quả đã diễn ra, bắt buộc dùng 没(有) + Động từ + 成 / 错 (như 没听错, 没办成) và bỏ 了 ở cuối câu.',
+    examples: [
+      {
+        hanzi: '不好意思，我刚才听错了，以为会议改到下午了。',
+        pinyin: 'Bù hǎoyìsi, wǒ gāngcái tīngcuò le, yǐwéi huìyì gǎidào xiàwǔ le.',
+        vi: 'Xin lỗi nhé, vừa nãy tôi nghe nhầm, cứ tưởng cuộc họp đổi sang buổi chiều rồi.',
+      },
+      {
+        hanzi: '这条小路修了半年，现在已经变成了宽阔的马路。',
+        pinyin: 'Zhè tiáo xiǎolù xiū le bàn nián, xiànzài yǐjīng biànchéng le kuānkuò de mǎlù.',
+        vi: 'Con đường nhỏ này sửa mất nửa năm, nay đã biến thành đường cái rộng rãi rồi.',
+      },
+    ],
+    relatedLessonId: 'l-306',
+  },
+  {
+    id: 'gf-h3-093',
+    code: 'GF-3-093',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu phức',
+    title: 'Cặp liên từ tăng tiến: 不仅……而且…… (không những… mà còn…)',
+    pattern: 'Chủ ngữ + 不仅 + Vế 1，而且 + Vế 2  |  不仅 + Chủ ngữ 1 + Vế 1，而且 + Chủ ngữ 2 + Vế 2',
+    explanationVi:
+      'Dùng để nối hai vế có quan hệ tăng tiến về mức độ hoặc phạm vi, nhấn mạnh vế sau mạnh hơn, đáng chú ý hơn vế trước. Vị trí chủ ngữ thay đổi linh hoạt tùy hai vế có cùng chủ ngữ hay không.',
+    vietnamesePitfallVi:
+      'Nếu hai vế CÙNG chủ ngữ thì chủ ngữ đặt TRƯỚC 不仅 (他不仅聪明，而且很努力); nếu KHÁC chủ ngữ thì đặt 不仅 trước chủ ngữ 1 và 而且 trước chủ ngữ 2.',
+    examples: [
+      {
+        hanzi: '这家书店不仅书很全，而且环境非常安静。',
+        pinyin: 'Zhè jiā shūdiàn bùjǐn shū hěn quán, érqiě huánjìng fēicháng ānjìng.',
+        vi: 'Hiệu sách này không những sách rất đầy đủ, mà không gian còn vô cùng yên tĩnh.',
+      },
+      {
+        hanzi: '不仅大人喜欢看这部电影，而且很多孩子也爱看。',
+        pinyin: 'Bùjǐn dàrén xǐhuan kàn zhè bù diànyǐng, érqiě hěn duō háizi yě ài kàn.',
+        vi: 'Không những người lớn thích xem bộ phim này, mà rất nhiều trẻ em cũng yêu thích.',
+      },
+    ],
+    relatedLessonId: 'l-314',
+  },
+  {
+    id: 'gf-h3-094',
+    code: 'GF-3-094',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Bổ ngữ động lượng chỉ số lần: Động từ + Số lần (次 / 遍 / 趟)',
+    pattern: 'Chủ ngữ + Động từ + 了 / 过 + Số lượng + 次 / 遍 / 趟 + (Tân ngữ)',
+    explanationVi:
+      'Biểu thị số lần hành động đã hoặc từng thực hiện: 次 dùng chung cho số lần lặp lại, 遍 nhấn mạnh hoàn thành trọn vẹn từ đầu tới cuối (đọc, xem, viết lại), còn 趟 chuyên dùng cho hành động đi rồi quay về.',
+    vietnamesePitfallVi:
+      'Lưu ý vị trí tân ngữ: nếu tân ngữ là đại từ nhân xưng phải đặt TRƯỚC số lần (找过他两次), còn nếu là địa điểm/sự vật có thể đặt trước hoặc sau (去了两趟上海 / 去上海两趟).',
+    examples: [
+      {
+        hanzi: '这篇文章很有意思，我前前后后读了三遍。',
+        pinyin: 'Zhè piān wénzhāng hěn yǒu yìsi, wǒ qiánqiánhòuhòu dú le sān biàn.',
+        vi: 'Bài văn này rất thú vị, tôi đã đọc đi đọc lại trọn ba lượt.',
+      },
+      {
+        hanzi: '昨天下午我去了他办公室一趟，可是他不在。',
+        pinyin: 'Zuótiān xiàwǔ wǒ qù le tā bàngōngshì yí tàng, kěshì tā bú zài.',
+        vi: 'Chiều hôm qua tôi có ghé qua văn phòng anh ấy một chuyến, nhưng anh ấy không có ở đó.',
+      },
+    ],
+    relatedLessonId: 'l-307',
+  },
+  {
+    id: 'gf-h3-095',
+    code: 'GF-3-095',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu đặc biệt',
+    title: 'Câu tồn hiện trạng thái tĩnh: Nơi chốn + Động từ + 着 + Danh từ',
+    pattern: 'Từ chỉ nơi chốn + Động từ + 着 + (Số lượng) + Danh từ không xác định',
+    explanationVi:
+      'Miêu tả trạng thái tĩnh của người hoặc vật đang tồn tại, bày biện hay giữ nguyên tại một vị trí cụ thể (挂着, 放着, 写着, 站着, 坐着). Khác với câu tồn hiện động có 来/走/掉 chỉ sự xuất hiện hay biến mất.',
+    vietnamesePitfallVi:
+      'Danh từ ở cuối câu thường KHÔNG xác định (phải kèm số lượng từ như 一幅画, 两个人), không đặt tên riêng xác định vào vị trí này (sai: 门口站着王老师).',
+    examples: [
+      {
+        hanzi: '教室的墙上挂着一幅中国山水画。',
+        pinyin: 'Jiàoshì de qiáng shang guà zhe yì fú Zhōngguó shānshuǐhuà.',
+        vi: 'Trên tường lớp học đang treo một bức tranh sơn thủy Trung Quốc.',
+      },
+      {
+        hanzi: '办公楼门口站着两位正在聊天的同事。',
+        pinyin: 'Bàngōnglóu ménkǒu zhàn zhe liǎng wèi zhèngzài liáotiān de tóngshì.',
+        vi: 'Trước cửa tòa nhà văn phòng đang có hai đồng nghiệp đứng trò chuyện.',
+      },
+    ],
+    relatedLessonId: 'l-303',
+  },
+  {
+    id: 'gf-h3-096',
+    code: 'GF-3-096',
+    level: 3,
+    examSystem: 'hsk_3_0',
+    category: 'Câu phức',
+    title: 'Hành động song song và phương thức kèm theo: 一边……一边…… và Động từ 1 + 着 + Động từ 2',
+    pattern: 'Chủ ngữ + 一边 + Động từ 1，一边 + Động từ 2  |  Chủ ngữ + Động từ 1 + 着 + Động từ 2',
+    explanationVi:
+      'Cả hai đều diễn tả hai hành động diễn ra đồng thời của cùng một chủ ngữ: 一边……一边…… nhấn mạnh hai hành động ngang hàng nhau (vừa nghe nhạc vừa chạy bộ), còn Động từ 1 + 着 + Động từ 2 lấy hành động đầu làm tư thế hoặc cách thức kèm theo hành động chính phía sau (cười mà nói, đứng chờ).',
+    vietnamesePitfallVi:
+      'Không đưa động từ chỉ kết quả tức thời (như 进, 到, 死) vào sau 一边 hoặc trước 着 trong mẫu câu song song này.',
+    examples: [
+      {
+        hanzi: '他喜欢一边听轻音乐，一边在公园里散步。',
+        pinyin: 'Tā xǐhuan yìbiān tīng qīngyīnyuè, yìbiān zài gōngyuán lǐ sànbù.',
+        vi: 'Anh ấy thích vừa nghe nhạc nhẹ, vừa đi dạo trong công viên.',
+      },
+      {
+        hanzi: '王老师笑着对大家说：“这次考试大家都进步了。”',
+        pinyin: 'Wáng lǎoshī xiào zhe duì dàjiā shuō: “Zhè cì kǎoshì dàjiā dōu jìnbù le.”',
+        vi: 'Cô giáo Vương mỉm cười nói với mọi người: “Kỳ thi lần này ai cũng tiến bộ rồi.”',
+      },
+    ],
+    relatedLessonId: 'l-317',
+  },
 ];

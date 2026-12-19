@@ -21,6 +21,7 @@ import {
 import { playClickSound } from '../../utils/audio';
 import { getSmartNavSuggestions, recordNavigationVisit } from '../../utils/smartNavEngine';
 import { useUnifiedTools } from '../../core/ecosystem/UnifiedToolsContext.tsx';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import Breadcrumbs from './Breadcrumbs';
 import UserAvatar from '../common/UserAvatar.jsx';
 import StreakModal from '../learning/StreakModal';
@@ -55,6 +56,7 @@ export default function AppHeader({
   const [guideModalOpen, setGuideModalOpen] = useState(false);
   const userDropdownRef = useRef(null);
   const { isActiveExamSession } = useUnifiedTools() || {};
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
     if (isActiveExamSession && guideModalOpen) {
@@ -132,7 +134,7 @@ export default function AppHeader({
             <div className="hidden 2xl:flex items-center gap-1.5 mr-1 px-2 py-1 rounded-2xl bg-white/80 dark:bg-[#1E293B]/80 border border-[#F1E5D8] dark:border-[#2B3A4F]">
               <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#E85D3F] px-1">
                 <Sparkles size={11} />
-                Gợi ý:
+                {t('header.suggest')}
               </span>
               {smartPicks.map((pick) => (
                 <button
@@ -160,7 +162,7 @@ export default function AppHeader({
             title={lastLesson ? `Tiếp tục: ${lastLesson.title}` : "Tiếp tục học bài học gần nhất"}
           >
             <Play size={13} className="fill-white" />
-            <span>Tiếp tục học</span>
+            <span>{t('header.continue')}</span>
           </button>
 
           {/* Global Command Palette Trigger Button (Ctrl + K) */}
@@ -175,7 +177,7 @@ export default function AppHeader({
             title="Tìm kiếm nhanh toàn cục (Ctrl + K / Cmd + K)"
           >
             <Search size={15} className="text-[#E85D3F]" />
-            <span className="hidden md:inline text-xs">Tìm kiếm...</span>
+            <span className="hidden md:inline text-xs">{t('header.search')}</span>
             <kbd className="hidden md:inline-block text-[10px] font-mono px-1.5 py-0.2 rounded bg-gray-100 dark:bg-gray-800 text-slate-600 dark:text-slate-300 border border-gray-200 dark:border-gray-700">
               Ctrl K
             </kbd>
@@ -194,7 +196,7 @@ export default function AppHeader({
                 className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-[#FEF7E9] dark:bg-[#2D2619] border border-[#F4B942]/40 hover:border-[#F4B942] text-amber-800 dark:text-amber-400 text-xs font-bold shadow-xs whitespace-nowrap transition-all cursor-pointer hover:scale-105 active:scale-95 group"
               >
                 <Flame size={14} className="text-[#F4B942] fill-[#F4B942] group-hover:animate-bounce" />
-                <span className="text-xs">{streak} ngày</span>
+                <span className="text-xs">{streak} {t('header.days')}</span>
               </button>
 
               <button
@@ -214,11 +216,24 @@ export default function AppHeader({
             <button
               type="button"
               onClick={() => {
+                playClickSound();
+                toggleLang();
+              }}
+              aria-label={t('header.lang_switch')}
+              title={t('header.lang_switch')}
+              className="min-h-11 min-w-11 px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center text-xs font-black"
+            >
+              <span>{lang === 'zh' ? '中' : 'VI'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
                 setSoundEnabled(!soundEnabled);
                 playClickSound();
               }}
               aria-label={soundEnabled ? 'Tắt âm thanh' : 'Bật âm thanh'}
-              title={soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'}
+              title={soundEnabled ? t('header.sound_on') : t('header.sound_off')}
               className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
             >
               {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} className="text-red-400" />}
@@ -231,7 +246,7 @@ export default function AppHeader({
                 playClickSound();
               }}
               aria-label={darkMode ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-              title={darkMode ? 'Giao diện: Tối' : 'Giao diện: Sáng'}
+              title={darkMode ? t('header.theme_dark') : t('header.theme_light')}
               className="min-h-11 px-1.5 sm:px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
             >
               {darkMode ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} />}
@@ -244,8 +259,8 @@ export default function AppHeader({
                   playClickSound();
                   setGuideModalOpen(true);
                 }}
-                aria-label="Hướng dẫn sử dụng HanziGo"
-                title="Hướng dẫn nhanh & Mở lại mẹo"
+                aria-label={t('header.guide')}
+                title={t('header.guide_title')}
                 className="min-h-11 min-w-11 px-2 py-1.5 rounded-lg text-slate-600 dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1E293B] hover:text-[#E85D3F] transition-colors cursor-pointer flex items-center justify-center"
               >
                 <HelpCircle size={16} />
@@ -304,7 +319,7 @@ export default function AppHeader({
                         className="w-full flex items-center gap-2 p-2 rounded-xl text-left hover:bg-[#FFF9F2] dark:hover:bg-[#243447] text-[#243447] dark:text-white cursor-pointer"
                       >
                         <User size={15} className="text-[#E85D3F]" />
-                        <span>Hồ sơ cá nhân</span>
+                        <span>{t('header.profile')}</span>
                       </button>
 
                       <button
@@ -358,7 +373,7 @@ export default function AppHeader({
                         className="w-full flex items-center gap-2 p-2 rounded-xl text-left text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold cursor-pointer"
                       >
                         <LogOut size={14} />
-                        <span>Đăng xuất</span>
+                        <span>{t('header.logout')}</span>
                       </button>
                     </div>
                   </div>
@@ -372,14 +387,14 @@ export default function AppHeader({
                 onClick={() => openAuthModal && openAuthModal('login')}
                 className="hidden sm:inline-flex px-3 py-1.5 text-xs font-bold text-[#243447] dark:text-white hover:text-[#E85D3F] transition-colors cursor-pointer"
               >
-                Đăng nhập
+                {t('header.login')}
               </button>
               <button
                 type="button"
                 onClick={() => handleNavClick('roadmap')}
                 className="min-h-11 px-2.5 sm:px-3.5 py-1.5 text-xs font-bold rounded-xl bg-linear-to-r from-[#E85D3F] to-[#CB4529] text-white shadow-md shadow-[#E85D3F]/25 hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
               >
-                Bắt đầu học
+                {t('header.start')}
               </button>
             </div>
           )}

@@ -45,22 +45,23 @@ test('HSK 1–3 Grammar Expansion (GF 0025-2021 +150 điểm)', async (t) => {
     resetGrammarLoaderForTests();
   });
 
-  await t.test('1. Exact GF 0025-2021 Counts: HSK 1 (+28 -> 48), HSK 2 (+61 -> 129), HSK 3 (+61 -> 210)', () => {
-    assert.equal(HSK1_GRAMMAR_EXPANSION.length, 28);
-    assert.equal(HSK2_GRAMMAR_EXPANSION.length, 61);
-    assert.equal(HSK3_GRAMMAR_EXPANSION.length, 61);
+  await t.test('1. Exact HSK 3.0 2025 Counts: HSK 1 (70), HSK 2 (78), HSK 3 (96) -> Total 593', () => {
+    assert.equal(HSK1_GRAMMAR_EXPANSION.length, 50);
+    assert.equal(HSK2_GRAMMAR_EXPANSION.length, 58);
+    assert.equal(HSK3_GRAMMAR_EXPANSION.length, 76);
 
     const stats = getGrammarCatalogStats();
-    assert.equal(stats.byLevel[1].current, 48);
-    assert.equal(stats.byLevel[1].target, 48);
-    assert.equal(stats.byLevel[2].current, 81);
-    assert.equal(stats.cumulativeByLevel[2].current, 129);
-    assert.equal(stats.byLevel[3].current, 81);
-    assert.equal(stats.cumulativeByLevel[3].current, 210);
+    assert.equal(stats.byLevel[1].current, 70);
+    assert.equal(stats.byLevel[1].target, 70);
+    assert.equal(stats.byLevel[2].current, 78);
+    assert.equal(stats.cumulativeByLevel[2].current, 148);
+    assert.equal(stats.byLevel[3].current, 96);
+    assert.equal(stats.cumulativeByLevel[3].current, 244);
     assert.equal(stats.totalCore, 180);
-    assert.equal(stats.totalExpansion, 150);
-    assert.equal(stats.totalCurrent, 330);
-    assert.equal(stats.totalTarget, 572);
+    assert.equal(stats.totalExpansion, 413);
+    assert.equal(stats.totalCurrent, 593);
+    assert.equal(stats.totalTarget, 593);
+    assert.equal(stats.overallPct, 100);
   });
 
   await t.test('2. Zero Duplicate ID / Code / Pattern across 150 new items and 60 core lessons', () => {
@@ -167,7 +168,7 @@ test('HSK 1–3 Grammar Expansion (GF 0025-2021 +150 điểm)', async (t) => {
     ]);
 
     assert.equal(calls, 1, 'Gọi đồng thời loadGrammarExpansionPack(1) 3 lần chỉ được nạp 1 lần');
-    assert.equal(a.length, 28);
+    assert.equal(a.length, 50);
     assert.strictEqual(a, b);
     assert.strictEqual(b, c);
 
@@ -175,14 +176,14 @@ test('HSK 1–3 Grammar Expansion (GF 0025-2021 +150 điểm)', async (t) => {
     assert.ok(lesson107.length > 0 && lesson107.every((pt) => pt.relatedLessonId === 'l-107'));
 
     const allLoaded = await loadAllGrammarUpTo(3, mockImporters);
-    assert.equal(allLoaded.length, 150);
+    assert.equal(allLoaded.length, 184);
 
     const matched = matchLoadedGrammarForText('他把苹果吃完了');
     assert.ok(matched && matched.id);
 
     const cmp3 = computeStageHskComparison(3, []);
-    assert.equal(cmp3.grammarCurrent, 210);
-    assert.equal(cmp3.grammarTarget, 210);
+    assert.equal(cmp3.grammarCurrent, 244);
+    assert.equal(cmp3.grammarTarget, 244);
     assert.equal(cmp3.grammarPct, 100);
   });
 

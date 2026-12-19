@@ -28,19 +28,20 @@ export default function LessonGrammarTab({ lessonMeta, grammarDetail }) {
   useEffect(() => {
     let active = true;
     const lv = Number(lessonMeta?.level || 0);
-    if (!lv || lv > 3 || !lessonMeta?.canonicalId) {
+    const lessonKey = lessonMeta?.canonicalId || lessonMeta?.stringId || '';
+    if (!lv || !lessonKey) {
       setExpansionPoints([]);
       setShowExpansion(false);
       return undefined;
     }
-    void getGrammarByLessonId(lessonMeta.canonicalId, lv).then((items) => {
+    void getGrammarByLessonId(lessonKey, lv).then((items) => {
       if (!active) return;
       setExpansionPoints(Array.isArray(items) ? items : []);
     });
     return () => {
       active = false;
     };
-  }, [lessonMeta?.canonicalId, lessonMeta?.level]);
+  }, [lessonMeta?.canonicalId, lessonMeta?.stringId, lessonMeta?.level]);
 
   return (
     <div className="p-6 rounded-3xl bg-white dark:bg-[#1E293B] border border-[#F1E5D8] dark:border-[#2B3A4F] shadow-xs space-y-5">

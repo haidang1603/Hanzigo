@@ -649,6 +649,21 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('grammar/hsk3GrammarExpansion')) {
     return 'hsk3GrammarExpansion';
   }
+  if (normalizedId.includes('grammar/hsk4GrammarExpansion')) {
+    return 'hsk4GrammarExpansion';
+  }
+  if (normalizedId.includes('grammar/hsk5GrammarExpansion')) {
+    return 'hsk5GrammarExpansion';
+  }
+  if (normalizedId.includes('grammar/hsk6GrammarExpansion')) {
+    return 'hsk6GrammarExpansion';
+  }
+  if (normalizedId.includes('grammar/hsk79GrammarExpansionPartA')) {
+    return 'hsk79GrammarExpansionPartA';
+  }
+  if (normalizedId.includes('grammar/hsk79GrammarExpansionPartB')) {
+    return 'hsk79GrammarExpansionPartB';
+  }
   if (normalizedId.includes('curriculum/drills/hsk34Drills')) {
     return 'skill-drills-hsk34';
   }

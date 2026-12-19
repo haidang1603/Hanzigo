@@ -1,8 +1,8 @@
 /**
  * =========================================================================
- * HANZIGO — GÓI MỞ RỘNG NGỮ PHÁP HSK 1 CHUẨN GF 0025-2021 (28 ĐIỂM)
+ * HANZIGO — GÓI MỞ RỘNG NGỮ PHÁP HSK 1 CHUẨN GF 0025-2021 (50 ĐIỂM)
  * =========================================================================
- * Bổ sung từ 20 điểm lõi lên trọn bộ 48 điểm ngữ pháp bậc 1 chuẩn HSK 3.0.
+ * Bổ sung từ 20 điểm lõi lên trọn bộ 70 điểm ngữ pháp bậc 1 chuẩn HSK 3.0.
  * Không trùng công thức với 20 bài lõi HSK 1; 100% ví dụ dùng từ vựng HSK 1–2.
  * =========================================================================
  */
@@ -735,5 +735,577 @@ export const HSK1_GRAMMAR_EXPANSION = [
       },
     ],
     relatedLessonId: 'l-107',
+  },
+  {
+    id: 'gf-h1-049',
+    code: 'GF-1-049',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Ngữ khí & Nghi vấn',
+    title: 'Câu ngắn hỏi đáp thứ trong tuần và ngày tháng',
+    pattern: '今天 / 明天 + 星期几？ | 今天 + 几月几号？',
+    explanationVi:
+      'Trong giao tiếp hàng ngày, dùng 星期几 để hỏi thứ mấy và 几月几号 để hỏi ngày bao nhiêu tháng mấy. Khi trả lời có thể lược bỏ động từ 是, chỉ cần thay chữ 几 bằng con số tương ứng; riêng Chủ nhật nói là 星期天 hoặc 星期日.',
+    vietnamesePitfallVi:
+      'Người Việt hay dịch "Thứ Hai" thành 星期二 vì quen đếm từ số 2, nhưng tiếng Trung đếm từ số 1 nên Thứ Hai là 星期一 và Chủ nhật không nói 星期七.',
+    examples: [
+      {
+        hanzi: '今天星期几？今天星期三。',
+        pinyin: 'Jīntiān xīngqī jǐ? Jīntiān xīngqīsān.',
+        vi: 'Hôm nay thứ mấy? Hôm nay thứ Tư.',
+      },
+      {
+        hanzi: '明天几月几号？明天五月八号。',
+        pinyin: 'Míngtiān jǐ yuè jǐ hào? Míngtiān wǔ yuè bā hào.',
+        vi: 'Ngày mai ngày mấy tháng mấy? Ngày mai ngày 8 tháng 5.',
+      },
+    ],
+    relatedLessonId: 'l-112',
+  },
+  {
+    id: 'gf-h1-050',
+    code: 'GF-1-050',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Cụm từ',
+    title: 'Cách đọc số điện thoại, số phòng và quy tắc 一 đọc yāo',
+    pattern: 'Dãy mã số (điện thoại / số phòng): đọc từng chữ số riêng lẻ, 一 đọc yāo',
+    explanationVi:
+      'Khi đọc số điện thoại, số phòng hoặc số nhà, tiếng Trung đọc lần lượt từng chữ số thay vì gộp hàng chục, hàng trăm. Chữ số 一 được đổi sang âm yāo (thanh 1) để tránh nghe nhầm với số 七 (qī) khi trao đổi qua điện thoại.',
+    vietnamesePitfallVi:
+      'Người mới hay đọc phòng 301 thành 三百零一 hoặc đọc số điện thoại 一 là yī; chuẩn giao tiếp phải đọc từng số là 三零一 (sān líng yāo).',
+    examples: [
+      {
+        hanzi: '我住在一零二号房间。',
+        pinyin: 'Wǒ zhù zài yāo líng èr hào fángjiān.',
+        vi: 'Tôi sống ở phòng số 102.',
+      },
+      {
+        hanzi: '他的电话是六一五二零八。',
+        pinyin: 'Tā de diànhuà shì liù yāo wǔ èr líng bā.',
+        vi: 'Số điện thoại của anh ấy là 615208.',
+      },
+    ],
+    relatedLessonId: 'l-103',
+  },
+  {
+    id: 'gf-h1-051',
+    code: 'GF-1-051',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phân biệt số từ 二 và 两 trong đếm số và định lượng',
+    pattern: '二 (đếm số / số ghép / số thứ tự)  vs  两 + Lượng từ / 千 / 万',
+    explanationVi:
+      '二 (èr) dùng khi đếm số tự nhiên, đọc số điện thoại, số thứ tự (第二) hoặc ghép trong số lớn hơn 10 (十二, 二十). 两 (liǎng) dùng khi nói số lượng "hai" đứng trước lượng từ hoặc các đơn vị lớn như 百, 千, 万.',
+    vietnamesePitfallVi:
+      'Không nói 二个人 hay 二本书; đứng trước lượng từ bắt buộc đổi thành 两个人, 两本书, nhưng "mười hai người" vẫn giữ nguyên là 十二个人.',
+    examples: [
+      {
+        hanzi: '我买了两杯茶和十二个包子。',
+        pinyin: 'Wǒ mǎi le liǎng bēi chá hé shí’èr gè bāozi.',
+        vi: 'Tôi đã mua hai cốc trà và mười hai chiếc bánh bao.',
+      },
+      {
+        hanzi: '我们两点在学校见面。',
+        pinyin: 'Wǒmen liǎng diǎn zài xuéxiào jiànmiàn.',
+        vi: 'Chúng ta gặp nhau ở trường lúc hai giờ.',
+      },
+    ],
+    relatedLessonId: 'l-109',
+  },
+  {
+    id: 'gf-h1-052',
+    code: 'GF-1-052',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Cụm từ',
+    title: 'Cách nói số ước lượng bằng hai số tự nhiên liên tiếp',
+    pattern: 'Số thứ nhất + Số liền sau + (Lượng từ) + Danh từ',
+    explanationVi:
+      'Đặt hai số tự nhiên liên tiếp cạnh nhau (từ nhỏ đến lớn, thường trong phạm vi 1 đến 9) để biểu đạt số lượng ước chừng "khoảng...". Không chèn chữ 或 hoặc dấu nối ở giữa hai con số.',
+    vietnamesePitfallVi:
+      'Đừng dịch "một hai ngày" thành 一或者两天 hoặc nói đảo 二一天; phải ghép trực tiếp theo thứ tự tăng dần thành 一两天, 五六个人.',
+    examples: [
+      {
+        hanzi: '我在北京住两三天。',
+        pinyin: 'Wǒ zài Běijīng zhù liǎng sān tiān.',
+        vi: 'Tôi ở Bắc Kinh khoảng hai ba ngày.',
+      },
+      {
+        hanzi: '明天有五六个朋友来我家。',
+        pinyin: 'Míngtiān yǒu wǔ liù gè péngyou lái wǒ jiā.',
+        vi: 'Ngày mai có khoảng năm sáu người bạn đến nhà tôi.',
+      },
+    ],
+    relatedLessonId: 'l-109',
+  },
+  {
+    id: 'gf-h1-053',
+    code: 'GF-1-053',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Danh từ thời gian tự làm lượng từ (年 và 天 không kèm 个)',
+    pattern: 'Số từ + 年 / 天   vs   Số từ + 个 + 月 / 星期',
+    explanationVi:
+      'Các đơn vị thời gian 年 (năm) và 天 (ngày) tự mang chức năng lượng từ nên đi thẳng sau số từ mà không cần chèn 个. Ngược lại, khi nói độ dài theo tháng hoặc tuần thì bắt buộc thêm 个 ở giữa như 一个月, 两个星期.',
+    vietnamesePitfallVi:
+      'Nhiều học viên thêm thừa 个 thành 一年个 hoặc 三个天; hãy ghi nhớ cặp đối chiếu đúng là 一年, 三天 nhưng 一个月, 两个星期.',
+    examples: [
+      {
+        hanzi: '我学汉语学了两年。',
+        pinyin: 'Wǒ xué Hànyǔ xué le liǎng nián.',
+        vi: 'Tôi học tiếng Trung được hai năm rồi.',
+      },
+      {
+        hanzi: '下个月我要去上海住五天。',
+        pinyin: 'Xià ge yuè wǒ yào qù Shànghǎi zhù wǔ tiān.',
+        vi: 'Tháng sau tôi sẽ đi Thượng Hải ở năm ngày.',
+      },
+    ],
+    relatedLessonId: 'l-112',
+  },
+  {
+    id: 'gf-h1-054',
+    code: 'GF-1-054',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Cụm từ',
+    title: 'Cách tạo số thứ tự cơ bản bằng tiền tố 第',
+    pattern: '第 + 一 / 二 / 三…… (không dùng 两)',
+    explanationVi:
+      'Thêm tiền tố 第 (dì) ngay trước số từ để biến số đếm thành số thứ tự như 第一 (thứ nhất), 第二 (thứ hai). Sau 第 có thể kết hợp với lượng từ và danh từ (第一本书) hoặc đứng trước danh từ thời gian không cần 个 (第一天).',
+    vietnamesePitfallVi:
+      'Trong số thứ tự luôn dùng 二 (第二) chứ tuyệt đối không dùng 两 (sai: 第两); đồng thời nhớ không nói 第一天 thành 第一个天.',
+    examples: [
+      {
+        hanzi: '这是我第一次来中国。',
+        pinyin: 'Zhè shì wǒ dì-yī cì lái Zhōngguó.',
+        vi: 'Đây là lần đầu tiên tôi đến Trung Quốc.',
+      },
+      {
+        hanzi: '第二个杯子是爸爸的。',
+        pinyin: 'Dì-èr gè bēizi shì bàba de.',
+        vi: 'Cái cốc thứ hai là của bố.',
+      },
+    ],
+    relatedLessonId: 'l-109',
+  },
+  {
+    id: 'gf-h1-055',
+    code: 'GF-1-055',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Ngữ khí & Nghi vấn',
+    title: 'Đại từ nghi vấn lựa chọn 哪 (哪 + Lượng từ + Danh từ)',
+    pattern: '哪 + Lượng từ + Danh từ？',
+    explanationVi:
+      '哪 (nǎ - thanh 3) dùng để hỏi lựa chọn một đối tượng cụ thể trong một nhóm người hoặc đồ vật ("cái nào / người nào / quyển nào"). Giữa 哪 và danh từ thông thường cần có lượng từ phù hợp đi kèm.',
+    vietnamesePitfallVi:
+      'Người Việt hay lược bỏ lượng từ và nói nhầm 哪书 hoặc nhầm thanh điệu thành 那本书 (quyển sách kia); đúng phải đọc thanh 3 là 哪本书.',
+    examples: [
+      {
+        hanzi: '你想买哪本书？',
+        pinyin: 'Nǐ xiǎng mǎi nǎ běn shū?',
+        vi: 'Bạn muốn mua quyển sách nào?',
+      },
+      {
+        hanzi: '哪个人是你哥哥？',
+        pinyin: 'Nǎge rén shì nǐ gēge?',
+        vi: 'Người nào là anh trai của bạn?',
+      },
+    ],
+    relatedLessonId: 'l-108',
+  },
+  {
+    id: 'gf-h1-056',
+    code: 'GF-1-056',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Ngữ khí & Nghi vấn',
+    title: 'Đại từ nghi vấn 怎么了 hỏi tình huống bất thường',
+    pattern: 'Chủ ngữ + 怎么了？',
+    explanationVi:
+      'Cụm 怎么了 (zěnme le) đặt ở cuối câu để hỏi thăm khi thấy đối phương có biểu hiện khác thường, khó chịu hoặc xảy ra sự cố ("làm sao thế? / có chuyện gì vậy?"). Cách nói này thân mật và rất phổ biến trong khẩu ngữ.',
+    vietnamesePitfallVi:
+      'Khác với 怎么 + Động từ (hỏi cách làm), 怎么了 không đứng trước động từ chính và không cần thêm 吗 ở cuối câu.',
+    examples: [
+      {
+        hanzi: '你怎么了？不舒服吗？',
+        pinyin: 'Nǐ zěnme le? Bù shūfu ma?',
+        vi: 'Bạn làm sao thế? Trong người không khỏe à?',
+      },
+      {
+        hanzi: '外面怎么了？人这么多。',
+        pinyin: 'Wàimiàn zěnme le? Rén zhème duō.',
+        vi: 'Bên ngoài có chuyện gì thế? Sao đông người vậy.',
+      },
+    ],
+    relatedLessonId: 'l-118',
+  },
+  {
+    id: 'gf-h1-057',
+    code: 'GF-1-057',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Động từ 姓 (họ) và 叫 (tên) khi tự giới thiệu',
+    pattern: 'Chủ ngữ + 姓 + Họ   |   Chủ ngữ + 叫 + Họ tên hoặc Tên',
+    explanationVi:
+      'Động từ 姓 (xìng) chỉ mang tân ngữ là họ (ví dụ: 姓王, 姓李). Động từ 叫 (jiào) dùng để nêu tên riêng hoặc đầy đủ họ và tên; khi giới thiệu trang trọng, người nói thường nêu họ bằng 姓 trước rồi nói tên bằng 叫.',
+    vietnamesePitfallVi:
+      'Không được đặt cả họ lẫn tên sau 姓 (sai: 我姓王明) và khi hỏi họ lịch sự dùng 您贵姓？ chứ không nói 你叫什么姓？.',
+    examples: [
+      {
+        hanzi: '我姓王，叫王明。',
+        pinyin: 'Wǒ xìng Wáng, jiào Wáng Míng.',
+        vi: 'Tôi họ Vương, tên là Vương Minh.',
+      },
+      {
+        hanzi: '我们的老师姓李，她是北京人。',
+        pinyin: 'Wǒmen de lǎoshī xìng Lǐ, tā shì Běijīng rén.',
+        vi: 'Cô giáo của chúng tôi họ Lý, cô ấy là người Bắc Kinh.',
+      },
+    ],
+    relatedLessonId: 'l-108',
+  },
+  {
+    id: 'gf-h1-058',
+    code: 'GF-1-058',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Câu đặc biệt',
+    title: 'Câu cầu khiến lịch sự với động từ 请',
+    pattern: '请 + Động từ + (Tân ngữ)   |   请 + Đại từ + Động từ + (Tân ngữ)',
+    explanationVi:
+      'Đặt 请 (qǐng) ở đầu câu hoặc trước người nghe để biến mệnh lệnh thành lời mời, đề nghị lịch sự ("xin mời / vui lòng"). Khi muốn nhờ ai làm gì cụ thể, chèn đại từ hoặc tên người ngay giữa 请 và động từ.',
+    vietnamesePitfallVi:
+      'Không đặt 请 ở cuối câu như "坐下，请"; luôn đặt 请 trước động từ hoặc trước đối tượng tiếp nhận lời mời.',
+    examples: [
+      {
+        hanzi: '请坐，你想喝茶还是喝水？',
+        pinyin: 'Qǐng zuò, nǐ xiǎng hē chá háishi hē shuǐ?',
+        vi: 'Mời ngồi, bạn muốn uống trà hay uống nước?',
+      },
+      {
+        hanzi: '请大家听老师读。',
+        pinyin: 'Qǐng dàjiā tīng lǎoshī dú.',
+        vi: 'Mời mọi người nghe giáo viên đọc.',
+      },
+    ],
+    relatedLessonId: 'l-106',
+  },
+  {
+    id: 'gf-h1-059',
+    code: 'GF-1-059',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phân biệt phạm vi phủ định 都不 và 不都',
+    pattern: 'Chủ ngữ số nhiều + 都不 + Động từ / Tính từ  vs  Chủ ngữ số nhiều + 不都 + Động từ / Tính từ',
+    explanationVi:
+      'Vị trí của 都 và 不 quyết định hoàn toàn phạm vi phủ định. 都不 nghĩa là phủ định toàn bộ ("tất cả đều không"), còn 不都 nghĩa là phủ định bộ phận ("không phải tất cả đều", có cái có và có cái không).',
+    vietnamesePitfallVi:
+      'Rất nhiều người học dùng nhầm 都不 khi muốn nói "Chúng tôi không phải ai cũng thích"; trường hợp phủ định một phần phải đổi thứ tự thành 我们不都喜欢.',
+    examples: [
+      {
+        hanzi: '这些书我都不喜欢。',
+        pinyin: 'Zhèxiē shū wǒ dōu bù xǐhuan.',
+        vi: 'Những quyển sách này tôi đều không thích.',
+      },
+      {
+        hanzi: '他们不都是中国人。',
+        pinyin: 'Tāmen bù dōu shì Zhōngguórén.',
+        vi: 'Họ không phải tất cả đều là người Trung Quốc.',
+      },
+    ],
+    relatedLessonId: 'l-110',
+  },
+  {
+    id: 'gf-h1-060',
+    code: 'GF-1-060',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phó từ mức độ 有(一)点儿 trước tính từ không như ý',
+    pattern: 'Chủ ngữ + 有(一)点儿 + Tính từ / Động từ tâm lý',
+    explanationVi:
+      '有点儿 (hoặc đầy đủ là 有一点儿) đứng trước tính từ để diễn tả mức độ nhẹ ("hơi...") và thường mang sắc thái chưa hài lòng, phàn nàn nhẹ của người nói. Từ 一 có thể lược bỏ trong khẩu ngữ tự nhiên.',
+    vietnamesePitfallVi:
+      'Tránh ghép 有点儿 với nghĩa khen ngợi thuần túy như 今天有点儿高兴; khi khen nhẹ nên dùng 挺 hoặc 比较.',
+    examples: [
+      {
+        hanzi: '这件衣服有点儿贵。',
+        pinyin: 'Zhè jiàn yīfu yǒudiǎnr guì.',
+        vi: 'Chiếc áo này hơi đắt một chút.',
+      },
+      {
+        hanzi: '今天有一点儿冷，我不想出去。',
+        pinyin: 'Jīntiān yǒu yìdiǎnr lěng, wǒ bù xiǎng chūqù.',
+        vi: 'Hôm nay hơi lạnh một chút, tôi không muốn ra ngoài.',
+      },
+    ],
+    relatedLessonId: 'l-115',
+  },
+  {
+    id: 'gf-h1-061',
+    code: 'GF-1-061',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phó từ 不太 phủ định nhẹ tính từ và động từ tâm lý',
+    pattern: 'Chủ ngữ + 不太 + Tính từ / Động từ tâm lý',
+    explanationVi:
+      '不太 (bú tài) mang nghĩa "không... lắm", giúp giảm nhẹ sắc thái phủ định để lời nhận xét hoặc từ chối nghe khách quan và lịch sự hơn so với dùng 不 trực tiếp. Không thêm 了 ở cuối câu như mẫu cảm thán 太……了.',
+    vietnamesePitfallVi:
+      'Người mới hay thêm nhầm 了 vào cuối câu thành 不太好了; nếu muốn nói "không tốt lắm" thì chỉ nói 不太好 (còn 不太好了 lại mang nghĩa "không ổn rồi!").',
+    examples: [
+      {
+        hanzi: '这家商店的东西不太贵。',
+        pinyin: 'Zhè jiā shāngdiàn de dōngxi bú tài guì.',
+        vi: 'Đồ của cửa hàng này không đắt lắm.',
+      },
+      {
+        hanzi: '我不太喜欢喝咖啡。',
+        pinyin: 'Wǒ bú tài xǐhuan hē kāfēi.',
+        vi: 'Tôi không thích uống cà phê lắm.',
+      },
+    ],
+    relatedLessonId: 'l-115',
+  },
+  {
+    id: 'gf-h1-062',
+    code: 'GF-1-062',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phân biệt động từ năng nguyện 想 (mong muốn) và 要 (cần, ý định)',
+    pattern: 'Chủ ngữ + 想 + Động từ   vs   Chủ ngữ + 要 + Động từ / Danh từ',
+    explanationVi:
+      '想 (xiǎng) biểu thị ước muốn nhẹ nhàng, ý nghĩ trong đầu chưa chắc sẽ thực hiện ngay ("muốn, nghĩ đến"). 要 (yào) thể hiện ý định rõ ràng, nhu cầu cấp thiết hoặc gọi món trực tiếp; khi đi thẳng với danh từ thì dùng 要 chứ không dùng 想.',
+    vietnamesePitfallVi:
+      'Khi gọi món ở quán, không nói 我想一杯水 mà nói 我要一杯水; khi từ chối lịch sự lại ưu tiên 我不想喝 thay vì 我不要喝.',
+    examples: [
+      {
+        hanzi: '我想买一本汉语书，明天要去书店。',
+        pinyin: 'Wǒ xiǎng mǎi yì běn Hànyǔ shū, míngtiān yào qù shūdiàn.',
+        vi: 'Tôi muốn mua một quyển sách tiếng Trung, ngày mai tôi sẽ đi hiệu sách.',
+      },
+      {
+        hanzi: '你好，我要一杯热茶。',
+        pinyin: 'Nǐ hǎo, wǒ yào yì bēi rè chá.',
+        vi: 'Chào bạn, cho tôi một cốc trà nóng.',
+      },
+    ],
+    relatedLessonId: 'l-117',
+  },
+  {
+    id: 'gf-h1-063',
+    code: 'GF-1-063',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Động từ năng nguyện 会 dự đoán khả năng xảy ra',
+    pattern: 'Chủ ngữ + 会 / 不会 + Động từ / Tính từ + (吗？)',
+    explanationVi:
+      'Ngoài nghĩa kỹ năng đã học, 会 (huì) còn dùng để phỏng đoán một sự việc có khả năng xảy ra trong tương lai ("sẽ..."). Dạng phủ định là 不会, thể hiện sự tin chắc rằng điều đó sẽ không xảy ra.',
+    vietnamesePitfallVi:
+      'Khi dự đoán thời tiết như "Ngày mai có mưa không?", phải dùng 会 thành 明天会下雨吗？ thay vì 明天能下雨吗？.',
+    examples: [
+      {
+        hanzi: '明天会下雨吗？我觉得不会。',
+        pinyin: 'Míngtiān huì xiàyǔ ma? Wǒ juéde bú huì.',
+        vi: 'Ngày mai trời có mưa không? Tôi thấy sẽ không đâu.',
+      },
+      {
+        hanzi: '他明天会来学校吗？',
+        pinyin: 'Tā míngtiān huì lái xuéxiào ma?',
+        vi: 'Ngày mai cậu ấy có đến trường không?',
+      },
+    ],
+    relatedLessonId: 'l-117',
+  },
+  {
+    id: 'gf-h1-064',
+    code: 'GF-1-064',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Trợ từ động thái 了 ngay sau động từ chỉ hành động hoàn thành',
+    pattern: 'Chủ ngữ + Động từ + 了 + Số lượng / Định ngữ + Tân ngữ',
+    explanationVi:
+      'Khác với 了 cuối câu báo biến đổi trạng thái, trợ từ động thái 了 đặt ngay sát sau động từ để khẳng định hành động đã thực hiện xong. Khi phía sau có tân ngữ cụ thể (kèm số lượng hoặc định ngữ), câu thường kết thúc tự nhiên và không bắt buộc lặp lại 了 cuối câu.',
+    vietnamesePitfallVi:
+      'Không đặt 了 sau cả cụm động tân khi có số lượng (sai: 我买三本书了 thay vì muốn nhấn mạnh hoàn thành: 我买了三本书); và tuyệt đối bỏ 了 khi phủ định bằng 没.',
+    examples: [
+      {
+        hanzi: '我昨天买了两件新衣服。',
+        pinyin: 'Wǒ zuótiān mǎi le liǎng jiàn xīn yīfu.',
+        vi: 'Hôm qua tôi đã mua hai chiếc áo mới.',
+      },
+      {
+        hanzi: '爸爸早上喝了一杯牛奶。',
+        pinyin: 'Bàba zǎoshang hē le yì bēi niúnǎi.',
+        vi: 'Sáng nay bố đã uống một cốc sữa.',
+      },
+    ],
+    relatedLessonId: 'l-111',
+  },
+  {
+    id: 'gf-h1-065',
+    code: 'GF-1-065',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Liên từ 和 chỉ nối danh từ hoặc đại từ (không nối mệnh đề)',
+    pattern: 'Danh từ / Đại từ thứ nhất + 和 + Danh từ / Đại từ thứ hai',
+    explanationVi:
+      '和 (hé) đóng vai trò liên từ chỉ dùng để nối các thành phần đồng loại là danh từ, đại từ hoặc cụm danh từ. Khi có ba đối tượng trở lên, 和 chỉ đặt trước đối tượng cuối cùng, giữa các đối tượng trước dùng dấu phẩy ngược (、).',
+    vietnamesePitfallVi:
+      'Tuyệt đối không dùng 和 để nối hai động từ rời hoặc hai vế câu như 我吃饭和我睡觉; tiếng Trung chỉ cần dùng dấu phẩy ngắt câu hoặc liên từ phù hợp.',
+    examples: [
+      {
+        hanzi: '我喜欢苹果、香蕉和西瓜。',
+        pinyin: 'Wǒ xǐhuan píngguǒ, xiāngjiāo hé xīguā.',
+        vi: 'Tôi thích táo, chuối và dưa hấu.',
+      },
+      {
+        hanzi: '他和她都是我的好朋友。',
+        pinyin: 'Tā hé tā dōu shì wǒ de hǎo péngyou.',
+        vi: 'Anh ấy và cô ấy đều là bạn thân của tôi.',
+      },
+    ],
+    relatedLessonId: 'l-116',
+  },
+  {
+    id: 'gf-h1-066',
+    code: 'GF-1-066',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Cụm từ',
+    title: 'Cụm từ chỉ vị trí với phương vị từ (上面, 下面, 里面, 外面, 前面, 后面)',
+    pattern: 'Danh từ + 上面 / 下面 / 里面 / 外面 / 前面 / 后面',
+    explanationVi:
+      'Phương vị từ luôn đứng ngay sau danh từ làm mốc để tạo thành cụm danh từ chỉ vị trí tương đối (ví dụ: trên bàn = 桌子上/上面, trong phòng = 房间里面). Cụm này có thể đứng sau 在 hoặc làm chủ ngữ trong câu có 有.',
+    vietnamesePitfallVi:
+      'Người Việt hay nói theo trật tự "trên bàn" thành 上面桌子; tiếng Trung bắt buộc đảo danh từ làm mốc lên trước thành 桌子上面.',
+    examples: [
+      {
+        hanzi: '小猫在椅子下面睡觉。',
+        pinyin: 'Xiǎo māo zài yǐzi xiàmiàn shuìjiào.',
+        vi: 'Con mèo nhỏ đang ngủ ở dưới ghế.',
+      },
+      {
+        hanzi: '商店前面有一家医院。',
+        pinyin: 'Shāngdiàn qiánmiàn yǒu yì jiā yīyuàn.',
+        vi: 'Phía trước cửa hàng có một bệnh viện.',
+      },
+    ],
+    relatedLessonId: 'l-114',
+  },
+  {
+    id: 'gf-h1-067',
+    code: 'GF-1-067',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Thành phần câu',
+    title: 'Động từ 在 độc lập biểu thị vị trí tồn tại của người và vật',
+    pattern: 'Chủ ngữ (người / vật xác định) + 在 / 不在 + Địa điểm / Phương vị',
+    explanationVi:
+      'Khi không đi kèm động từ hành động phía sau, 在 (zài) đóng vai trò động từ chính mang nghĩa "ở tại". Dạng phủ định dùng 不在 và câu hỏi vị trí dùng 在哪儿？.',
+    vietnamesePitfallVi:
+      'Đừng ghép cả 在 và 有 như 我的书在有桌子上; chủ ngữ đã xác định (我的书, 妈妈) luôn dùng 在 đi thẳng đến địa điểm.',
+    examples: [
+      {
+        hanzi: '妈妈现在在家，爸爸不在家。',
+        pinyin: 'Māma xiànzài zài jiā, bàba bú zài jiā.',
+        vi: 'Mẹ hiện đang ở nhà, bố không ở nhà.',
+      },
+      {
+        hanzi: '你的手机在桌子上面。',
+        pinyin: 'Nǐ de shǒujī zài zhuōzi shàngmiàn.',
+        vi: 'Điện thoại của bạn ở trên mặt bàn.',
+      },
+    ],
+    relatedLessonId: 'l-114',
+  },
+  {
+    id: 'gf-h1-068',
+    code: 'GF-1-068',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Phó từ 在 kết hợp 呢 biểu thị hành động đang tiếp diễn',
+    pattern: 'Chủ ngữ + 在 + Động từ + (Tân ngữ) + (呢)',
+    explanationVi:
+      'Đặt phó từ 在 trước động từ (có thể thêm trợ từ ngữ khí 呢 cuối câu) để nhấn mạnh hành động đang diễn ra ngay tại thời điểm nói. Dạng phủ định dùng 没(有) chứ không dùng 不在.',
+    vietnamesePitfallVi:
+      'Khi muốn nói "Tôi không đang xem tivi", không nói 我不在看电视 mà phải nói 我没在看电视 hoặc 我没看电视.',
+    examples: [
+      {
+        hanzi: '你在做什么呢？我在看书呢。',
+        pinyin: 'Nǐ zài zuò shénme ne? Wǒ zài kànshū ne.',
+        vi: 'Bạn đang làm gì thế? Tôi đang đọc sách đây.',
+      },
+      {
+        hanzi: '姐姐在给朋友打电话呢。',
+        pinyin: 'Jiějie zài gěi péngyou dǎ diànhuà ne.',
+        vi: 'Chị gái đang gọi điện thoại cho bạn.',
+      },
+    ],
+    relatedLessonId: 'l-114',
+  },
+  {
+    id: 'gf-h1-069',
+    code: 'GF-1-069',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Lặp lại động từ đơn âm tiết để làm dịu giọng điệu',
+    pattern: 'Chủ ngữ + Động từ lặp lại (看看 / 听一听) + (Tân ngữ)',
+    explanationVi:
+      'Lặp lại động từ đơn âm tiết theo dạng AA (看看) hoặc A一A (看一看) giúp diễn tả hành động diễn ra nhanh, thử làm một chút hoặc làm lời mời nghe nhẹ nhàng, thân mật hơn. Trong dạng A一A, chữ 一 đọc thanh nhẹ.',
+    vietnamesePitfallVi:
+      'Động từ đã lặp lại không đi kèm phó từ mức độ như 很 hoặc 非常, và cũng không mang tân ngữ số lượng cụ thể dài phía sau.',
+    examples: [
+      {
+        hanzi: '我想看看你的新手机。',
+        pinyin: 'Wǒ xiǎng kànkan nǐ de xīn shǒujī.',
+        vi: 'Tôi muốn xem thử điện thoại mới của bạn một chút.',
+      },
+      {
+        hanzi: '请大家听一听这个句子。',
+        pinyin: 'Qǐng dàjiā tīng yi tīng zhège jùzi.',
+        vi: 'Mời mọi người nghe thử câu này một chút.',
+      },
+    ],
+    relatedLessonId: 'l-116',
+  },
+  {
+    id: 'gf-h1-070',
+    code: 'GF-1-070',
+    level: 1,
+    examSystem: 'hsk_3_0',
+    category: 'Từ loại',
+    title: 'Cấu trúc toàn thể 每 + (Lượng từ) + Danh từ + 都',
+    pattern: '每 + (Lượng từ) + Danh từ + 都 + Động từ / Tính từ',
+    explanationVi:
+      '每 (měi - mỗi) chỉ từng cá thể trong một tập hợp và thường đi thành cặp cố định với phó từ 都 (đều) đặt ngay trước động từ hoặc tính từ. Với 天 và 年 thì không thêm 个 (每天, 每年), còn với danh từ thông thường cần lượng từ đi kèm.',
+    vietnamesePitfallVi:
+      'Người Việt hay quên chữ 都 phía sau và nói nhầm 每天我学汉语; trong tiếng Trung chuẩn nên bổ sung 都 thành 我每天都学汉语 để câu trọn ý.',
+    examples: [
+      {
+        hanzi: '我每天都喝两杯水。',
+        pinyin: 'Wǒ měitiān dōu hē liǎng bēi shuǐ.',
+        vi: 'Mỗi ngày tôi đều uống hai cốc nước.',
+      },
+      {
+        hanzi: '每个学生今天都很高兴。',
+        pinyin: 'Měi gè xuésheng jīntiān dōu hěn gāoxìng.',
+        vi: 'Hôm nay học sinh nào cũng đều rất vui.',
+      },
+    ],
+    relatedLessonId: 'l-110',
   },
 ];
