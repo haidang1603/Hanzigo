@@ -1,15 +1,20 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Video, Film, Link2, Plus, Trash2, FileText, Loader2 } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Video, Film, Link2, Trash2, FileText, Loader2, Sparkles } from 'lucide-react';
 import {
   createCustomYouTubeVideo,
   deleteCustomYouTubeVideo,
+  enrichSubtitlesWithAi,
+  fetchYouTubeAutoSubtitles,
   fetchYouTubeOEmbedMeta,
   getBuiltInVideos,
   listImmersionVideos,
+  parseSubtitlesInput,
   parseYouTubeVideoId,
   saveCustomYouTubeVideo,
-  updateCustomYouTubeVideoSubtitles,
+  saveVideoVocabToSRS,
+  updateCustomYouTubeVideoCues,
   type ImmersionVideo,
+  type VideoVocabularyItem,
 } from '../../services/videoStudioService.ts';
 import { DualSubVideoPlayer } from './DualSubVideoPlayer.tsx';
 import { VideoTranscriptSidebar } from './VideoTranscriptSidebar.tsx';
@@ -29,13 +34,17 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
     () => getBuiltInVideos()[0]?.id || ''
   );
   const [activeCueIndex, setActiveCueIndex] = useState(0);
+  const [seekRequest, setSeekRequest] = useState<{ cueIndex: number; nonce: number } | null>(null);
 
   const [youtubeUrlInput, setYoutubeUrlInput] = useState('');
   const [customTitleInput, setCustomTitleInput] = useState('');
   const [rawSubtitlesInput, setRawSubtitlesInput] = useState('');
   const [showSubtitleInput, setShowSubtitleInput] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanStatusMessage, setScanStatusMessage] = useState<string | null>(null);
   const [urlError, setUrlError] = useState<string | null>(null);
+  const lastAutoScannedIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -56,42 +65,145 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
     return videos.find((v) => v.id === selectedVideoId) || videos[0];
   }, [videos, selectedVideoId]);
 
+  const runAutoScanForVideo = useCallback(
+    async (video: ImmersionVideo) => {
+      setIsScanning(true);
+      setScanStatusMessage('Đang quét nội dung video & tạo chữ Hán, Pinyin, nghĩa tiếng Việt...');
+      try {
+        const result = await fetchYouTubeAutoSubtitles({
+          videoId: video.external_video_id,
+          title: video.title_zh,
+          channelName: video.channel_name,
+        });
+
+        if (result.ok && result.cues.length > 0) {
+          updateCustomYouTubeVideoCues(video.id, result.cues, user, result.vocabulary);
+          const refreshed = await listImmersionVideos(user);
+          setVideos(refreshed);
+          setActiveCueIndex(0);
+          if (result.sourceMode === 'gemini_direct_listen') {
+            const vocabNote =
+              result.vocabulary && result.vocabulary.length > 0
+                ? ` & ${result.vocabulary.length} từ vựng trọng tâm`
+                : '';
+            setScanStatusMessage(
+              `AI đã tự nghe video và tạo ${result.cues.length} dòng lyrics${vocabNote}.`
+            );
+          } else if (result.aiEnriched) {
+            setScanStatusMessage(
+              `Đã tự động tạo ${result.cues.length} dòng lyrics (chữ Hán · Pinyin · nghĩa tiếng Việt).`
+            );
+          } else if (result.requiresAuth) {
+            setScanStatusMessage(
+              `Đã lấy ${result.cues.length} dòng lời thoại gốc. Đăng nhập để AI tự tạo Pinyin chuẩn & dịch nghĩa.`
+            );
+          } else {
+            setScanStatusMessage(
+              `Đã lấy ${result.cues.length} dòng lời thoại gốc từ YouTube.`
+            );
+          }
+        } else {
+          if (result.code === 'CAPTION_UNAVAILABLE') {
+            setShowSubtitleInput(true);
+          }
+          setScanStatusMessage(
+            result.message ||
+              'Video này tắt phụ đề CC hoặc YouTube tạm chặn tự động. Hãy dán phụ đề .SRT/.VTT hoặc bản chép lời YouTube vào ô bên dưới.'
+          );
+        }
+      } finally {
+        setIsScanning(false);
+      }
+    },
+    [user]
+  );
+
+  const openAndScanYouTubeUrl = useCallback(
+    async (rawUrl: string) => {
+      setUrlError(null);
+      const videoId = parseYouTubeVideoId(rawUrl);
+      if (!videoId) {
+        setUrlError(
+          'Link YouTube không hợp lệ. Hãy dán link dạng youtube.com/watch?v=..., youtu.be/..., hoặc youtube.com/shorts/...'
+        );
+        return;
+      }
+
+      setIsAdding(true);
+      setScanStatusMessage(null);
+      try {
+        const meta = await fetchYouTubeOEmbedMeta(videoId);
+        const manualSubs = rawSubtitlesInput.trim();
+        const newVideo = createCustomYouTubeVideo({
+          videoId,
+          title: customTitleInput.trim() || meta?.title,
+          channelName: meta?.author_name || 'YouTube',
+          thumbnailUrl: meta?.thumbnail_url,
+          rawSubtitles: manualSubs,
+        });
+
+        saveCustomYouTubeVideo(newVideo, user);
+        const refreshed = await listImmersionVideos(user);
+        setVideos(refreshed);
+        setSelectedVideoId(newVideo.id);
+        setActiveCueIndex(0);
+        setYoutubeUrlInput('');
+        setCustomTitleInput('');
+        setRawSubtitlesInput('');
+        setShowSubtitleInput(false);
+
+        if (!manualSubs) {
+          await runAutoScanForVideo(newVideo);
+        } else if (newVideo.subtitles.some((c) => !c.vi_translation?.trim())) {
+          setIsScanning(true);
+          setScanStatusMessage('Đang dùng AI tạo Pinyin & nghĩa cho phụ đề đã dán...');
+          try {
+            const enriched = await enrichSubtitlesWithAi({
+              cues: newVideo.subtitles,
+              title: newVideo.title_zh,
+            });
+            if (enriched.ok && enriched.cues.length > 0) {
+              updateCustomYouTubeVideoCues(newVideo.id, enriched.cues, user);
+              setVideos(await listImmersionVideos(user));
+              setScanStatusMessage(`AI đã hoàn tất Pinyin & nghĩa cho ${enriched.cues.length} dòng.`);
+            } else {
+              setScanStatusMessage(enriched.message || null);
+            }
+          } finally {
+            setIsScanning(false);
+          }
+        }
+      } finally {
+        setIsAdding(false);
+      }
+    },
+    [customTitleInput, rawSubtitlesInput, runAutoScanForVideo, user]
+  );
+
   const handleAddYouTubeVideo = async (e: React.FormEvent) => {
     e.preventDefault();
-    setUrlError(null);
-
-    const videoId = parseYouTubeVideoId(youtubeUrlInput);
-    if (!videoId) {
-      setUrlError(
-        'Link YouTube không hợp lệ. Hãy dán link dạng youtube.com/watch?v=..., youtu.be/..., hoặc youtube.com/shorts/...'
-      );
-      return;
-    }
-
-    setIsAdding(true);
-    try {
-      const meta = await fetchYouTubeOEmbedMeta(videoId);
-      const newVideo = createCustomYouTubeVideo({
-        videoId,
-        title: customTitleInput.trim() || meta?.title,
-        channelName: meta?.author_name || 'YouTube',
-        thumbnailUrl: meta?.thumbnail_url,
-        rawSubtitles: rawSubtitlesInput,
-      });
-
-      saveCustomYouTubeVideo(newVideo, user);
-      const refreshed = await listImmersionVideos(user);
-      setVideos(refreshed);
-      setSelectedVideoId(newVideo.id);
-      setActiveCueIndex(0);
-      setYoutubeUrlInput('');
-      setCustomTitleInput('');
-      setRawSubtitlesInput('');
-      setShowSubtitleInput(false);
-    } finally {
-      setIsAdding(false);
-    }
+    await openAndScanYouTubeUrl(youtubeUrlInput);
   };
+
+  const handleYouTubePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData?.getData('text') || '';
+    const videoId = parseYouTubeVideoId(pasted);
+    if (!videoId || isAdding || isScanning) return;
+    if (lastAutoScannedIdRef.current === videoId) return;
+    lastAutoScannedIdRef.current = videoId;
+    setYoutubeUrlInput(pasted);
+    window.setTimeout(() => {
+      void openAndScanYouTubeUrl(pasted);
+    }, 50);
+  };
+
+  const handleSaveExtractedVocab = useCallback(
+    async (item: VideoVocabularyItem) => {
+      if (!currentVideo) return;
+      await saveVideoVocabToSRS({ item, video: currentVideo, user });
+    },
+    [currentVideo, user]
+  );
 
   const handleDeleteVideo = async (videoId: string) => {
     deleteCustomYouTubeVideo(videoId, user);
@@ -100,15 +212,57 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
     if (selectedVideoId === videoId) {
       setSelectedVideoId(refreshed[0]?.id || '');
       setActiveCueIndex(0);
+      setScanStatusMessage(null);
     }
   };
 
   const handleUpdateCurrentSubtitles = async (rawSubs: string) => {
     if (!currentVideo) return;
-    updateCustomYouTubeVideoSubtitles(currentVideo.id, rawSubs, user);
-    const refreshed = await listImmersionVideos(user);
-    setVideos(refreshed);
+    const parsedCues = parseSubtitlesInput(rawSubs);
+    updateCustomYouTubeVideoCues(currentVideo.id, parsedCues, user);
+    setVideos(await listImmersionVideos(user));
     setActiveCueIndex(0);
+
+    if (parsedCues.length > 0 && parsedCues.some((c) => !c.vi_translation?.trim() || !c.pinyin_full?.trim())) {
+      setIsScanning(true);
+      setScanStatusMessage('Đang dùng AI tự tạo Pinyin & nghĩa tiếng Việt...');
+      try {
+        const enriched = await enrichSubtitlesWithAi({
+          cues: parsedCues,
+          title: currentVideo.title_zh,
+        });
+        if (enriched.ok && enriched.cues.length > 0) {
+          updateCustomYouTubeVideoCues(currentVideo.id, enriched.cues, user);
+          setVideos(await listImmersionVideos(user));
+          setScanStatusMessage(`AI đã hoàn tất ${enriched.cues.length} dòng lyrics (Hán · Pinyin · Nghĩa).`);
+        } else {
+          setScanStatusMessage(enriched.message || null);
+        }
+      } finally {
+        setIsScanning(false);
+      }
+    }
+  };
+
+  const handleAiEnrichCurrentSubtitles = async () => {
+    if (!currentVideo || currentVideo.subtitles.length === 0) return;
+    setIsScanning(true);
+    setScanStatusMessage('Đang dùng AI tạo Pinyin & nghĩa tiếng Việt cho lời thoại...');
+    try {
+      const enriched = await enrichSubtitlesWithAi({
+        cues: currentVideo.subtitles,
+        title: currentVideo.title_zh,
+      });
+      if (enriched.ok && enriched.cues.length > 0) {
+        updateCustomYouTubeVideoCues(currentVideo.id, enriched.cues, user);
+        setVideos(await listImmersionVideos(user));
+        setScanStatusMessage(`Đã cập nhật Pinyin & nghĩa cho ${enriched.cues.length} dòng.`);
+      } else {
+        setScanStatusMessage(enriched.message || 'Chưa thể tạo Pinyin & nghĩa lúc này.');
+      }
+    } finally {
+      setIsScanning(false);
+    }
   };
 
   return (
@@ -125,7 +279,7 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
                 Dual-Sub Interactive Video Studio
               </h1>
               <p className="text-xs text-slate-500">
-                Dán link video YouTube để học tiếng Trung với phụ đề tương tác, tra từ nhanh &amp; lưu Flashcard SRS
+                Dán link YouTube để tự quét lời thoại, tạo chữ Hán, Pinyin, nghĩa tiếng Việt &amp; sáng từng dòng như lyrics nhạc
               </p>
             </div>
           </div>
@@ -146,11 +300,13 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
               <input
                 type="text"
                 value={youtubeUrlInput}
+                onPaste={handleYouTubePaste}
                 onChange={(e) => {
                   setYoutubeUrlInput(e.target.value);
                   if (urlError) setUrlError(null);
+                  lastAutoScannedIdRef.current = null;
                 }}
-                placeholder="Dán link video YouTube (VD: https://www.youtube.com/watch?v=... hoặc https://youtu.be/...)"
+                placeholder="Dán link video YouTube (tự động quét lời thoại, tạo Hán · Pinyin · Nghĩa)..."
                 className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
               />
             </div>
@@ -158,23 +314,27 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
             <button
               type="button"
               onClick={() => setShowSubtitleInput((v) => !v)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3.5 py-2.5 text-xs font-semibold transition ${
+              className={`min-h-11 inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3.5 py-2.5 text-xs font-semibold transition ${
                 showSubtitleInput
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              {showSubtitleInput ? 'Ẩn ô phụ đề' : 'Kèm phụ đề (tuỳ chọn)'}
+              {showSubtitleInput ? 'Ẩn ô phụ đề' : 'Hoặc dán .SRT / .VTT'}
             </button>
 
             <button
               type="submit"
-              disabled={isAdding || !youtubeUrlInput.trim()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-5 py-2.5 text-xs font-semibold text-white transition"
+              disabled={isAdding || isScanning || !youtubeUrlInput.trim()}
+              className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 px-5 py-2.5 text-xs font-semibold text-white transition"
             >
-              {isAdding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
-              {isAdding ? 'Đang tải...' : 'Mở video'}
+              {isAdding || isScanning ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Sparkles className="w-4 h-4" />
+              )}
+              {isAdding || isScanning ? 'Đang quét AI...' : 'Tải phụ đề song ngữ'}
             </button>
           </div>
 
@@ -221,6 +381,7 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
                     onClick={() => {
                       setSelectedVideoId(vid.id);
                       setActiveCueIndex(0);
+                      setScanStatusMessage(null);
                     }}
                     className="text-left"
                   >
@@ -259,6 +420,7 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
             <DualSubVideoPlayer
               video={currentVideo}
               user={user}
+              seekRequest={seekRequest}
               onOpenDictionary={(hanzi) => openQuickDictionary(hanzi)}
               onOpenPronunciation={(hanzi, pinyin) => openQuickPronunciationModal(hanzi, pinyin)}
               onCueChange={(idx) => setActiveCueIndex(idx)}
@@ -268,14 +430,31 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
           <div className="lg:col-span-4">
             <VideoTranscriptSidebar
               subtitles={currentVideo.subtitles}
+              vocabulary={currentVideo.vocabulary}
               activeCueIndex={activeCueIndex}
-              onSelectCue={(idx) => setActiveCueIndex(idx)}
+              onSelectCue={(idx) => {
+                setActiveCueIndex(idx);
+                setSeekRequest((prev) => ({ cueIndex: idx, nonce: (prev?.nonce || 0) + 1 }));
+              }}
+              onSaveVocab={(item) => void handleSaveExtractedVocab(item)}
               onOpenPronunciation={(hanzi, pinyin) => openQuickPronunciationModal(hanzi, pinyin)}
               onUpdateSubtitles={
                 currentVideo.id.startsWith('yt-')
                   ? (rawSubs) => void handleUpdateCurrentSubtitles(rawSubs)
                   : undefined
               }
+              onAutoScanSubtitles={
+                currentVideo.id.startsWith('yt-')
+                  ? () => void runAutoScanForVideo(currentVideo)
+                  : undefined
+              }
+              onAiEnrichSubtitles={
+                currentVideo.id.startsWith('yt-')
+                  ? () => void handleAiEnrichCurrentSubtitles()
+                  : undefined
+              }
+              isScanning={isScanning}
+              scanStatusMessage={scanStatusMessage}
               videoId={currentVideo.id}
               videoTitle={currentVideo.title_vi || currentVideo.title_zh}
               thumbnailUrl={currentVideo.thumbnail_url}

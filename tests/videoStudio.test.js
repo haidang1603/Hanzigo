@@ -6,11 +6,21 @@ import {
   getBuiltInVideos,
   parseYouTubeVideoId,
   parseSubtitlesInput,
+  buildSubtitleCuesFromAiItems,
   createCustomYouTubeVideo,
   findActiveSubtitleCueIndex,
   mineVideoSentenceToSRS,
   saveVideoProgress,
 } from '../src/services/videoStudioService.ts';
+import {
+  decodeHtmlEntities,
+  extractCaptionTracksFromHtml,
+  pickBestCaptionTrack,
+  parseYouTubeJson3Events,
+  parseYouTubeXmlEvents,
+  parseFlexibleTimestampMs,
+  normalizeGeminiYouTubeOutput,
+} from '../api/_handlers/ai/youtube-transcript.js';
 
 test('getBuiltInVideos returns empty list (no fake dummy videos)', () => {
   const videos = getBuiltInVideos();
@@ -116,4 +126,82 @@ test('video studio SQL migration defines immersion_videos and user_video_progres
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.immersion_videos/i);
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.user_video_progress/i);
   assert.match(sql, /ENABLE ROW LEVEL SECURITY/i);
+});
+
+test('youtube-transcript helpers extract tracks, prioritize Chinese, and parse json3/xml timestamps', () => {
+  assert.equal(decodeHtmlEntities('你好 &amp; &#39;世界&#39;'), "你好 & '世界'");
+
+  const html = `<script>var ytInitialPlayerResponse = {"captions":{"playerCaptionsTracklistRenderer":{"captionTracks":[{"baseUrl":"https://www.youtube.com/api/timedtext?lang=en","languageCode":"en","kind":"asr"},{"baseUrl":"https://www.youtube.com/api/timedtext?lang=zh-Hans","languageCode":"zh-Hans"}]}}};</script>`;
+  const tracks = extractCaptionTracksFromHtml(html);
+  assert.equal(tracks.length, 2);
+
+  const best = pickBestCaptionTrack(tracks);
+  assert.equal(best.languageCode, 'zh-Hans');
+
+  const json3Cues = parseYouTubeJson3Events({
+    events: [
+      { tStartMs: 1000, dDurationMs: 2500, segs: [{ utf8: '你好' }, { utf8: '世界' }] },
+      { tStartMs: 3600, dDurationMs: 1000, segs: [{ utf8: '[音乐]' }] },
+      { tStartMs: 4800, dDurationMs: 2000, segs: [{ utf8: '今天天气真好。' }] },
+    ],
+  });
+  assert.equal(json3Cues.length, 2);
+  assert.equal(json3Cues[0].start_ms, 1000);
+  assert.equal(json3Cues[0].text, '你好世界');
+  assert.equal(json3Cues[1].text, '今天天气真好。');
+
+  const xmlCues = parseYouTubeXmlEvents(
+    `<transcript><text start="0.5" dur="2.1">欢迎来到&amp;北京</text><text start="3.0" dur="1.8">谢谢大家</text></transcript>`
+  );
+  assert.equal(xmlCues.length, 2);
+  assert.equal(xmlCues[0].start_ms, 500);
+  assert.equal(xmlCues[0].text, '欢迎来到&北京');
+
+  const srv3Cues = parseYouTubeXmlEvents(
+    `<?xml version="1.0" encoding="utf-8" ?><timedtext format="3"><body><p t="1200" d="2160">你好，我们开始吧</p><p t="4000" d="1800">今天学中文。</p></body></timedtext>`
+  );
+  assert.equal(srv3Cues.length, 2);
+  assert.equal(srv3Cues[0].start_ms, 1200);
+  assert.equal(srv3Cues[0].end_ms, 3360);
+  assert.equal(srv3Cues[0].text, '你好，我们开始吧');
+
+  const aiBuilt = buildSubtitleCuesFromAiItems([
+    {
+      start_ms: 1000,
+      end_ms: 4000,
+      zh_raw: '你好，欢迎来到我的频道。',
+      pinyin_full: 'nǐ hǎo, huānyíng láidào wǒ de píndào.',
+      vi_translation: 'Xin chào, chào mừng đến với kênh của tôi.',
+    },
+  ]);
+  assert.equal(aiBuilt.length, 1);
+  assert.equal(aiBuilt[0].pinyin_full, 'nǐ hǎo, huānyíng láidào wǒ de píndào.');
+  assert.equal(aiBuilt[0].vi_translation, 'Xin chào, chào mừng đến với kênh của tôi.');
+  assert.ok(aiBuilt[0].tokens.length > 0);
+});
+
+test('Gemini direct YouTube output normalizes timestamps, cues, and deduplicated vocabulary', () => {
+  assert.equal(parseFlexibleTimestampMs(1250), 1250);
+  assert.equal(parseFlexibleTimestampMs('01:05'), 65000);
+  assert.equal(parseFlexibleTimestampMs('00:01:02,500'), 62500);
+
+  const normalized = normalizeGeminiYouTubeOutput({
+    cues: [
+      { start_ms: 4000, end_ms: 7000, zh: '我们开始学习吧。', pinyin: 'Wǒmen kāishǐ xuéxí ba.', vi: 'Chúng ta bắt đầu học nhé.' },
+      { start: '00:00', end: '00:03.5', zh: '大家好！', pinyin: 'Dàjiā hǎo!', vi: 'Chào mọi người!' },
+    ],
+    vocabulary: [
+      { hanzi: '学习', pinyin: 'xuéxí', han_viet: 'HỌC TẬP', meaning_vi: 'Học tập', hsk_level: 1, example_zh: '我们开始学习吧。' },
+      { hanzi: '学习', pinyin: 'xuéxí', meaning_vi: 'Trùng lặp' },
+      { hanzi: 'hello', pinyin: 'hello', meaning_vi: 'Không phải chữ Hán' },
+    ],
+  });
+
+  assert.equal(normalized.cues.length, 2);
+  assert.equal(normalized.cues[0].start_ms, 0);
+  assert.equal(normalized.cues[0].zh_raw, '大家好！');
+  assert.equal(normalized.cues[1].start_ms, 4000);
+  assert.equal(normalized.vocabulary.length, 1);
+  assert.equal(normalized.vocabulary[0].hanzi, '学习');
+  assert.equal(normalized.vocabulary[0].hsk_level, 1);
 });

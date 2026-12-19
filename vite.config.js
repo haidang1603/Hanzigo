@@ -21,6 +21,7 @@ import chatHandler from './api/_handlers/ai/chat.js'
 import teacherHandler from './api/_handlers/ai/teacher.js'
 import coachHandler from './api/_handlers/ai/coach.js'
 import tutorHandler from './api/_handlers/ai/tutor.js'
+import youtubeTranscriptHandler from './api/_handlers/ai/youtube-transcript.js'
 
 // In-memory shared registry for local dev classroom sync across browsers/tabs
 const sharedDevClassrooms = [
@@ -129,6 +130,11 @@ function localAiTutorDevPlugin() {
 
         if (req.url === '/api/ai/tutor' && req.method === 'POST') {
           handleWithMockRes(tutorHandler);
+          return;
+        }
+
+        if (req.url === '/api/ai/youtube-transcript' && (req.method === 'POST' || req.method === 'OPTIONS')) {
+          handleWithMockRes(youtubeTranscriptHandler);
           return;
         }
 

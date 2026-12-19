@@ -1,25 +1,90 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  findActiveSubtitleCueIndex,
+  saveVideoProgress,
   type ImmersionVideo,
 } from '../../services/videoStudioService.ts';
+import { findActiveLineIndex } from '../../utils/youtubeLyricsSync.ts';
 
 export type VideoPlayerStatus = 'idle' | 'playing' | 'paused' | 'ended';
 
+interface YouTubePlayerLike {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
+  setPlaybackRate: (rate: number) => void;
+  getCurrentTime: () => number;
+  destroy: () => void;
+}
+
+interface YouTubeWindow extends Window {
+  YT?: {
+    Player?: new (
+      el: HTMLElement,
+      options: Record<string, unknown>
+    ) => YouTubePlayerLike;
+    PlayerState?: {
+      ENDED: number;
+      PLAYING: number;
+      PAUSED: number;
+      BUFFERING: number;
+    };
+  };
+  onYouTubeIframeAPIReady?: () => void;
+}
+
+let ytApiPromise: Promise<void> | null = null;
+
+function loadYouTubeIframeApi(): Promise<void> {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve();
+  }
+  const win = window as YouTubeWindow;
+  if (win.YT?.Player) {
+    return Promise.resolve();
+  }
+  if (ytApiPromise) return ytApiPromise;
+
+  ytApiPromise = new Promise<void>((resolve) => {
+    const prevReady = win.onYouTubeIframeAPIReady;
+    win.onYouTubeIframeAPIReady = () => {
+      if (typeof prevReady === 'function') prevReady();
+      resolve();
+    };
+
+    const existing = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+    if (!existing) {
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => resolve();
+      document.head.appendChild(script);
+    }
+  });
+
+  return ytApiPromise;
+}
+
 interface UseInteractiveVideoPlayerOptions {
   video: ImmersionVideo;
+  user?: { id?: string | null } | null;
   onTimeUpdate?: (timeMs: number) => void;
 }
 
 export function useInteractiveVideoPlayer({
   video,
+  user,
   onTimeUpdate,
 }: UseInteractiveVideoPlayerOptions) {
   const videoElementRef = useRef<HTMLVideoElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const animFrameRef = useRef<number | null>(null);
-  const lastTickTimeRef = useRef<number>(0);
+  const ytContainerRef = useRef<HTMLDivElement | null>(null);
+  const ytPlayerRef = useRef<YouTubePlayerLike | null>(null);
+  const syncIntervalRef = useRef<number | null>(null);
   const resumeTimeoutRef = useRef<number | null>(null);
+  const lastProgressSavedAtRef = useRef<number>(0);
+  const activeCueIndexRef = useRef<number>(-1);
+  const lockedCueIndexRef = useRef<number>(-1);
+  const currentTimeMsRef = useRef<number>(0);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTimeMs, setCurrentTimeMs] = useState(0);
@@ -28,39 +93,133 @@ export function useInteractiveVideoPlayer({
   const [isLoopingCurrentCue, setIsLoopingCurrentCue] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
 
+  const isLoopingRef = useRef(isLoopingCurrentCue);
+  useEffect(() => {
+    isLoopingRef.current = isLoopingCurrentCue;
+    if (isLoopingCurrentCue && activeCueIndexRef.current >= 0) {
+      lockedCueIndexRef.current = activeCueIndexRef.current;
+    } else if (!isLoopingCurrentCue) {
+      lockedCueIndexRef.current = -1;
+    }
+  }, [isLoopingCurrentCue]);
+
   const totalDurationMs = Math.max(1000, video.duration_seconds * 1000);
   const subtitles = useMemo(() => video.subtitles || [], [video.subtitles]);
+  const lineRanges = useMemo(
+    () => subtitles.map((c) => ({ start: c.start_ms / 1000, end: c.end_ms / 1000 })),
+    [subtitles]
+  );
+
+  const clearSyncInterval = useCallback(() => {
+    if (syncIntervalRef.current !== null) {
+      window.clearInterval(syncIntervalRef.current);
+      syncIntervalRef.current = null;
+    }
+  }, []);
+
+  const persistProgressThrottled = useCallback(
+    (posMs: number, force = false) => {
+      const now = Date.now();
+      if (!force && now - lastProgressSavedAtRef.current < 10_000) return;
+      lastProgressSavedAtRef.current = now;
+      void saveVideoProgress({
+        user,
+        videoId: video.id,
+        positionMs: Math.max(0, Math.round(posMs)),
+      });
+    },
+    [user, video.id]
+  );
+
+  const applyTimeSeconds = useCallback(
+    (timeSec: number) => {
+      const safeSec = Math.max(0, timeSec);
+      const nextMs = Math.round(safeSec * 1000);
+      currentTimeMsRef.current = nextMs;
+      setCurrentTimeMs(nextMs);
+
+      if (isLoopingRef.current && lockedCueIndexRef.current >= 0) {
+        const locked = lineRanges[lockedCueIndexRef.current];
+        if (locked && safeSec >= locked.end - 0.05) {
+          if (ytPlayerRef.current) {
+            ytPlayerRef.current.seekTo(locked.start, true);
+          } else if (videoElementRef.current) {
+            videoElementRef.current.currentTime = locked.start;
+          }
+          return;
+        }
+      }
+
+      const idx = findActiveLineIndex(lineRanges, safeSec);
+      if (idx !== activeCueIndexRef.current) {
+        activeCueIndexRef.current = idx;
+        setActiveCueIndex(idx);
+      }
+
+      onTimeUpdate?.(nextMs);
+      persistProgressThrottled(nextMs, false);
+    },
+    [lineRanges, onTimeUpdate, persistProgressThrottled]
+  );
 
   useEffect(() => {
     setIsPlaying(false);
     setCurrentTimeMs(0);
-    setActiveCueIndex(subtitles.length > 0 ? 0 : -1);
-  }, [video.id, subtitles.length]);
+    currentTimeMsRef.current = 0;
+    const initialIdx = subtitles.length > 0 ? 0 : -1;
+    activeCueIndexRef.current = initialIdx;
+    lockedCueIndexRef.current = -1;
+    setActiveCueIndex(initialIdx);
+    clearSyncInterval();
+  }, [video.id, subtitles.length, clearSyncInterval]);
 
   const pause = useCallback(() => {
     setIsPlaying(false);
+    clearSyncInterval();
     if (videoElementRef.current) {
       videoElementRef.current.pause();
+    } else if (ytPlayerRef.current) {
+      ytPlayerRef.current.pauseVideo();
     } else if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
         '*'
       );
     }
-  }, []);
+    persistProgressThrottled(currentTimeMsRef.current, true);
+  }, [clearSyncInterval, persistProgressThrottled]);
+
+  const startSyncInterval = useCallback(() => {
+    clearSyncInterval();
+    syncIntervalRef.current = window.setInterval(() => {
+      if (videoElementRef.current) {
+        applyTimeSeconds(videoElementRef.current.currentTime);
+      } else if (ytPlayerRef.current) {
+        try {
+          applyTimeSeconds(ytPlayerRef.current.getCurrentTime());
+        } catch {
+          // player not ready
+        }
+      }
+    }, 100);
+  }, [clearSyncInterval, applyTimeSeconds]);
 
   const play = useCallback(() => {
     setIsPlaying(true);
     setHoverPaused(false);
     if (videoElementRef.current) {
       void videoElementRef.current.play().catch(() => {});
+      startSyncInterval();
+    } else if (ytPlayerRef.current) {
+      ytPlayerRef.current.playVideo();
+      startSyncInterval();
     } else if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
         '*'
       );
     }
-  }, []);
+  }, [startSyncInterval]);
 
   const togglePlay = useCallback(() => {
     if (isPlaying) {
@@ -73,27 +232,39 @@ export function useInteractiveVideoPlayer({
   const seekToMs = useCallback(
     (targetMs: number) => {
       const clamped = Math.max(0, Math.min(totalDurationMs, targetMs));
+      const sec = clamped / 1000;
+      currentTimeMsRef.current = clamped;
       setCurrentTimeMs(clamped);
-      const cueIdx = findActiveSubtitleCueIndex(subtitles, clamped);
-      setActiveCueIndex(cueIdx);
+      const cueIdx = findActiveLineIndex(lineRanges, sec);
+      if (cueIdx !== activeCueIndexRef.current) {
+        activeCueIndexRef.current = cueIdx;
+        setActiveCueIndex(cueIdx);
+      }
+      if (isLoopingRef.current && cueIdx >= 0) {
+        lockedCueIndexRef.current = cueIdx;
+      }
 
       if (videoElementRef.current) {
-        videoElementRef.current.currentTime = clamped / 1000;
+        videoElementRef.current.currentTime = sec;
+      } else if (ytPlayerRef.current) {
+        ytPlayerRef.current.seekTo(sec, true);
       } else if (iframeRef.current?.contentWindow) {
         iframeRef.current.contentWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'seekTo', args: [clamped / 1000, true] }),
+          JSON.stringify({ event: 'command', func: 'seekTo', args: [sec, true] }),
           '*'
         );
       }
       onTimeUpdate?.(clamped);
     },
-    [totalDurationMs, subtitles, onTimeUpdate]
+    [totalDurationMs, lineRanges, onTimeUpdate]
   );
 
   const setPlaybackSpeed = useCallback((speed: number) => {
     setPlaybackSpeedState(speed);
     if (videoElementRef.current) {
       videoElementRef.current.playbackRate = speed;
+    } else if (ytPlayerRef.current) {
+      ytPlayerRef.current.setPlaybackRate(speed);
     } else if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [speed] }),
@@ -108,6 +279,11 @@ export function useInteractiveVideoPlayer({
       const safeIdx = Math.max(0, Math.min(subtitles.length - 1, index));
       const targetCue = subtitles[safeIdx];
       if (targetCue) {
+        activeCueIndexRef.current = safeIdx;
+        setActiveCueIndex(safeIdx);
+        if (isLoopingRef.current) {
+          lockedCueIndexRef.current = safeIdx;
+        }
         seekToMs(targetCue.start_ms);
       }
     },
@@ -135,7 +311,6 @@ export function useInteractiveVideoPlayer({
     }
   }, [activeCueIndex, subtitles, jumpToCue, play]);
 
-  // Auto-pause on hover/token lookup
   const handleSubtitleMouseEnter = useCallback(() => {
     if (isPlaying) {
       pause();
@@ -155,146 +330,79 @@ export function useInteractiveVideoPlayer({
     [hoverPaused, play]
   );
 
-  // 50ms interval clock / animationFrame loop
-  useEffect(() => {
-    if (!isPlaying) {
-      if (animFrameRef.current !== null) {
-        cancelAnimationFrame(animFrameRef.current);
-        animFrameRef.current = null;
-      }
-      return;
-    }
-
-    lastTickTimeRef.current = performance.now();
-
-    const loop = (now: number) => {
-      const deltaMs = Math.max(0, now - lastTickTimeRef.current);
-      lastTickTimeRef.current = now;
-
-      let nextMs = currentTimeMs;
-      if (videoElementRef.current) {
-        nextMs = videoElementRef.current.currentTime * 1000;
-      } else {
-        nextMs = currentTimeMs + deltaMs * playbackSpeed;
-      }
-
-      // Check single cue loop
-      if (isLoopingCurrentCue && activeCueIndex >= 0 && subtitles[activeCueIndex]) {
-        const curCue = subtitles[activeCueIndex];
-        if (nextMs >= curCue.end_ms) {
-          seekToMs(curCue.start_ms);
-          animFrameRef.current = requestAnimationFrame(loop);
-          return;
-        }
-      }
-
-      if (nextMs >= totalDurationMs) {
-        setIsPlaying(false);
-        setCurrentTimeMs(totalDurationMs);
-        return;
-      }
-
-      setCurrentTimeMs(nextMs);
-      const idx = findActiveSubtitleCueIndex(subtitles, nextMs);
-      if (idx !== activeCueIndex) {
-        setActiveCueIndex(idx);
-      }
-      onTimeUpdate?.(nextMs);
-
-      animFrameRef.current = requestAnimationFrame(loop);
-    };
-
-    animFrameRef.current = requestAnimationFrame(loop);
-
-    return () => {
-      if (animFrameRef.current !== null) {
-        cancelAnimationFrame(animFrameRef.current);
-        animFrameRef.current = null;
-      }
-    };
-  }, [
-    isPlaying,
-    currentTimeMs,
-    playbackSpeed,
-    isLoopingCurrentCue,
-    activeCueIndex,
-    subtitles,
-    totalDurationMs,
-    seekToMs,
-    onTimeUpdate,
-  ]);
-
-  // Sync state & currentTime from YouTube iframe postMessage (when user interacts directly with YouTube controls)
+  // Initialize official YouTube IFrame Player API once per video
   useEffect(() => {
     if (video.source_type !== 'youtube' || typeof window === 'undefined') return;
+    let cancelled = false;
 
-    const sendListeningHandshake = () => {
-      try {
-        iframeRef.current?.contentWindow?.postMessage(
-          JSON.stringify({ event: 'listening', id: video.id, channel: 'widget' }),
-          '*'
-        );
-      } catch {
-        // ignore cross-origin handshake errors
-      }
-    };
+    loadYouTubeIframeApi().then(() => {
+      if (cancelled || !ytContainerRef.current) return;
+      const win = window as YouTubeWindow;
+      if (!win.YT?.Player) return;
 
-    const iframeEl = iframeRef.current;
-    iframeEl?.addEventListener('load', sendListeningHandshake);
-    sendListeningHandshake();
-
-    const handleMessage = (event: MessageEvent) => {
-      if (
-        event.origin !== 'https://www.youtube-nocookie.com' &&
-        event.origin !== 'https://www.youtube.com'
-      ) {
-        return;
-      }
-
-      let payload: { event?: string; info?: { playerState?: number; currentTime?: number } } | null = null;
-      try {
-        payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-      } catch {
-        return;
-      }
-
-      if (!payload || !payload.info) return;
-
-      if (typeof payload.info.currentTime === 'number') {
-        const nextMs = Math.max(0, Math.round(payload.info.currentTime * 1000));
-        setCurrentTimeMs(nextMs);
-        const idx = findActiveSubtitleCueIndex(subtitles, nextMs);
-        setActiveCueIndex(idx);
-        onTimeUpdate?.(nextMs);
-      }
-
-      if (typeof payload.info.playerState === 'number') {
-        // YouTube PlayerState: 1 = playing, 2 = paused, 0 = ended
-        if (payload.info.playerState === 1) {
-          setIsPlaying(true);
-        } else if (payload.info.playerState === 2 || payload.info.playerState === 0) {
-          setIsPlaying(false);
+      if (ytPlayerRef.current) {
+        try {
+          ytPlayerRef.current.destroy();
+        } catch {
+          // ignore
         }
+        ytPlayerRef.current = null;
+      }
+
+      ytPlayerRef.current = new win.YT.Player(ytContainerRef.current, {
+        videoId: video.external_video_id,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin,
+        },
+        events: {
+          onStateChange: (event: { data: number }) => {
+            // 1 = PLAYING, 2 = PAUSED, 0 = ENDED, 3 = BUFFERING
+            if (event.data === 1) {
+              setIsPlaying(true);
+              startSyncInterval();
+            } else if (event.data === 2 || event.data === 0) {
+              setIsPlaying(false);
+              clearSyncInterval();
+              persistProgressThrottled(currentTimeMsRef.current, true);
+            } else if (event.data === 3) {
+              clearSyncInterval();
+            }
+          },
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      clearSyncInterval();
+      if (ytPlayerRef.current) {
+        try {
+          ytPlayerRef.current.destroy();
+        } catch {
+          // ignore
+        }
+        ytPlayerRef.current = null;
       }
     };
+  }, [video.source_type, video.external_video_id, startSyncInterval, clearSyncInterval, persistProgressThrottled]);
 
-    window.addEventListener('message', handleMessage);
-    return () => {
-      iframeEl?.removeEventListener('load', sendListeningHandshake);
-      window.removeEventListener('message', handleMessage);
-    };
-  }, [video.id, video.source_type, subtitles, onTimeUpdate]);
-
-  // Clean up timers on unmount
+  // Clean up timers and persist progress on unmount
   useEffect(() => {
     return () => {
+      clearSyncInterval();
       if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+      persistProgressThrottled(currentTimeMsRef.current, true);
     };
-  }, []);
+  }, [clearSyncInterval, persistProgressThrottled]);
 
   return {
     videoElementRef,
     iframeRef,
+    ytContainerRef,
     isPlaying,
     currentTimeMs,
     totalDurationMs,

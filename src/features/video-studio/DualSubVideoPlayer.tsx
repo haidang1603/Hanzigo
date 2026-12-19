@@ -26,6 +26,7 @@ import { speakChinese } from '../../utils/audio.js';
 interface DualSubVideoPlayerProps {
   video: ImmersionVideo;
   user?: { id?: string | null } | null;
+  seekRequest?: { cueIndex: number; nonce: number } | null;
   onOpenDictionary?: (hanzi: string) => void;
   onOpenPronunciation?: (hanzi: string, pinyin: string) => void;
   onCueChange?: (cueIndex: number) => void;
@@ -42,13 +43,14 @@ function getHskUnderlineColor(level?: number): string {
 export const DualSubVideoPlayer: React.FC<DualSubVideoPlayerProps> = ({
   video,
   user,
+  seekRequest,
   onOpenDictionary,
   onOpenPronunciation,
   onCueChange,
 }) => {
   const {
     videoElementRef,
-    iframeRef,
+    ytContainerRef,
     activeCueIndex,
     isPlaying,
     playbackSpeed,
@@ -57,6 +59,7 @@ export const DualSubVideoPlayer: React.FC<DualSubVideoPlayerProps> = ({
     setPlaybackSpeed,
     togglePlay,
     pause,
+    jumpToCue,
     prevCue,
     nextCue,
     replayCurrentCue,
@@ -64,6 +67,7 @@ export const DualSubVideoPlayer: React.FC<DualSubVideoPlayerProps> = ({
     handleSubtitleMouseLeave,
   } = useInteractiveVideoPlayer({
     video,
+    user,
     onTimeUpdate: () => {},
   });
 
@@ -75,14 +79,17 @@ export const DualSubVideoPlayer: React.FC<DualSubVideoPlayerProps> = ({
 
   const activeCue: SubtitleCue | undefined = video.subtitles[activeCueIndex];
   const hasSubtitles = video.subtitles.length > 0;
-  const youtubeOrigin =
-    typeof window !== 'undefined' ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
 
   useEffect(() => {
     if (activeCueIndex >= 0) {
       onCueChange?.(activeCueIndex);
     }
   }, [activeCueIndex, onCueChange]);
+
+  useEffect(() => {
+    if (!seekRequest) return;
+    jumpToCue(seekRequest.cueIndex);
+  }, [seekRequest, jumpToCue]);
 
   // Keyboard shortcuts: Space (Play/Pause), A (Prev), D (Next), S (Replay), L (Loop)
   useEffect(() => {
@@ -149,14 +156,7 @@ export const DualSubVideoPlayer: React.FC<DualSubVideoPlayerProps> = ({
         onMouseLeave={() => handleSubtitleMouseLeave(Boolean(selectedToken))}
       >
         {video.source_type === 'youtube' ? (
-          <iframe
-            ref={iframeRef}
-            src={`https://www.youtube-nocookie.com/embed/${video.external_video_id}?enablejsapi=1&controls=1&rel=0&modestbranding=1${youtubeOrigin}`}
-            title={video.title_zh}
-            className="w-full h-full pointer-events-auto"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
+          <div ref={ytContainerRef} className="w-full h-full pointer-events-auto" />
         ) : (
           <video
             ref={videoElementRef}

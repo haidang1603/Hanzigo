@@ -22,6 +22,15 @@ export interface SubtitleCue {
   tokens: SubtitleCueToken[];
 }
 
+export interface VideoVocabularyItem {
+  hanzi: string;
+  pinyin: string;
+  han_viet?: string;
+  meaning_vi: string;
+  hsk_level?: number;
+  example_zh?: string;
+}
+
 export interface ImmersionVideo {
   id: string;
   source_type: VideoSourceType;
@@ -35,6 +44,7 @@ export interface ImmersionVideo {
   topic_tags: string[];
   speech_speed: VideoSpeechSpeed;
   subtitles: SubtitleCue[];
+  vocabulary?: VideoVocabularyItem[];
 }
 
 export interface UserVideoProgress {
@@ -248,6 +258,205 @@ function persistCustomYouTubeVideos(
   return videos;
 }
 
+export interface AiTranscriptCueInput {
+  start_ms: number;
+  end_ms: number;
+  zh_raw: string;
+  pinyin_full?: string;
+  vi_translation?: string;
+}
+
+export interface AutoTranscriptResult {
+  ok: boolean;
+  code?: string;
+  cached?: boolean;
+  sourceLang?: string;
+  sourceMode?: string;
+  isAsr?: boolean;
+  aiEnriched?: boolean;
+  requiresAuth?: boolean;
+  error?: string;
+  message?: string;
+  meta?: { title?: string; author?: string };
+  cues: SubtitleCue[];
+  vocabulary?: VideoVocabularyItem[];
+}
+
+export function buildSubtitleCuesFromAiItems(items: AiTranscriptCueInput[]): SubtitleCue[] {
+  return items
+    .filter((item) => typeof item?.zh_raw === 'string' && item.zh_raw.trim().length > 0)
+    .map((item, idx) =>
+      buildSubtitleCue(
+        idx,
+        Math.max(0, Math.round(Number(item.start_ms || 0))),
+        Math.max(
+          Math.round(Number(item.start_ms || 0)) + 500,
+          Math.round(Number(item.end_ms || (idx + 1) * 3500))
+        ),
+        item.zh_raw.trim(),
+        String(item.pinyin_full || '').trim(),
+        String(item.vi_translation || '').trim()
+      )
+    );
+}
+
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  try {
+    if (isSupabaseConfigured && supabase?.auth?.getSession) {
+      const { data } = await supabase.auth.getSession();
+      const token = data?.session?.access_token;
+      if (token) headers.Authorization = `Bearer ${token}`;
+    }
+  } catch {
+    // ignore auth lookup errors and proceed without Bearer token
+  }
+  return headers;
+}
+
+export async function fetchYouTubeAutoSubtitles(params: {
+  videoId: string;
+  title?: string;
+  channelName?: string;
+  pastedSubtitleText?: string;
+}): Promise<AutoTranscriptResult> {
+  if (typeof fetch === 'undefined') {
+    return { ok: false, error: 'NO_FETCH', message: 'Môi trường không hỗ trợ tải phụ đề.', cues: [] };
+  }
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 55_000) : null;
+
+  try {
+    const headers = await getAuthHeaders();
+    const res = await fetch('/api/ai/youtube-transcript', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        mode: 'scan',
+        videoId: params.videoId,
+        videoInput: params.videoId,
+        title: params.title || '',
+        channelName: params.channelName || '',
+        ...(params.pastedSubtitleText ? { pastedSubtitleText: params.pastedSubtitleText } : {}),
+      }),
+      signal: controller?.signal,
+    });
+
+    const data = await res.json().catch(() => null);
+    if (!data || typeof data !== 'object') {
+      return {
+        ok: false,
+        code: `HTTP_${res.status}`,
+        error: `HTTP_${res.status}`,
+        message: 'Không nhận được phản hồi hợp lệ từ máy chủ quét phụ đề.',
+        cues: [],
+      };
+    }
+
+    const rawList = Array.isArray(data.cues)
+      ? data.cues
+      : Array.isArray(data.lines)
+        ? data.lines.map((l: { start?: number; end?: number; hanzi?: string; pinyin?: string; vi?: string }) => ({
+            start_ms: Math.round(Number(l.start || 0) * 1000),
+            end_ms: Math.round(Number(l.end || 0) * 1000),
+            zh_raw: String(l.hanzi || ''),
+            pinyin_full: String(l.pinyin || ''),
+            vi_translation: String(l.vi || ''),
+          }))
+        : [];
+
+    if (!data.ok || rawList.length === 0) {
+      return {
+        ok: false,
+        code: typeof data.code === 'string' ? data.code : typeof data.error === 'string' ? data.error : 'CAPTION_UNAVAILABLE',
+        error: typeof data.error === 'string' ? data.error : 'CAPTION_UNAVAILABLE',
+        message:
+          typeof data.message === 'string'
+            ? data.message
+            : 'Video này tắt phụ đề CC hoặc YouTube tạm chặn tự động. Hãy dán phụ đề .SRT/.VTT hoặc bản chép lời YouTube vào ô bên dưới.',
+        meta: data.meta,
+        cues: buildSubtitleCuesFromAiItems(rawList as AiTranscriptCueInput[]),
+      };
+    }
+
+    return {
+      ok: true,
+      cached: Boolean(data.cached),
+      sourceLang: typeof data.sourceLang === 'string' ? data.sourceLang : undefined,
+      sourceMode: typeof data.sourceMode === 'string' ? data.sourceMode : undefined,
+      isAsr: Boolean(data.isAsr),
+      aiEnriched: Boolean(data.aiEnriched),
+      requiresAuth: Boolean(data.requiresAuth),
+      meta: data.meta,
+      cues: buildSubtitleCuesFromAiItems(rawList as AiTranscriptCueInput[]),
+      vocabulary: Array.isArray(data.vocabulary) ? (data.vocabulary as VideoVocabularyItem[]) : undefined,
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'NETWORK_ERROR',
+      message: 'Kết nối quét phụ đề bị gián đoạn. Bạn có thể bấm Quét lại hoặc dán phụ đề thủ công.',
+      cues: [],
+    };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+export async function enrichSubtitlesWithAi(params: {
+  cues: SubtitleCue[];
+  title?: string;
+}): Promise<AutoTranscriptResult> {
+  if (typeof fetch === 'undefined' || params.cues.length === 0) {
+    return { ok: false, error: 'EMPTY_CUES', message: 'Chưa có câu thoại để AI bổ sung Pinyin & nghĩa.', cues: [] };
+  }
+
+  try {
+    const headers = await getAuthHeaders();
+    const res = await fetch('/api/ai/youtube-transcript', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        mode: 'enrich',
+        title: params.title || '',
+        cues: params.cues.map((c) => ({
+          start_ms: c.start_ms,
+          end_ms: c.end_ms,
+          zh_raw: c.zh_raw,
+        })),
+      }),
+    });
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.ok || !Array.isArray(data.cues)) {
+      return {
+        ok: false,
+        error: typeof data?.error === 'string' ? data.error : `HTTP_${res.status}`,
+        message:
+          typeof data?.message === 'string'
+            ? data.message
+            : 'Không thể tạo Pinyin & nghĩa bằng AI lúc này.',
+        requiresAuth: res.status === 401,
+        cues: [],
+      };
+    }
+
+    return {
+      ok: true,
+      aiEnriched: true,
+      cues: buildSubtitleCuesFromAiItems(data.cues as AiTranscriptCueInput[]),
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'NETWORK_ERROR',
+      message: 'Mất kết nối khi gọi AI tạo Pinyin & nghĩa.',
+      cues: [],
+    };
+  }
+}
+
 export function createCustomYouTubeVideo(params: {
   videoId: string;
   title?: string;
@@ -255,8 +464,14 @@ export function createCustomYouTubeVideo(params: {
   thumbnailUrl?: string;
   hskLevel?: number;
   rawSubtitles?: string;
+  cues?: SubtitleCue[];
 }): ImmersionVideo {
-  const subtitles = params.rawSubtitles ? parseSubtitlesInput(params.rawSubtitles) : [];
+  const subtitles =
+    Array.isArray(params.cues) && params.cues.length > 0
+      ? params.cues
+      : params.rawSubtitles
+        ? parseSubtitlesInput(params.rawSubtitles)
+        : [];
   const lastCueEndSec =
     subtitles.length > 0 ? Math.ceil(subtitles[subtitles.length - 1].end_ms / 1000) : 600;
   const cleanTitle = params.title?.trim() || `YouTube (${params.videoId})`;
@@ -288,12 +503,12 @@ export function saveCustomYouTubeVideo(
   return persistCustomYouTubeVideos([video, ...existing], user);
 }
 
-export function updateCustomYouTubeVideoSubtitles(
+export function updateCustomYouTubeVideoCues(
   videoId: string,
-  rawSubtitles: string,
-  user?: { id?: string | null; uid?: string | null } | null
+  subtitles: SubtitleCue[],
+  user?: { id?: string | null; uid?: string | null } | null,
+  vocabulary?: VideoVocabularyItem[]
 ): ImmersionVideo[] {
-  const subtitles = parseSubtitlesInput(rawSubtitles);
   const existing = getCustomYouTubeVideos(user);
   const updated = existing.map((v) => {
     if (v.id !== videoId) return v;
@@ -303,9 +518,57 @@ export function updateCustomYouTubeVideoSubtitles(
       ...v,
       duration_seconds: Math.max(v.duration_seconds, lastCueEndSec),
       subtitles,
+      ...(Array.isArray(vocabulary) && vocabulary.length > 0 ? { vocabulary } : {}),
     };
   });
   return persistCustomYouTubeVideos(updated, user);
+}
+
+/**
+ * Save an extracted vocabulary item directly into the user's SRS deck.
+ */
+export async function saveVideoVocabToSRS(params: {
+  item: VideoVocabularyItem;
+  video: ImmersionVideo;
+  user?: { id?: string | null } | null;
+}): Promise<void> {
+  const { item, video, user } = params;
+  const entry: DictionaryEntry = {
+    id: `vidvoc_${item.hanzi}_${video.external_video_id}`,
+    simplified: item.hanzi,
+    traditional: item.hanzi,
+    pinyin_display: item.pinyin || '',
+    pinyin_numeric: item.pinyin || '',
+    pinyin_clean: (item.pinyin || item.hanzi).replace(/[^a-zA-Z0-9]/g, '').toLowerCase(),
+    han_viet: item.han_viet || '',
+    hsk_2_level: item.hsk_level && item.hsk_level <= 6 ? item.hsk_level : null,
+    hsk_3_level: item.hsk_level || null,
+    frequency_rank: 5000,
+    pos_meanings: [
+      {
+        pos: 'n',
+        definitions_vi: [item.meaning_vi || 'Từ vựng trích xuất từ video YouTube'],
+        definitions_en: [],
+        collocations: [],
+      },
+    ],
+    decomposition: null,
+    measure_words: [],
+    synonyms_antonyms: { synonyms: [], antonyms: [] },
+    examples: item.example_zh
+      ? [{ hanzi: item.example_zh, pinyin: '', vi: '', hsk_level: item.hsk_level || video.hsk_level }]
+      : [],
+  };
+  await saveWordToDeck(entry, user);
+}
+
+export function updateCustomYouTubeVideoSubtitles(
+  videoId: string,
+  rawSubtitles: string,
+  user?: { id?: string | null; uid?: string | null } | null
+): ImmersionVideo[] {
+  const subtitles = parseSubtitlesInput(rawSubtitles);
+  return updateCustomYouTubeVideoCues(videoId, subtitles, user);
 }
 
 export function deleteCustomYouTubeVideo(

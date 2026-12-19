@@ -23,6 +23,7 @@ import pronunciationHandler from '../_handlers/ai/pronunciation.js';
 import roleplayHandler from '../_handlers/ai/roleplay.js';
 import teacherHandler from '../_handlers/ai/teacher.js';
 import tutorHandler from '../_handlers/ai/tutor.js';
+import youtubeTranscriptHandler from '../_handlers/ai/youtube-transcript.js';
 
 import { sendSafeServerError } from '../_utils/supabaseServer.js';
 
@@ -49,6 +50,8 @@ export default async function handler(req, res) {
         return await teacherHandler(req, res);
       case 'tutor':
         return await tutorHandler(req, res);
+      case 'youtube-transcript':
+        return await youtubeTranscriptHandler(req, res);
       default:
         return res.status(404).json({
           error: `AI endpoint không tồn tại: ${action || 'unknown'}`
