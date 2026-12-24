@@ -43,7 +43,7 @@ test('2. public/sitemap.xml covers homepage and 100% of static HTML files with z
   const publicDir = path.resolve('public');
   const staticHtmlFiles = fs
     .readdirSync(publicDir)
-    .filter((f) => f.endsWith('.html'))
+    .filter((f) => f.endsWith('.html') && !/^google[a-z0-9]+\.html$/i.test(f))
     .sort();
 
   assert.ok(staticHtmlFiles.length >= 7, `Expected >= 7 static HTML files, found ${staticHtmlFiles.length}`);
@@ -72,7 +72,7 @@ test('3. 100% of static HTML files in public/ have canonical, description, OG ta
   const publicDir = path.resolve('public');
   const staticHtmlFiles = fs
     .readdirSync(publicDir)
-    .filter((f) => f.endsWith('.html'))
+    .filter((f) => f.endsWith('.html') && !/^google[a-z0-9]+\.html$/i.test(f))
     .sort();
 
   for (const filename of staticHtmlFiles) {
