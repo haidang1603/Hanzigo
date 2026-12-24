@@ -42,6 +42,7 @@ const ACTIVE_NAV_PARENT_MAP = {
   vocabulary: 'vocabulary',
   grammar: 'vocabulary',
   writing: 'vocabulary',
+  constellation: 'vocabulary',
   dictionary: 'vocabulary',
   hsk: 'hsk',
   'hsk-practice': 'hsk',
@@ -125,8 +126,8 @@ export const CORE_TREE_ITEMS = [
     hash: '#vocabulary',
     label: 'Từ vựng & Ngữ pháp',
     icon: Layers,
-    activeAliases: ['vocabulary', 'grammar', 'writing', 'dictionary'],
-    keywords: ['flashcard', 'srs', 'ngữ pháp', 'từ điển', 'viết chữ', 'hán tự'],
+    activeAliases: ['vocabulary', 'grammar', 'writing', 'constellation', 'dictionary'],
+    keywords: ['flashcard', 'srs', 'ngữ pháp', 'từ điển', 'viết chữ', 'hán tự', 'chòm sao'],
   },
   {
     key: 'hsk',
@@ -272,6 +273,7 @@ export const SECTION_SUB_NAV_GROUPS = {
       { id: 'vocabulary', hash: '#vocabulary', label: 'Flashcard SRS' },
       { id: 'grammar', hash: '#grammar', label: 'Ngữ pháp HSK' },
       { id: 'writing', hash: '#writing', label: 'Từ điển & Tập viết Hán tự' },
+      { id: 'constellation', hash: '#constellation', label: 'Chòm sao Hán tự' },
     ],
   },
   listening: {

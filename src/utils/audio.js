@@ -1,6 +1,7 @@
 // Web Speech API and Web Audio API synthesizer for HanziGo
 import {
   unlockMobileAudio,
+  getSharedAudioContext,
   playChineseTts,
   stopChineseAudio,
   prefetchTtsItems,
@@ -17,6 +18,7 @@ import {
 
 export {
   unlockMobileAudio,
+  getSharedAudioContext,
   stopChineseAudio,
   prefetchTtsItems,
   preloadAudioUrl,
@@ -191,7 +193,7 @@ export const speakChinese = (text, optionsOrRate = 0.85) => {
   }
 
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
 
   void playChineseTts(text, {
     voice: preferredVoice,
@@ -219,20 +221,16 @@ export const speakChinese = (text, optionsOrRate = 0.85) => {
   return { success: true, mode: 'neural-fetching', text };
 };
 
-// Web Audio API Synthesizer for pleasant UX sound effects (no external MP3 dependencies)
-let audioCtx = null;
-
+// Web Audio API Synthesizer for pleasant UX sound effects (reuses single shared AudioContext)
 const getAudioContext = () => {
-  if (!audioCtx && typeof window !== 'undefined') {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) {
-      audioCtx = new AudioContext();
+  const ctx = getSharedAudioContext();
+  if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+    const resumeResult = ctx.resume();
+    if (resumeResult && typeof resumeResult.catch === 'function') {
+      resumeResult.catch(() => {});
     }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-  return audioCtx;
+  return ctx;
 };
 
 // Success chime (ascending joyful arpeggio)

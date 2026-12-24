@@ -113,7 +113,17 @@ export default function AiTutorChatView({ user, openAuthModal }) {
   const [showSettingsMenu, setShowSettingsMenu] = useState(false);
   const [expandedProcesses, setExpandedProcesses] = useState({});
   const [isVoiceListening, setIsVoiceListening] = useState(false);
+  const voiceRecRef = useRef(null);
   const { openDrawerForText } = useUnifiedTools() || {};
+
+  useEffect(() => {
+    return () => {
+      try {
+        voiceRecRef.current?.abort();
+      } catch {}
+      voiceRecRef.current = null;
+    };
+  }, []);
 
   const handleToggleVoiceInput = () => {
     const SpeechRec = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -122,12 +132,17 @@ export default function AiTutorChatView({ user, openAuthModal }) {
       return;
     }
     if (isVoiceListening) {
+      try {
+        voiceRecRef.current?.stop();
+      } catch {}
+      voiceRecRef.current = null;
       setIsVoiceListening(false);
       return;
     }
     try {
       playClickSound();
       const rec = new SpeechRec();
+      voiceRecRef.current = rec;
       rec.lang = 'vi-VN';
       rec.interimResults = false;
       rec.maxAlternatives = 1;
@@ -137,12 +152,20 @@ export default function AiTutorChatView({ user, openAuthModal }) {
         if (transcript) {
           setInputQuestion((prev) => (prev ? `${prev} ${transcript}` : transcript).slice(0, MAX_QUESTION_LEN));
         }
+        voiceRecRef.current = null;
         setIsVoiceListening(false);
       };
-      rec.onerror = () => setIsVoiceListening(false);
-      rec.onend = () => setIsVoiceListening(false);
+      rec.onerror = () => {
+        voiceRecRef.current = null;
+        setIsVoiceListening(false);
+      };
+      rec.onend = () => {
+        voiceRecRef.current = null;
+        setIsVoiceListening(false);
+      };
       rec.start();
     } catch {
+      voiceRecRef.current = null;
       setIsVoiceListening(false);
     }
   };

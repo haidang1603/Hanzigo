@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookmarkPlus, Check, FileText, Filter, Loader2, Mic, PenTool, Pickaxe, Sparkles, Volume2 } from 'lucide-react';
+import { BookmarkPlus, BookOpen, Check, FileText, Filter, Loader2, Mic, PenTool, Pickaxe, Sparkles, Volume2 } from 'lucide-react';
 import type { SubtitleCue, VideoVocabularyItem } from '../../services/videoStudioService.ts';
 import {
   analyzeSentenceComprehensibility,
@@ -16,6 +16,7 @@ interface VideoTranscriptSidebarProps {
   activeCueIndex: number;
   onSelectCue: (index: number) => void;
   onSaveVocab?: (item: VideoVocabularyItem) => void;
+  onOpenDictionary?: (hanzi: string) => void;
   onOpenPronunciation?: (hanzi: string, pinyin: string) => void;
   onUpdateSubtitles?: (rawSubtitles: string) => void;
   onAutoScanSubtitles?: () => void;
@@ -33,6 +34,7 @@ export const VideoTranscriptSidebar: React.FC<VideoTranscriptSidebarProps> = ({
   activeCueIndex,
   onSelectCue,
   onSaveVocab,
+  onOpenDictionary,
   onOpenPronunciation,
   onUpdateSubtitles,
   onAutoScanSubtitles,
@@ -310,6 +312,16 @@ export const VideoTranscriptSidebar: React.FC<VideoTranscriptSidebarProps> = ({
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
+                    {onOpenDictionary && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenDictionary(item.hanzi)}
+                        className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-emerald-700"
+                        title="Tra từ & chiết tự"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => speakChinese(item.hanzi, 0.85)}
@@ -524,6 +536,21 @@ export const VideoTranscriptSidebar: React.FC<VideoTranscriptSidebarProps> = ({
                   >
                     <Mic className="w-3 h-3" />
                     Nhại âm
+                  </button>
+                )}
+
+                {isActive && onOpenDictionary && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenDictionary(cue.zh_raw);
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50"
+                    title="Tra từ & chiết tự"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    Tra từ
                   </button>
                 )}
 

@@ -202,9 +202,7 @@ test('HSK 1–3 Grammar Expansion (GF 0025-2021 +150 điểm)', async (t) => {
 
   await t.test('7. Zero XSS: new grammar components never use dangerouslySetInnerHTML', () => {
     const uiFiles = [
-      'src/components/grammar/GrammarExpansionLibraryPanel.jsx',
       'src/components/grammar/LessonGrammarTab.jsx',
-      'src/components/depth/GrammarEngineView.jsx',
     ];
     for (const rel of uiFiles) {
       const src = readRel(rel);

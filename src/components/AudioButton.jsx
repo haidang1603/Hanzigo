@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Volume2 } from 'lucide-react';
-import { speakChinese, playClickSound, preloadCdnForText } from '../utils/audio';
+import { speakChinese, playClickSound, preloadCdnForText, unlockMobileAudio } from '../utils/audio';
 
 export default function AudioButton({ 
   text, 
@@ -16,9 +16,6 @@ export default function AudioButton({
 
   const handlePlay = (e) => {
     e.stopPropagation();
-    playClickSound();
-    setHasError(false);
-    setIsPlaying(true);
 
     const safetyTimer = setTimeout(() => {
       setIsPlaying(false);
@@ -38,6 +35,10 @@ export default function AudioButton({
         console.warn('[AudioButton] Lỗi phát âm:', err);
       }
     });
+
+    playClickSound();
+    setHasError(false);
+    setIsPlaying(true);
 
     if (result && !result.success) {
       clearTimeout(safetyTimer);
@@ -68,7 +69,11 @@ export default function AudioButton({
   return (
     <button
       type="button"
-      onPointerDown={() => void preloadCdnForText(text)}
+      onPointerDown={() => {
+        unlockMobileAudio();
+        void preloadCdnForText(text);
+      }}
+      onFocus={() => void preloadCdnForText(text)}
       onMouseEnter={() => void preloadCdnForText(text)}
       onClick={handlePlay}
       aria-label={isPlaying ? `Đang phát âm: ${text}` : `Nghe phát âm: ${text}`}

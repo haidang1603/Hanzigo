@@ -44,10 +44,7 @@ const tests = [
       const canvasFiles = [
         'src/components/dictionary/InteractiveWritingPad.jsx',
         'src/components/dictionary/StrokeOrderPlayer.jsx',
-        'src/components/live/HanziStrokeOrderBoard.jsx',
-        'src/components/live/WhiteboardBoard.jsx',
         'src/features/classroom/live/LiveHanziWhiteboardStage.jsx',
-        'src/features/dictionary/SmartSearchBar.tsx',
         'src/features/unified-ecosystem/UniversalSlideOverDrawer.tsx',
         'src/features/writing-studio/HanziCanvasStage.tsx',
         'src/pages/LessonPage.jsx',
@@ -93,7 +90,6 @@ const tests = [
         'src/pages/VocabularyPage.jsx',
         'src/pages/HskPracticePage.jsx',
         'src/features/hsk-exam/components/Hsk7to9IntegratedExamSimulator.jsx',
-        'src/features/dictionary/SmartSearchBar.tsx',
       ];
       for (const rel of filesToCheck) {
         const src = readRel(rel);

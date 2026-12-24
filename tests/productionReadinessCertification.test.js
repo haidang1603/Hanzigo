@@ -251,7 +251,6 @@ test('Pillar 4: Chinese IME isComposing guard on Enter handlers & touch-none on 
   const touchCanvasFiles = [
     'src/components/dictionary/InteractiveWritingPad.jsx',
     'src/components/dictionary/StrokeOrderPlayer.jsx',
-    'src/components/live/HanziStrokeOrderBoard.jsx',
     'src/features/classroom/live/LiveHanziWhiteboardStage.jsx',
     'src/features/writing-studio/HanziCanvasStage.tsx',
     'src/features/unified-ecosystem/UniversalSlideOverDrawer.tsx',

@@ -65,6 +65,7 @@ test('2. Active parent matching: maps 100% of sub-routes and legacy aliases to t
     ['vocabulary', '#vocabulary', 'vocabulary'],
     ['grammar', '#grammar', 'vocabulary'],
     ['writing', '#writing', 'vocabulary'],
+    ['constellation', '#constellation', 'vocabulary'],
     ['hsk', '#hsk/mistakes', 'hsk'],
     ['', '#hsk/hsk7_9_simulator', 'hsk'],
     ['conversation', '#conversation/tutor', 'conversation'],
@@ -132,7 +133,7 @@ test('3. RBAC menu isolation: strict separation for guest, student, teacher, adm
 test('4. Sub-nav reachability: zero orphan routes across merged pages and HSK/Reader/Community/Role tabs', () => {
   assert.deepEqual(
     SECTION_SUB_NAV_GROUPS.vocab_grammar.items.map((i) => i.id),
-    ['vocabulary', 'grammar', 'writing']
+    ['vocabulary', 'grammar', 'writing', 'constellation']
   );
   assert.deepEqual(
     SECTION_SUB_NAV_GROUPS.listening.items.map((i) => i.id),

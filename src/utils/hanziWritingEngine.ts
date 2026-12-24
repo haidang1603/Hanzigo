@@ -375,7 +375,7 @@ export function writeUserTierMasteryMap(
   }
 }
 
-export type WritingDeepLinkSource = 'lesson' | 'vocabulary' | 'srs' | 'video_studio';
+export type WritingDeepLinkSource = 'lesson' | 'vocabulary' | 'srs' | 'video_studio' | 'grammar' | 'constellation';
 
 export interface WritingPracticeHashOptions {
   chars?: string | null;
@@ -404,6 +404,7 @@ export const ALLOWED_RETURN_HASH_ROUTES = new Set<string>([
   'conversation',
   'practice',
   'video-studio',
+  'constellation',
 ]);
 
 /**
@@ -452,7 +453,7 @@ export function buildWritingPracticeHash(options: WritingPracticeHashOptions = {
   const rawSource = String(options.source || '')
     .trim()
     .toLowerCase();
-  if (rawSource === 'lesson' || rawSource === 'vocabulary' || rawSource === 'srs' || rawSource === 'video_studio') {
+  if (rawSource === 'lesson' || rawSource === 'vocabulary' || rawSource === 'srs' || rawSource === 'video_studio' || rawSource === 'grammar' || rawSource === 'constellation') {
     params.set('source', rawSource);
   }
 
@@ -498,7 +499,7 @@ export function parseWritingPracticeHash(rawHash?: string | null): ParsedWriting
     .trim()
     .toLowerCase();
   const source: WritingDeepLinkSource | null =
-    rawSource === 'lesson' || rawSource === 'vocabulary' || rawSource === 'srs' || rawSource === 'video_studio'
+    rawSource === 'lesson' || rawSource === 'vocabulary' || rawSource === 'srs' || rawSource === 'video_studio' || rawSource === 'grammar' || rawSource === 'constellation'
       ? rawSource
       : null;
   const returnTo = sanitizeInternalReturnHash(params.get('returnTo'));

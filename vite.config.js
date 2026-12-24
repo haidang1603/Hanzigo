@@ -532,8 +532,6 @@ function resolveManualChunk(id) {
   if (normalizedId.includes('node_modules')) {
     if (
       normalizedId.includes('/node_modules/livekit-client/') ||
-      normalizedId.includes('/node_modules/@livekit/components-react/') ||
-      normalizedId.includes('/node_modules/@livekit/components-core/') ||
       normalizedId.includes('/node_modules/webrtc-adapter/')
     ) {
       return 'vendor-livekit';

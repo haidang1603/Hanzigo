@@ -201,7 +201,10 @@ async function synthesizeAzureDirect({ text, voiceProfile, fetchImpl = fetch }) 
   }
 }
 
-function respondWithCdnHit(res, { publicUrl, cacheState, voiceProfile, cdnHash, cacheKey, wantsBinaryRedirect }) {
+function respondWithCdnHit(
+  res,
+  { publicUrl, cacheState, voiceProfile, cdnHash, cacheKey, wantsBinaryRedirect, inlineBuffer = null }
+) {
   res.setHeader('X-TTS-Cache', cacheState);
   res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, immutable');
 
@@ -213,6 +216,12 @@ function respondWithCdnHit(res, { publicUrl, cacheState, voiceProfile, cdnHash, 
     return res.status(302).end();
   }
 
+  const shouldInlineAudio =
+    cacheState === 'MISS' &&
+    inlineBuffer &&
+    inlineBuffer.length > 0 &&
+    inlineBuffer.length <= 250000;
+
   return res.status(200).json({
     status: cacheState === 'HIT' ? 'hit' : 'miss_synthesized',
     cached: cacheState === 'HIT',
@@ -223,6 +232,12 @@ function respondWithCdnHit(res, { publicUrl, cacheState, voiceProfile, cdnHash, 
     cacheKey,
     provider: 'azure_neural',
     rate: 1.0,
+    ...(shouldInlineAudio
+      ? {
+          audioBase64: inlineBuffer.toString('base64'),
+          contentType: 'audio/mpeg',
+        }
+      : {}),
   });
 }
 
@@ -314,10 +329,13 @@ export default async function handler(req, res) {
 
     const admin = getSupabaseAdminClient();
     const fetchImpl = req._fetchImpl || fetch;
+    const skipCdnCheck = Boolean(body.skipCdnCheck) && Boolean(expectedCdnUrl);
 
     // 4A. Check `hsk-audio` CDN Storage bucket / public URL HEAD (Zero Azure cost)
-    const existsInBucket = admin ? await checkBucketObjectExists(admin, cdnStoragePath) : false;
-    const existsViaHead = !existsInBucket && expectedCdnUrl
+    const existsInBucket = !skipCdnCheck && admin
+      ? await checkBucketObjectExists(admin, cdnStoragePath)
+      : false;
+    const existsViaHead = !skipCdnCheck && !existsInBucket && expectedCdnUrl
       ? await checkPublicUrlExists(expectedCdnUrl, fetchImpl)
       : false;
 
@@ -450,6 +468,7 @@ export default async function handler(req, res) {
               cdnHash,
               cacheKey,
               wantsBinaryRedirect,
+              inlineBuffer: synthResult.buffer,
             });
           }
         }

@@ -290,6 +290,29 @@ export const VI_TO_ZH_EXACT = {
   'Liên hệ': '联系我们',
   'Về chúng tôi': '关于我们',
   'Phi thương mại • Miễn phí • Không quảng cáo': '非营利 • 免费 • 无广告',
+
+  // --- Subsystems 2-6 Polish Labels ---
+  'Chiết tự': '拆字',
+  'Báo lỗi': '报错',
+  'Đã báo lỗi': '已报错',
+  'Báo lỗi câu hỏi': '题目报错',
+  'Đã gửi báo lỗi': '已提交报错',
+  'Gửi báo lỗi': '提交报错',
+  'Tra từ': '查词',
+  'Tập viết': '练写',
+  'Lyrics đồng bộ': '同步歌词',
+  'Tải phụ đề song ngữ': '加载双语字幕',
+  'Hoặc dán .SRT / .VTT': '或粘贴 .SRT / .VTT',
+  'Quay về câu đang nói': '回到当前句',
+  'Tất cả': '全部',
+  'Luyện nhanh (15/cấp)': '快速练习 (15/级)',
+  'Đã thuộc': '已掌握',
+  'Chữ Hán': '汉字',
+  'Tiếng Việt': '越南语',
+  'Sai Pinyin': '拼音错误',
+  'Sai nghĩa': '释义错误',
+  'Sai đáp án': '答案错误',
+  'Lỗi âm thanh': '音频异常',
 };
 
 // Danh sách thay thế cụm dài thường gặp bên trong câu mô tả/tiêu đề hỗn hợp

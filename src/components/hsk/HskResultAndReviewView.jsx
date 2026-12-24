@@ -10,10 +10,12 @@ import {
   BarChart2,
   Info,
   CheckCircle2,
+  Flag,
   XCircle,
   Volume2,
 } from 'lucide-react';
 import { getAttemptResult } from '../../services/hskService';
+import { submitContentReport } from '../../services/hskReviewService.js';
 import {
   getUserMistakeEntries,
   buildMistakeReviewExam,
@@ -43,6 +45,41 @@ export default function HskExamResultView({
   const [loading, setLoading] = useState(true);
   const [filterMode, setFilterMode] = useState('all'); // 'all', 'incorrect', 'correct'
   const [vocabToast, setVocabToast] = useState(null);
+  const [reportingQKey, setReportingQKey] = useState(null);
+  const [reportType, setReportType] = useState('wrong_answer');
+  const [reportNote, setReportNote] = useState('');
+  const [reportedQKeys, setReportedQKeys] = useState(() => new Set());
+  const [isSendingReport, setIsSendingReport] = useState(false);
+
+  const EXAM_REPORT_REASONS = {
+    wrong_answer: 'Sai đáp án',
+    wrong_pinyin: 'Sai Pinyin',
+    audio_issue: 'Lỗi âm thanh',
+    other: 'Khác',
+  };
+
+  const handleSubmitQuestionReport = async (q, qKey) => {
+    if (isSendingReport || reportedQKeys.has(qKey)) return;
+    setIsSendingReport(true);
+    try {
+      const reasonLabel = EXAM_REPORT_REASONS[reportType] || 'Khác';
+      const detail = reportNote.trim();
+      const res = await submitContentReport({
+        examId: attempt?.examId || attempt?.examTitle || null,
+        questionId: String(q.id || q.questionNumber),
+        reportType,
+        description: `[Câu ${q.questionNumber}] ${reasonLabel}${detail ? `: ${detail}` : ''}`,
+        reporterEmail: user?.email || null,
+      });
+      if (res?.success) {
+        setReportedQKeys((prev) => new Set(prev).add(qKey));
+        setReportingQKey(null);
+        setReportNote('');
+      }
+    } finally {
+      setIsSendingReport(false);
+    }
+  };
 
   useEffect(() => {
     getAttemptResult(attemptId).then((data) => {
@@ -643,8 +680,30 @@ export default function HskExamResultView({
                 </div>
               )}
 
-              {/* Post-Submission Only: Hỏi Lão Sư AI về câu này */}
-              <div className="mt-3 flex justify-end">
+              {/* Post-Submission Only: Báo lỗi câu hỏi & Hỏi Lão Sư AI */}
+              <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                {(() => {
+                  const qKey = String(q.id || q.questionNumber);
+                  const isReported = reportedQKeys.has(qKey);
+                  return (
+                    <button
+                      type="button"
+                      disabled={isReported}
+                      onClick={() => {
+                        setReportingQKey((prev) => (prev === qKey ? null : qKey));
+                        setReportNote('');
+                      }}
+                      className={`min-h-11 px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                        isReported
+                          ? 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
+                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-400'
+                      }`}
+                    >
+                      <Flag className="w-3.5 h-3.5" />
+                      <span>{isReported ? 'Đã gửi báo lỗi' : 'Báo lỗi câu hỏi'}</span>
+                    </button>
+                  );
+                })()}
                 <button
                   type="button"
                   onClick={() => {
@@ -663,6 +722,37 @@ export default function HskExamResultView({
                   <span>Hỏi Lão Sư AI về câu này</span>
                 </button>
               </div>
+
+              {reportingQKey === String(q.id || q.questionNumber) && (
+                <div className="mt-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center gap-2 text-xs">
+                  <select
+                    aria-label="Lý do báo lỗi câu hỏi"
+                    value={reportType}
+                    onChange={(e) => setReportType(e.target.value)}
+                    className="min-h-11 px-2.5 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-800 dark:text-white"
+                  >
+                    <option value="wrong_answer">Sai đáp án</option>
+                    <option value="wrong_pinyin">Sai Pinyin</option>
+                    <option value="audio_issue">Lỗi âm thanh</option>
+                    <option value="other">Khác</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={reportNote}
+                    onChange={(e) => setReportNote(e.target.value)}
+                    placeholder="Ghi chú ngắn (tùy chọn)..."
+                    className="flex-1 min-w-0 min-h-11 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-white"
+                  />
+                  <button
+                    type="button"
+                    disabled={isSendingReport}
+                    onClick={() => void handleSubmitQuestionReport(q, String(q.id || q.questionNumber))}
+                    className="min-h-11 px-3.5 py-1.5 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Gửi báo lỗi
+                  </button>
+                </div>
+              )}
             </div>
           );
         })}

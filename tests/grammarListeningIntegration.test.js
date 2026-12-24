@@ -54,28 +54,6 @@ test('Routing: Route parser accurately parses #practice, #grammar, #listening', 
   assert.deepEqual(parseRoute('#listening/3'), { tab: 'listening', sub: '3', param: null });
 });
 
-test('Navigation: Navbar includes grammar and listening in practiceItems without removing core items', () => {
-  const navbarContent = fs.readFileSync('src/components/Navbar.jsx', 'utf8');
-  
-  // Verify new entries
-  assert.ok(navbarContent.includes("id: 'grammar'"), 'Navbar must have grammar entry');
-  assert.ok(navbarContent.includes("id: 'listening'"), 'Navbar must have listening entry');
-  assert.ok(navbarContent.includes("id: 'practice'"), 'Navbar must have practice entry');
-
-  // Verify existing items preserved
-  assert.ok(navbarContent.includes("id: 'vocabulary'"), 'Navbar must retain vocabulary entry');
-  assert.ok(navbarContent.includes("id: 'pronunciation'"), 'Navbar must retain pronunciation entry');
-  assert.ok(navbarContent.includes("id: 'writing'"), 'Navbar must retain writing entry');
-  assert.ok(navbarContent.includes("id: 'conversation'"), 'Navbar must retain conversation entry');
-  assert.ok(navbarContent.includes("id: 'reader'"), 'Navbar must retain reader entry');
-
-  // Verify active indicator check includes practice, grammar, and listening
-  assert.ok(
-    navbarContent.includes("activeTab === 'practice' || activeTab === 'grammar' || activeTab === 'listening'"),
-    'Navbar isPracticeActive must recognize practice, grammar, and listening tabs'
-  );
-});
-
 // =========================================================================
 // 2. GRAMMAR PRACTICE ENGINE TESTS
 // =========================================================================

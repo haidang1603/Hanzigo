@@ -129,12 +129,12 @@ test('8. DATA SUBJECT REQUEST (DSAR): Modal exists with data export and deletion
 });
 
 test('9. STORAGE CONSENT BANNER: Genuine control without fake banners', () => {
-  const bannerPath = path.join(projectRoot, 'src', 'components', 'StorageConsentBanner.jsx');
-  assert.ok(fs.existsSync(bannerPath), 'StorageConsentBanner.jsx should exist');
+  const bannerPath = path.join(projectRoot, 'src', 'components', 'legal', 'CookieStorageConsentBanner.jsx');
+  assert.ok(fs.existsSync(bannerPath), 'CookieStorageConsentBanner.jsx should exist');
 
   const bannerContent = fs.readFileSync(bannerPath, 'utf8');
-  assert.ok(bannerContent.includes('hanzigo_storage_consent'), 'Should use hanzigo_storage_consent key');
-  assert.ok(bannerContent.includes('Chỉ dữ liệu thiết yếu'), 'Should provide reject optional button');
-  assert.ok(bannerContent.includes('Tùy chỉnh'), 'Should support custom preference configuration');
-  assert.ok(bannerContent.includes('saveStoredConsent'), 'Should save user consent state');
+  assert.ok(bannerContent.includes('acceptEssentialOnlyPreferences'), 'Should invoke acceptEssentialOnlyPreferences');
+  assert.ok(bannerContent.includes('Chỉ dùng thiết yếu'), 'Should provide reject optional button');
+  assert.ok(bannerContent.includes('Tùy chỉnh lưu trữ'), 'Should support custom preference configuration');
+  assert.ok(bannerContent.includes('saveStoragePreferences'), 'Should save user consent state');
 });

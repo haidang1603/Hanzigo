@@ -1,27 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  PenTool,
   RotateCcw,
   Trophy,
   Volume2,
 } from 'lucide-react';
 import { playClickSound, speakChinese } from '../../utils/audio';
-import { GRAMMAR_DRILLS_BY_LEVEL } from '../../data/practiceLevelData';
+import { buildWritingPracticeHash } from '../../utils/hanziWritingEngine.ts';
 
 /**
  * Interactive sentence-builder grammar practice covering all HSK 1–9 points
- * with compact single-row level pills and quick 15-drill/level mode toggle.
+ * with compact single-row level pills.
  */
 export default function GrammarInteractiveBuilder({
   grammarCatalogStats,
   grammarLevelCards,
-  grammarMode,
-  setGrammarMode,
   selectedLevelId,
-  setSelectedLevelId,
   activeGrammarLevelCard,
   isLoadingFullGrammar,
   levelGrammarItems,
@@ -33,6 +31,7 @@ export default function GrammarInteractiveBuilder({
   grammarIsCorrect,
   grammarNewlyAwarded,
   isGrammarLevelComplete,
+  completedGrammarIds = new Set(),
   handleSelectGrammarLevel,
   resetGrammarQuestionState,
   handleAddGrammarToken,
@@ -42,6 +41,25 @@ export default function GrammarInteractiveBuilder({
   handlePrevGrammar,
   handleNextGrammar,
 }) {
+  const levelMasteredCount = levelGrammarItems.filter((it) => completedGrammarIds.has(it.id)).length;
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== 'Enter') return;
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a') return;
+      if (!currentGrammarItem || isGrammarLevelComplete) return;
+      if (grammarChecked) {
+        e.preventDefault();
+        handleNextGrammar();
+      } else if (userGrammarTokens.length > 0) {
+        e.preventDefault();
+        handleCheckGrammar();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentGrammarItem, isGrammarLevelComplete, grammarChecked, userGrammarTokens.length, handleCheckGrammar, handleNextGrammar]);
   return (
     <div className="space-y-5 animate-in fade-in">
       {/* Compact Level Selector Pills */}
@@ -50,77 +68,42 @@ export default function GrammarInteractiveBuilder({
           <span className="text-xs font-bold text-[#748092] dark:text-[#94A3B8] uppercase tracking-wider">
             Chọn cấp độ HSK
           </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                playClickSound();
-                setGrammarMode('full');
-                resetGrammarQuestionState(0);
-              }}
-              className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                grammarMode === 'full'
-                  ? 'bg-[#E85D3F] text-white border-[#E85D3F]'
-                  : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#5B6B7F] dark:text-slate-300'
-              }`}
-            >
-              Tất cả ({grammarCatalogStats.totalCurrent})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                playClickSound();
-                setGrammarMode('quick');
-                if (selectedLevelId >= 7) setSelectedLevelId(1);
-                resetGrammarQuestionState(0);
-              }}
-              className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                grammarMode === 'quick'
-                  ? 'bg-[#243447] text-white border-[#243447] dark:bg-white dark:text-[#131B24]'
-                  : 'bg-white dark:bg-[#1E293B] border-[#F1E5D8] dark:border-[#2B3A4F] text-[#5B6B7F] dark:text-slate-300'
-              }`}
-            >
-              Luyện nhanh (15/cấp)
-            </button>
-          </div>
+          <span className="text-xs font-bold text-[#E85D3F]">
+            {grammarCatalogStats.totalCurrent} cấu trúc HSK 1–9
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {grammarLevelCards
-            .filter((lvl) => grammarMode === 'full' || lvl.level <= 6)
-            .map((lvl) => {
-              const count =
-                grammarMode === 'full'
-                  ? grammarCatalogStats.byLevel[lvl.level]?.current || 0
-                  : GRAMMAR_DRILLS_BY_LEVEL.filter((item) => item.level === lvl.level).length;
-              const isSelected = selectedLevelId === lvl.level;
-              const shortLabel = lvl.level >= 7 ? 'HSK 7–9' : `HSK ${lvl.level}`;
-              return (
-                <button
-                  key={lvl.id}
-                  id={`grammar-level-btn-${lvl.level}`}
-                  type="button"
-                  onClick={() => handleSelectGrammarLevel(lvl.level)}
-                  className={`min-h-11 px-3.5 py-2 rounded-xl border inline-flex items-center gap-2 transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-white dark:bg-[#1E293B] border-[#E85D3F] shadow-sm ring-2 ring-[#E85D3F]/20'
-                      : 'bg-white/70 dark:bg-[#131B24]/70 border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F]/60'
-                  }`}
-                >
-                  <span className="text-xs font-black" style={{ color: lvl.color }}>
-                    {shortLabel}
-                  </span>
-                  <span className="text-[11px] font-bold text-[#748092] bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+          {grammarLevelCards.map((lvl) => {
+            const count = grammarCatalogStats.byLevel[lvl.level]?.current || 0;
+            const isSelected = selectedLevelId === lvl.level;
+            const shortLabel = lvl.level >= 7 ? 'HSK 7–9' : `HSK ${lvl.level}`;
+            return (
+              <button
+                key={lvl.id}
+                id={`grammar-level-btn-${lvl.level}`}
+                type="button"
+                onClick={() => handleSelectGrammarLevel(lvl.level)}
+                className={`min-h-11 px-3.5 py-2 rounded-xl border inline-flex items-center gap-2 transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-white dark:bg-[#1E293B] border-[#E85D3F] shadow-sm ring-2 ring-[#E85D3F]/20'
+                    : 'bg-white/70 dark:bg-[#131B24]/70 border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F]/60'
+                }`}
+              >
+                <span className="text-xs font-black" style={{ color: lvl.color }}>
+                  {shortLabel}
+                </span>
+                <span className="text-[11px] font-bold text-[#748092] bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Grammar Question Box */}
-      {grammarMode === 'full' && isLoadingFullGrammar && levelGrammarItems.length === 0 ? (
+      {isLoadingFullGrammar && levelGrammarItems.length === 0 ? (
         <div className="p-8 text-center bg-white dark:bg-[#1E293B] rounded-3xl border border-[#F1E5D8] dark:border-[#2B3A4F] space-y-2">
           <p className="text-xs font-bold text-[#748092]">
             Đang nạp bài tập ghép câu {activeGrammarLevelCard.badge}...
@@ -157,7 +140,7 @@ export default function GrammarInteractiveBuilder({
               <RotateCcw size={14} />
               <span>Luyện lại cấp này</span>
             </button>
-            {selectedLevelId < (grammarMode === 'full' ? 7 : 6) && (
+            {selectedLevelId < 7 && (
               <button
                 type="button"
                 onClick={() => handleSelectGrammarLevel(selectedLevelId + 1)}
@@ -184,6 +167,9 @@ export default function GrammarInteractiveBuilder({
                 <span className="text-xs font-bold text-[#748092] dark:text-[#94A3B8]">
                   Cấu trúc {selectedGrammarIndex + 1}/{levelGrammarItems.length}
                 </span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                  Đã thuộc {levelMasteredCount}/{levelGrammarItems.length}
+                </span>
                 {currentGrammarItem.code && (
                   <span className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 text-[10px] font-bold">
                     {currentGrammarItem.code}
@@ -204,6 +190,7 @@ export default function GrammarInteractiveBuilder({
                   >
                     {levelGrammarItems.map((it, idx) => (
                       <option key={it.id} value={idx}>
+                        {completedGrammarIds.has(it.id) ? '✓ ' : ''}
                         {idx + 1}. {String(it.title || '').slice(0, 32)}
                       </option>
                     ))}
@@ -345,15 +332,29 @@ export default function GrammarInteractiveBuilder({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => speakChinese(currentGrammarItem.correctTokens.join(''), 0.85)}
-                  className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/30 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                  title="Nghe câu hoàn chỉnh"
-                >
-                  <Volume2 size={14} />
-                  <span className="hidden sm:inline">Nghe câu</span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={buildWritingPracticeHash({
+                      chars: currentGrammarItem.correctTokens.join(''),
+                      source: 'grammar',
+                      returnTo: '#grammar',
+                    })}
+                    className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/30 text-xs font-bold flex items-center gap-1 cursor-pointer text-[#E85D3F]"
+                    title="Tập viết câu chuẩn"
+                  >
+                    <PenTool size={14} />
+                    <span className="hidden sm:inline">Tập viết</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => speakChinese(currentGrammarItem.correctTokens.join(''), 0.85)}
+                    className="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-black/30 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    title="Nghe câu hoàn chỉnh"
+                  >
+                    <Volume2 size={14} />
+                    <span className="hidden sm:inline">Nghe câu</span>
+                  </button>
+                </div>
               </div>
 
               <div className="p-2.5 rounded-xl bg-white/60 dark:bg-black/20 text-xs space-y-0.5">

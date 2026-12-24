@@ -23,6 +23,7 @@ const LearningIntelligenceHub = lazyWithRetry(() => import('./features/intellige
 const VocabularyPage = lazyWithRetry(() => import('./pages/VocabularyPage'), ['vocabulary']);
 const PronunciationPage = lazyWithRetry(() => import('./pages/PronunciationPage'), ['pronunciation']);
 const WritingPage = lazyWithRetry(() => import('./pages/WritingPage'), ['writing']);
+const HanziConstellationPage = lazyWithRetry(() => import('./features/constellation/HanziConstellationPage.tsx'), ['constellation']);
 const ConversationPage = lazyWithRetry(() => import('./pages/ConversationPage'), ['conversation']);
 const CommunityPage = lazyWithRetry(() => import('./pages/CommunityPage'), ['community', 'leaderboard']);
 const ProfilePage = lazyWithRetry(() => import('./pages/ProfilePage'), ['profile']);
@@ -68,7 +69,7 @@ function LazyGlobalDrawer() {
 
 const VALID_TABS = [
   'home', 'dashboard', 'intelligence', 'roadmap', 'lesson', 'vocabulary', 
-  'pronunciation', 'writing', 'dictionary', 'reader', 'conversation', 'community', 
+  'pronunciation', 'writing', 'constellation', 'dictionary', 'reader', 'conversation', 'community', 
   'materials', 'admin', 'profile', 'leaderboard',
   'teacher', 'classroom', 'hsk', 'privacy', 'terms', 'cookies', 'refund', 'storage-preferences',
   'reset-password', 'practice', 'grammar', 'listening',
@@ -548,6 +549,13 @@ function MainApp() {
               onClearTargetVocab={handleClearWritingTarget}
               setActiveTab={setActiveTab}
               onSelectPronounce={handleSelectPronounce}
+            />
+          )}
+
+          {activeTab === 'constellation' && (
+            <HanziConstellationPage
+              user={user}
+              setActiveTab={setActiveTab}
             />
           )}
 

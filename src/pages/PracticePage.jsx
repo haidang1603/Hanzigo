@@ -40,7 +40,7 @@ import {
   playErrorSound, 
   checkChineseVoiceSupport 
 } from '../utils/audio';
-import { awardXp } from '../utils/gamification';
+import { awardXp, getUserStorageKey } from '../utils/gamification';
 import {
   recordAdaptiveMistake,
   markAdaptiveItemMastered,
@@ -119,8 +119,33 @@ export default function PracticePage({
     return PRACTICE_LEVELS.find(l => l.level === selectedLevelId) || PRACTICE_LEVELS[0];
   }, [selectedLevelId]);
 
-  // Track completed drills for progress tracking & celebration
-  const [completedGrammarIds, setCompletedGrammarIds] = useState(() => new Set());
+  // Track completed drills for progress tracking & celebration (persisted per userId)
+  const getGrammarProgressKey = useCallback(
+    (u) => getUserStorageKey('hanzigo_grammar_completed_v1', u),
+    []
+  );
+  const [completedGrammarIds, setCompletedGrammarIds] = useState(() => {
+    try {
+      const raw = typeof localStorage !== 'undefined'
+        ? localStorage.getItem(getUserStorageKey('hanzigo_grammar_completed_v1', user))
+        : null;
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  });
+  useEffect(() => {
+    try {
+      const raw = typeof localStorage !== 'undefined'
+        ? localStorage.getItem(getGrammarProgressKey(user))
+        : null;
+      const parsed = raw ? JSON.parse(raw) : [];
+      setCompletedGrammarIds(new Set(Array.isArray(parsed) ? parsed : []));
+    } catch {
+      setCompletedGrammarIds(new Set());
+    }
+  }, [user, getGrammarProgressKey]);
   const [completedListeningIds, setCompletedListeningIds] = useState(() => new Set());
 
   // Check browser speech support on mount
@@ -155,7 +180,6 @@ export default function PracticePage({
     () => [...PRACTICE_LEVELS, GRAMMAR_HSK_79_LEVEL_CARD],
     []
   );
-  const [grammarMode, setGrammarMode] = useState('full'); // 'full' (653 điểm) | 'quick' (15 bài/cấp)
   const [fullGrammarDrillsByLevel, setFullGrammarDrillsByLevel] = useState({});
   const [isLoadingFullGrammar, setIsLoadingFullGrammar] = useState(false);
 
@@ -166,7 +190,7 @@ export default function PracticePage({
 
   // Lazy-load toàn bộ ngữ pháp (lõi + mở rộng) cho cấp độ hiện tại khi ở tab grammar
   useEffect(() => {
-    if (practiceSkill !== 'grammar' || grammarMode !== 'full') return undefined;
+    if (practiceSkill !== 'grammar') return undefined;
     const lvKey = selectedLevelId >= 7 ? 7 : selectedLevelId;
     if (fullGrammarDrillsByLevel[lvKey]) {
       setIsLoadingFullGrammar(false);
@@ -183,15 +207,12 @@ export default function PracticePage({
     return () => {
       active = false;
     };
-  }, [practiceSkill, grammarMode, selectedLevelId, fullGrammarDrillsByLevel]);
+  }, [practiceSkill, selectedLevelId, fullGrammarDrillsByLevel]);
 
   const levelGrammarItems = useMemo(() => {
-    if (grammarMode === 'full') {
-      const lvKey = selectedLevelId >= 7 ? 7 : selectedLevelId;
-      return fullGrammarDrillsByLevel[lvKey] || [];
-    }
-    return GRAMMAR_DRILLS_BY_LEVEL.filter((item) => item.level === selectedLevelId);
-  }, [grammarMode, selectedLevelId, fullGrammarDrillsByLevel]);
+    const lvKey = selectedLevelId >= 7 ? 7 : selectedLevelId;
+    return fullGrammarDrillsByLevel[lvKey] || [];
+  }, [selectedLevelId, fullGrammarDrillsByLevel]);
 
   const [selectedGrammarIndex, setSelectedGrammarIndex] = useState(0);
   const currentGrammarItem = levelGrammarItems[selectedGrammarIndex] || null;
@@ -278,7 +299,13 @@ export default function PracticePage({
       setGrammarNewlyAwarded(isFirstTime);
 
       if (isFirstTime) {
-        setCompletedGrammarIds(prev => new Set(prev).add(currentGrammarItem.id));
+        setCompletedGrammarIds((prev) => {
+          const next = new Set(prev).add(currentGrammarItem.id);
+          try {
+            localStorage.setItem(getGrammarProgressKey(user), JSON.stringify(Array.from(next)));
+          } catch {}
+          return next;
+        });
         awardXp(12, null, `practice_grammar_${currentGrammarItem.id}`);
       }
       markAdaptiveItemMastered({
@@ -576,7 +603,7 @@ export default function PracticePage({
                   <BookOpen size={22} />
                 </div>
                 <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 px-2.5 py-1 rounded-full">
-                  {completedGrammarIds.size}/{GRAMMAR_DRILLS_BY_LEVEL.length} câu đã làm
+                  {completedGrammarIds.size}/{grammarCatalogStats.totalCurrent} câu đã thuộc
                 </span>
               </div>
               <div>
@@ -741,10 +768,7 @@ export default function PracticePage({
         <GrammarInteractiveBuilder
           grammarCatalogStats={grammarCatalogStats}
           grammarLevelCards={grammarLevelCards}
-          grammarMode={grammarMode}
-          setGrammarMode={setGrammarMode}
           selectedLevelId={selectedLevelId}
-          setSelectedLevelId={setSelectedLevelId}
           activeGrammarLevelCard={activeGrammarLevelCard}
           isLoadingFullGrammar={isLoadingFullGrammar}
           levelGrammarItems={levelGrammarItems}
@@ -756,6 +780,7 @@ export default function PracticePage({
           grammarIsCorrect={grammarIsCorrect}
           grammarNewlyAwarded={grammarNewlyAwarded}
           isGrammarLevelComplete={isGrammarLevelComplete}
+          completedGrammarIds={completedGrammarIds}
           handleSelectGrammarLevel={handleSelectGrammarLevel}
           resetGrammarQuestionState={resetGrammarQuestionState}
           handleAddGrammarToken={handleAddGrammarToken}

@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookmarkCheck,
   BookmarkPlus,
+  BookOpen,
   Database,
+  Flag,
   Layers,
   PenTool,
   Search,
@@ -11,6 +13,8 @@ import {
 } from 'lucide-react';
 import AudioButton from '../AudioButton';
 import { playClickSound } from '../../utils/audio';
+import { useUnifiedTools } from '../../core/ecosystem/UnifiedToolsContext.tsx';
+import { submitContentReport } from '../../services/hskReviewService.js';
 import {
   buildWritingPracticeHash,
   extractHanziQueue,
@@ -44,8 +48,43 @@ export default function LexiconDatabaseExplorer({
   const [fallbackNotice, setFallbackNotice] = useState('');
   const [counts, setCounts] = useState(null);
   const [localSavedSet, setLocalSavedSet] = useState(() => new Set());
+  const [reportingId, setReportingId] = useState(null);
+  const [reportReason, setReportReason] = useState('wrong_meaning');
+  const [reportNote, setReportNote] = useState('');
+  const [reportedIds, setReportedIds] = useState(() => new Set());
+  const [isSubmittingReport, setIsSubmittingReport] = useState(false);
 
+  const { openQuickDictionary } = useUnifiedTools() || {};
   const requestSeqRef = useRef(0);
+
+  const VOCAB_REPORT_REASONS = {
+    wrong_pinyin: 'Sai Pinyin',
+    wrong_meaning: 'Sai nghĩa',
+    wrong_hanviet: 'Sai Hán-Việt',
+    other: 'Khác',
+  };
+
+  const handleSubmitVocabReport = async (item) => {
+    if (isSubmittingReport || reportedIds.has(item.id)) return;
+    setIsSubmittingReport(true);
+    try {
+      const reasonLabel = VOCAB_REPORT_REASONS[reportReason] || 'Khác';
+      const detail = reportNote.trim();
+      const res = await submitContentReport({
+        resourceId: item.id,
+        reportType: reportReason,
+        description: `[Từ vựng: ${item.hanzi}] ${reasonLabel}${detail ? `: ${detail}` : ''}`,
+        reporterEmail: user?.email || null,
+      });
+      if (res?.success) {
+        setReportedIds((prev) => new Set(prev).add(item.id));
+        setReportingId(null);
+        setReportNote('');
+      }
+    } finally {
+      setIsSubmittingReport(false);
+    }
+  };
 
   // Debounce 250ms cho ô tìm kiếm
   useEffect(() => {
@@ -362,6 +401,40 @@ export default function LexiconDatabaseExplorer({
                     <span>{item.pos || 'Từ vựng'}</span>
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
+                    {openQuickDictionary && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          playClickSound();
+                          openQuickDictionary(item.hanzi);
+                        }}
+                        aria-label={`Chiết tự từ ${item.hanzi}`}
+                        className="min-h-11 px-3 py-2 rounded-xl text-xs font-bold bg-[#FFF9F2] dark:bg-[#131B24] border border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-[#E85D3F] text-[#243447] dark:text-slate-200 inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        <BookOpen size={14} />
+                        <span>Chiết tự</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={reportedIds.has(item.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        playClickSound();
+                        setReportingId((prev) => (prev === item.id ? null : item.id));
+                        setReportNote('');
+                      }}
+                      aria-label={`Báo lỗi từ ${item.hanzi}`}
+                      className={`min-h-11 px-3 py-2 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                        reportedIds.has(item.id)
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-[#FFF9F2] dark:bg-[#131B24] border-[#F1E5D8] dark:border-[#2B3A4F] hover:border-amber-400 text-[#748092] dark:text-slate-300'
+                      }`}
+                    >
+                      <Flag size={14} />
+                      <span>{reportedIds.has(item.id) ? 'Đã báo lỗi' : 'Báo lỗi'}</span>
+                    </button>
                     {extractHanziQueue(item.hanzi || '', 1).length > 0 && (
                       <button
                         type="button"
@@ -397,6 +470,37 @@ export default function LexiconDatabaseExplorer({
                     </button>
                   </div>
                 </div>
+
+                {reportingId === item.id && (
+                  <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center gap-2 text-xs">
+                    <select
+                      aria-label="Lý do báo lỗi từ vựng"
+                      value={reportReason}
+                      onChange={(e) => setReportReason(e.target.value)}
+                      className="min-h-11 px-2.5 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#131B24] text-xs font-bold text-[#243447] dark:text-white"
+                    >
+                      <option value="wrong_pinyin">Sai Pinyin</option>
+                      <option value="wrong_meaning">Sai nghĩa</option>
+                      <option value="wrong_hanviet">Sai Hán-Việt</option>
+                      <option value="other">Khác</option>
+                    </select>
+                    <input
+                      type="text"
+                      value={reportNote}
+                      onChange={(e) => setReportNote(e.target.value)}
+                      placeholder="Ghi chú ngắn (tùy chọn)..."
+                      className="flex-1 min-w-0 min-h-11 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#131B24] text-xs text-[#243447] dark:text-white"
+                    />
+                    <button
+                      type="button"
+                      disabled={isSubmittingReport}
+                      onClick={() => void handleSubmitVocabReport(item)}
+                      className="min-h-11 px-3.5 py-1.5 rounded-xl bg-[#E85D3F] hover:bg-[#CB4529] disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Gửi báo lỗi
+                    </button>
+                  </div>
+                )}
               </article>
             );
           })}

@@ -81,7 +81,11 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
           const refreshed = await listImmersionVideos(user);
           setVideos(refreshed);
           setActiveCueIndex(0);
-          if (result.sourceMode === 'gemini_direct_listen') {
+          if (result.cached) {
+            setScanStatusMessage(
+              `Đã nạp tức thì ${result.cues.length} dòng lyrics từ bộ nhớ đệm (0 token AI).`
+            );
+          } else if (result.sourceMode === 'gemini_direct_listen') {
             const vocabNote =
               result.vocabulary && result.vocabulary.length > 0
                 ? ` & ${result.vocabulary.length} từ vựng trọng tâm`
@@ -437,6 +441,7 @@ export const DualSubInteractiveVideoStudio: React.FC<DualSubInteractiveVideoStud
                 setSeekRequest((prev) => ({ cueIndex: idx, nonce: (prev?.nonce || 0) + 1 }));
               }}
               onSaveVocab={(item) => void handleSaveExtractedVocab(item)}
+              onOpenDictionary={(hanzi) => openQuickDictionary(hanzi)}
               onOpenPronunciation={(hanzi, pinyin) => openQuickPronunciationModal(hanzi, pinyin)}
               onUpdateSubtitles={
                 currentVideo.id.startsWith('yt-')

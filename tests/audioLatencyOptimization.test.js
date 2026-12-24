@@ -335,3 +335,210 @@ test('Scenario 6: Singleton <audio> reuses 1 element across 0.75/1.0/1.25 playba
     mocks.restoreUrlApi();
   }
 });
+
+test('Scenario 7: CDN 404 negative cache suppresses duplicate 404 fetches and resets cleanly', async () => {
+  const mocks = installBrowserAudioMocks();
+  try {
+    const mod = await import('../src/services/ttsAudioService.js');
+    mod.resetAudioEngineForTesting();
+
+    let fetchCount = 0;
+    const missFetch = async () => {
+      fetchCount += 1;
+      return { ok: false, status: 404 };
+    };
+
+    const missingUrl = 'https://cdn.example.supabase.co/storage/v1/object/public/hsk-audio/v1/female/ff/missing404.mp3';
+    const r1 = await mod.preloadAudioUrl(missingUrl, { fetchImpl: missFetch });
+    const r2 = await mod.preloadAudioUrl(missingUrl, { fetchImpl: missFetch });
+
+    assert.equal(r1, null);
+    assert.equal(r2, null);
+    assert.equal(fetchCount, 1, 'Second preload for known 404 CDN URL must skip network in 0ms');
+
+    mod.clearCdnMissCache();
+    await mod.preloadAudioUrl(missingUrl, { fetchImpl: missFetch });
+    assert.equal(fetchCount, 2, 'clearCdnMissCache() must allow retrying the CDN URL');
+  } finally {
+    mocks.restoreUrlApi();
+  }
+});
+
+test('Scenario 8: Same-URL zero-reload instant replay sets audio.src only once', async () => {
+  const mocks = installBrowserAudioMocks();
+  try {
+    const mod = await import('../src/services/ttsAudioService.js');
+    mod.resetAudioEngineForTesting();
+
+    let srcAssignments = 0;
+    const mockFetch = async () => ({
+      ok: true,
+      async blob() {
+        return new Blob(['mp3-bytes'], { type: 'audio/mpeg' });
+      },
+    });
+
+    const url = 'https://cdn.example.supabase.co/storage/v1/object/public/hsk-audio/v1/female/dd/replay.mp3';
+    const first = await mod.playCdnAudioUrl(url, { rate: 1.0, fetchImpl: mockFetch });
+    assert.equal(first.ok, true);
+
+    const el = mocks.audioInstances[0];
+    let currentSrc = el.src;
+    Object.defineProperty(el, 'src', {
+      configurable: true,
+      get: () => currentSrc,
+      set: (val) => {
+        srcAssignments += 1;
+        currentSrc = val;
+      },
+    });
+    el.readyState = 4;
+
+    const second = await mod.playCdnAudioUrl(url, { rate: 1.0, fetchImpl: mockFetch });
+    assert.equal(second.ok, true);
+    assert.equal(srcAssignments, 0, 'Replay of same loaded URL must not reassign audio.src');
+    assert.equal(el.currentTime, 0);
+    assert.equal(el.playCalls, 2);
+  } finally {
+    mocks.restoreUrlApi();
+  }
+});
+
+test('Scenario 9: Rapid-click race guard cancels stale slow request when a newer click arrives', async () => {
+  const mocks = installBrowserAudioMocks();
+  try {
+    const mod = await import('../src/services/ttsAudioService.js');
+    mod.resetAudioEngineForTesting();
+
+    let releaseFirst;
+    const slowFetch = async (_url, opts) => {
+      const body = JSON.parse(opts.body);
+      if (body.text === '你好') {
+        return new Promise((resolve) => {
+          releaseFirst = () =>
+            resolve({
+              ok: true,
+              headers: { get: () => 'application/json' },
+              async json() {
+                return {
+                  status: 'hit',
+                  url: 'https://cdn.example.supabase.co/storage/v1/object/public/hsk-audio/v1/female/11/nihao.mp3',
+                };
+              },
+            });
+        });
+      }
+      return {
+        ok: true,
+        headers: { get: () => 'application/json' },
+        async json() {
+          return {
+            status: 'hit',
+            url: 'https://cdn.example.supabase.co/storage/v1/object/public/hsk-audio/v1/female/22/xiexie.mp3',
+          };
+        },
+      };
+    };
+
+    const p1 = mod.playChineseTts('你好', { rate: 1.0, fetchImpl: slowFetch });
+    while (typeof releaseFirst !== 'function') {
+      await new Promise((r) => setTimeout(r, 5));
+    }
+    const p2 = mod.playChineseTts('谢谢', { rate: 1.0, fetchImpl: slowFetch });
+    const r2 = await p2;
+    assert.equal(r2.ok, true);
+
+    releaseFirst();
+    const r1 = await p1;
+    assert.equal(r1.ok, false);
+    assert.equal(r1.cancelled, true, 'Stale first click must be cancelled instead of hijacking newer click');
+    assert.equal(mocks.audioInstances[0].playCalls, 1);
+  } finally {
+    mocks.restoreUrlApi();
+  }
+});
+
+test('Scenario 10: Server skipCdnCheck skips storage.list() and returns inline audioBase64 on cache miss', async () => {
+  const { default: handler } = await import('../api/audio/tts.js');
+  const { setSupabaseAdminClientForTesting } = await import('../api/_utils/supabaseServer.js');
+
+  let listCalls = 0;
+  let uploadCalls = 0;
+  const oldKey = process.env.AZURE_SPEECH_KEY;
+  const oldUrl = process.env.SUPABASE_URL;
+  process.env.AZURE_SPEECH_KEY = 'dummy-azure-key';
+  process.env.SUPABASE_URL = 'https://cdn.example.supabase.co';
+
+  const mp3Bytes = Buffer.from('fake-mp3-content-48kbps');
+
+  setSupabaseAdminClientForTesting({
+    storage: {
+      from() {
+        return {
+          async list() {
+            listCalls += 1;
+            return { data: [], error: null };
+          },
+          async upload() {
+            uploadCalls += 1;
+            return { error: null };
+          },
+          getPublicUrl(p) {
+            return { data: { publicUrl: `https://cdn.example.supabase.co/storage/v1/object/public/hsk-audio/${p}` } };
+          },
+        };
+      },
+    },
+  });
+
+  try {
+    const req = {
+      method: 'POST',
+      headers: { 'x-user-id': 'test-user-id', accept: 'application/json' },
+      query: { format: 'url' },
+      body: { text: '你好世界测试', voice: 'female', skipCdnCheck: true },
+      _fetchImpl: async () => ({
+        ok: true,
+        async arrayBuffer() {
+          return mp3Bytes.buffer.slice(mp3Bytes.byteOffset, mp3Bytes.byteOffset + mp3Bytes.byteLength);
+        },
+      }),
+    };
+    const res = {
+      statusCode: 200,
+      headers: {},
+      data: null,
+      status(code) { this.statusCode = code; return this; },
+      setHeader(k, v) { this.headers[k] = v; return this; },
+      json(payload) { this.data = payload; return this; },
+    };
+
+    await handler(req, res);
+    assert.equal(listCalls, 0, 'skipCdnCheck: true must skip redundant storage.list() call');
+    assert.equal(uploadCalls, 1, 'Cache miss must still persist synthesized MP3 to hsk-audio');
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.headers['X-TTS-Cache'], 'MISS');
+    assert.ok(res.data.url, 'Must return public CDN URL');
+    assert.equal(res.data.audioBase64, mp3Bytes.toString('base64'), 'Must inline audioBase64 to eliminate extra download RTT');
+    assert.equal(res.data.contentType, 'audio/mpeg');
+  } finally {
+    setSupabaseAdminClientForTesting(null);
+    if (oldKey !== undefined) process.env.AZURE_SPEECH_KEY = oldKey;
+    else delete process.env.AZURE_SPEECH_KEY;
+    if (oldUrl !== undefined) process.env.SUPABASE_URL = oldUrl;
+    else delete process.env.SUPABASE_URL;
+  }
+});
+
+test('Scenario 11: Shared AudioContext unification & zero-delay AudioButton click order', () => {
+  const audioUtilSrc = fs.readFileSync(path.resolve('src/utils/audio.js'), 'utf8');
+  assert.ok(audioUtilSrc.includes('getSharedAudioContext'));
+  assert.equal(/new AudioContext\(/.test(audioUtilSrc), false, 'audio.js must not create a duplicate AudioContext');
+
+  const btnSrc = fs.readFileSync(path.resolve('src/components/AudioButton.jsx'), 'utf8');
+  assert.ok(btnSrc.includes('unlockMobileAudio()'), 'AudioButton must unlock audio on pointerdown');
+  assert.ok(btnSrc.includes('onFocus='), 'AudioButton must preload on keyboard focus');
+  const speakPos = btnSrc.indexOf('speakChinese(text');
+  const clickPos = btnSrc.indexOf('playClickSound()');
+  assert.ok(speakPos > 0 && clickPos > 0 && speakPos < clickPos, 'speakChinese must fire before playClickSound on click');
+});

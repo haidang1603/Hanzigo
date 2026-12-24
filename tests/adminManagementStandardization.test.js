@@ -519,11 +519,7 @@ describe('Task 24.03 - Admin Management Standardization & Deep Integration Tests
     }
   });
 
-  test('15. Navbar and Lesson navigation harmonized to #roadmap', () => {
-    const navbarContent = fs.readFileSync(path.join(rootDir, 'src/components/Navbar.jsx'), 'utf-8');
-    assert.strictEqual(navbarContent.includes("handleNavClick('lesson')"), false, 'Navbar should not route to lesson stub');
-    assert.ok(navbarContent.includes("handleNavClick('roadmap')"), 'Navbar should route to roadmap');
-
+  test('15. Lesson navigation harmonized to #roadmap', () => {
     const lessonPageContent = fs.readFileSync(path.join(rootDir, 'src/pages/LessonPage.jsx'), 'utf-8');
     assert.ok(lessonPageContent.includes("roadmap"), 'LessonPage.jsx must forward to roadmap');
   });
