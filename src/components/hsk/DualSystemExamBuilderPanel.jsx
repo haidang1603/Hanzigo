@@ -328,6 +328,11 @@ export default function DualSystemExamBuilderPanel({ user = null, onNavigate, on
           <div className="text-[11px] text-slate-500 dark:text-slate-400">
             Ngân hàng lắp ráp: <strong>{previewExam.bankCoverage?.coverageLabelVi}</strong>
           </div>
+          {isHsk79 && (
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+              Thang quy đổi luyện tập: 91 câu · 200 phút · 300 điểm (đỗ 180) — quy chuẩn hóa từ khung CTI 5 kỹ năng (98 câu / 500 điểm).
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

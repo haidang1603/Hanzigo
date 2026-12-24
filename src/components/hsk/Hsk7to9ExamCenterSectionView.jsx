@@ -27,6 +27,9 @@ export default function Hsk7to9ExamCenterSectionView({
               <span className="text-purple-300 font-bold">HSK 8 (≥ 210đ)</span> •{' '}
               <span className="text-amber-300 font-bold">Đại sư HSK 9 (≥ 240đ)</span>.
             </p>
+            <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
+              Thang quy đổi luyện tập: 91 câu · 200 phút · 300 điểm (đỗ 180) — quy chuẩn hóa từ khung CTI 5 kỹ năng (98 câu / 500 điểm).
+            </p>
           </div>
 
           <div className="flex items-center gap-2 self-start lg:self-center shrink-0">

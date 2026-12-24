@@ -64,13 +64,17 @@ describe('robots.txt & sitemap.xml', () => {
     assert.match(robots, /Sitemap:\s*https:\/\/www\.hanzigo\.io\.vn\/sitemap\.xml/);
   });
 
-  it('configures sitemap.xml with public URLs and lastmod 2026-11-13', () => {
+  it('configures sitemap.xml with homepage, static HTML pages, and lastmod 2026-12-25', () => {
     const sitemap = fs.readFileSync(path.resolve('public/sitemap.xml'), 'utf8');
     assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
     assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/<\/loc>/);
-    assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/hsk-practice<\/loc>/);
-    assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/privacy-policy<\/loc>/);
-    assert.match(sitemap, /<lastmod>2026-11-13<\/lastmod>/);
+    assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/214-bo-thu-chu-han\.html<\/loc>/);
+    assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/bang-ngu-am-pinyin-toan-dien\.html<\/loc>/);
+    assert.match(sitemap, /<loc>https:\/\/www\.hanzigo\.io\.vn\/so-tay-ngu-phap-hsk-cot-loi\.html<\/loc>/);
+    assert.match(sitemap, /<lastmod>2026-12-25<\/lastmod>/);
+    assert.doesNotMatch(sitemap, /\/hsk-practice<\/loc>/);
+    assert.doesNotMatch(sitemap, /\/roadmap<\/loc>/);
+    assert.doesNotMatch(sitemap, /\/vocabulary<\/loc>/);
   });
 });
 
